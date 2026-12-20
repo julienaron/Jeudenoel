@@ -847,6 +847,7 @@ html,body{overflow-x:clip}
 .pinp::before{background:var(--th,#c78f00);border:1px solid rgba(0,0,0,.35)}
 .pinp.sel{outline-color:var(--th)}
 .cork.linking .pin{outline-color:var(--th,rgba(255,198,51,.8))}
+.zbtns{display:grid;gap:8px}.zbtns .btn{margin:0}#zenh b{font-weight:600;opacity:.85}
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
@@ -2191,6 +2192,10 @@ function drawTop(ctx, id, x, y, t, dir, plain, sc0) {
   }
   ctx.restore();
 }
+function footLabels(ctx, W) {
+  ctx.font = "700 9px system-ui,sans-serif"; ctx.textAlign = "left"; ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.fillText("◀ SALLE À MANGER", 6, 40);
+  ctx.textAlign = "right"; ctx.fillText(scn().S.label + " ▶", W - 6, 40);
+}
 function drawFootage(ctx, t, W, H) {
   const sc = scn();
   ctx.fillStyle = "#2b2a24"; ctx.fillRect(0, 0, W, H);
@@ -2200,8 +2205,6 @@ function drawFootage(ctx, t, W, H) {
   if (near) { ctx.fillStyle = "rgba(255,226,150,.35)"; ctx.fillRect(300, 70, 60, 80); }
   const lamp = 0.85 + 0.15 * Math.sin(t * 9), lg = ctx.createRadialGradient(180, 110, 10, 180, 110, 150);
   lg.addColorStop(0, `rgba(255,236,170,${.16 * lamp})`); lg.addColorStop(1, "rgba(255,236,170,0)"); ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
-  ctx.font = "700 9px system-ui,sans-serif"; ctx.textAlign = "left"; ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.fillText("◀ SALLE À MANGER", 6, 40);
-  ctx.textAlign = "right"; ctx.fillText(sc.S.label + " ▶", W - 6, 40);
   footageVisible(t).sort((a, b) => a.x - b.x).forEach((v, i) => drawTop(ctx, v.id, v.x, LANE_Y + (i % 2 ? 16 : -8), t, v.dir, false, 1.55));
   ctx.fillStyle = "rgba(0,0,0,.14)"; for (let y = 0; y < H; y += 3) ctx.fillRect(0, y, W, 1);
   const vg = ctx.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * .9); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.55)");
@@ -2681,16 +2684,34 @@ function mountZoom(el, ch) {
     <div class="camctl"><button class="playb" id="zplay" aria-label="Lecture">▶</button>
       <input type="range" id="zr" min="0" max="${FOOTAGE_LEN}" step="0.01" value="${st.zoom.t}" aria-label="Heure de la vidéo">
       <span id="zt" class="tnum">20:00</span></div>
-    <button class="btn" id="znote" disabled><i class="ic ic-note" aria-hidden="true"></i>Noter ce passage</button>
+    <div class="zbtns"><button class="btn" id="znote" disabled><i class="ic ic-note" aria-hidden="true"></i>Noter ce passage</button>
+    <button class="btn ghost" id="zenh" disabled><i class="ic ic-contrast" aria-hidden="true"></i>Améliorer l'image <b id="zenhn"></b></button></div>
+    <p class="help small" id="zenhh">C'est une vieille caméra : l'image est pixelisée. Tu as <b>3 améliorations</b> pour tout le chapitre. Fige la vidéo sur un passage et utilise-les où tu en as besoin.</p>
     <div id="zform"></div>
     ${tools.length ? `<p class="help" id="zbatt"></p>` : ""}<div class="zoomtools">${tools.map(k => `<button class="tool" data-tool="${k}">Zoom sur ${k === "feet" ? "les pieds" : "le pull"}</button>`).join("")}</div>
     <div id="zdet" class="zdet"></div>
     <h3 class="h-sec">Journal de la caméra <small id="zcount"></small></h3><ol class="camlog" id="zlog"></ol>
     <details class="zlineup"><summary>Les suspects vus d'en haut (pour comparer)</summary><canvas id="zline" aria-label="Les huit suspects vus du plafond, côte à côte"></canvas></details>`;
   const cv = el.querySelector("#zc"), ctx = setupCanvas(cv, 360, 220);
+  /* Vieille caméra : l'image est pixelisée, chaque amélioration la rend plus nette pour ce passage. */
+  const PIX = [5, 3.5, 2.2, 1], ENH = 3, off = document.createElement("canvas"), small = document.createElement("canvas");
+  off.width = 360; off.height = 220; const octx = off.getContext("2d"), sctx = small.getContext("2d");
+  st.zoom.enh = st.zoom.enh || {}; st.zoom.used = st.zoom.used || 0;
+  const passKey = tm => { const v = footageVisible(tm)[0]; return v ? camKey(v.id, v.ph) : null; };
+  const enhLevel = tm => { const k = passKey(tm); return k ? (st.zoom.enh[k] || 0) : 0; };
+  function pixelDraw(tm) {
+    drawFootage(octx, tm, 360, 220);
+    const p = PIX[enhLevel(tm)];
+    if (p <= 1) { ctx.drawImage(off, 0, 0, 360, 220); return; }
+    const w = Math.ceil(360 / p), h = Math.ceil(220 / p);
+    if (small.width !== w) { small.width = w; small.height = h; }
+    sctx.imageSmoothingEnabled = true; sctx.drawImage(off, 0, 0, w, h);
+    ctx.imageSmoothingEnabled = false; ctx.drawImage(small, 0, 0, w, h, 0, 0, 360, 220); ctx.imageSmoothingEnabled = true;
+  }
   drawLineup(setupCanvas(el.querySelector("#zline"), 360, 210), 360, 210);
   const rng = el.querySelector("#zr"), tt = el.querySelector("#zt"), pb = el.querySelector("#zplay"), log = el.querySelector("#zlog"), det = el.querySelector("#zdet");
   const zl = el.querySelector("#zl"), zk = el.querySelector("#zk"), zq = el.querySelector("#zq"), nb2 = el.querySelector("#znote"), form = el.querySelector("#zform"), cnt = el.querySelector("#zcount");
+  const zenh = el.querySelector("#zenh"), zenhn = el.querySelector("#zenhn");
   let t = +st.zoom.t || 0, playing = false, last = 0, raf = 0, logSig = null, pick = null;
   const setPlay = p => { playing = p; pb.textContent = p ? "⏸" : "▶"; pb.setAttribute("aria-label", p ? "Pause" : "Lecture"); if (p) { form.innerHTML = ""; if (!st.zoom.shot) det.innerHTML = ""; } };
   const dev = () => ({ dl: (st.zoom.l - T.l) / 100, dc: (st.zoom.c - T.c) / 100 });
@@ -2709,7 +2730,10 @@ function mountZoom(el, ch) {
     const dt = last ? Math.min(100, ts - last) : 0; last = ts;
     if (playing) { t += dt / 1000 * 0.5; if (t >= FOOTAGE_LEN) { t = FOOTAGE_LEN; setPlay(false); } rng.value = t; }
     const { dl, dc } = dev();
-    drawFootage(ctx, t, 360, 220); nightFX(ctx, t, 360, 220, dl, dc);
+    pixelDraw(t); footLabels(ctx, 360); nightFX(ctx, t, 360, 220, dl, dc);
+    const lv = enhLevel(t), left = ENH - st.zoom.used;
+    zenh.disabled = playing || !passKey(t) || lv >= PIX.length - 1 || left <= 0;
+    zenhn.textContent = `(${left} restante${left > 1 ? "s" : ""})`;
     zq.style.width = Math.round(quality() * 100) + "%";
     const mm = Math.floor(t), ss = Math.floor((t - mm) * 60);
     tt.textContent = `20:${pad2(mm)}:${pad2(ss)}`;
@@ -2722,6 +2746,11 @@ function mountZoom(el, ch) {
   [zl, zk].forEach(inp => inp.addEventListener("change", saveLS));
   pb.addEventListener("click", () => { if (t >= FOOTAGE_LEN) t = 0; setPlay(!playing); sfx(TICK); });
   rng.addEventListener("input", () => { t = +rng.value; setPlay(false); });
+  zenh.addEventListener("click", () => {
+    const k = passKey(t); if (!k || st.zoom.used >= ENH) return;
+    st.zoom.enh[k] = Math.min(PIX.length - 1, (st.zoom.enh[k] || 0) + 1); st.zoom.used++; saveLS();
+    play("found", { vol: .45 }); buzz(30);
+  });
   nb2.addEventListener("click", () => {
     setPlay(false); play("select", { vol: .5 });
     if (quality() < .6) { form.innerHTML = `<p class="oops">L'image est trop brouillée pour reconnaître quelqu'un. Règle d'abord la luminosité et le contraste : la jauge « Netteté » doit être bien remplie.</p>`; return; }
