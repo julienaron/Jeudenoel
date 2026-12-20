@@ -699,6 +699,118 @@ ul.rules{list-style:none;padding-left:0}
 .sweep{display:inline-block;background:#0f7a4d;color:#fff;border-radius:6px;padding:2px 8px;margin-right:6px;transform:rotate(-2deg);font-weight:900}
 @media (prefers-reduced-motion:reduce){.pin.fresh .strike path{animation:none;stroke-dashoffset:0}.polaroid.slam,.polaroid.slam .bigstamp{animation:none}.polaroid.slam .bigstamp{opacity:.85}}
 
+/* ---------- v13 : corrections de la critique ---------- */
+/* F11 : le rouge est réservé au danger */
+.btn{background:var(--pine)}
+.btn.danger{background:var(--red)}
+.qlabel{color:var(--pine)}
+.playb{background:var(--gold);color:var(--ink)}
+.armbar{background:var(--pine)}
+/* F3 : la gazette se replie, le vote reste à portée de pouce */
+details.gazette>summary{list-style:none;cursor:pointer}
+details.gazette>summary::-webkit-details-marker{display:none}
+.g-toggle{grid-column:1/-1;font:italic 700 .8rem/1.2 var(--body);color:#6b4426;display:none}
+details.gazette:not([open])>summary .g-toggle{display:block}
+details.gazette:not([open]){padding-bottom:10px}
+details.gazette:not([open]) .mast{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.votebar{position:sticky;bottom:0;z-index:20;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;max-width:480px;margin:0 auto;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(11,18,40,.96);border-top:2px solid var(--ink);box-shadow:0 -6px 16px rgba(0,0,0,.35)}
+.votebar .vq{margin:0;font-size:.82rem;line-height:1.25;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.votebar .btn{width:auto;min-height:48px;padding:8px 20px}
+.wrap:has(+ .votebar){padding-bottom:20px}
+/* F5, F13 : le vote connaît le tableau ; cases carrées pour « cochez tous » */
+.recall{background:#f3ead2;border-radius:10px;padding:6px 10px;color:var(--ink)}
+.recall summary{font-weight:800;cursor:pointer}.recall p{font-size:.88rem;margin:6px 0 2px}
+.opt.struck{background:#e7e3da}.opt.struck img{filter:grayscale(1);opacity:.6}
+.opt small{display:block;font-size:.72rem;color:#a3261d;font-weight:800}
+.opts.multi .opt::after{border-radius:6px}
+/* F6 : une part de bûche s'envole */
+.lifelost{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(11,18,40,.82);animation:pagein .2s}
+.lifelost.out{opacity:0;transition:opacity .3s}
+.ll-in{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:24px}
+.ll-plate{position:relative;width:150px;height:110px}
+.ll-plate img{position:absolute;left:50%;bottom:0;width:150px;transform:translateX(-50%)}
+.ll-plate .ll-slice{width:84px;bottom:34px;z-index:1;animation:fly 1.1s .25s cubic-bezier(.5,0,.75,0) forwards}
+@keyframes fly{30%{transform:translateX(-50%) translateY(-24px) rotate(-12deg)}100%{transform:translateX(160%) translateY(-260px) rotate(300deg) scale(.4);opacity:0}}
+.ll-big{font-family:var(--display);font-size:1.7rem;color:var(--gold);margin:0}
+.ll-small{margin:0;color:var(--snow);font-size:1.05rem}
+@media (prefers-reduced-motion:reduce){.ll-plate .ll-slice{animation:none;opacity:.3}}
+/* F9, F15 : le son et les indices dans le bandeau */
+body:has(.hud) #mute{display:none}
+.hmute{width:36px;height:36px;border-radius:50%;border:2px solid var(--snow);background:transparent;color:var(--snow);display:grid;place-items:center;flex:none;cursor:pointer}
+.hmute .ic{margin:0;width:18px;height:18px}
+.hmeta{margin-left:auto}
+.hh{background:var(--gold);color:var(--ink);border-radius:999px;padding:1px 8px;font-size:.8rem}
+.slice{width:28px;height:28px}
+/* F10 : salon plus court */
+.settings{background:var(--night-2);border:3px solid var(--ice);border-radius:16px;padding:10px 12px}
+.settings>summary{font-weight:800;cursor:pointer}
+.settings[open]>summary{margin-bottom:10px}
+.pickline{margin:0;font-size:.95rem}
+.launchbar{position:sticky;bottom:0;z-index:20;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--night) 30%)}
+/* F12 : les chances, ampoules d'une guirlande */
+.chances{display:inline-flex;gap:8px;vertical-align:middle}
+.chances .bulb{width:16px;height:22px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 40% 35%,#fff6c4,#ffc633 45%,#e08a00);border:2px solid var(--ink);position:relative;box-shadow:0 0 0 0 transparent}
+.chances .bulb::before{content:"";position:absolute;top:-6px;left:50%;width:8px;height:6px;margin-left:-4px;background:#3a4560;border:2px solid var(--ink);border-radius:2px}
+.chances .bulb.off{background:#3a4560}
+.strikes i.on{box-shadow:none}
+/* F14, F17 : Loupe */
+.decoys{background:rgba(244,247,252,.92);color:var(--ink);border-radius:12px;padding:8px 12px}
+.decoys summary{cursor:pointer;font-weight:800}
+.decoy-line{display:grid;grid-template-columns:40px 1fr;gap:8px;align-items:center;margin:8px 0 0;font-size:.85rem}
+.decoy-line img{width:40px;height:40px;object-fit:contain}
+.giveup{display:none;background:none;border:0;color:#5b6478;font-size:.8rem;text-decoration:underline;padding:6px 0;cursor:pointer}
+.giveup.show{display:inline-block}
+/* F16 : jauge de netteté */
+.nmeter b{position:relative}
+.nmeter .target{position:absolute;top:-3px;bottom:-3px;left:60%;width:3px;background:var(--snow);border-radius:2px}
+/* F19, F20 */
+.mini-pitch{margin:0;font-size:1rem;color:var(--muted)}
+/* F22 : l'affiche d'arrestation en grand */
+.poster-in.inline{width:100%;transform:rotate(-1deg);box-shadow:0 10px 24px rgba(0,0,0,.45)}
+/* F23 à F27 */
+.tabs,.rolepanel,.cork{scroll-margin-top:64px}
+.cork-help{display:inline-block;background:#fffdf8;color:var(--ink);padding:3px 8px;border-radius:3px;transform:rotate(-.6deg);box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.casque{border:0}
+.pifdock{border:0}
+p,.help{text-wrap:pretty}
+input::placeholder{color:#5f6672;opacity:1}
+.pulsecam{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:0;top:0}
+.pmode-on{margin:0;background:rgba(15,122,77,.25);border-radius:10px;padding:8px 10px;font-size:.88rem}
+
+/* ---------- overdrive C : le mur d'enquête vivant ---------- */
+.cork{position:relative}
+.strings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}
+.strings path{fill:none;stroke-linecap:round}
+.strings .tight{stroke:#c4170d;stroke-width:2.4;filter:drop-shadow(0 2px 1px rgba(0,0,0,.35));stroke-dasharray:1000;stroke-dashoffset:0;animation:string .5s ease-out}
+.strings .tight.sel{stroke:#ff3b2f;stroke-width:3.2}
+.strings .loose{stroke:rgba(140,30,20,.55);stroke-width:2;stroke-dasharray:4 3}
+@keyframes string{from{stroke-dashoffset:1000}}
+.pinrow{display:flex;flex-wrap:wrap;gap:12px 10px;justify-content:center;margin-top:16px;padding-top:12px;border-top:2px dashed rgba(255,255,255,.25)}
+.pin-empty{margin:0;font-size:.8rem;color:#fff2dc;text-align:center}
+.pinp{position:relative;width:74px;background:#fffdf8;border:0;padding:4px 4px 3px;box-shadow:0 4px 6px rgba(0,0,0,.35);transform:rotate(var(--tilt));display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;z-index:4}
+.pinp::before{content:"";position:absolute;top:-5px;left:50%;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe58a,#c78f00);box-shadow:0 2px 2px rgba(0,0,0,.4)}
+.pinp img{width:100%;aspect-ratio:1;object-fit:contain;background:#eef1f6}
+.pinp span{font:700 .62rem/1.1 var(--body);color:var(--ink);text-align:center}
+.pinp.sel{outline:3px solid var(--gold);outline-offset:2px;transform:rotate(0) scale(1.08)}
+.pinp.drop{animation:pindrop .7s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes pindrop{0%{transform:translateY(-90px) rotate(-30deg) scale(1.3);opacity:0}60%{opacity:1}100%{transform:rotate(var(--tilt))}}
+.cork.linking .pin{outline:2px dashed rgba(255,198,51,.8);outline-offset:2px}
+.pin-done{margin-left:6px;background:var(--pine);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:2px 10px;font-weight:800;cursor:pointer}
+.pin,.board{position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){.pinp.drop,.strings .tight{animation:none}}
+
+/* ---------- overdrive B : la scène en relief ---------- */
+.stage svg{overflow:hidden}
+.relief{background:none;border:0;color:var(--ice);font-weight:800;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;padding:4px 0;cursor:pointer;align-self:flex-start}
+.relief:disabled{text-decoration:none;color:var(--gold);cursor:default}
+
+html,body{overflow-x:clip}
+#mute{top:calc(10px + env(safe-area-inset-top));bottom:auto}
+.hmeta{white-space:nowrap;font-size:.82rem}
+.hh{font-size:.75rem}
+.pifdock{bottom:calc(84px + env(safe-area-inset-bottom))}
+.strings .tight{stroke-width:3}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 </head>
@@ -1431,7 +1543,7 @@ function freshG(code, hostId, prev) {
     v: 3, code, host: hostId, level: prev ? prev.level : "normal", phase: "lobby", ch: 0,
     pick: prev ? prev.pick : "buche", story: prev ? prev.story : "buche", seed: 0,
     caches: prev ? prev.caches : false, found: [], extra: 0, extraH: 0, lab: null, call: null, minis: null, mini: null,
-    minisOn: prev ? prev.minisOn !== false : true, board: {}, camlog: {}, votes: {}, lock: null,
+    minisOn: prev ? prev.minisOn !== false : true, board: {}, camlog: {}, pins: {}, votes: {}, lock: null,
     errors: 0, hintsUsed: 0, hintLvl: [0, 0, 0], gid: null,
     players: prev ? prev.players : {}, order: prev ? prev.order : [],
     wall: null, deadline: null, startedAt: null, endedAt: null, lost: null,
@@ -1539,11 +1651,12 @@ function onIntent(from, k, d) {
     case "level": if (from !== G.host || G.phase !== "lobby" || !LEVELS[d.level]) return; G.level = d.level; break;
     case "start":
       if (from !== G.host || G.phase !== "lobby" || missingRoles().length) return;
+      G.order.forEach((id, k) => { const p = G.players[id]; if (p && (!p.name || p.name === "Détective")) p.name = p.who ? CHARS[p.who].name : "Détective n°" + (k + 1); });
       G.story = G.pick === "hasard" ? STORY_IDS[Math.floor(Math.random() * STORY_IDS.length)] : G.pick;
       G.seed = 1 + Math.floor(Math.random() * 1e9); G.found = []; G.extra = 0; G.extraH = 0; G.lab = null; G.call = null;
       G.gid = rid(); G.errors = 0; G.hintsUsed = 0; G.hintLvl = [0, 0, 0]; G.ch = 0;
       G.startedAt = null; G.endedAt = null; G.lost = null; G.deadline = null;
-      G.minis = G.minisOn ? pickMinis(G.seed, phoneIds().length) : null; G.mini = null; G.board = {}; G.camlog = {}; clearVotes();
+      G.minis = G.minisOn ? pickMinis(G.seed, phoneIds().length) : null; G.mini = null; G.board = {}; G.camlog = {}; G.pins = {}; clearVotes();
       startWall("intro"); break;
     case "wallgo": if (from !== G.host || G.phase !== "wallSetup") return; launchWall(); break;
     case "hint":
@@ -1565,6 +1678,14 @@ function onIntent(from, k, d) {
       const [id, ph] = String(d.k || "").split(":"), f = scn().foot[id];
       if (!f || (ph !== "in" && ph !== "out") || (ph === "out" && f.out == null)) return;
       G.camlog = G.camlog || {}; G.camlog[d.k] = true; break;
+    }
+    case "pin": {
+      const z = scn().ch[d.ch] && scn().ch[d.ch].loupe.find(q => q.id === d.id); if (!z || z.decoy || G.phase === "lobby") return;
+      G.pins = G.pins || {}; const k = d.ch + ":" + d.id; if (G.pins[k]) return; G.pins[k] = { at: Date.now(), links: [] }; break;
+    }
+    case "link": {
+      const P = G.pins && G.pins[d.p]; if (!P || !ALL.includes(d.id)) return;
+      const i = P.links.indexOf(d.id); if (i < 0) P.links.push(d.id); else P.links.splice(i, 1); break;
     }
     case "minison": if (from !== G.host || G.phase !== "lobby") return; G.minisOn = !!d.on; break;
     case "next":
@@ -1956,10 +2077,14 @@ function roomSVG(ch) {
   if (ch === 1) { const f = FW[sc.fw[sc.X]]; deco += `<g transform="translate(${sp.floor[0]},${sp.floor[1]})"><path d="M-5,-9 q0,-3 3,-3 h4 q3,0 3,3 v9 q0,4 -4,4 h-5 q-3,0 -3,-4z" fill="#fff" stroke="#0b1228" stroke-width=".7"/><text x="-.5" y="-1" font-size="6" text-anchor="middle">${f.e}</text></g>`; }
   if (ch === 2) { const p = PULLS[sc.pl[sc.X]]; deco += `<g transform="translate(${sp.fiber[0] - 2},${sp.fiber[1] - 6})"><path d="M0,0 q4,3 2,8 q-1,3 3,5" stroke="#0b1228" stroke-width="2.600" fill="none"/><path d="M0,0 q4,3 2,8 q-1,3 3,5" stroke="${p.a}" stroke-width="1.700" fill="none"/><path d="M0,0 q4,3 2,8 q-1,3 3,5" stroke="${p.b}" stroke-width=".9" stroke-dasharray="1.6 1.6" fill="none"/></g>`; }
   return `<svg viewBox="0 0 100 134" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="La scène du crime, plongée dans le noir">
-  <defs><mask id="lensmask"><rect width="100" height="134" fill="white"/><circle id="lens" cx="-60" cy="-60" r="19" fill="black"/></mask></defs>
-  <image href="${ART.s[S.scene]}" width="100" height="134" preserveAspectRatio="none"/>${deco}
-  <rect width="100" height="134" fill="rgba(4,8,22,.9)" mask="url(#lensmask)"/>
-  <g id="spots"></g><circle id="lensring" cx="-60" cy="-60" r="19" fill="none" stroke="#ffc633" stroke-width="1"/></svg>`;
+  <defs><radialGradient id="torchg"><stop offset="0" stop-color="#000"/><stop offset=".62" stop-color="#000"/><stop offset=".86" stop-color="#555"/><stop offset="1" stop-color="#fff"/></radialGradient>
+    <radialGradient id="warmg"><stop offset="0" stop-color="rgba(255,226,160,.34)"/><stop offset=".7" stop-color="rgba(255,210,130,.12)"/><stop offset="1" stop-color="rgba(255,210,130,0)"/></radialGradient>
+    <mask id="lensmask"><rect x="-10" y="-10" width="120" height="154" fill="white"/><circle id="lens" cx="-60" cy="-60" r="24" fill="url(#torchg)"/></mask></defs>
+  <g id="lay0"><image href="${ART.s[S.scene]}" x="-4" y="-4" width="108" height="142" preserveAspectRatio="none"/></g><g id="lay1">${deco}</g>
+  <circle id="warm" cx="-60" cy="-60" r="24" fill="url(#warmg)" style="mix-blend-mode:screen"/>
+  <g id="motes"></g>
+  <rect x="-10" y="-10" width="120" height="154" fill="rgba(4,8,22,.92)" mask="url(#lensmask)"/>
+  <g id="spots"></g><circle id="lensring" cx="-60" cy="-60" r="19" fill="none" stroke="#ffc633" stroke-width="1" opacity=".55"/></svg>`;
 }
 
 /* ---------- La caméra du couloir (Zoom) ---------- */
@@ -2173,36 +2298,60 @@ function drawDots(ctx, id, t, cx, cy, d, W, H) {
   }
   return true;
 }
+/* Le grand final : un projecteur balaie toute la famille, d'un téléphone à l'autre,
+   hésite… puis s'arrête sur le coupable pendant que les autres écrans s'éteignent. */
+let FINALE_LIT = -1;
+function finaleRow() {
+  const sc = scn(), r = mkRng((G.seed || 1) * 7 + 11), o = ALL.filter(i => i !== sc.X);
+  for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+  const at = 2 + Math.floor(r() * 4); o.splice(at, 0, sc.X); return o;
+}
 function drawFinale(ctx, t, W, H) {
-  const sc = scn(), s = Math.min(W, H * .8), cx = W / 2;
-  ctx.fillStyle = "#0c1226"; ctx.fillRect(0, 0, W, H);
-  const sx = t < 2.5 ? lerp(W * .1, W * .9, t / 2.5) : cx;
-  const sg = ctx.createRadialGradient(sx, H * .5, s * .05, sx, H * .5, s * .75); sg.addColorStop(0, "rgba(255,240,190,.55)"); sg.addColorStop(1, "rgba(255,240,190,0)");
-  ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
-  if (t < 3) bigText(ctx, "Les preuves parlent…", cx, H * .18, s * .1 * clamp01(t / .6), "#9ad8ff", "#0b1228", 0, W * .9);
-  if (t >= 2.5 && t < 7.2) {
-    const k = clamp01((t - 2.5) / 1.2), d = s * .6 * k, cyc = Math.floor((t - 2.5) * 5) % 8;
-    ctx.save(); ctx.filter = "brightness(.12) contrast(1.4)"; discImg(ctx, AVIMG[ALL[cyc]], cx, H * .5, d, null); ctx.restore();
-    bigText(ctx, "?", cx, H * .5, d * .6, "#ffc633", "#d42a20", Math.sin(t * 6) * .1);
-    if (t >= 3.5) bigText(ctx, "ADN… pull… mensonge…", cx, H * .18, s * .075, "#fff", "#0b1228", 0, W * .9);
+  const sc = scn(), row = finaleRow(), n = row.length, s = Math.min(W, H * .8);
+  const two = W / H < 1.1, per = two ? 4 : n, d = two ? Math.min(W / 4.6, H * .2) : Math.min(W / (n + 1.2), H * .34);
+  const xs = row.map((_, i) => W * ((i % per) + .5) / per), ys = row.map((_, i) => two ? H * (i < per ? .42 : .68) : H * .56), y = H * .56;
+  const iX = row.indexOf(sc.X), iS = Math.max(0, row.indexOf(sc.Sf)), xX = xs[iX];
+  ctx.fillStyle = "#05070f"; ctx.fillRect(0, 0, W, H);
+  /* trajet du projecteur : un aller, un retour, une hésitation sur un faux coupable, puis le vrai */
+  const P = i => [xs[i], ys[i]], hes = (xX > xs[iS] ? 1 : -1) * d * .35;
+  const K = [[0, [-W * .1, ys[0]]], [1.4, P(0)], [3.2, P(n - 1)], [4.5, P(two ? 2 : 1)], [5.6, P(iS)], [6.3, [xs[iS] + hes, ys[iS]]], [6.7, P(iS)], [7.8, P(iX)], [99, P(iX)]];
+  let k = 0; while (k < K.length - 2 && t > K[k + 1][0]) k++;
+  const [t0, a0] = K[k], [t1, a1] = K[k + 1], e = easeIO(clamp01((t - t0) / (t1 - t0))), sx = lerp(a0[0], a1[0], e), sy = lerp(a0[1], a1[1], e);
+  const reveal = clamp01((t - 8) / .9), dark = easeIO(reveal);
+  /* cône de lumière */
+  if (t < 12) {
+    const beam = ctx.createLinearGradient(0, 0, 0, H); beam.addColorStop(0, "rgba(255,240,190,.38)"); beam.addColorStop(1, "rgba(255,240,190,.06)");
+    ctx.save(); ctx.fillStyle = beam; ctx.beginPath(); ctx.moveTo(sx - d * .12, 0); ctx.lineTo(sx + d * .12, 0); ctx.lineTo(sx + d * .7, sy + d * .6); ctx.lineTo(sx - d * .7, sy + d * .6); ctx.closePath(); ctx.fill();
+    const pool = ctx.createRadialGradient(sx, sy, d * .1, sx, sy, d * .95); pool.addColorStop(0, "rgba(255,244,200,.5)"); pool.addColorStop(1, "rgba(255,244,200,0)");
+    ctx.fillStyle = pool; ctx.fillRect(sx - d * 1.2, sy - d * 1.2, d * 2.4, d * 2.4); ctx.restore();
   }
-  if (t >= 7.2) {
-    const d = s * .7, cy = H * .5, lt = t - 7.2;
-    if (lt < 2.1) { ctx.save(); ctx.setLineDash([d * .03, d * .025]); ctx.strokeStyle = `rgba(255,198,51,${.45 * (1 - clamp01((lt - 1.6) / .5))})`; ctx.lineWidth = d * .012; ctx.beginPath(); ctx.arc(cx, cy, d / 2 + d * .03, 0, 7); ctx.stroke(); ctx.restore(); }
-    const drew = lt < 2.4 && drawDots(ctx, sc.X, lt, cx, cy, d, W, H);
-    const sharp = drew ? clamp01((lt - 1.95) / .45) : 1;
-    if (sharp > 0) { ctx.save(); ctx.globalAlpha = sharp; discImg(ctx, AVIMG[sc.X], cx, cy, d * (1 + Math.sin(t * 9) * .012 * sharp), "#ffc633"); ctx.restore(); }
-    const bk = clamp01((lt - 2.1) / .35);
-    if (bk > 0) discImg(ctx, STIMG[sc.story], cx + d * .4, cy + d * .4, d * .42 * (.5 + .5 * easeIO(bk)), "#fff7ea");
-    if (lt > 1.4) bigText(ctx, `C'EST ${nm(sc.X).toUpperCase()} !`, cx + Math.sin(t * 28) * s * .006, H * .16, s * .13 * easeIO(clamp01((lt - 1.4) / .3)), "#ffc633", "#d42a20", -.03, W * .92);
+  /* la famille, éclairée seulement quand le faisceau passe */
+  let lit = -1, best = 1e9;
+  row.forEach((id, i) => {
+    const dist = Math.hypot(xs[i] - sx, ys[i] - sy); if (dist < best) { best = dist; lit = i; }
+    const glow = clamp01(1 - dist / (d * .95)), isX = i === iX;
+    const alpha = isX ? 1 : 1 - dark, grow = isX ? 1 + easeIO(clamp01((t - 8.2) / 1.1)) * (Math.min(s * .62, H * .62) / d - 1) : 1;
+    const fx = Math.max(s * .32, Math.min(W - s * .32, xs[i])), cx = isX ? lerp(xs[i], fx, reveal) : xs[i], cy = isX ? lerp(ys[i], H * .52, reveal) : ys[i];
+    if (alpha <= .01) return;
+    ctx.save(); ctx.globalAlpha = alpha; ctx.filter = `brightness(${(.14 + glow * .86 + (isX ? reveal * .9 : 0)).toFixed(2)})`;
+    discImg(ctx, AVIMG[id], cx, cy, d * grow, glow > .6 || (isX && reveal > 0) ? "#ffc633" : "#2a3350"); ctx.restore();
+  });
+  FINALE_LIT = t > 1.2 && t < 8 && best < d * .5 ? lit : -1;
+  if (t < 2.2) bigText(ctx, "Les preuves parlent…", W / 2, H * .16, s * .1 * clamp01(t / .5), "#9ad8ff", "#0b1228", 0, W * .9);
+  else if (t < 8) bigText(ctx, t < 5.6 ? "Qui est le coupable ?" : "Ce serait… ?", W / 2, H * .16, s * .085, "#fff", "#0b1228", 0, W * .9);
+  if (t >= 8.6) {
+    const lt = t - 8.6, tx = Math.max(s * .45, Math.min(W - s * .45, xX));
+    bigText(ctx, `C'EST ${nm(sc.X).toUpperCase()} !`, tx + Math.sin(t * 28) * s * .005, H * .15, s * .13 * easeIO(clamp01(lt / .35)), "#ffc633", "#d42a20", -.03, Math.min(W, s * 1.4) * .92);
+    const bk = clamp01((lt - .6) / .4), dd = Math.min(s * .62, H * .62);
+    if (bk > 0) discImg(ctx, STIMG[sc.story], Math.max(s * .32, Math.min(W - s * .32, xX)) + dd * .4, H * .52 + dd * .38, dd * .38 * (.5 + .5 * easeIO(bk)), "#fff7ea");
   }
-  if (t >= 9.8) {
+  if (t >= 10.2) {
     const cols = ["#d42a20", "#ffc633", "#0f7a4d", "#9ad8ff", "#f4f7fc"];
-    for (let i = 0; i < 70; i++) {
-      const sp = .25 + prand(i) * .5, y = ((t - 9.8 + prand(i + 40) * 5) * sp * H * .35) % (H * 1.1) - H * .05;
-      ctx.fillStyle = cols[i % 5]; ctx.save(); ctx.translate(prand(i + 11) * W, y); ctx.rotate(t * (1 + prand(i)) + i); ctx.fillRect(-s * .01, -s * .018, s * .02, s * .036); ctx.restore();
+    for (let i = 0; i < 80; i++) {
+      const sp = .25 + prand(i) * .5, yy = ((t - 10.2 + prand(i + 40) * 5) * sp * H * .35) % (H * 1.1) - H * .05;
+      ctx.fillStyle = cols[i % 5]; ctx.save(); ctx.translate(prand(i + 11) * W, yy); ctx.rotate(t * (1 + prand(i)) + i); ctx.fillRect(-s * .01, -s * .018, s * .02, s * .036); ctx.restore();
     }
-    bigText(ctx, "AFFAIRE RÉSOLUE !", cx, H * .9, s * .1 * clamp01((t - 9.8) / .4 + .1), "#fff", "#0f7a4d", 0, W * .92);
+    bigText(ctx, "AFFAIRE RÉSOLUE !", W / 2, H * .9, s * .1 * clamp01((t - 10.2) / .4 + .1), "#fff", "#0f7a4d", 0, W * .92);
   }
 }
 
@@ -2370,36 +2519,59 @@ function mountLoupe(el, ch) {
   const C = scn().ch[ch], st = LC(ch); st.loupe = st.loupe || {};
   el.innerHTML = `<p class="help">Fais glisser ton doigt sur la scène : la loupe éclaire juste au-dessus. Quand un cercle doré brille, lève le doigt. Attention aux <b>fausses pistes</b> ! Les vraies preuves se relèvent au pinceau : frotte-les.</p>
     <div class="stage" id="lstage">${roomSVG(ch)}</div>
+    <button class="relief" id="lrelief">Activer le relief : penche le téléphone pour regarder autour</button>
     <p class="count" id="lcount"></p>
     <div class="clues" id="lclues"></div>
     <button class="mini" id="lquick">Je n'y arrive pas : fouille rapide</button>`;
   const stage = el.querySelector("#lstage"), svg = stage.querySelector("svg");
   const lens = svg.querySelector("#lens"), ring = svg.querySelector("#lensring"), spots = svg.querySelector("#spots");
-  let hot = null, down = false;
+  const warm = svg.querySelector("#warm"), lay0 = svg.querySelector("#lay0"), lay1 = svg.querySelector("#lay1"), motesG = svg.querySelector("#motes");
+  let hot = null, down = false, lx = -60, ly = -60, off = [0, 0], fx = [0, 0], rraf = 0;
+  /* Le relief : le décor du fond bouge peu, les objets plus, la poussière dans le faisceau encore plus */
+  const motes = Array.from({ length: 22 }, () => ({ a: Math.random() * 6.3, r: Math.random() * 20, s: .2 + Math.random() * .6, z: .4 + Math.random() * .8, o: Math.random() * 6 }));
+  function relief(ts) {
+    const g = Tilt.on ? Tilt.g : (lx > -30 ? [(lx - 50) / 50, (ly - 67) / 67] : [0, 0]);
+    const k = calm() ? 0 : 1; fx[0] += (g[0] - fx[0]) * .12; fx[1] += (g[1] - fx[1]) * .12;
+    off = [-fx[0] * 3.2 * k, -fx[1] * 3.2 * k];
+    lay0.setAttribute("transform", `translate(${(-fx[0] * 1.2 * k).toFixed(2)} ${(-fx[1] * 1.2 * k).toFixed(2)})`);
+    lay1.setAttribute("transform", `translate(${off[0].toFixed(2)} ${off[1].toFixed(2)})`);
+    spots.setAttribute("transform", `translate(${off[0].toFixed(2)} ${off[1].toFixed(2)})`);
+    if (lx > -30 && !calm()) {
+      motesG.innerHTML = motes.map(m => { m.a += m.s * .01; m.r = (m.r + m.s * .05) % 22; const x = lx + Math.cos(m.a + m.o) * m.r - fx[0] * 5 * m.z, y = ly + Math.sin(m.a * 1.3 + m.o) * m.r * .8 - fx[1] * 5 * m.z, d = Math.hypot(x - lx, y - ly);
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.25 + m.z * .35).toFixed(2)}" fill="#fff4d6" opacity="${Math.max(0, .75 - d / 26).toFixed(2)}"/>`; }).join("");
+    } else motesG.innerHTML = "";
+    rraf = requestAnimationFrame(relief);
+  }
+  rraf = requestAnimationFrame(relief);
+  el.querySelector("#lrelief").addEventListener("click", async e => { const ok = await Tilt.open(); e.currentTarget.textContent = ok ? "Relief activé : penche doucement le téléphone" : "Pas de capteur ici : le relief suit ton doigt"; e.currentTarget.disabled = true; });
   function drawSpots() {
     spots.innerHTML = C.loupe.map(s => st.loupe[s.id]
       ? `<circle class="ghost" cx="${s.cx}" cy="${s.cy}" r="${(s.r * .8).toFixed(1)}"/><circle cx="${s.cx}" cy="${s.cy}" r="3.8" fill="#ffc633" stroke="#0b1228" stroke-width=".8"/><text x="${s.cx}" y="${s.cy + 1.7}" font-size="4.6" text-anchor="middle" font-weight="900" fill="#0b1228">✓</text>`
       : `<circle class="spot${hot === s ? " hot" : ""}" cx="${s.cx}" cy="${s.cy}" r="${(s.r * .8).toFixed(1)}"/>`).join("");
   }
-  let gclean = [];
+  let gclean = [], lastDecoy = false; const shownAt = st.shown = st.shown || {};
+  const gu = setInterval(() => el.querySelectorAll(".giveup:not(.show)").forEach(b => { if (Date.now() - +b.dataset.since > 20000) b.classList.add("show"); }), 1000);
   function drawClues() {
     gclean.forEach(f => { try { f(); } catch (e) {} }); gclean = [];
     const found = Object.keys(st.loupe).reverse().map(id => C.loupe.find(s => s.id === id)).filter(Boolean);
     const real = C.loupe.filter(s => !s.decoy), got = real.filter(s => st.loupe[s.id] === "d").length;
     el.querySelector("#lcount").textContent = `Zones fouillées : ${found.length} sur ${C.loupe.length} · preuves relevées : ${got} sur ${real.length}`;
-    el.querySelector("#lclues").innerHTML = found.map((s, i) => {
+    const reals = found.filter(s => !s.decoy).sort((a, b) => (st.loupe[a.id] === "d") - (st.loupe[b.id] === "d")), fakes = found.filter(s => s.decoy);
+    const fakeHTML = fakes.length ? `<details class="decoys" ${fresh && fakes.some(f => f.id === fresh) || lastDecoy ? "open" : ""}><summary><span class="fp-stamp">Fausses pistes</span> ${fakes.length} objet${fakes.length > 1 ? "s" : ""} sans rapport</summary>${fakes.map(s => `<p class="decoy-line" data-clue="${s.id}"><img src="${clueImg(s)}" alt=""><span><b>${s.t}</b> ${s.tx}</span></p>`).join("")}</details>` : "";
+    lastDecoy = false;
+    el.querySelector("#lclues").innerHTML = reals.map((s, i) => {
       const tilt = `style="--tilt:${(i % 2 ? 1.4 : -1.2)}deg"`;
-      if (s.decoy) return `<figure class="polaroid decoy" data-clue="${s.id}" ${tilt}><img src="${clueImg(s)}" alt=""><figcaption><span class="fp-stamp">Fausse piste</span><b>${s.t}</b><p>${s.tx}</p></figcaption></figure>`;
       if (st.loupe[s.id] !== "d") {
         const g = GESTURE[s.id] || "dust";
         const media = g === "puzzle" ? `<div class="pz" data-pz="${s.id}"></div>`
           : `<div class="dustwrap"><img src="${clueImg(s)}" alt=""><canvas class="${g === "dust" ? "dust" : "cover"}" data-g="${g}" data-dust="${s.id}" width="${g === "dust" ? 120 : 160}" height="${g === "dust" ? 120 : 160}" aria-label="Ce qui recouvre l'indice"></canvas></div>`;
-        const tools = g === "blow" ? `<button class="mini dark" data-sensor="mic">Activer le micro</button><p class="help dark small">Pas de micro ? Tape très vite sur la poussière.</p>`
-          : g === "tilt" ? `<button class="mini dark" data-sensor="tilt">Activer l'inclinaison</button><p class="help dark small">Pas de capteur ? Pousse les paillettes avec le doigt.</p>` : "";
-        return `<figure class="polaroid todust g-${g}" data-clue="${s.id}" ${tilt}>${media}${g === "blow" || g === "tilt" ? `<div class="gprog" aria-hidden="true"><i></i></div>` : ""}<figcaption><b>${s.t}</b><p class="dusthelp">${s.id === "photo" ? "Une photo souvenir. " : ""}${GHELP[g]}</p>${tools}<button class="mini dark" data-dustskip="${s.id}">Je n'y arrive pas</button></figcaption></figure>`;
+        const tools = g === "blow" ? `<button class="btn small gold" data-sensor="mic">Activer le micro</button><p class="help dark small">Pas de micro ? Tape très vite sur la poussière.</p>`
+          : g === "tilt" ? `<button class="btn small gold" data-sensor="tilt">Activer l'inclinaison</button><p class="help dark small">Pas de capteur ? Pousse les paillettes avec le doigt.</p>` : "";
+        shownAt[s.id] = shownAt[s.id] || Date.now(); const waited = Date.now() - shownAt[s.id] > 20000;
+        return `<figure class="polaroid todust g-${g}" data-clue="${s.id}" ${tilt}>${media}${g === "blow" || g === "tilt" ? `<div class="gprog" aria-hidden="true"><i></i></div>` : ""}<figcaption><b>${s.t}</b><p class="dusthelp">${s.id === "photo" ? "Une photo souvenir. " : ""}${GHELP[g]}</p>${tools}<button class="giveup${waited ? " show" : ""}" data-dustskip="${s.id}" data-since="${shownAt[s.id]}">Je n'y arrive pas</button></figcaption></figure>`;
       }
       return `<figure class="polaroid${fresh === s.id ? " slam" : ""}" data-clue="${s.id}" ${tilt}><img src="${clueImg(s)}" alt=""><span class="bigstamp">Preuve</span><figcaption><b>${s.t}</b><p>${s.tx}</p>${s.dna ? dnaHTML(s.dna) + `<p class="help dark">Compare avec le fichier ADN des détectives.</p>` : ""}</figcaption></figure>`;
-    }).join("");
+    }).join("") + fakeHTML;
     el.querySelectorAll("canvas.dust").forEach(cv => {
       const x = cv.getContext("2d"), cells = new Set(); let on = false;
       x.fillStyle = "#b9b2a6"; x.fillRect(0, 0, 120, 120);
@@ -2423,9 +2595,9 @@ function mountLoupe(el, ch) {
   }
   let fresh = null;
   function dusted(id) {
-    st.loupe[id] = "d"; saveLS(); fresh = id; play("tampon", { vol: .8 }); setTimeout(() => play("found", { vol: .45 }), 260); buzz([10, 60, 45]); drawSpots(); drawClues(); fresh = null;
+    st.loupe[id] = "d"; saveLS(); fresh = id; if (!(C.loupe.find(z => z.id === id) || {}).decoy) intent("pin", { ch, id }); play("tampon", { vol: .8 }); setTimeout(() => play("found", { vol: .45 }), 260); buzz([10, 60, 45]); drawSpots(); drawClues(); fresh = null;
     const real = C.loupe.filter(s => !s.decoy);
-    if (real.every(s => st.loupe[s.id] === "d")) setTimeout(() => { const t = el.querySelector("#lcount"); if (t) { t.innerHTML = `<span class="sweep">Scène passée au peigne fin</span> Toutes les preuves sont relevées. Racontez-les aux autres !`; play("hint", { vol: .6 }); } }, 900);
+    if (real.every(s => st.loupe[s.id] === "d")) setTimeout(() => { const t = el.querySelector("#lcount"); if (t) { t.innerHTML = `<span class="sweep">Scène passée au peigne fin</span> Toutes les preuves sont relevées et épinglées sur le tableau. Reliez-les aux suspects !`; play("hint", { vol: .6 }); } }, 900);
   }
   el.querySelector("#lclues").addEventListener("click", async e => {
     const b = e.target.closest("[data-dustskip]"); if (b) return dusted(b.dataset.dustskip);
@@ -2438,14 +2610,14 @@ function mountLoupe(el, ch) {
   function place(e) {
     const r = svg.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 134 - (e.pointerType === "mouse" ? 0 : 17);
-    [lens, ring].forEach(n => { n.setAttribute("cx", x.toFixed(1)); n.setAttribute("cy", y.toFixed(1)); });
-    const h = C.loupe.find(s => !st.loupe[s.id] && Math.hypot(s.cx - x, s.cy - y) < s.r) || null;
+    [lens, ring, warm].forEach(n => { n.setAttribute("cx", x.toFixed(1)); n.setAttribute("cy", y.toFixed(1)); }); lx = x; ly = y;
+    const h = C.loupe.find(s => !st.loupe[s.id] && Math.hypot(s.cx + off[0] - x, s.cy + off[1] - y) < s.r) || null;
     if (h !== hot) { hot = h; drawSpots(); if (h) { buzz(12); sfx(TICK); } }
   }
   function reveal(s) {
     const r = svg.getBoundingClientRect(), k = r.width / 100, sz = s.r * 1.6 * k;
-    const from = { left: r.left + s.cx * k - sz / 2, top: r.top + s.cy * (r.height / 134) - sz / 2, width: sz, height: sz };
-    st.loupe[s.id] = s.decoy ? "d" : true; saveLS(); s.decoy ? play("drop", { vol: .6 }) : play("open", { vol: .6 }); buzz(30); hot = null; drawSpots(); drawClues();
+    const from = { left: r.left + (s.cx + off[0]) * k - sz / 2, top: r.top + (s.cy + off[1]) * (r.height / 134) - sz / 2, width: sz, height: sz };
+    st.loupe[s.id] = s.decoy ? "d" : true; if (s.decoy) lastDecoy = true; saveLS(); s.decoy ? play("drop", { vol: .6 }) : play("open", { vol: .6 }); buzz(30); hot = null; drawSpots(); drawClues();
     openClue(from, el.querySelector(`[data-clue="${s.id}"]`));
   }
   stage.addEventListener("pointerdown", e => { down = true; try { stage.setPointerCapture(e.pointerId); } catch (x) {} place(e); });
@@ -2454,7 +2626,7 @@ function mountLoupe(el, ch) {
   stage.addEventListener("pointercancel", () => { down = false; });
   el.querySelector("#lquick").addEventListener("click", () => { const s = C.loupe.find(s => !st.loupe[s.id]); if (s) reveal(s); });
   drawSpots(); drawClues();
-  return () => { gclean.forEach(f => { try { f(); } catch (e) {} }); Mic.close(); Tilt.close(); };
+  return () => { cancelAnimationFrame(rraf); clearInterval(gu); gclean.forEach(f => { try { f(); } catch (e) {} }); Mic.close(); Tilt.close(); };
 }
 
 /* ============================================================
@@ -2474,7 +2646,7 @@ function mountZoom(el, ch) {
     <div class="cam"><canvas id="zc" aria-label="Vidéo de nuit de la caméra du couloir"></canvas></div>
     <div class="nv"><label><span><i class="ic ic-fire" aria-hidden="true"></i>Luminosité</span><input type="range" id="zl" min="0" max="100" step="0.5" value="${st.zoom.l}"></label>
       <label><span><i class="ic ic-contrast" aria-hidden="true"></i>Contraste</span><input type="range" id="zk" min="0" max="100" step="0.5" value="${st.zoom.c}"></label>
-      <div class="r-meter"><span>Netteté</span><b><i id="zq"></i></b></div></div>
+      <div class="r-meter nmeter"><span>Netteté de l'image</span><b><i id="zq"></i><em class="target" aria-hidden="true"></em></b></div><p class="help small">Règle les deux curseurs jusqu'à dépasser le trait.</p></div>
     <div class="camctl"><button class="playb" id="zplay" aria-label="Lecture">▶</button>
       <input type="range" id="zr" min="0" max="${FOOTAGE_LEN}" step="0.01" value="${st.zoom.t}" aria-label="Heure de la vidéo">
       <span id="zt" class="tnum">20:00</span></div>
@@ -2761,6 +2933,61 @@ const POLY_OK = ["VRAI. L'aiguille reste toute calme.", "VRAI. Pas un frisson su
 const NERV = { elisabeth: .32, patrick: .2, julien: .28, stephanie: .5, virginie: .4, celia: .62, nickie: .72, topie: .45 };
 const PT1 = 2.6, PT2 = 4.4, PN = 150;
 const pband = who => (NERV[who] || .3) * .975 + .07;
+/* Le vrai pouls, mesuré par la caméra arrière (et le flash quand le téléphone le permet) :
+   le bout du doigt sur l'objectif rougit et pâlit à chaque battement de cœur. */
+const Pulse = {
+  st: null, v: null, cv: null, cx: null, tr: null, torch: false, iv: 0, R: [], T: [], covered: false, bpm: 0,
+  async open() {
+    if (this.st) return true; if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return false;
+    try { this.st = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 160 }, height: { ideal: 120 }, frameRate: { ideal: 30 } } }); } catch (e) { return false; }
+    this.v = document.createElement("video"); this.v.playsInline = true; this.v.muted = true; this.v.setAttribute("playsinline", ""); this.v.className = "pulsecam"; this.v.srcObject = this.st; document.body.appendChild(this.v);
+    try { await this.v.play(); } catch (e) {}
+    this.tr = this.st.getVideoTracks()[0];
+    try { const cap = this.tr.getCapabilities ? this.tr.getCapabilities() : {}; if (cap.torch) { await this.tr.applyConstraints({ advanced: [{ torch: true }] }); this.torch = !!(this.tr.getSettings && this.tr.getSettings().torch); } } catch (e) { this.torch = false; }
+    this.cv = document.createElement("canvas"); this.cv.width = 32; this.cv.height = 24; this.cx = this.cv.getContext("2d", { willReadFrequently: true });
+    this.R = []; this.T = [];
+    this.iv = setInterval(() => this.sample(), 33);
+    return true;
+  },
+  sample() {
+    if (!this.v || !this.v.videoWidth) return;
+    try { this.cx.drawImage(this.v, 0, 0, 32, 24); } catch (e) { return; }
+    const d = this.cx.getImageData(0, 0, 32, 24).data; let r = 0, g = 0, b = 0;
+    for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+    const n = d.length / 4; r /= n; g /= n; b /= n;
+    this.covered = r > 30 && r > g * 1.35 && r > b * 1.35;
+    const now = performance.now(); this.R.push(r); this.T.push(now);
+    while (this.T.length && now - this.T[0] > 8000) { this.T.shift(); this.R.shift(); }
+    this.bpm = this.estimate();
+  },
+  /* Valeur du pouls entre -1 et 1 : on retire la lente dérive, puis on normalise */
+  wave() {
+    const R = this.R, n = R.length; if (n < 20) return 0;
+    const k = Math.min(n, 30); let m = 0; for (let i = n - k; i < n; i++) m += R[i]; m /= k;
+    let sd = 0; for (let i = n - k; i < n; i++) sd += (R[i] - m) ** 2; sd = Math.sqrt(sd / k) || 1;
+    const s3 = (R[n - 1] + R[n - 2] + R[n - 3]) / 3;
+    return Math.max(-1, Math.min(1, -(s3 - m) / (sd * 2)));
+  },
+  estimate() {
+    const R = this.R, T = this.T, n = R.length; if (n < 90) return 0;
+    const sm = R.map((_, i) => { let a = 0, c = 0; for (let j = Math.max(0, i - 2); j <= Math.min(n - 1, i + 2); j++) { a += R[j]; c++; } return a / c; });
+    const base = sm.map((_, i) => { let a = 0, c = 0; for (let j = Math.max(0, i - 15); j <= Math.min(n - 1, i + 15); j++) { a += sm[j]; c++; } return a / c; });
+    const x = sm.map((v, i) => base[i] - v), peaks = [];
+    for (let i = 2; i < n - 2; i++) if (x[i] > 0 && x[i] >= x[i - 1] && x[i] >= x[i + 1] && x[i] > x[i - 2] && x[i] > x[i + 2] && (!peaks.length || T[i] - T[peaks[peaks.length - 1]] > 330)) peaks.push(i);
+    if (peaks.length < 3) return 0;
+    const iv = []; for (let i = 1; i < peaks.length; i++) iv.push(T[peaks[i]] - T[peaks[i - 1]]);
+    iv.sort((a, b) => a - b); const med = iv[Math.floor(iv.length / 2)], bpm = 60000 / med;
+    return bpm > 42 && bpm < 170 ? Math.round(bpm) : 0;
+  },
+  close() { clearInterval(this.iv); try { this.tr && this.torch && this.tr.applyConstraints({ advanced: [{ torch: false }] }).catch(() => {}); } catch (e) {} try { this.st && this.st.getTracks().forEach(t => t.stop()); } catch (e) {} if (this.v) this.v.remove(); this.st = this.v = this.tr = null; this.covered = false; this.bpm = 0; }
+};
+/* Le « vrai » verdict reste celui de l'enquête : un mensonge ajoute trois pics de stress */
+function pifSpike(it, seed, j) {
+  if (it.ok) return 0;
+  const nv = NERV[it.who] || .3, t = j / PN * (PT1 + PT2), r2 = mkRng(seed * 977); let v = 0;
+  [.22, .5, .8].forEach(k => { const c = PT1 + k * PT2 + (r2() - .5) * .35; v = Math.max(v, (nv * .975 + .3) * Math.exp(-Math.pow((t - c) / .09, 2))); });
+  return v;
+}
 function pifValue(it, seed, j) {
   const r = mkRng(seed * 131 + j), nv = NERV[it.who] || .3, t = j / PN * (PT1 + PT2);
   let v = nv * (Math.sin(t * 7.3 + seed) * .7 + (r() - .5) * .55);
@@ -2772,13 +2999,21 @@ function mountPif(el, ch) {
   st.pif.tr = st.pif.tr || {}; st.pif.guess = st.pif.guess || {};
   el.innerHTML = `<p class="help">Le polygraphe se branche sur <b>le vrai suspect</b> autour de la table. Choisis une phrase, tends-lui le téléphone : il garde le pouce sur le capteur pendant que tu l'interroges. Ensuite, c'est à toi de lire le graphique. Seulement <b>${P.tokens} tests</b> dans ce chapitre !</p>
     <div class="tokens" id="ptok"></div>
+    <div class="pmode" id="pmode"><button class="btn small gold" id="pcam">Brancher le capteur de pouls (caméra)</button><p class="help small">Le suspect pose le bout de son index sur l'objectif arrière${" "}et le flash : le téléphone voit son cœur battre. Le micro écoute aussi sa voix.</p></div>
     <div class="stmts" id="pst"></div>
     <div class="pifdock"><p class="pmsg" id="pmsg" aria-live="polite"></p>
       <div class="poly"><canvas id="pc" aria-label="Graphique du polygraphe"></canvas><span id="pstat" class="pstat">En attente</span></div>
       <button class="sensor" id="psens"><span class="fp" aria-hidden="true"><i class="ic ic-hand"></i></span><b>Pouce ici</b><small id="psl">Choisis d'abord une phrase</small></button>
       <div class="pjudge" id="pjudge" hidden><button class="btn small okb" data-g="v">Il dit vrai</button><button class="btn small kob" data-g="m">Mensonge !</button></div></div>`;
   const cv = el.querySelector("#pc"), ctx = setupCanvas(cv, 340, 150), sens = el.querySelector("#psens"), stat = el.querySelector("#pstat"), msg = el.querySelector("#pmsg"), judge = el.querySelector("#pjudge");
-  let sel = null, test = null, raf = 0, jit = 0, lastPt = null;
+  let sel = null, test = null, raf = 0, jit = 0, lastPt = null, cam = false, vbuf = [];
+  el.querySelector("#pcam").addEventListener("click", async e => {
+    const b = e.currentTarget; b.disabled = true; b.textContent = "Connexion…"; audio();
+    cam = await Pulse.open(); const mic = await Mic.open();
+    el.querySelector("#pmode").innerHTML = cam ? `<p class="pmode-on"><b>Capteur de pouls branché</b>${Pulse.torch ? " (flash allumé)" : " (sans flash : restez près d'une lampe)"}${mic ? " · micro branché" : ""}. Le suspect pose son index sur l'objectif arrière pendant la mesure.</p>`
+      : `<p class="help small">Pas d'accès à la caméra ici : le capteur reste le pouce sur l'écran.${mic ? " Le micro écoute quand même la voix." : ""}</p>`;
+    play(cam ? "ok" : "error", { vol: .5 }); drawList();
+  });
   const left = () => P.tokens - Object.keys(st.pif.res).length;
   const flair = () => { const g = Object.entries(st.pif.guess); return [g.filter(([i, v]) => (v === "v") === P.items[i].ok).length, g.length]; };
   const FLAIR = ["Flair de poisson rouge", "Flair de chaton enrhumé", "Flair de détective", "Flair de limier", "Flair légendaire de Nickie"];
@@ -2794,12 +3029,13 @@ function mountPif(el, ch) {
         ${g ? `<span class="verdict ${it.ok ? "ok" : "ko"}">${it.ok ? "VRAI" : "MENSONGE"} · ${esc(it.v || POLY_OK[i % 3])}</span>` : ""}</button>`;
     }).join("");
     const it = sel != null ? P.items[sel] : null, done = sel != null && st.pif.res[sel];
-    el.querySelector("#psl").textContent = !it ? "Choisis d'abord une phrase" : done ? "Déjà testée" : left() <= 0 ? "Plus de tests" : `Pouce de ${nameOf(it.who)}`;
+    el.querySelector("#psl").textContent = !it ? "Choisis d'abord une phrase" : done ? "Déjà testée" : left() <= 0 ? "Plus de tests" : cam ? "Lancer la mesure" : `Pouce de ${nameOf(it.who)}`;
+    sens.querySelector("b").textContent = cam ? "Doigt sur la caméra" : "Pouce ici";
     sens.classList.toggle("ready", !!it && !done && left() > 0);
     sens.hidden = !!(it && done);
     judge.hidden = !(it && done && !st.pif.guess[sel]);
     if (!test) msg.innerHTML = !it ? "Choisis une phrase à tester." : done ? (st.pif.guess[sel] ? verdictMsg(sel) : `<b>Pif, à toi de lire !</b> La zone verte, c'est ${nameOf(it.who)} quand ${CHARS[it.who].f ? "elle" : "il"} dit la vérité. Si la courbe de la phrase en sort, c'est un mensonge.`)
-      : left() <= 0 ? "Plus de tests dans ce chapitre." : CHARS[it.who].dog ? `Pose délicatement la patte de ${nameOf(it.who)} sur le capteur (ou ton pouce, si ${nameOf(it.who)} préfère dormir).` : `Tends le téléphone à <b>${nameOf(it.who)}</b>. ${CHARS[it.who].f ? "Elle" : "Il"} pose son pouce sur le capteur et ne le lève plus. Si ${CHARS[it.who].f ? "elle" : "il"} n'est pas là, quelqu'un joue son rôle.`;
+      : left() <= 0 ? "Plus de tests dans ce chapitre." : CHARS[it.who].dog ? `Pose délicatement la patte de ${nameOf(it.who)} sur le capteur (ou ton pouce, si ${nameOf(it.who)} préfère dormir).` : cam ? `Tends le téléphone à <b>${nameOf(it.who)}</b>. ${CHARS[it.who].f ? "Elle" : "Il"} pose le bout de son index sur l'objectif arrière, puis tu touches « Lancer la mesure ».` : `Tends le téléphone à <b>${nameOf(it.who)}</b>. ${CHARS[it.who].f ? "Elle" : "Il"} pose son pouce sur le capteur et ne le lève plus. Si ${CHARS[it.who].f ? "elle" : "il"} n'est pas là, quelqu'un joue son rôle.`;
   }
   function verdictMsg(i) { const ok = (st.pif.guess[i] === "v") === P.items[i].ok; return ok ? "<b>Bien lu !</b> Tu as l'œil d'un vrai détective." : `<b>Raté…</b> ${P.items[i].ok ? "La courbe restait dans la zone verte : c'était la vérité." : "Regarde les pics : ils sortent de la zone verte."}`; }
   const cx = j => j / PN * 340, cy = v => 75 - v * 62;
@@ -2817,19 +3053,30 @@ function mountPif(el, ch) {
     ctx.fillStyle = "#0b1228"; ctx.font = "800 10px system-ui,sans-serif"; ctx.textAlign = "left"; ctx.fillText("CONTRÔLE", 5, 12); ctx.fillText("LA PHRASE", xs + 5, 12);
     ctx.strokeStyle = "#0b1228"; ctx.lineWidth = 2.2; ctx.beginPath(); arr.forEach((v, j) => { j ? ctx.lineTo(cx(j), cy(v)) : ctx.moveTo(cx(j), cy(v)); }); ctx.stroke();
     if (arr.length) { ctx.fillStyle = "#d42a20"; ctx.beginPath(); ctx.arc(cx(arr.length - 1), cy(arr[arr.length - 1]), 4, 0, 7); ctx.fill(); }
+    if (test && vbuf.some(v => v > .02)) { ctx.strokeStyle = "rgba(47,111,224,.75)"; ctx.lineWidth = 1.5; ctx.beginPath(); vbuf.forEach((v, j) => { const y = 146 - v * 22; j ? ctx.lineTo(cx(j), y) : ctx.moveTo(cx(j), y); }); ctx.stroke(); ctx.fillStyle = "#2f6fe0"; ctx.font = "800 9px system-ui,sans-serif"; ctx.fillText("VOIX", 5, 120); }
   }
   function frame(ts) {
     if (test) {
       const it = P.items[test.i], seed = (G.seed || 1) + ch * 17 + test.i;
+      if (cam) test.holding = Pulse.covered || test.skip;
       if (test.holding) { test.el += Math.min(100, ts - (test.last || ts)) / 1000; }
       test.last = ts;
       const T = PT1 + PT2, want = Math.min(PN, Math.floor(test.el / T * PN));
-      while (test.rec.length < want) { const j = test.rec.length; test.rec.push(Math.max(-.97, Math.min(.97, pifValue(it, seed, j) + (Math.random() - .5) * jit))); jit *= .9; }
+      while (test.rec.length < want) {
+        const j = test.rec.length, nv = NERV[it.who] || .3, real = cam && Pulse.R.length > 20 && !test.skip;
+        const base = real ? Pulse.wave() * nv * .9 : pifValue(it, seed, j) - pifSpike(it, seed, j);
+        const v = Math.max(base + (Math.random() - .5) * jit, pifSpike(it, seed, j));
+        test.rec.push(Math.max(-.97, Math.min(.97, v))); jit *= .9;
+        vbuf.push(Mic.an ? Math.min(1, Mic.level() * 6) : 0);
+      }
       const ph = test.el < PT1 ? 1 : 2;
       if (ph !== test.ph) { test.ph = ph; play(ph === 2 ? "select" : "tick", { vol: .5 }); buzz(30); }
-      if (!test.holding) { msg.innerHTML = `<b>Le pouce a glissé !</b> Remets-le sur le capteur pour continuer.`; stat.textContent = "En pause"; }
+      const bpm = cam && Pulse.bpm ? Pulse.bpm : Math.round(66 + (NERV[it.who] || .3) * 40);
+      const shown = bpm + (it.ok || test.el < PT1 ? 0 : Math.round(18 * Math.min(1, (test.el - PT1) / 2)));
+      if (!test.holding) { msg.innerHTML = cam ? `<b>Le doigt a glissé !</b> Remets le bout de l'index bien à plat sur l'objectif arrière.` : `<b>Le pouce a glissé !</b> Remets-le sur le capteur pour continuer.`; stat.textContent = "En pause"; }
       else if (ph === 1) { msg.innerHTML = CHARS[it.who].dog ? `<b>Question de contrôle.</b> Pif demande : « ${nameOf(it.who)}, tu es bien un gentil chien ? »` : `<b>Question de contrôle.</b> Pif demande : « Tu t'appelles bien ${nameOf(it.who)} ? » Réponds « Oui ».`; stat.textContent = "Calibrage…"; }
-      else { msg.innerHTML = `<b>Maintenant, la phrase !</b> ${nameOf(it.who)} la répète en regardant Pif dans les yeux : « ${esc(nb(it.tx))} »`; stat.textContent = "Mesure…"; }
+      else { msg.innerHTML = `<b>Maintenant, la phrase !</b> ${nameOf(it.who)} la répète à voix haute en regardant Pif dans les yeux : « ${esc(nb(it.tx))} »`; stat.textContent = "Mesure…"; }
+      if (test.holding) stat.textContent += ` · ♥ ${shown}`;
       drawTrace(it.who, test.rec, test.el >= PT1);
       if (test.rec.length >= PN) finish();
     } else if (sel != null && st.pif.tr[sel]) { drawTrace(P.items[sel].who, st.pif.tr[sel], true); stat.textContent = st.pif.guess[sel] ? (P.items[sel].ok ? "VRAI" : "MENSONGE") : "À toi de juger"; }
@@ -2845,15 +3092,15 @@ function mountPif(el, ch) {
     if (sel == null) { msg.textContent = "Choisis d'abord une phrase."; play("error", { vol: .5 }); buzz(60); return false; }
     if (st.pif.res[sel]) return false;
     if (left() <= 0) { msg.textContent = "Plus de tests dans ce chapitre !"; play("error", { vol: .5 }); return false; }
-    if (!test || test.i !== sel) test = { i: sel, el: 0, rec: [], ph: 0, holding: true, last: 0 };
+    if (!test || test.i !== sel) { test = { i: sel, el: 0, rec: [], ph: 0, holding: true, last: 0 }; vbuf = []; }
     test.holding = true; sens.classList.add("holding"); buzz(20); return true;
   }
   sens.addEventListener("pointerdown", e => { e.preventDefault(); lastPt = [e.clientX, e.clientY]; begin(); });
   sens.addEventListener("pointermove", e => { if (!lastPt || !test) return; const d = Math.hypot(e.clientX - lastPt[0], e.clientY - lastPt[1]); jit = Math.min(.05, jit + d * .004); lastPt = [e.clientX, e.clientY]; });
-  const lift = () => { lastPt = null; if (test) { test.holding = false; sens.classList.remove("holding"); buzz(80); } };
+  const lift = () => { lastPt = null; if (test && !cam) { test.holding = false; sens.classList.remove("holding"); buzz(80); } };
   sens.addEventListener("pointerup", lift); sens.addEventListener("pointerleave", lift); sens.addEventListener("pointercancel", lift);
   sens.addEventListener("contextmenu", e => e.preventDefault());
-  sens.addEventListener("click", e => { if (e.detail === 0 && begin()) { test.el = PT1 + PT2 + .01; test.holding = false; } });
+  sens.addEventListener("click", e => { if (e.detail === 0 && begin()) { test.skip = true; test.el = PT1 + PT2 + .01; test.holding = false; } });
   judge.addEventListener("click", e => {
     const b = e.target.closest("[data-g]"); if (!b || sel == null || st.pif.guess[sel]) return;
     st.pif.guess[sel] = b.dataset.g; saveLS(); const it = P.items[sel], good = (b.dataset.g === "v") === it.ok;
@@ -2862,7 +3109,7 @@ function mountPif(el, ch) {
   });
   el.querySelector("#pst").addEventListener("click", e => { const b = e.target.closest(".stmt"); if (!b || test && test.rec.length) return; sel = +b.dataset.i; test = null; play("tick", { vol: .4 }); drawList(); el.querySelector(".pifdock").scrollIntoView({ block: "nearest", behavior: "smooth" }); });
   drawList(); raf = requestAnimationFrame(frame);
-  return () => cancelAnimationFrame(raf);
+  return () => { cancelAnimationFrame(raf); Pulse.close(); Mic.close(); };
 }
 
 const MOUNT = { loupe: mountLoupe, zoom: mountZoom, oreille: mountOreille, pif: mountPif };
@@ -3002,7 +3249,7 @@ function vMini() {
   $app.innerHTML = `${hudHTML()}<main class="wrap">
     <p class="mini-tag">Épreuve ${m.slot + 1} sur 3 · une part de bûche à gagner</p>
     <h1 class="h-ch">${I.title}</h1>
-    <section class="card"><p>${I.pitch}</p></section>
+    <p class="mini-pitch">${I.pitch}</p>
     <div id="mz" class="stack"></div>
     <div id="mres" class="stack"></div>
   </main>`;
@@ -3111,7 +3358,7 @@ MINI_UI.simon = {
   update(el, m, prev) {
     const t = hostNow() - m.showAt;
     const status = m.result ? "" : m.state === "show" ? (t < 0 ? `Prêts ? Regardez bien les écrans… séquence de ${m.len}` : `Regardez et écoutez… séquence de ${m.len}`) : `À vous ! ${m.pos} sur ${m.len}`;
-    setHTML(el.querySelector("#sst"), `<p class="sbig">${status}</p><p class="help center">Objectif : une séquence de ${m.goal} · Essais : ${"❤️".repeat(Math.max(0, m.lives))}${"🖤".repeat(3 - Math.max(0, m.lives))}</p>`);
+    setHTML(el.querySelector("#sst"), `<p class="sbig">${status}</p><p class="help center">Objectif : une séquence de ${m.goal} · Chances : ${chancesHTML(3 - Math.max(0, m.lives), 3)}</p>`);
     if (m.flash && (!prev || !prev.flash || prev.flash.n !== m.flash.n)) {
       if (!m.flash.ok) { toast("Raté ! On rejoue la séquence.", "bad"); play("error"); buzz(220); }
       else if (m.pads[m.flash.k] === LS.id && this._light) this._light(m.flash.k);
@@ -3140,7 +3387,7 @@ MINI_UI.photos = {
     const md = m.mods[LS.id];
     if (m.found[LS.id] && md) setHTML(el.querySelector("#phmark"), `<circle cx="${md.x}" cy="${md.y}" r="8" fill="rgba(61,220,132,.25)" stroke="#3ddc84" stroke-width="1.8"/>`);
     setHTML(el.querySelector("#phst2"), `<ul class="players">${phoneIds().map(id => `<li><b>${pname(id)}</b><span class="rl">${m.found[id] ? `<i class="ic ic-check" aria-hidden="true"></i>trouvé` : "cherche…"}</span></li>`).join("")}</ul>
-      <p class="help center">Erreurs du groupe : ${m.wrong} sur ${m.maxWrong}</p>`);
+      <p class="help center">Chances du groupe : ${chancesHTML(m.wrong, m.maxWrong)}</p>`);
   },
   reveal(m) {
     const words = { swap: "un objet différent", remove: "un objet en moins", add: "un objet en plus" };
@@ -3152,9 +3399,9 @@ MINI_UI.photos = {
 MINI_UI.silence = {
   mount(el, m) {
     el.innerHTML = `<div class="sleep">${av("nickie")}<span class="zz" aria-hidden="true">z<b>z</b><i>z</i></span></div>
-      <div id="silst" class="stack"></div>
-      <button class="btn ghost" data-s="mic" id="smic">🎙️ Activer le micro de ce téléphone (conseillé)</button>
-      <p class="help center" id="smicst">Sans micro, c'est à vous de dénoncer les rires !</p>`;
+      <button class="btn ghost" data-s="mic" id="smic">D'abord : activer le micro de ce téléphone (conseillé)</button>
+      <p class="help center" id="smicst">Sans micro, c'est à vous de dénoncer les rires !</p>
+      <div id="silst" class="stack"></div>`;
     let stream = null, actx = null, an = null, buf = null, raf = 0, base = 0, loud = 0, lastSent = 0;
     const level = () => { an.getFloatTimeDomainData(buf); let s = 0; for (const v of buf) s += v * v; return Math.sqrt(s / buf.length); };
     el.addEventListener("click", async e => {
@@ -3195,7 +3442,7 @@ MINI_UI.silence = {
     const now = hostNow();
     let h = "";
     if (m.result) h = "";
-    else if (!m.runAt) h = `${m.wake ? `<p class="oops">Nickie s'est réveillé ! ${m.wake.why === "report" ? `${pname(m.wake.who)} a dénoncé un rire.` : `Le téléphone de ${pname(m.wake.who)} a entendu un bruit.`} Il se rendort… Essais restants : ${m.tries}.</p>` : ""}
+    else if (!m.runAt) h = `${m.wake ? `<p class="oops">Nickie s'est réveillé ! ${m.wake.why === "report" ? `${pname(m.wake.who)} a dénoncé un rire.` : `Le téléphone de ${pname(m.wake.who)} a entendu un bruit.`} Il se rendort… Chances : ${chancesHTML(3 - m.tries, 3)}</p>` : ""}
       <section class="card"><p>Pendant <b>${silenceDur()} secondes</b>, chaque téléphone donne des gages muets à son joueur. Faites-les… sans un bruit ni un rire !</p></section>
       <button class="btn gold" data-s="go">Chut… on commence</button>`;
     else h = `<p class="cd" ${now >= m.runAt ? "hidden" : ""}>Chut… <b id="scd">3</b></p>
@@ -3212,8 +3459,10 @@ MINI_UI.silence = {
 /* ---------- Le cadeau piégé ---------- */
 function tickTimer(el) { const t = el.querySelector(".btimer"); if (t) t.textContent = mmss(+t.dataset.end - hostNow()); }
 const mmss = ms => { const t = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(t / 60)}:${pad2(t % 60)}`; };
+/* Les chances du groupe dans toutes les épreuves : les ampoules d'une guirlande */
+const chancesHTML = (used, total) => `<span class="chances strikes" role="img" aria-label="Chances restantes : ${total - used} sur ${total}">${Array.from({ length: total }, (_, i) => `<i class="bulb${i < total - used ? "" : " off"}"></i>`).join("")}</span>`;
 function bombTop(m) {
-  return `<div class="bombtop"><span class="btimer" data-end="${m.end}"></span><span class="strikes" aria-label="Erreurs ${m.strikes} sur ${m.maxStrikes}">${Array.from({ length: m.maxStrikes }, (_, i) => `<i class="${i < m.strikes ? "on" : ""}"></i>`).join("")}</span></div>`;
+  return `<div class="bombtop"><span class="btimer" data-end="${m.end}"></span>${chancesHTML(m.strikes, m.maxStrikes)}</div>`;
 }
 function giftSVG(m) {
   const rb = RIBBONS.find(x => x.n === m.B.ribbon).c;
@@ -3367,7 +3616,7 @@ MINI_UI.uv = {
     const me = LS.id, box = el.querySelector("#uvz"), L = MINI_UI.uv._L;
     if (m.last && prev && (!prev.last || prev.last.n !== m.last.n) && !local && !m.last.ok) { play("error"); buzz([200, 80, 200]); toast(`Ce n'est pas la bonne trace ! Erreurs : ${m.strikes}/${m.maxStrikes}`, "bad"); }
     if (m.result) { setHTML(box, ""); try { L.stream && L.stream.getTracks().forEach(t => t.stop()); } catch (e) {} return; }
-    const top = `<div class="bombtop"><span class="btimer" data-end="${m.end}"></span><span class="strikes" aria-label="Erreurs ${m.strikes} sur ${m.maxStrikes}">${Array.from({ length: m.maxStrikes }, (_, i) => `<i class="${i < m.strikes ? "on" : ""}"></i>`).join("")}</span></div>`;
+    const top = `<div class="bombtop"><span class="btimer" data-end="${m.end}"></span>${chancesHTML(m.strikes, m.maxStrikes)}</div>`;
     if (me === m.lamp) {
       if (local || !box.querySelector(".uvlamp")) {
         box.innerHTML = top + `<section class="card uvlamp"><p class="qlabel"><i class="ic ic-target" aria-hidden="true"></i>Tu tiens la lampe UV</p><p>Les autres posent leur téléphone sur la table. Vise leurs taches de couleur avec ta caméra : les traces invisibles apparaissent ici. Décris ce que tu vois : eux seuls savent quelle trace a laissé le coupable.</p>
@@ -3378,13 +3627,13 @@ MINI_UI.uv = {
           ${L.manual ? "" : `<button class="mini" data-u="manual">La caméra ne marche pas ?</button>`}</section>`;
         const v = box.querySelector("#uvv"); if (v && L.stream) { v.srcObject = L.stream; v.play().catch(() => {}); }
         MINI_UI.uv.show(el);
-      } else { const t = box.querySelector(".strikes"); if (t) t.outerHTML = top.match(/<span class="strikes"[\s\S]*<\/span>/)[0]; }
+      } else { const t = box.querySelector(".chances"); if (t) t.outerHTML = top.match(/<span class="chances[\s\S]*<\/span>/)[0]; }
     } else {
       const sp = m.spots[me] || [];
       if (!box.querySelector(".uvnap")) box.innerHTML = top + `<section class="uvnap"><p class="uvhelp">Pose ton téléphone à plat, écran vers le haut, luminosité à fond. <b>${pname(m.lamp)}</b> va l'éclairer avec sa lampe.</p>
         <p class="uvtarget">Le coupable a laissé <b>${STAINS[m.target].n}</b> : ${STAINS[m.target].d}. Ne le dis pas tout de suite : écoute ce que la lampe décrit !</p>
         <div class="uvspots n${sp.length}">${sp.map(c => `<div class="uvspot" style="--uc:${UV_COLS[c].c}"></div>`).join("")}</div></section>`;
-      else { const t = box.querySelector(".strikes"); if (t) t.outerHTML = top.match(/<span class="strikes"[\s\S]*<\/span>/)[0]; }
+      else { const t = box.querySelector(".chances"); if (t) t.outerHTML = top.match(/<span class="chances[\s\S]*<\/span>/)[0]; }
     }
   },
   reveal(m) {
@@ -3432,9 +3681,11 @@ function musicFor() {
   return "calme";
 }
 function muteBtn() {
-  const b = document.getElementById("mute"); if (!b) return;
-  b.innerHTML = `<i class="ic ic-${Music.muted ? "mute" : "music"}" aria-hidden="true"></i>`; b.setAttribute("aria-label", Music.muted ? "Remettre le son" : "Couper le son"); b.setAttribute("aria-pressed", Music.muted ? "true" : "false");
+  document.querySelectorAll("#mute,.hmute").forEach(b => {
+    b.innerHTML = `<i class="ic ic-${Music.muted ? "mute" : "music"}" aria-hidden="true"></i>`; b.setAttribute("aria-label", Music.muted ? "Remettre le son" : "Couper le son"); b.setAttribute("aria-pressed", Music.muted ? "true" : "false");
+  });
 }
+addEventListener("resize", () => requestAnimationFrame(drawStrings));
 function onG() {
   if (!G) return;
   Music.set(musicFor());
@@ -3448,21 +3699,32 @@ function onG() {
   }
   updateDynamic(); updateHud(); handleFx(); checkCall();
 }
+/* Une part de bûche s'envole : le moment le plus grave de la partie mérite d'être vu */
+function lifeLost() {
+  const left = Math.max(0, maxSlices(G) - G.errors), ov = document.createElement("div");
+  ov.className = "lifelost"; ov.setAttribute("role", "alert");
+  ov.innerHTML = `<div class="ll-in"><div class="ll-plate"><img class="ll-slice" src="${ITEMS.part}" alt=""><img src="${ITEMS.assiette}" alt=""></div>
+    <p class="ll-big">Une part de bûche en moins !</p><p class="ll-small">${left ? `Il en reste ${left}. Relisez les indices avant de revoter.` : "C'était la dernière…"}</p></div>`;
+  document.body.appendChild(ov); setTimeout(() => play("drop", { vol: .7, rate: .8 }), 350);
+  const go = () => { ov.classList.add("out"); setTimeout(() => ov.remove(), 300); };
+  ov.addEventListener("click", go); setTimeout(go, calm() ? 1600 : 2300);
+}
 function handleFx() {
   const f = G.fx; if (!f || f.n <= lastFx) return;
   lastFx = f.n;
   if (f.to && f.to !== LS.id) return;
   if (f.k === "wrong") {
-    toast(f.msg, "bad"); sfx(KOS); buzz(300);
+    sfx(KOS); buzz([120, 60, 220]);
     document.body.classList.remove("hit"); void document.body.offsetWidth; document.body.classList.add("hit");
-    sheet.msg = f.msg; sheet.pick = []; renderSheet();
+    lifeLost();
+    sheet.msg = f.msg; renderSheet();
   } else if (f.k === "right") { sfx(OKS); buzz([30, 40, 30]); if (f.msg) toast(f.msg, "good"); }
   else if (f.k === "hint") { play("hint"); toast("Le Père Noël a donné un indice !", "good"); }
   else if (f.k === "info") toast(f.msg, "info");
 }
 
 /* ---------- Bandeau du haut ---------- */
-const hudHTML = () => `<header class="hud" id="hud"><div class="slices" id="hsl" aria-label="Parts de bûche restantes"></div><div class="hmeta" id="hme"></div></header>`;
+const hudHTML = () => `<header class="hud" id="hud"><div class="slices" id="hsl" aria-label="Parts de bûche restantes"></div><div class="hmeta" id="hme"></div><button class="hmute" data-a="mute" aria-label="Couper le son"><i class="ic ic-music" aria-hidden="true"></i></button></header>`;
 const fmtT = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${pad2(s % 60)}`; };
 function updateHud() {
   const nbn = $("#net");
@@ -3476,8 +3738,9 @@ function updateHud() {
   setHTML($("#hsl"), Array.from({ length: mx }, (_, i) => `<span class="slice${i < left ? "" : " eaten"}"></span>`).join("") + `<span class="sr">${left} parts restantes</span>`);
   const parts = [`Chapitre ${Math.min(G.ch + 1, 3)}/3`];
   if (G.deadline) { const r = G.deadline - hostNow(); parts.push(`<span class="clock${r < 120000 ? " urgent" : ""}">⏱ ${fmtT(r)}</span>`); }
-  parts.push(`<i class="ic ic-hint" aria-hidden="true"></i>${maxHints(G) - G.hintsUsed}`);
+  { const h = maxHints(G) - G.hintsUsed; parts.push(`<span class="hh">${h} indice${h > 1 ? "s" : ""}</span>`); }
   setHTML($("#hme"), parts.join(" · "));
+  muteBtn();
 }
 setInterval(() => { if (G) updateHud(); }, 500);
 
@@ -3528,8 +3791,8 @@ function vLobby() {
     <section class="stack"><h2 class="h-sec">Qui es-tu ?</h2><p class="help">Tout le monde est suspect, même les détectives. Tu pourras être interrogé pour de vrai !</p><div class="chips" id="lwho"></div></section>
     <section class="stack"><h2 class="h-sec">Choisis ton rôle</h2><p class="help">Les 4 rôles doivent être pris. À 3, l'un de vous en prend deux. Les rôles tournent à chaque chapitre : tout le monde en essaiera plusieurs.</p><div class="roles" id="lro"></div></section>
     <section class="stack" id="lsto"></section>
-    <section class="stack" id="llv"></section>
-    <div id="lst"></div>
+    <details class="settings"><summary>Réglages : niveau, épreuves, enveloppes</summary><section class="stack" id="llv"></section></details>
+    <div id="lst" class="launchbar"></div>
     <button class="mini leave" data-a="leave">Quitter la salle</button>
   </main>`;
 }
@@ -3550,10 +3813,10 @@ function updateLobby() {
       <em>${mine ? "C'est toi ✓" : o ? "Pris par " + esc(G.players[o].name) : "Libre : touche pour le prendre"}</em></span></button>`;
   }).join(""));
   const sp = STORIES[G.pick];
-  setHTML($("#lsto"), `<h2 class="h-sec">L'enquête</h2><div class="stories">${STORY_IDS.map(k => `<button class="lvl story${G.pick === k ? " on" : ""}" data-a="story" data-story="${k}" ${dis} aria-pressed="${G.pick === k}"><img src="${ART.st[k]}" alt=""><b>${STORIES[k].title}</b></button>`).join("")}
+  setHTML($("#lsto"), `<h2 class="h-sec">L'enquête</h2><p class="pickline">${sp ? `<b>${sp.title}</b> : ${sp.pitch}` : "<b>Au hasard</b> : une des huit affaires, tirée au sort au lancement."}</p><div class="stories">${STORY_IDS.map(k => `<button class="lvl story${G.pick === k ? " on" : ""}" data-a="story" data-story="${k}" ${dis} aria-pressed="${G.pick === k}"><img src="${ART.st[k]}" alt=""><b>${STORIES[k].title}</b></button>`).join("")}
     </div><button class="lvl wide${G.pick === "hasard" ? " on" : ""}" data-a="story" data-story="hasard" ${dis} aria-pressed="${G.pick === "hasard"}"><b>Au hasard</b><small>Une des huit affaires, tirée au sort au lancement.</small></button>
-    <p class="help">${sp ? sp.pitch : "Une des huit affaires, tirée au sort au lancement."} Le coupable change à chaque partie.</p>`);
-  setHTML($("#llv"), `<h2 class="h-sec">Niveau</h2><div class="levels">${Object.entries(LEVELS).map(([k, l]) =>
+    <p class="help">Le coupable change à chaque partie.</p>`);
+  setHTML($("#llv"), `<p class="help">Actuellement : ${LEVELS[G.level].label}, épreuves ${G.minisOn !== false ? "oui" : "non"}.</p><h2 class="h-sec">Niveau</h2><div class="levels">${Object.entries(LEVELS).map(([k, l]) =>
     `<button class="lvl${G.level === k ? " on" : ""}" data-a="level" data-level="${k}" ${dis} aria-pressed="${G.level === k}"><b>${l.label}</b><small>${l.desc}</small></button>`).join("")}</div>
     <button class="lvl wide${G.minisOn !== false ? " on" : ""}" data-a="minison" ${dis} aria-pressed="${G.minisOn !== false}"><b>🎲 Épreuves entre les chapitres : ${G.minisOn !== false ? "oui" : "non"}</b><small>Sans épreuves, la partie est plus courte (environ 20 minutes).</small></button>
     <button class="lvl wide${G.caches ? " on" : ""}" data-a="caches" ${dis} aria-pressed="${!!G.caches}"><b>📦 Enveloppes cachées dans la maison : ${G.caches ? "oui" : "non"}</b><small>À activer si les 3 enveloppes de la feuille à imprimer sont cachées.</small></button>
@@ -3600,7 +3863,13 @@ function vWallPlay() {
       cd.hidden = false; cd.innerHTML = `<b>${s}</b>${pos == null ? "" : `<small>Place ${pos + 1}</small>`}`;
     } else cd.hidden = true;
     if (W.kind === "intro") { if (t > 3.2) cue("f", () => sfx([[90, .08], [70, .08], [110, .06], [60, .1]], "sawtooth")); if (t > 7.4) cue("a", () => sfx([[700, .12], [900, .35]], "sawtooth")); if (t > 10.2) cue("t", () => sfx(OKS)); }
-    else { if (t > 7.2) cue("d", () => sfx([[200, .1], [120, .2]], "triangle")); if (t > 9.5) cue("w", () => sfx([[523, .12], [659, .12], [784, .12], [1046, .35]])); }
+    else {
+      const tt = Math.max(0, Math.min(full, t * (full / W.dur)));
+      if (FINALE_LIT >= 0 && FINALE_LIT !== frame.lit) { play("tick", { vol: .5, rate: .8 + FINALE_LIT * .06 }); buzz(8); } frame.lit = FINALE_LIT;
+      if (tt > 8) cue("d", () => { play("tampon", { vol: .9 }); buzz([60, 40, 160]); });
+      if (tt > 8.6) cue("x", () => play("fanfare", { vol: .7 }));
+      if (tt > 10.2) cue("w", () => play("win", { vol: .6 }));
+    }
     raf = requestAnimationFrame(frame);
   }
   raf = requestAnimationFrame(frame);
@@ -3615,24 +3884,46 @@ function vChapter() {
   $app.innerHTML = `${hudHTML()}<main class="wrap">
     ${titleHTML(C.title)}
     ${G.ch > 0 && roles.length ? `<p class="rotnote">Les rôles ont tourné ! Tu es maintenant <b>${roles.map(r => ROLES[r].name).join(" et ")}</b>.</p>` : ""}
-    <article class="gazette"><header class="mast"><span>N° ${G.ch + 1}</span><b>La Gazette du Réveillon</b><span>${day}</span></header>
+    <details class="gazette" ${LC(G.ch).gzSeen ? "" : "open"}><summary class="mast"><span>N° ${G.ch + 1}</span><b>La Gazette du Réveillon</b><span>${day}</span><em class="g-toggle">Relire le journal</em></summary>
       <figure class="g-photo"><img src="${ART.s[sc.S.scene]}" alt=""><figcaption>${cap(sc.S.label.toLowerCase())} : la scène du drame.</figcaption></figure>
-      <p class="g-text">${C.scene}</p></article>
+      <p class="g-text">${C.scene}</p></details>
     <div id="extras" class="stack"></div>
     ${roles.length > 1 ? `<div class="tabs" role="tablist">${roles.map(r => `<button role="tab" class="tab${r === activeRole ? " on" : ""}" data-a="tab" data-role="${r}" aria-selected="${r === activeRole}">${roleIco(r)}${ROLES[r].short}</button>`).join("")}</div>` : ""}
     ${activeRole ? `<section class="rolepanel"><h2 class="h-sec role-h">${roleIco(activeRole)}${ROLES[activeRole].name}</h2><div id="rp" class="stack"></div></section>`
       : `<section class="card"><p>Tu n'as pas de rôle dans ce chapitre : écoute les détectives et aide-les à réfléchir !</p></section>`}
-    <section class="cork"><h2 class="cork-h">Le tableau des suspects</h2><p class="cork-help">Touchez un suspect pour le barrer : ça se met à jour sur tous les téléphones.</p><div class="board" id="board"></div></section>
-    <section class="fiche"><div class="fiche-h"><span>Police scientifique</span><span>Dossier ${G.ch + 1}/3</span></div><p class="fiche-q">${C.question}</p></section>
+    <section class="cork" id="cork"><h2 class="cork-h">Le mur d'enquête</h2><p class="cork-help" id="corkhelp">Touchez un suspect pour le barrer : ça se met à jour sur tous les téléphones.</p><div class="board" id="board"></div><div class="pinrow" id="pins"></div><svg class="strings" id="strings" aria-hidden="true"></svg></section>
     <div id="hints" class="postits"></div>
-    <button class="btn gold" data-a="opensheet" id="bvote">On vote !</button>
     <button class="btn ghost" data-a="hint" id="bhint"><i class="ic ic-hint" aria-hidden="true"></i>Demander un indice au Père Noël</button>
     ${G.caches ? `<button class="btn ghost" data-a="opencaches">📦 Enveloppes cachées dans la maison</button>` : ""}
-  </main><div class="sheet" id="sheet" hidden></div><div class="sheet" id="sheet2" hidden></div>`;
+  </main><div class="votebar"><p class="vq">${C.question}</p><button class="btn gold" data-a="opensheet" id="bvote">On vote !</button></div><div class="sheet" id="sheet" hidden></div><div class="sheet" id="sheet2" hidden></div>`;
+  LC(G.ch).gzSeen = true; saveLS();
   if (activeRole) panelClean = MOUNT[activeRole]($("#rp"), G.ch);
   animateTitle($(".mtitle"), sc.S.scene);
 }
-let boardSeen = null;
+let boardSeen = null, pinsSeen = null, selPin = null;
+const pinClue = k => { const [c, id] = k.split(":"); return (scn().ch[+c] || { loupe: [] }).loupe.find(z => z.id === id); };
+function pinsHTML() {
+  const ks = Object.keys(G.pins || {}).sort((a, b) => G.pins[a].at - G.pins[b].at);
+  if (!ks.length) return `<p class="pin-empty">Les preuves relevées par la Loupe viendront s'épingler ici.</p>`;
+  return ks.map((k, i) => { const z = pinClue(k); if (!z) return ""; const n = G.pins[k].links.length;
+    return `<button class="pinp${selPin === k ? " sel" : ""}${pinsSeen && !pinsSeen[k] ? " drop" : ""}" data-a="pinsel" data-k="${k}" style="--tilt:${[-4, 3, -2, 5, -3, 2][i % 6]}deg" aria-pressed="${selPin === k}" aria-label="Preuve : ${z.t}, reliée à ${n} suspect${n > 1 ? "s" : ""}"><img src="${clueImg(z)}" alt=""><span>${z.t}</span></button>`; }).join("");
+}
+function drawStrings() {
+  const svg = $("#strings"), cork = $("#cork"); if (!svg || !cork) return;
+  const R = cork.getBoundingClientRect(); svg.setAttribute("viewBox", `0 0 ${R.width} ${R.height}`);
+  const pt = (el, top) => { const r = el.getBoundingClientRect(); return [r.left - R.left + r.width / 2, (top ? r.top + 4 : r.top + 8) - R.top]; };
+  let h = "";
+  Object.entries(G.pins || {}).forEach(([k, P]) => {
+    const pe = cork.querySelector(`.pinp[data-k="${k}"]`); if (!pe) return; const a = pt(pe, true);
+    P.links.forEach(id => {
+      const se = cork.querySelector(`.pin[data-id="${id}"]`); if (!se) return; const b = pt(se);
+      if (G.board[id]) { h += `<path class="loose" d="M${a[0]} ${a[1]} q ${(b[0] - a[0]) * .15} -28 ${(b[0] - a[0]) * .25} -6 t 4 26"/>`; return; }
+      const mx = (a[0] + b[0]) / 2, my = Math.max(a[1], b[1]) + 18;
+      h += `<path class="tight${selPin === k ? " sel" : ""}" d="M${a[0]} ${a[1]} Q ${mx} ${my} ${b[0]} ${b[1]}"/>`;
+    });
+  });
+  svg.innerHTML = h;
+}
 const boardHTML = () => ALL.map((id, i) => `<button class="pin${G.board[id] ? " out" : ""}${G.board[id] && boardSeen && !boardSeen[id] ? " fresh" : ""}" data-a="board" data-id="${id}" aria-pressed="${!!G.board[id]}" aria-label="${nm(id)}${G.board[id] ? ", barré" : ""}" style="--tilt:${[-3, 2, -1, 3, -2, 1, 2, -3][i]}deg"><img src="${ART.p[id]}" alt=""><span>${nm(id)}</span>${G.board[id] ? `<svg class="strike" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 14 Q48 52 90 84"/><path d="M88 12 Q54 46 12 86"/></svg>` : ""}</button>`).join("");
 function voteLine() {
   const vs = voters(), n = vs.filter(id => G.votes[id]).length;
@@ -3662,6 +3953,15 @@ function updateChapter() {
   setHTML($("#board"), boardHTML());
   if (newly) play(Math.random() < .5 ? "feutre1" : "feutre3", { vol: .7 });
   boardSeen = { ...G.board };
+  if (selPin && !(G.pins || {})[selPin]) selPin = null;
+  const pinNew = pinsSeen && Object.keys(G.pins || {}).some(k => !pinsSeen[k]);
+  setHTML($("#pins"), pinsHTML());
+  if (pinNew) { setTimeout(() => play("tampon", { vol: .55, rate: 1.3 }), 250); }
+  pinsSeen = { ...(G.pins || {}) };
+  const ch = $("#corkhelp"); if (ch) ch.innerHTML = selPin ? `Touchez les suspects à relier à « ${esc((pinClue(selPin) || {}).t || "")} ». <button class="pin-done" data-a="pinsel" data-k="${selPin}">Terminé</button>` : "Touchez un suspect pour le barrer, ou une preuve pour la relier à des suspects avec un fil rouge.";
+  $("#cork") && $("#cork").classList.toggle("linking", !!selPin);
+  requestAnimationFrame(drawStrings);
+  const ck = $("#cork"); if (ck && !ck._ro && window.ResizeObserver) { ck._ro = new ResizeObserver(() => drawStrings()); ck._ro.observe(ck); ck.querySelectorAll("img").forEach(im => im.addEventListener("load", drawStrings, { once: true })); }
   const bv = $("#bvote"); if (bv) bv.textContent = voteLine();
   const b = $("#bhint"); if (b) { const none = left <= 0, done = n >= C.hints.length; b.disabled = none || done; setHTML(b, `<i class="ic ic-hint" aria-hidden="true"></i>` + (done ? "Plus d'indice pour ce chapitre" : none ? "Le Père Noël n'a plus d'indices" : `Demander un indice au Père Noël (${left} restants)`)); }
   renderCaches();
@@ -3675,8 +3975,9 @@ function renderSheet() {
   setHTML(s, `<div class="sheet-in" role="dialog" aria-modal="true" aria-label="Le vote du groupe">
     <button class="back" data-a="closesheet">← Retour aux indices</button>
     <p class="qlabel">Le vote</p><p class="sq">${C.question}</p>
-    <p class="help dark">Chacun vote sur son téléphone. La réponse part seulement quand <b>tout le monde a voté pareil</b>. Une erreur coûte une part de bûche !</p>
-    <div class="opts${C.options.length > 4 ? " two" : ""}">${C.options.map(id => `<button class="opt${sheet.pick.includes(id) ? " on" : ""}" data-a="pick" data-id="${id}" aria-pressed="${sheet.pick.includes(id)}">${av(id)}<span>${nm(id)}</span></button>`).join("")}</div>
+    <details class="recall"><summary>Rappel du journal</summary><p>${C.scene}</p></details>
+    <p class="help dark">Chacun vote sur son téléphone. La réponse part seulement quand <b>tout le monde a voté pareil</b>. Une erreur coûte une part de bûche !${C.options.some(id => G.board[id]) ? " Les suspects barrés sur le tableau sont grisés." : ""}</p>
+    <div class="opts${C.options.length > 4 ? " two" : ""}${C.mode === "multi" ? " multi" : ""}">${C.options.map(id => `<button class="opt${sheet.pick.includes(id) ? " on" : ""}${G.board[id] ? " struck" : ""}" data-a="pick" data-id="${id}" aria-pressed="${sheet.pick.includes(id)}">${av(id)}<span>${nm(id)}${G.board[id] ? `<small>barré sur le tableau</small>` : ""}</span></button>`).join("")}</div>
     ${sheet.msg ? `<p class="oops shake" role="alert">${esc(sheet.msg)}</p>` : ""}
     ${lock ? `<button class="btn armed" data-a="unvote" aria-live="polite"><span class="armbar" style="animation-duration:${Math.max(.1, (lock.at - hostNow()) / 1000).toFixed(2)}s"></span><span class="armtx">Tout le monde est d'accord ! Envoi dans ${Math.max(1, Math.ceil((lock.at - hostNow()) / 1000))} s · toucher pour annuler</span></button>`
       : same ? `<button class="btn ghost dark" data-a="unvote">Retirer mon vote</button>`
@@ -3749,15 +4050,17 @@ function checkCall() {
 /* ---------- Défaite et victoire ---------- */
 const playTime = () => (G.startedAt && G.endedAt ? fmtT(G.endedAt - G.startedAt) : "—");
 const statsHTML = () => `<div class="stats"><div><b>${G.errors}/${maxSlices(G)}</b><span>parts perdues</span></div><div><b>${G.hintsUsed}</b><span>indice${G.hintsUsed > 1 ? "s" : ""}</span></div><div><b>${playTime()}</b><span>de jeu</span></div></div>`;
-const replayBtn = () => G.host === LS.id ? `<button class="btn gold" data-a="replay">Rejouer (autre coupable)</button>` : `<p class="help center">L'hôte peut relancer une partie.</p>`;
+const replayBtn = () => G.host === LS.id ? `<button class="btn gold" data-a="replay">Rejouer : retour au salon, nouveau coupable</button>` : `<p class="help center">C'est l'hôte qui relance une partie : le nouveau coupable sera tiré au sort.</p>`;
 function vLost() {
   $app.innerHTML = `<main class="wrap">
     <img class="defeat" src="${ITEMS.defaite}" alt="Une silhouette mystérieuse finit la bûche">
     <h1 class="h-title center">Perdu&nbsp;!</h1>
-    <section class="card"><p>${G.lost === "time" ? "Le temps est écoulé." : "Trop de mauvaises réponses : il ne reste plus une seule part de bûche."} Le coupable court toujours, et il a l'air très content de lui.</p>
+    <section class="card"><p>${G.lost === "time" ? "Le temps est écoulé." : "Trop de mauvaises réponses : il ne reste plus une seule part de bûche."} Le coupable s'est échappé… mais il a tout avoué au Père Noël.</p>
       <p>Prenez votre revanche : à la prochaine partie, ce ne sera pas le même coupable !</p></section>
+    <section class="card culprit">${av(scn().X)}<div><p class="qlabel">C'était ${nm(scn().X)} !</p><p>${esc(nb(scn().confession))}</p></div></section>
     <section class="card">${statsHTML()}</section>
     ${replayBtn()}
+    <button class="mini" data-a="leave">Quitter la salle</button>
   </main>`;
   play("lose", { vol: .8 });
 }
@@ -3772,30 +4075,25 @@ function vEnd() {
   $app.innerHTML = `<div class="confetti" aria-hidden="true">${conf}</div><main class="wrap">
     <div class="stamp pop">Affaire<br>résolue !</div>
     <section class="card culprit">${av(sc.X)}<div><p class="qlabel">La confession</p><p>${esc(nb(sc.confession))}</p></div></section>
-    <button class="btn" data-a="photo"><i class="ic ic-star" aria-hidden="true"></i>La photo de l'arrestation</button>
+    ${posterHTML()}
     <section class="card gold"><p class="qlabel dark">Et maintenant ?</p><p>${esc(sc.S.treasure).replace("{lieu}", `<b>${esc(lieu())}</b>`)}</p></section>
     <section class="diploma"><img class="dip-badge" src="${ITEMS.badge}" alt=""><p class="dip-k">Police scientifique du réveillon</p><h2>Diplôme de détectives</h2>
       <p>décerné à</p><p class="dip-names">${esc(listNames2(names))}</p>
       <p>pour avoir résolu l'affaire <b>« ${esc(sc.S.title)} »</b> au niveau ${esc(levelOf(G).label)}, en ${playTime()}, avec ${G.errors} part${G.errors > 1 ? "s" : ""} de bûche perdue${G.errors > 1 ? "s" : ""}.</p>
       <p class="dip-rank">${rank}</p><div class="dip-foot"><span>Le ${date}</span><span class="dip-sign">Le Père Noël</span></div></section>
     <p class="help center">Prenez le diplôme en photo pour le garder !</p>
-    <p class="credits">Musiques et bruitages libres : Kenney.nl, Emma_MA et 3xBlast (OpenGameArt), domaine public / CC0.</p>
     ${replayBtn()}
     <button class="mini" data-a="leave">Quitter la salle</button>
+    <p class="credits">Musiques, bruitages et icônes libres : Kenney.nl, Emma_MA et 3xBlast (OpenGameArt), domaine public / CC0.</p>
   </main>`;
 }
 const listNames2 = a => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " et " + a[a.length - 1]);
-function arrestPoster() {
-  const sc = scn(), X = sc.X, ov = document.createElement("div");
-  ov.className = "poster"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Affiche d'arrestation");
-  ov.innerHTML = `<div class="poster-in"><p class="p-k">Police scientifique du réveillon</p><h2>Arrêté${fe(X)} !</h2>
-    <div class="p-photo"><img src="${ART.p[X]}" alt=""><img class="p-cuffs" src="${ITEMS.menottes}" alt=""></div>
+function posterHTML() {
+  const sc = scn(), X = sc.X;
+  return `<section class="poster-in inline"><p class="p-k">Police scientifique du réveillon</p><h2>Arrêté${fe(X)} !</h2>
+    <div class="p-photo"><img src="${ART.p[X]}" alt="${nm(X)}"><img class="p-cuffs" src="${ITEMS.menottes}" alt=""></div>
     <p class="p-name">${nm(X)}</p><p class="p-crime">pour « ${esc(sc.S.title)} »</p>
-    <p class="p-help">Tenez le téléphone à côté du vrai coupable, et tout le monde autour pour la photo de famille !</p>
-    <button class="btn gold" data-a="closeposter">Fermer</button></div>`;
-  document.body.appendChild(ov);
-  ov.addEventListener("click", e => { if (e.target.closest("[data-a=closeposter]")) ov.remove(); });
-  play("ok"); play("drop", { at: .25 });
+    <p class="p-help">Tenez le téléphone à côté du vrai coupable, et tout le monde autour pour la photo de famille !</p></section>`;
 }
 
 function updateDynamic() {
@@ -3843,11 +4141,11 @@ document.addEventListener("click", e => {
       panelClean = MOUNT[activeRole]($("#rp"), G.ch); break;
     case "opensheet": sheet.open = true; sheet.msg = ""; sheet.pick = (myVote() || []).slice(); renderSheet(); break;
     case "closesheet": sheet.open = false; renderSheet(); break;
-    case "board": buzz(10); intent("board", { id: b.dataset.id }); break;
+    case "board": buzz(10); if (selPin) { play("toggle", { vol: .5 }); intent("link", { p: selPin, id: b.dataset.id }); } else intent("board", { id: b.dataset.id }); break;
+    case "pinsel": selPin = selPin === b.dataset.k ? null : b.dataset.k; play("tick", { vol: .4 }); updateChapter(); break;
     case "vote": sfx(TICK); buzz(15); intent("vote", { ch: G.ch, pick: sheet.pick }); break;
     case "unvote": play("close", { vol: .5 }); intent("vote", { ch: G.ch, pick: [] }); break;
     case "minison": sfx(TICK); intent("minison", { on: !G.minisOn }); break;
-    case "photo": arrestPoster(); break;
     case "pick": {
       const id = b.dataset.id, C = scn().ch[G.ch];
       sheet.pick = C.mode === "multi" ? (sheet.pick.includes(id) ? sheet.pick.filter(x => x !== id) : [...sheet.pick, id]) : [id];
@@ -3874,6 +4172,7 @@ document.addEventListener("click", e => {
       $("#call").hidden = true; callOpen = false; updateDynamic(); break;
     }
     case "replay": intent("replay"); break;
+    case "mute": audio(); Music.unlock(); Music.toggle(); muteBtn(); break;
     case "minicont": b.disabled = true; intent("minicont"); break;
     case "takeover": takeOver(); break;
   }
