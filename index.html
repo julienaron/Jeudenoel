@@ -781,9 +781,9 @@ input::placeholder{color:#5f6672;opacity:1}
 .cork{position:relative}
 .strings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}
 .strings path{fill:none;stroke-linecap:round}
-.strings .tight{stroke:#c4170d;stroke-width:2.4;filter:drop-shadow(0 2px 1px rgba(0,0,0,.35));stroke-dasharray:1000;stroke-dashoffset:0;animation:string .5s ease-out}
-.strings .tight.sel{stroke:#ff3b2f;stroke-width:3.2}
-.strings .loose{stroke:rgba(140,30,20,.55);stroke-width:2;stroke-dasharray:4 3}
+.strings .tight{stroke-width:2.4;filter:drop-shadow(0 2px 1px rgba(0,0,0,.35));stroke-dasharray:1000;stroke-dashoffset:0;animation:string .5s ease-out}
+.strings .tight.sel{stroke-width:3.2}
+.strings .loose{stroke-width:2;stroke-dasharray:4 3}
 @keyframes string{from{stroke-dashoffset:1000}}
 .pinrow{display:flex;flex-wrap:wrap;gap:12px 10px;justify-content:center;margin-top:16px;padding-top:12px;border-top:2px dashed rgba(255,255,255,.25)}
 .pin-empty{margin:0;font-size:.8rem;color:#fff2dc;text-align:center}
@@ -838,6 +838,15 @@ html,body{overflow-x:clip}
 .rolepanel{position:relative;background:#1c2b54;border:0;border-top:8px solid #d9b57a;border-radius:3px 16px 16px 16px;box-shadow:0 12px 22px rgba(0,0,0,.4);padding:0 14px 14px}
 .rolepanel>.role-h{align-self:flex-start;margin:0 0 4px -14px;padding:6px 16px 8px 12px;background:#d9b57a;color:var(--ink);border-radius:0 0 16px 0;font-size:1.1rem;box-shadow:0 3px 0 rgba(0,0,0,.2)}
 .rolepanel>.role-h .ri{width:30px;height:30px}
+
+/* fils de couleur, sans clignotement */
+.strings .tight{animation:none;stroke-width:3}
+.strings .tight.new{stroke-dasharray:1000;animation:string .5s ease-out}
+.strings .tight.sel{stroke-width:4.2;filter:drop-shadow(0 0 3px rgba(255,255,255,.6))}
+.strings .loose{stroke-dasharray:4 3;opacity:.6}
+.pinp::before{background:var(--th,#c78f00);border:1px solid rgba(0,0,0,.35)}
+.pinp.sel{outline-color:var(--th)}
+.cork.linking .pin{outline-color:var(--th,rgba(255,198,51,.8))}
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
@@ -944,7 +953,7 @@ const STORIES = {
     fib: { tx: "Je n'ai PAS fini la boîte de chocolats.", v: "MENSONGE ! Mais rien à voir avec l'enquête : c'est juste qu'il ne reste plus un seul chocolat." },
     confession: "« D'accord, c'est moi ! Je voulais juste une bûche avec un peu plus de… caractère. »",
     treasure: "Bonne nouvelle : une bûche de secours, sans piment, vous attend {lieu}.",
-    wall: { before: null, scream: "ÇA PIQUE !", after: "🌶️", title: ["QUI A PIÉGÉ", "LA BÛCHE ?"] }
+    wall: { dark: "Glou glou glou… pschhh !",  before: null, scream: "ÇA PIQUE !", after: "🌶️", title: ["QUI A PIÉGÉ", "LA BÛCHE ?"] }
   },
   dessert: {
     title: "Le vol du 13e dessert", emoji: "🍮", scene: "kitchen", label: "CUISINE", in: "dans la cuisine", from: "de la cuisine",
@@ -965,7 +974,7 @@ const STORIES = {
     fib: { tx: "Je n'ai PAS secoué les cadeaux sous le sapin pour deviner.", v: "MENSONGE ! Mais rien à voir avec l'enquête : un paquet fait maintenant gling-gling." },
     confession: "« J'avoue ! Treize, ça porte malheur… alors j'ai voulu vous protéger. Avec mes dents. »",
     treasure: "Le 13e dessert n'est pas perdu ! Cherchez-le {lieu}.",
-    wall: { before: "🍮", scream: "IL EN MANQUE UN !", after: "🐜", title: ["QUI A VOLÉ", "LE 13e DESSERT ?"] }
+    wall: { dark: "Crounch… miam… crounch !",  before: "🍮", scream: "IL EN MANQUE UN !", after: "🐜", title: ["QUI A VOLÉ", "LE 13e DESSERT ?"] }
   },
   pet: {
     title: "Le pet du réveillon", emoji: "💨", scene: "salon", label: "SALON", in: "dans le salon", from: "du salon",
@@ -986,7 +995,7 @@ const STORIES = {
     fib: { tx: "Je n'ai PAS repris trois fois de la purée.", v: "MENSONGE ! Mais rien à voir avec l'enquête : la purée, c'était quatre fois." },
     confession: "« Bon, c'est moi. Mais c'était un tout petit ! C'est le sapin qui est fragile. »",
     treasure: "Ouvrez les fenêtres ! Et pour vous remettre, une surprise sans odeur vous attend {lieu}.",
-    wall: { before: "🎄", scream: "QUELLE ODEUR !", after: "💨", title: ["QUI A LÂCHÉ", "CE PET ?"] }
+    wall: { dark: "Prrrrrout !",  before: "🎄", scream: "QUELLE ODEUR !", after: "💨", title: ["QUI A LÂCHÉ", "CE PET ?"] }
   },
   crotte: {
     title: "La crotte qui flotte", emoji: "💩", scene: "wc", label: "TOILETTES", in: "dans les toilettes", from: "des toilettes",
@@ -1007,7 +1016,7 @@ const STORIES = {
     fib: { tx: "Je me suis lavé les mains avec du savon, bien sûr.", v: "MENSONGE ! Mais rien à voir avec l'enquête : le savon est sec comme un caillou." },
     confession: "« C'est moi. J'ai tiré la chasse, elle est revenue. J'ai paniqué. Personne ne m'avait préparé à ça. »",
     treasure: "La chasse d'eau est réparée. Pour vous remettre de vos émotions, allez voir {lieu}.",
-    wall: { before: "🚽", scream: "ELLE FLOTTE !", after: "💩", title: ["QUI A LAISSÉ", "CETTE CROTTE ?"] }
+    wall: { dark: "Gnnn… plouf !",  before: "🚽", scream: "ELLE FLOTTE !", after: "💩", title: ["QUI A LAISSÉ", "CETTE CROTTE ?"] }
   },
   cles: {
     title: "Les clés de Patrick", emoji: "🔑", scene: "entree", label: "VESTIBULE", in: "dans le vestibule", from: "du vestibule",
@@ -1027,7 +1036,7 @@ const STORIES = {
     fib: { tx: "Je n'ai jamais perdu mes propres clés de ma vie.", v: "MENSONGE ! Mais rien à voir avec l'enquête : trois fois rien que cette semaine." },
     confession: "« Bon, d'accord, c'est moi. Sans clés, personne ne pouvait partir avant le dessert. Elles sont dans le congélateur, à côté des petits pois. »",
     treasure: "Les clés sont de retour sur leur crochet. Le placard à chocolats est ouvert : allez voir {lieu}.",
-    wall: { before: "🔑", scream: "OÙ SONT MES CLÉS ?", after: "❓", title: ["QUI A CACHÉ", "LES CLÉS ?"] }
+    wall: { dark: "Cling… cling… chut !",  before: "🔑", scream: "OÙ SONT MES CLÉS ?", after: "❓", title: ["QUI A CACHÉ", "LES CLÉS ?"] }
   },
   piscine: {
     title: "Le pipi dans la piscine", emoji: "🏊", scene: "piscine", label: "PISCINE", in: "dans le jardin de la piscine", from: "du jardin de la piscine",
@@ -1047,7 +1056,7 @@ const STORIES = {
     fib: { tx: "Moi, je ne fais JAMAIS pipi dans la mer.", v: "MENSONGE ! Mais rien à voir avec l'enquête : tout le monde le fait, et le polygraphe le sait." },
     confession: "« C'est moi. Les toilettes étaient occupées depuis une éternité, et l'eau avait l'air… accueillante. »",
     treasure: "La piscine est interdite jusqu'à l'été. Pour vous consoler, allez voir {lieu}.",
-    wall: { before: "🏊", scream: "ELLE EST TIÈDE !", after: "💛", title: ["QUI A FAIT PIPI", "DANS LA PISCINE ?"] }
+    wall: { dark: "Psssssss…",  before: "🏊", scream: "ELLE EST TIÈDE !", after: "💛", title: ["QUI A FAIT PIPI", "DANS LA PISCINE ?"] }
   },
   chambre: {
     title: "La chambre de Julien", emoji: "🛏️", scene: "chambre", label: "CHAMBRE", in: "dans la chambre de Julien", from: "de la chambre de Julien",
@@ -1067,7 +1076,7 @@ const STORIES = {
     fib: { tx: "Ma chambre à moi est toujours parfaitement rangée.", v: "MENSONGE ! Mais rien à voir avec l'enquête : on n'y a pas vu le sol depuis 2019." },
     confession: "« C'est moi. Je cherchais juste un truc. Je ne sais plus quoi. Et je ne l'ai pas trouvé. »",
     treasure: "Tout le monde aide à ranger, c'est la règle. Et en soulevant la couette, quelqu'un trouvera peut-être quelque chose {lieu}.",
-    wall: { before: "🛏️", scream: "QUEL BAZAR !", after: "🌪️", title: ["QUI A RETOURNÉ", "LA CHAMBRE ?"] }
+    wall: { dark: "Boum ! Crac ! Patatras !",  before: "🛏️", scream: "QUEL BAZAR !", after: "🌪️", title: ["QUI A RETOURNÉ", "LA CHAMBRE ?"] }
   },
   tomates: {
     title: "Les tomates du potager", emoji: "🍅", scene: "potager", label: "POTAGER", in: "dans le potager", from: "du potager",
@@ -1087,7 +1096,7 @@ const STORIES = {
     fib: { tx: "J'adore les légumes, j'en mange à tous les repas.", v: "MENSONGE ! Mais rien à voir avec l'enquête : les frites ne comptent pas comme un légume." },
     confession: "« C'est moi. J'en ai goûté une, pour vérifier qu'elles étaient mûres. Puis une deuxième, pour être sûr. Puis je ne me souviens plus. »",
     treasure: "Pas de salade de tomates ce soir. Mais il y a mieux, {lieu}.",
-    wall: { before: "🍅", scream: "PLUS UNE TOMATE !", after: "😋", title: ["QUI A MANGÉ", "LES TOMATES ?"] }
+    wall: { dark: "Scrountch… miam… slurp !",  before: "🍅", scream: "PLUS UNE TOMATE !", after: "😋", title: ["QUI A MANGÉ", "LES TOMATES ?"] }
   }
 };
 const STORY_IDS = Object.keys(STORIES);
@@ -2107,9 +2116,9 @@ function roomSVG(ch) {
   return `<svg viewBox="0 0 100 134" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="La scène du crime, plongée dans le noir">
   <defs><radialGradient id="torchg"><stop offset="0" stop-color="#000"/><stop offset=".62" stop-color="#000"/><stop offset=".86" stop-color="#555"/><stop offset="1" stop-color="#fff"/></radialGradient>
     <radialGradient id="warmg"><stop offset="0" stop-color="rgba(255,226,160,.34)"/><stop offset=".7" stop-color="rgba(255,210,130,.12)"/><stop offset="1" stop-color="rgba(255,210,130,0)"/></radialGradient>
-    <mask id="lensmask"><rect x="-10" y="-10" width="120" height="154" fill="white"/><circle id="lens" cx="-60" cy="-60" r="24" fill="url(#torchg)"/></mask></defs>
+    <mask id="lensmask"><rect x="-10" y="-10" width="120" height="154" fill="white"/><g id="lens" transform="translate(-60 -60)"><circle r="24.5" fill="#c8c8c8"/><circle r="22.5" fill="#8a8a8a"/><circle r="20.5" fill="#4a4a4a"/><circle r="18.5" fill="#1c1c1c"/><circle r="16.5" fill="#000"/></g></mask></defs>
   <g id="lay0"><image href="${ART.s[S.scene]}" x="-4" y="-4" width="108" height="142" preserveAspectRatio="none"/></g><g id="lay1">${deco}</g>
-  <circle id="warm" cx="-60" cy="-60" r="24" fill="url(#warmg)" style="mix-blend-mode:screen"/>
+  <circle id="warm" cx="-60" cy="-60" r="22" fill="rgba(255,226,160,.16)"/>
   <g id="motes"></g>
   <rect x="-10" y="-10" width="120" height="154" fill="rgba(4,8,22,.92)" mask="url(#lensmask)"/>
   <g id="spots"></g><circle id="lensring" cx="-60" cy="-60" r="19" fill="none" stroke="#ffc633" stroke-width="1" opacity=".55"/></svg>`;
@@ -2276,7 +2285,7 @@ function drawIntro(ctx, t, W, H) {
     if (t > 5 && t < 7) {
       const k = (t - 5) / 2, ex = lerp(-W * .1, W * 1.1, k), ey = H * .5 + Math.sin(k * 14) * s * .02;
       [-1, 1].forEach(d => { ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.ellipse(ex + d * s * .06, ey, s * .035, s * .05, 0, 0, 7); ctx.fill(); ctx.fillStyle = "#111"; ctx.beginPath(); ctx.arc(ex + d * s * .06 + s * .012, ey, s * .015, 0, 7); ctx.fill(); });
-      bigText(ctx, "bzzzt… crrrac !", cx, H * .3, s * .08, "#9ad8ff", "#0b1228", -.05);
+      bigText(ctx, wl.dark || "bzzzt… crrrac !", cx, H * .3, s * .09, "#9ad8ff", "#0b1228", -.05, W * .9);
     }
   }
   if (t >= 7) {
@@ -2479,8 +2488,8 @@ function coverFX(cv, mode, onDone) {
   for (let i = 0; i < 460; i++) P.push({ x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, r: mode === "blow" ? 3 + Math.random() * 5 : 2.5 + Math.random() * 3.5, c: cols[i % 5], m: .6 + Math.random() * .8, a: Math.random() * 6 });
   const N = P.length; let raf = 0, push = null, puff = 0, over = false, start = null;
   const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
-  cv.addEventListener("pointerdown", e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (z) {} start = pt(e); if (mode === "blow") { puff += 1.1; buzz(8); } });
-  cv.addEventListener("pointermove", e => { if (!start || mode === "blow") return; const q = pt(e); push = [Math.max(-1, Math.min(1, (q[0] - start[0]) / 35)), Math.max(-1, Math.min(1, (q[1] - start[1]) / 35))]; });
+  cv.addEventListener("pointerdown", e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (z) {} start = pt(e); if (mode === "blow") { puff += 2.4; buzz(8); } });
+  cv.addEventListener("pointermove", e => { if (!start) return; if (mode === "blow") { const q = pt(e); for (const p of P) { const dx = p.x - q[0], dy = p.y - q[1], d = Math.hypot(dx, dy); if (d < 26) { p.vx += dx / (d || 1) * 3.2; p.vy += dy / (d || 1) * 3.2; } } return; } const q = pt(e); push = [Math.max(-1, Math.min(1, (q[0] - start[0]) / 35)), Math.max(-1, Math.min(1, (q[1] - start[1]) / 35))]; });
   const up = () => { start = null; push = null; }; cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
   function step() {
     let s = 0, g = [0, 0];
@@ -2593,7 +2602,7 @@ function mountLoupe(el, ch) {
         const g = GESTURE[s.id] || "dust";
         const media = g === "puzzle" ? `<div class="pz" data-pz="${s.id}"></div>`
           : `<div class="dustwrap"><img src="${clueImg(s)}" alt=""><canvas class="${g === "dust" ? "dust" : "cover"}" data-g="${g}" data-dust="${s.id}" width="${g === "dust" ? 120 : 160}" height="${g === "dust" ? 120 : 160}" aria-label="Ce qui recouvre l'indice"></canvas></div>`;
-        const tools = g === "blow" ? `<button class="btn small gold" data-sensor="mic">Activer le micro</button><p class="help dark small">Pas de micro ? Tape très vite sur la poussière.</p>`
+        const tools = g === "blow" ? `<button class="btn small gold" data-sensor="mic">Activer le micro</button><p class="help dark small">Pas de micro ? Tape très vite sur la poussière, ou balaie-la avec le doigt.</p>`
           : g === "tilt" ? `<button class="btn small gold" data-sensor="tilt">Activer l'inclinaison</button><p class="help dark small">Pas de capteur ? Pousse les paillettes avec le doigt.</p>` : "";
         shownAt[s.id] = shownAt[s.id] || Date.now(); const waited = Date.now() - shownAt[s.id] > 20000;
         return `<figure class="polaroid todust g-${g}" data-clue="${s.id}" ${tilt}>${media}${g === "blow" || g === "tilt" ? `<div class="gprog" aria-hidden="true"><i></i></div>` : ""}<figcaption><b>${s.t}</b><p class="dusthelp">${s.id === "photo" ? "Une photo souvenir. " : ""}${GHELP[g]}</p>${tools}<button class="giveup${waited ? " show" : ""}" data-dustskip="${s.id}" data-since="${shownAt[s.id]}">Je n'y arrive pas</button></figcaption></figure>`;
@@ -2632,13 +2641,13 @@ function mountLoupe(el, ch) {
     const sn = e.target.closest("[data-sensor]"); if (!sn) return;
     audio();
     const ok = sn.dataset.sensor === "mic" ? await Mic.open() : await Tilt.open();
-    sn.textContent = ok ? (sn.dataset.sensor === "mic" ? "Micro allumé : souffle !" : "Inclinaison active : penche le téléphone !") : "Pas d'accès : utilise ton doigt.";
+    sn.textContent = ok ? (sn.dataset.sensor === "mic" ? "Micro allumé : souffle !" : "Inclinaison active : penche le téléphone !") : "Pas d'accès ici : tape ou balaie avec ton doigt.";
     sn.disabled = true; play(ok ? "ok" : "error", { vol: .5 });
   });
   function place(e) {
     const r = svg.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 134 - (e.pointerType === "mouse" ? 0 : 17);
-    [lens, ring, warm].forEach(n => { n.setAttribute("cx", x.toFixed(1)); n.setAttribute("cy", y.toFixed(1)); }); lx = x; ly = y;
+    [ring, warm].forEach(n => { n.setAttribute("cx", x.toFixed(1)); n.setAttribute("cy", y.toFixed(1)); }); lens.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`); lx = x; ly = y;
     const h = C.loupe.find(s => !st.loupe[s.id] && Math.hypot(s.cx + off[0] - x, s.cy + off[1] - y) < s.r) || null;
     if (h !== hot) { hot = h; drawSpots(); if (h) { buzz(12); sfx(TICK); } }
   }
@@ -3931,13 +3940,16 @@ function vChapter() {
   if (activeRole) panelClean = MOUNT[activeRole]($("#rp"), G.ch);
   animateTitle($(".mtitle"), sc.S.scene);
 }
-let boardSeen = null, pinsSeen = null, selPin = null;
+let boardSeen = null, pinsSeen = null, selPin = null, strSeen = {};
+const THREADS = ["#d42a20", "#2f6fe0", "#0f9a5a", "#e0a800", "#8e44c9", "#ff7a1a", "#e0457b", "#16a6a0"];
+const pinOrder = () => Object.keys(G.pins || {}).sort((a, b) => G.pins[a].at - G.pins[b].at);
+const threadOf = k => THREADS[Math.max(0, pinOrder().indexOf(k)) % THREADS.length];
 const pinClue = k => { const [c, id] = k.split(":"); return (scn().ch[+c] || { loupe: [] }).loupe.find(z => z.id === id); };
 function pinsHTML() {
   const ks = Object.keys(G.pins || {}).sort((a, b) => G.pins[a].at - G.pins[b].at);
   if (!ks.length) return `<p class="pin-empty">Les preuves relevées par la Loupe viendront s'épingler ici.</p>`;
-  return ks.map((k, i) => { const z = pinClue(k); if (!z) return ""; const n = G.pins[k].links.length;
-    return `<button class="pinp${selPin === k ? " sel" : ""}${pinsSeen && !pinsSeen[k] ? " drop" : ""}" data-a="pinsel" data-k="${k}" style="--tilt:${[-4, 3, -2, 5, -3, 2][i % 6]}deg" aria-pressed="${selPin === k}" aria-label="Preuve : ${z.t}, reliée à ${n} suspect${n > 1 ? "s" : ""}"><img src="${clueImg(z)}" alt=""><span>${z.t}</span></button>`; }).join("");
+  return ks.map((k, i) => { const z = pinClue(k); if (!z) return "";
+    return `<button class="pinp" data-a="pinsel" data-k="${k}" style="--tilt:${[-4, 3, -2, 5, -3, 2][i % 6]}deg;--th:${THREADS[i % THREADS.length]}" aria-label="Preuve : ${z.t}"><img src="${clueImg(z)}" alt=""><span>${z.t}</span></button>`; }).join("");
 }
 function drawStrings() {
   const svg = $("#strings"), cork = $("#cork"); if (!svg || !cork) return;
@@ -3948,12 +3960,13 @@ function drawStrings() {
     const pe = cork.querySelector(`.pinp[data-k="${k}"]`); if (!pe) return; const a = pt(pe, true);
     P.links.forEach(id => {
       const se = cork.querySelector(`.pin[data-id="${id}"]`); if (!se) return; const b = pt(se);
-      if (G.board[id]) { h += `<path class="loose" d="M${a[0]} ${a[1]} q ${(b[0] - a[0]) * .15} -28 ${(b[0] - a[0]) * .25} -6 t 4 26"/>`; return; }
-      const mx = (a[0] + b[0]) / 2, my = Math.max(a[1], b[1]) + 18;
-      h += `<path class="tight${selPin === k ? " sel" : ""}" d="M${a[0]} ${a[1]} Q ${mx} ${my} ${b[0]} ${b[1]}"/>`;
+      const col = threadOf(k), key = k + ">" + id;
+      if (G.board[id]) { h += `<path class="loose" stroke="${col}" d="M${a[0]} ${a[1]} q ${(b[0] - a[0]) * .15} -28 ${(b[0] - a[0]) * .25} -6 t 4 26"/>`; return; }
+      const mx = (a[0] + b[0]) / 2, my = Math.max(a[1], b[1]) + 18, fresh = !strSeen[key]; strSeen[key] = 1;
+      h += `<path class="tight${selPin === k ? " sel" : ""}${fresh ? " new" : ""}" stroke="${col}" d="M${a[0]} ${a[1]} Q ${mx} ${my} ${b[0]} ${b[1]}"/>`;
     });
   });
-  svg.innerHTML = h;
+  if (svg._h !== h) { svg._h = h; svg.innerHTML = h; }
 }
 const boardHTML = () => ALL.map((id, i) => `<button class="pin${G.board[id] ? " out" : ""}${G.board[id] && boardSeen && !boardSeen[id] ? " fresh" : ""}" data-a="board" data-id="${id}" aria-pressed="${!!G.board[id]}" aria-label="${nm(id)}${G.board[id] ? ", barré" : ""}" style="--tilt:${[-3, 2, -1, 3, -2, 1, 2, -3][i]}deg"><img src="${ART.p[id]}" alt=""><span>${nm(id)}</span>${G.board[id] ? `<svg class="strike" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 14 Q48 52 90 84"/><path d="M88 12 Q54 46 12 86"/></svg>` : ""}</button>`).join("");
 function voteLine() {
@@ -3987,10 +4000,14 @@ function updateChapter() {
   if (selPin && !(G.pins || {})[selPin]) selPin = null;
   const pinNew = pinsSeen && Object.keys(G.pins || {}).some(k => !pinsSeen[k]);
   setHTML($("#pins"), pinsHTML());
+  document.querySelectorAll("#pins .pinp").forEach(b => { const k = b.dataset.k, n = G.pins[k].links.length;
+    b.classList.toggle("sel", selPin === k); b.setAttribute("aria-pressed", selPin === k);
+    if (pinsSeen && !pinsSeen[k]) { b.classList.add("drop"); setTimeout(() => b.classList.remove("drop"), 800); }
+    b.setAttribute("aria-label", `Preuve : ${(pinClue(k) || {}).t}, reliée à ${n} suspect${n > 1 ? "s" : ""}`); });
   if (pinNew) { setTimeout(() => play("tampon", { vol: .55, rate: 1.3 }), 250); }
   pinsSeen = { ...(G.pins || {}) };
   const ch = $("#corkhelp"); if (ch) ch.innerHTML = selPin ? `Touchez les suspects à relier à « ${esc((pinClue(selPin) || {}).t || "")} ». <button class="pin-done" data-a="pinsel" data-k="${selPin}">Terminé</button>` : "Touchez un suspect pour le barrer, ou une preuve pour la relier à des suspects avec un fil rouge.";
-  $("#cork") && $("#cork").classList.toggle("linking", !!selPin);
+  $("#cork") && $("#cork").classList.toggle("linking", !!selPin); if (selPin && $("#cork")) $("#cork").style.setProperty("--th", threadOf(selPin));
   requestAnimationFrame(drawStrings);
   const ck = $("#cork"); if (ck && !ck._ro && window.ResizeObserver) { ck._ro = new ResizeObserver(() => drawStrings()); ck._ro.observe(ck); ck.querySelectorAll("img").forEach(im => im.addEventListener("load", drawStrings, { once: true })); }
   const bv = $("#bvote"); if (bv) bv.textContent = voteLine();
