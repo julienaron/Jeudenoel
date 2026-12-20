@@ -583,6 +583,44 @@ ul.rules{list-style:none;padding-left:0}
 .dt-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
 .mini.dark{color:var(--ink);border-color:var(--ink)}
 
+.nv{display:grid;gap:6px;margin:8px 0}
+.nv label{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:8px;font-weight:800;font-size:.9rem}
+.nv input[type=range]{width:100%;accent-color:var(--gold);height:30px}
+.nv .r-meter b{background:var(--night-2)}
+.zform{margin-top:8px}
+.zwho{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 10px}
+.zp{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--ink);border-radius:10px;background:#fff7ea;padding:4px 2px;font-size:11px;font-weight:800;color:var(--ink);min-width:0}
+.zp .av{width:40px;height:40px}.zp span{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.zp[aria-pressed=true],[data-ph][aria-pressed=true]{background:var(--gold);outline:3px solid var(--red)}
+.good-note{font-weight:800;color:#3fbf6a;margin:8px 0}
+.camlog li.done{background:#183a2a;color:#cfeedd}
+.lineup{margin-top:10px;display:block}.lineup summary{font-weight:800;cursor:pointer;padding:6px 0}
+.lineup canvas{width:100%;aspect-ratio:360/210;border-radius:10px;border:2px solid var(--ink);display:block}
+
+.uvcam{position:relative;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/3}
+.uvcam video{width:100%;height:100%;object-fit:cover;filter:saturate(1.2)}
+.uvcam::after{content:"";position:absolute;inset:0;background:rgba(110,40,220,.38);mix-blend-mode:multiply;pointer-events:none}
+.uvcross{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border:3px dashed #e9fbff;border-radius:50%;z-index:1}
+#uvshow{margin-top:10px}
+.uvwait{text-align:center;font-weight:800;opacity:.8}
+.uvfound{display:flex;flex-direction:column;align-items:center;gap:6px;background:#2a0f55;border:3px solid var(--ink);border-radius:14px;padding:10px;color:#e9fbff}
+.uvfound .stain,.uvrev .stain{width:160px;height:160px}
+.uvrev{display:flex;justify-content:center;background:#2a0f55;border-radius:12px;padding:8px;margin:6px 0}
+.uvdot{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--uc);border:2px solid #fff;vertical-align:middle}
+.uvbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.uvbtn{border:3px solid var(--ink);border-radius:12px;padding:14px 6px;font-weight:900;background:var(--uc);color:#0b1228}
+.uvnap{background:#000;border-radius:14px;padding:10px;margin:0 -4px}
+.uvhelp{color:#fff;font-size:.9rem;margin:0 0 8px}
+.uvspots{display:grid;gap:10px}
+.uvspots.n1 .uvspot{aspect-ratio:1/1.2}.uvspots.n2 .uvspot{aspect-ratio:1.6/1}.uvspots.n4{grid-template-columns:1fr 1fr}.uvspots.n4 .uvspot{aspect-ratio:1/1}
+.uvspot{background:var(--uc);border-radius:50%;box-shadow:0 0 30px var(--uc)}
+.uvtarget{color:#d9d2ff;font-size:.85rem;margin:10px 0 0}
+.zdir{border:2px solid var(--ink);border-radius:10px;background:#fff7ea;color:var(--ink);font-weight:800;padding:10px 6px;font-size:.9rem}
+.zform .oops{font-size:.9rem}
+.uvspots.n2 .uvspot{aspect-ratio:auto;height:24vh}.uvspots.n1 .uvspot{aspect-ratio:auto;height:44vh}.uvspots.n4 .uvspot{aspect-ratio:auto;height:22vh}
+.uvtarget{margin:0 0 10px!important}
+.mutebtn{width:38px;height:38px;font-size:17px;opacity:.88}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 </head>
@@ -632,7 +670,7 @@ const HUMANS = ALL.filter(i => !CHARS[i].dog);
 const ROLES = {
   loupe:   { name: "Détective Loupe",   short: "Loupe",   emoji: "🔍", tag: "Tu fouilles la scène dans le noir et tu fais parler les traces." },
   oreille: { name: "Détective Oreille", short: "Oreille", emoji: "👂", tag: "Tu écoutes les cassettes des témoins, et tu notes." },
-  zoom:    { name: "Détective Zoom",    short: "Zoom",    emoji: "📹", tag: "Tu remontes le temps sur la caméra du couloir." },
+  zoom:    { name: "Détective Zoom",    short: "Zoom",    emoji: "📹", tag: "Tu règles la caméra de nuit et tu tiens le journal des passages." },
   pif:     { name: "Détective Pif",     short: "Pif",     emoji: "👃", tag: "Ton polygraphe sent les mensonges (tests limités)." }
 };
 const ROLE_IDS = ["loupe", "oreille", "zoom", "pif"];
@@ -1082,6 +1120,42 @@ function genGarden(r) {
   return { cells: Array(GW * GH).fill(null), start, goal, best: 14 };
 }
 
+/* ---------- La lampe UV : un téléphone éclaire les écrans des autres ---------- */
+MINI_INFO.uv = { title: "La lampe UV", need: 2, pitch: "Des taches invisibles sont cachées sur vos écrans. Un seul téléphone devient une lampe UV : en filmant les autres, il fait apparaître les traces." };
+MINI_IDS.push("uv");
+const UV_S = () => (FAST ? 25 : 120);
+const UV_COLS = [{ n: "rouge", c: "#ff2a2a" }, { n: "jaune", c: "#ffe600" }, { n: "verte", c: "#00e65c" }, { n: "bleue", c: "#2a6bff" }];
+const STAINS = {
+  chien:    { n: "une empreinte de patte de chien", d: "4 doigts ronds avec de petites griffes pointues devant", pair: "chat" },
+  chat:     { n: "une empreinte de patte de chat", d: "4 doigts ronds, sans aucune griffe, et un coussinet en forme de nuage", pair: "chien" },
+  crampons: { n: "une semelle de chaussure à crampons", d: "une semelle couverte de petits points", pair: "botte" },
+  botte:    { n: "une semelle de botte", d: "une semelle couverte de traits", pair: "crampons" },
+  main:     { n: "une main", d: "une paume et 5 longs doigts", pair: "pied" },
+  pied:     { n: "un pied nu", d: "un pied avec 5 petits orteils ronds", pair: "main" },
+  bisou:    { n: "un bisou de rouge à lèvres", d: "une bouche, comme un gros bisou", pair: null }
+};
+function genUV(r, n) {
+  const keys = Object.keys(STAINS), target = keys[Math.floor(r() * keys.length)];
+  let set = [target]; if (STAINS[target].pair) set.push(STAINS[target].pair);
+  mshuf(r, keys.filter(k => !set.includes(k))).forEach(k => { if (set.length < 4) set.push(k); });
+  set = mshuf(r, set);
+  return { target, stains: set, good: set.indexOf(target) };
+}
+function stainSVG(k) {
+  const G0 = `fill="#e9fbff" stroke="#9af3ff" stroke-width="1.2"`;
+  const toes = claws => [[26, 40], [40, 27], [60, 27], [74, 40]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="${claws ? 10 : 9}" ${G0}/>` + (claws ? `<path d="M${x - 3} ${y - 10} L${x} ${y - 19} L${x + 3} ${y - 10}Z" ${G0}/>` : "")).join("");
+  const body = {
+    chien: `${toes(1)}<ellipse cx="50" cy="66" rx="20" ry="16" ${G0}/>`,
+    chat: `${toes(0)}<path d="M32 70 Q30 52 42 52 Q50 46 58 52 Q70 52 68 70 Q60 80 50 74 Q40 80 32 70Z" ${G0}/>`,
+    crampons: `<path d="M38 8 Q62 4 66 30 Q70 52 60 62 Q58 80 62 92 Q50 100 38 92 Q42 78 38 62 Q28 50 30 28 Q32 10 38 8Z" ${G0}/>` + [[44, 20], [54, 18], [42, 32], [56, 32], [46, 46], [56, 46], [48, 72], [54, 84], [46, 86]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.2" fill="#3b1170"/>`).join(""),
+    botte: `<path d="M38 8 Q62 4 66 30 Q70 52 60 62 Q58 80 62 92 Q50 100 38 92 Q42 78 38 62 Q28 50 30 28 Q32 10 38 8Z" ${G0}/>` + [18, 28, 38, 48, 74, 84].map(y => `<rect x="36" y="${y}" width="${y > 60 ? 20 : 28}" height="3.4" rx="1.5" fill="#3b1170"/>`).join(""),
+    main: `<ellipse cx="50" cy="68" rx="20" ry="22" ${G0}/>` + [[30, 44, -25], [40, 30, -8], [51, 26, 0], [62, 30, 8], [72, 48, 35]].map(([x, y, a]) => `<rect x="${x - 4.5}" y="${y - 14}" width="9" height="28" rx="4.5" transform="rotate(${a} ${x} ${y})" ${G0}/>`).join(""),
+    pied: `<path d="M38 30 Q60 22 64 40 Q70 60 60 78 Q54 94 44 90 Q36 84 40 70 Q32 56 34 42Z" ${G0}/>` + [[38, 20, 6], [48, 16, 5], [56, 17, 4.5], [63, 21, 4], [68, 27, 3.5]].map(([x, y, rr]) => `<circle cx="${x}" cy="${y}" r="${rr}" ${G0}/>`).join(""),
+    bisou: `<path d="M16 50 Q30 30 50 42 Q70 30 84 50 Q70 56 50 54 Q30 56 16 50Z" ${G0}/><path d="M16 50 Q30 74 50 70 Q70 74 84 50 Q70 58 50 58 Q30 58 16 50Z" ${G0}/>`
+  }[k];
+  return `<svg viewBox="0 0 100 100" class="stain" aria-hidden="true"><defs><filter id="glow"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#glow)" opacity=".95">${body}</g></svg>`;
+}
+
 /* ============================================================
    ÉTAT LOCAL (sur chaque téléphone) et RÉSEAU
    ============================================================ */
@@ -1161,7 +1235,7 @@ function freshG(code, hostId, prev) {
     v: 3, code, host: hostId, level: prev ? prev.level : "normal", phase: "lobby", ch: 0,
     pick: prev ? prev.pick : "buche", story: prev ? prev.story : "buche", seed: 0,
     caches: prev ? prev.caches : false, found: [], extra: 0, extraH: 0, lab: null, call: null, minis: null, mini: null,
-    minisOn: prev ? prev.minisOn !== false : true, board: {}, votes: {}, lock: null,
+    minisOn: prev ? prev.minisOn !== false : true, board: {}, camlog: {}, votes: {}, lock: null,
     errors: 0, hintsUsed: 0, hintLvl: [0, 0, 0], gid: null,
     players: prev ? prev.players : {}, order: prev ? prev.order : [],
     wall: null, deadline: null, startedAt: null, endedAt: null, lost: null,
@@ -1273,7 +1347,7 @@ function onIntent(from, k, d) {
       G.seed = 1 + Math.floor(Math.random() * 1e9); G.found = []; G.extra = 0; G.extraH = 0; G.lab = null; G.call = null;
       G.gid = rid(); G.errors = 0; G.hintsUsed = 0; G.hintLvl = [0, 0, 0]; G.ch = 0;
       G.startedAt = null; G.endedAt = null; G.lost = null; G.deadline = null;
-      G.minis = G.minisOn ? pickMinis(G.seed, phoneIds().length) : null; G.mini = null; G.board = {}; clearVotes();
+      G.minis = G.minisOn ? pickMinis(G.seed, phoneIds().length) : null; G.mini = null; G.board = {}; G.camlog = {}; clearVotes();
       startWall("intro"); break;
     case "wallgo": if (from !== G.host || G.phase !== "wallSetup") return; launchWall(); break;
     case "hint":
@@ -1291,6 +1365,11 @@ function onIntent(from, k, d) {
       if (!ALL.includes(d.id) || G.phase === "lobby") return;
       if (G.board[d.id]) delete G.board[d.id]; else G.board[d.id] = true;
       break;
+    case "camnote": {
+      const [id, ph] = String(d.k || "").split(":"), f = scn().foot[id];
+      if (!f || (ph !== "in" && ph !== "out") || (ph === "out" && f.out == null)) return;
+      G.camlog = G.camlog || {}; G.camlog[d.k] = true; break;
+    }
     case "minison": if (from !== G.host || G.phase !== "lobby") return; G.minisOn = !!d.on; break;
     case "next":
       if (G.phase !== "win") return;
@@ -1518,6 +1597,12 @@ function miniStart(slot) {
     mshuf(r, Object.keys(DIRS)).forEach((d, i) => { owner[d] = ph[(navI + 1 + i) % n]; });
     Object.assign(m, { cells: Gd.cells, start: Gd.start, goal: Gd.goal, best: Gd.best, pos: [...Gd.start], nav, owner, moves: 0, falls: 0, end: Date.now() + TOPIE_S() * 1000, last: null });
   }
+  else if (kind === "uv") {
+    const lamp = ph[(G.seed + slot + 2) % n], naps = ph.filter(id => id !== lamp), U = genUV(r, n), spots = {};
+    const split = naps.length === 1 ? [4] : naps.length === 2 ? [2, 2] : [2, 1, 1];
+    let c = 0; naps.forEach((id, i) => { spots[id] = []; for (let j = 0; j < split[i]; j++) spots[id].push(c++); });
+    Object.assign(m, { lamp, spots, target: U.target, stains: U.stains, good: U.good, strikes: 0, maxStrikes: 2, end: Date.now() + UV_S() * 1000, last: null });
+  }
   G.phase = "mini"; G.mini = m;
 }
 
@@ -1570,6 +1655,14 @@ function miniIntent(from, k, d) {
       return true;
     }
   }
+  if (m.kind === "uv" && k === "uvpick") {
+    if (from !== m.lamp || !(d.c >= 0 && d.c < 4)) return false;
+    const n = (m.last ? m.last.n : 0) + 1;
+    if (d.c === m.good) { m.last = { n, ok: true, c: d.c }; return miniEnd(true); }
+    m.strikes++; m.last = { n, ok: false, c: d.c };
+    if (m.strikes >= m.maxStrikes) return miniEnd(false);
+    return true;
+  }
   if (m.kind === "bombe") {
     if (from !== m.dem) return false;
     const n = (m.last ? m.last.n : 0) + 1, strike = what => {
@@ -1620,7 +1713,7 @@ function miniTick() {
   const now = Date.now();
   if (m.kind === "simon" && m.state === "show" && now >= m.showAt + m.len * SIMON_STEP() * 1000 + 250) { m.state = "input"; m.pos = 0; return true; }
   if (m.kind === "silence" && m.runAt && now - m.runAt >= silenceDur() * 1000) return miniEnd(true);
-  if ((m.kind === "bombe" || m.kind === "topie") && now >= m.end) { m.timeout = true; return miniEnd(false); }
+  if ((m.kind === "bombe" || m.kind === "topie" || m.kind === "uv") && now >= m.end) { m.timeout = true; return miniEnd(false); }
   return false;
 }
 
@@ -1692,64 +1785,98 @@ function pullFill(ctx, key, x, y, w, h, u) {
   else if (key === "pois") { for (let j = y + u * .7, r = 0; j < y + h; j += u * 1.3, r++) for (let i = x + u * (r % 2 ? .5 : 1.1); i < x + w; i += u * 1.4) { ctx.beginPath(); ctx.arc(i, j, u * .32, 0, 7); ctx.fill(); } }
   ctx.restore();
 }
-function drawPerson(ctx, id, x, t, dir, lane) {
-  const c = CHARS[id], pk = scn().pl[id], y = 188 + lane * 5, bob = c.dog ? 0 : Math.abs(Math.sin(t * 22)) * 2;
-  ctx.save(); ctx.translate(x, y - bob);
+/* Tailles et coiffures : ce sont les seuls indices pour reconnaître quelqu'un sur la vidéo de nuit. */
+const HT = { patrick: 1.13, julien: 1.06, stephanie: 1.0, elisabeth: .96, virginie: .93, celia: .76, nickie: .78, topie: 1.12 };
+const PXM = 46, FLOOR = 190;
+function drawPerson(ctx, id, x, t, dir, lane, plain) {
+  const c = CHARS[id], pk = scn().pl[id], y = FLOOR + lane * 3, k = HT[id] || 1, bob = c.dog ? 0 : Math.abs(Math.sin(t * 22)) * 2;
+  ctx.save(); ctx.translate(x, y - bob); ctx.scale(k, k);
   if (c.dog) {
     const sw = Math.sin(t * 26) * 4;
     ctx.strokeStyle = c.col; ctx.lineWidth = 3;
     [[-9, 1], [-5, -1], [6, 1], [10, -1]].forEach(([dx, s]) => { ctx.beginPath(); ctx.moveTo(dx, -10); ctx.lineTo(dx + sw * s * dir * .6, 0); ctx.stroke(); });
-    ctx.fillStyle = FW[scn().fw[id]].col; [-9, -5, 6, 10].forEach(dx => ctx.fillRect(dx - 2.5, -4, 5, 4));
-    ctx.fillStyle = c.col; ctx.beginPath(); ctx.ellipse(0, -15, 15, 8, 0, 0, 7); ctx.fill();
-    ctx.beginPath(); ctx.rect(-8, -23, 16, 14); pullFill(ctx, pk, -8, -23, 16, 14, 4);
+    ctx.fillStyle = plain ? "#555" : FW[scn().fw[id]].col; [-9, -5, 6, 10].forEach(dx => ctx.fillRect(dx - 2.5, -4, 5, 4));
+    ctx.fillStyle = c.col; ctx.beginPath(); ctx.ellipse(0, -15, id === "topie" ? 17 : 14, id === "topie" ? 9 : 7, 0, 0, 7); ctx.fill();
+    if (id === "topie") { ctx.fillStyle = "#f4efe6"; ctx.beginPath(); ctx.ellipse(dir * 9, -15, 6, 7, 0, 0, 7); ctx.fill(); }
+    else { ctx.fillStyle = c.ear; ctx.beginPath(); ctx.ellipse(-dir * 4, -18, 5, 4, 0, 0, 7); ctx.fill(); }
+    if (!plain) { ctx.beginPath(); ctx.rect(-8, -23, 16, 14); pullFill(ctx, pk, -8, -23, 16, 14, 4); }
     ctx.fillStyle = c.col; ctx.beginPath(); ctx.arc(dir * 14, -21, 6.5, 0, 7); ctx.fill();
-    ctx.fillStyle = c.ear; ctx.beginPath(); ctx.ellipse(dir * 11, -26, 2.5, 5, dir * .4, 0, 7); ctx.fill();
-    ctx.strokeStyle = c.col; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(-dir * 14, -17); ctx.quadraticCurveTo(-dir * 22, -26 + Math.sin(t * 20) * 4, -dir * 19, -30); ctx.stroke();
+    if (id === "topie") { ctx.beginPath(); ctx.moveTo(dir * 18, -22); ctx.lineTo(dir * 24, -19); ctx.lineTo(dir * 18, -17); ctx.fill(); }
+    ctx.fillStyle = c.ear; ctx.beginPath(); ctx.ellipse(dir * 11, -27, 2.5, 5, dir * .4, 0, 7); ctx.fill();
+    ctx.strokeStyle = c.col; ctx.lineWidth = id === "topie" ? 5 : 2.4; ctx.beginPath(); ctx.moveTo(-dir * 14, -17); ctx.quadraticCurveTo(-dir * 22, -26 + Math.sin(t * 20) * 4, -dir * 19, -30); ctx.stroke();
     ctx.fillStyle = "#111"; ctx.fillRect(dir * 16 - 1, -23, 2, 2);
   } else {
     const sw = Math.sin(t * 22) * 5;
     ctx.strokeStyle = "#2a2a3a"; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.moveTo(-4, -22); ctx.lineTo(-4 + sw, 0); ctx.moveTo(4, -22); ctx.lineTo(4 - sw, 0); ctx.stroke();
-    ctx.fillStyle = FW[scn().fw[id]].col; ctx.fillRect(-7 + sw, -3, 7, 4); ctx.fillRect(1 - sw, -3, 7, 4);
-    rr(ctx, -11, -58, 22, 38, 6); pullFill(ctx, pk, -11, -58, 22, 38, 5);
+    ctx.fillStyle = plain ? "#555" : FW[scn().fw[id]].col; ctx.fillRect(-7 + sw, -3, 7, 4); ctx.fillRect(1 - sw, -3, 7, 4);
+    rr(ctx, -11, -58, 22, 38, 6); if (plain) { ctx.fillStyle = "#8a94a8"; ctx.fill(); } else pullFill(ctx, pk, -11, -58, 22, 38, 5);
     ctx.fillStyle = c.skin; ctx.beginPath(); ctx.arc(0, -68, 9, 0, 7); ctx.fill();
-    ctx.fillStyle = c.hair; ctx.beginPath(); ctx.arc(0, -71, 9, Math.PI, 0); ctx.fill();
-    if (c.style === "long" || c.style === "bob") ctx.fillRect(-dir * 9 - 2, -72, 4, c.style === "long" ? 20 : 11);
+    ctx.fillStyle = c.hair; ctx.beginPath(); ctx.arc(0, -71, 9.5, Math.PI, 0); ctx.fill();
+    if (c.style === "long") ctx.fillRect(-dir * 9 - 3, -72, 6, 22);
+    if (c.style === "bob") { ctx.fillRect(-9.5, -72, 4, 11); ctx.fillRect(5.5, -72, 4, 11); }
+    if (c.style === "bun") { ctx.beginPath(); ctx.arc(-dir * 6, -80, 5, 0, 7); ctx.fill(); }
+    if (c.style === "tails") { ctx.beginPath(); ctx.ellipse(-11, -66, 3.5, 7, .3, 0, 7); ctx.ellipse(11, -66, 3.5, 7, -.3, 0, 7); ctx.fill(); }
+    if (c.acc === "beard") { ctx.beginPath(); ctx.arc(dir * 1, -64, 6.5, 0, Math.PI); ctx.fill(); }
+    if (c.acc === "glasses") { ctx.strokeStyle = "#111"; ctx.lineWidth = 1.2; ctx.strokeRect(dir > 0 ? 1 : -7, -71, 6, 4); }
+    if (c.acc === "earrings") { ctx.fillStyle = "#ffd23f"; ctx.beginPath(); ctx.arc(-dir * 6, -63, 1.8, 0, 7); ctx.fill(); }
     ctx.fillStyle = "#111"; ctx.fillRect(dir > 0 ? 2 : -4, -69, 2, 2);
   }
   ctx.restore();
-  ctx.font = "700 10px system-ui,sans-serif"; ctx.textAlign = "center";
-  ctx.lineWidth = 3; ctx.strokeStyle = "rgba(0,0,0,.7)"; ctx.fillStyle = "#e6f7ff";
-  const ty = y - (c.dog ? 40 : 88);
-  ctx.strokeText(c.name, x, ty); ctx.fillText(c.name, x, ty);
+}
+/* Les lignes de taille au mur, comme au commissariat */
+function heightLines(ctx, W) {
+  ctx.save(); ctx.font = "700 9px ui-monospace,Menlo,monospace"; ctx.textAlign = "left";
+  [[1, "1 m"], [1.5, "1,50"], [2, "2 m"]].forEach(([m, l]) => {
+    const y = FLOOR - m * PXM; ctx.strokeStyle = "rgba(230,247,255,.35)"; ctx.setLineDash([5, 4]); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "rgba(230,247,255,.7)"; ctx.fillText(l, 64, y - 2);
+  });
+  ctx.restore();
 }
 function drawFootage(ctx, t, W, H) {
   const sc = scn(), g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#16363a"); g.addColorStop(1, "#0d2124");
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = "#1f4a4c"; ctx.fillRect(0, 150, W, 70);
   ctx.fillStyle = "#2c6b68"; ctx.fillRect(0, 148, W, 3);
-  [[90, 40], [150, 46], [214, 40]].forEach(([x, y]) => { ctx.fillStyle = "#26585a"; ctx.fillRect(x, y, 34, 40); ctx.fillStyle = "#0f2a2d"; ctx.fillRect(x + 3, y + 3, 28, 34); });
+  [[110, 40], [170, 46], [234, 40]].forEach(([x, y]) => { ctx.fillStyle = "#26585a"; ctx.fillRect(x, y, 34, 40); ctx.fillStyle = "#0f2a2d"; ctx.fillRect(x + 3, y + 3, 28, 34); });
   const lamp = 0.85 + 0.15 * Math.sin(t * 9);
   ctx.fillStyle = `rgba(255,236,170,${0.28 * lamp})`; ctx.beginPath(); ctx.ellipse(180, 8, 70, 18, 0, 0, 7); ctx.fill();
   const ag = ctx.createLinearGradient(0, 0, 60, 0); ag.addColorStop(0, "rgba(255,190,90,.65)"); ag.addColorStop(1, "rgba(255,190,90,0)");
   ctx.fillStyle = ag; ctx.fillRect(0, 60, 60, 120);
-  ctx.fillStyle = "rgba(255,255,255,.45)"; ctx.font = "700 9px system-ui,sans-serif"; ctx.textAlign = "left"; ctx.fillText("SALLE À MANGER", 6, 56);
+  ctx.fillStyle = "rgba(255,255,255,.45)"; ctx.font = "700 9px system-ui,sans-serif"; ctx.textAlign = "left"; ctx.fillText("◀ SALLE À MANGER", 6, 56);
   ctx.fillStyle = "#3b2a1c"; ctx.fillRect(300, 60, 52, 92);
-  const vis = footageVisible(t);
   const near = Object.values(sc.foot).some(f => Math.abs(t - f.in) < 0.15 || (f.out != null && Math.abs(t - f.out) < 0.15));
   ctx.fillStyle = near ? "#f3d58a" : "#7a5a30"; ctx.fillRect(304, 64, 44, 88);
-  ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.textAlign = "center"; ctx.fillText(sc.S.label, 326, 56);
-  vis.sort((a, b) => a.x - b.x).forEach((v, i) => drawPerson(ctx, v.id, v.x, t, v.dir, i % 2));
+  ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.textAlign = "center"; ctx.fillText(sc.S.label + " ▶", 322, 56);
+  heightLines(ctx, W);
+  footageVisible(t).sort((a, b) => a.x - b.x).forEach((v, i) => drawPerson(ctx, v.id, v.x, t, v.dir, i % 2));
   ctx.fillStyle = "rgba(0,0,0,.14)"; for (let y = 0; y < H; y += 3) ctx.fillRect(0, y, W, 1);
-  for (let i = 0; i < 40; i++) { ctx.fillStyle = `rgba(255,255,255,${0.04 + prand(i + Math.floor(t * 20)) * 0.06})`; ctx.fillRect(prand(i * 3 + Math.floor(t * 20)) * W, prand(i * 7 + Math.floor(t * 20)) * H, 2, 1); }
   const vg = ctx.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * .9); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.55)");
   ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+}
+/* Le brouillage de la vision de nuit, par-dessus l'image, et le texte de la caméra */
+function nightFX(ctx, t, W, H, dl, dc) {
+  if (dl < 0) { ctx.fillStyle = `rgba(0,0,0,${Math.min(.94, -dl * 2.4)})`; ctx.fillRect(0, 0, W, H); }
+  else if (dl > 0) { ctx.fillStyle = `rgba(225,255,235,${Math.min(.9, dl * 2.3)})`; ctx.fillRect(0, 0, W, H); }
+  const ca = Math.min(.88, Math.abs(dc) * 2.4); if (ca > 0) { ctx.fillStyle = dc < 0 ? `rgba(40,62,60,${ca})` : `rgba(120,150,140,${ca})`; ctx.fillRect(0, 0, W, H); }
+  const grain = Math.round(60 + Math.min(1, Math.abs(dl) + Math.abs(dc)) * 700), f = Math.floor(t * 20);
+  for (let i = 0; i < grain; i++) { const v = prand(i * 3 + f) > .5 ? 255 : 0; ctx.fillStyle = `rgba(${v},${v},${v},${.08 + prand(i + f) * .22})`; ctx.fillRect(prand(i * 7 + f) * W, prand(i * 11 + f) * H, 2, 2); }
+  ctx.fillStyle = "rgba(80,255,140,.07)"; ctx.fillRect(0, 0, W, H);
   const mm = Math.floor(t), ss = Math.floor((t - mm) * 60);
   ctx.textAlign = "left"; ctx.font = "700 13px ui-monospace,Menlo,monospace";
   ctx.fillStyle = (Math.floor(t * 3) % 2) ? "#ff3b30" : "#7a1b16"; ctx.beginPath(); ctx.arc(14, 16, 5, 0, 7); ctx.fill();
   ctx.fillStyle = "#fff"; ctx.fillText("REC", 24, 20);
   ctx.textAlign = "right"; ctx.fillText(`20:${pad2(mm)}:${pad2(ss)}`, W - 10, 20);
-  ctx.textAlign = "left"; ctx.font = "700 10px ui-monospace,Menlo,monospace"; ctx.fillStyle = "rgba(255,255,255,.8)"; ctx.fillText("CAM 2 · COULOIR", 10, H - 8);
+  ctx.textAlign = "left"; ctx.font = "700 10px ui-monospace,Menlo,monospace"; ctx.fillStyle = "rgba(255,255,255,.8)"; ctx.fillText("CAM 2 · COULOIR · VISION DE NUIT", 10, H - 8);
+}
+/* Les silhouettes des suspects, en pleine lumière, pour comparer */
+function drawLineup(ctx, W, H) {
+  ctx.fillStyle = "#e9e2d0"; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.translate(0, -2); 
+  [[1, "1 m"], [1.5, "1,50"], [2, "2 m"]].forEach(([m, l]) => { const y = FLOOR - m * PXM; ctx.strokeStyle = "rgba(11,18,40,.35)"; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = "#0b1228"; ctx.font = "700 9px ui-monospace,Menlo,monospace"; ctx.textAlign = "left"; ctx.fillText(l, 3, y - 2); });
+  ALL.forEach((id, i) => { const x = 44 + i * ((W - 78) / (ALL.length - 1)); drawPerson(ctx, id, x, 0, 1, 0, true); ctx.fillStyle = "#0b1228"; ctx.font = "800 10px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.fillText(CHARS[id].name, x, FLOOR + (i % 2 ? 22 : 11)); });
+  ctx.restore();
 }
 function drawFeet(ctx, id, W, H) {
   const f = FW[scn().fw[id]], dog = CHARS[id].dog, xs = dog ? [.2, .4, .6, .8] : [.34, .66];
@@ -1990,37 +2117,96 @@ function mountLoupe(el, ch) {
 /* ============================================================
    ZOOM : la caméra du couloir, à remonter dans le temps
    ============================================================ */
+const camKey = (id, ph) => id + ":" + ph;
+function camEvents() {
+  const ev = []; Object.entries(scn().foot).forEach(([id, f]) => { ev.push({ id, ph: "in", m: f.in }); if (f.out != null) ev.push({ id, ph: "out", m: f.out }); });
+  return ev.sort((a, b) => a.m - b.m);
+}
 function mountZoom(el, ch) {
   const st = LC(ch); st.zoom = st.zoom || { t: 0 };
-  const tools = scn().ch[ch].zoomTools;
-  el.innerHTML = `<p class="help">Fais défiler le temps avec la barre, ou appuie sur lecture. ${tools.length ? "Arrête l'image quand quelqu'un passe, puis zoome." : "Note qui entre et sort, et à quelle heure."}</p>
-    <div class="cam"><canvas id="zc" aria-label="Vidéo de la caméra du couloir"></canvas></div>
+  const r = mkRng((G.seed || 1) * 3 + ch * 101 + 17), T = { l: 15 + r() * 70, c: 15 + r() * 70 };
+  st.zoom.l = st.zoom.l ?? (T.l > 50 ? 6 : 94); st.zoom.c = st.zoom.c ?? (T.c > 50 ? 8 : 92);
+  const tools = scn().ch[ch].zoomTools, S = scn().S;
+  el.innerHTML = `<p class="help">La caméra du couloir filme dans le noir. Règle la <b>vision de nuit</b>, lance la vidéo, et fige l'image à chaque passage pour <b>noter dans le journal</b> qui passe, et dans quel sens.</p>
+    <div class="cam"><canvas id="zc" aria-label="Vidéo de nuit de la caméra du couloir"></canvas></div>
+    <div class="nv"><label><span>☀️ Luminosité</span><input type="range" id="zl" min="0" max="100" step="0.5" value="${st.zoom.l}"></label>
+      <label><span>◐ Contraste</span><input type="range" id="zk" min="0" max="100" step="0.5" value="${st.zoom.c}"></label>
+      <div class="r-meter"><span>Netteté</span><b><i id="zq"></i></b></div></div>
     <div class="camctl"><button class="playb" id="zplay" aria-label="Lecture">▶</button>
       <input type="range" id="zr" min="0" max="${FOOTAGE_LEN}" step="0.01" value="${st.zoom.t}" aria-label="Heure de la vidéo">
       <span id="zt" class="tnum">20:00</span></div>
-    <div class="zoomtools">${tools.map(k => `<button class="tool" data-tool="${k}">🔍 Zoom sur ${k === "feet" ? "les pieds" : "le ventre"}</button>`).join("") || `<p class="help">Les outils de zoom se débloquent au chapitre 2.</p>`}</div>
+    <button class="btn" id="znote" disabled>📌 Noter ce passage</button>
+    <div id="zform"></div>
+    <div class="zoomtools">${tools.map(k => `<button class="tool" data-tool="${k}">🔍 Zoom sur ${k === "feet" ? "les pieds" : "le ventre"}</button>`).join("")}</div>
     <div id="zdet" class="zdet"></div>
-    <h3 class="h-sec">Journal de la caméra</h3><ol class="camlog" id="zlog"></ol>`;
+    <h3 class="h-sec">Journal de la caméra <small id="zcount"></small></h3><ol class="camlog" id="zlog"></ol>
+    <details class="lineup"><summary>Les silhouettes des suspects (pour comparer)</summary><canvas id="zline" aria-label="Les huit suspects côte à côte devant les lignes de taille"></canvas></details>`;
   const cv = el.querySelector("#zc"), ctx = setupCanvas(cv, 360, 220);
+  drawLineup(setupCanvas(el.querySelector("#zline"), 360, 210), 360, 210);
   const rng = el.querySelector("#zr"), tt = el.querySelector("#zt"), pb = el.querySelector("#zplay"), log = el.querySelector("#zlog"), det = el.querySelector("#zdet");
-  let t = +st.zoom.t || 0, playing = false, last = 0, raf = 0, logN = -1;
-  const setPlay = p => { playing = p; pb.textContent = p ? "⏸" : "▶"; pb.setAttribute("aria-label", p ? "Pause" : "Lecture"); };
+  const zl = el.querySelector("#zl"), zk = el.querySelector("#zk"), zq = el.querySelector("#zq"), nb2 = el.querySelector("#znote"), form = el.querySelector("#zform"), cnt = el.querySelector("#zcount");
+  let t = +st.zoom.t || 0, playing = false, last = 0, raf = 0, logSig = null, pick = null;
+  const setPlay = p => { playing = p; pb.textContent = p ? "⏸" : "▶"; pb.setAttribute("aria-label", p ? "Pause" : "Lecture"); if (p) { form.innerHTML = ""; det.innerHTML = ""; } };
+  const dev = () => ({ dl: (st.zoom.l - T.l) / 100, dc: (st.zoom.c - T.c) / 100 });
+  const quality = () => { const { dl, dc } = dev(); return Math.max(0, 1 - Math.abs(dl) * 100 / 26) * Math.max(0, 1 - Math.abs(dc) * 100 / 30); };
+  const known = () => (G.camlog || {});
+  function drawLog() {
+    const ev = camEvents(), k = known(), sig = Object.keys(k).sort().join();
+    if (sig === logSig) return; logSig = sig;
+    const done = ev.filter(e => k[camKey(e.id, e.ph)]);
+    cnt.textContent = `· ${done.length} passage${done.length > 1 ? "s" : ""} noté${done.length > 1 ? "s" : ""}`;
+    log.innerHTML = done.length ? done.map(e => `<li><span class="tnum">20:${pad2(Math.floor(e.m))}</span> ${nm(e.id)} ${e.ph === "in" ? "entre " + S.in : "sort " + S.from}.</li>`).join("")
+      + (done.length === ev.length ? `<li class="done">Fin de l'enregistrement : personne d'autre n'est passé. ${listNames(scn().away)} n'apparaissent sur aucune image.</li>` : "")
+      : `<li class="empty">Le journal est vide. Fige l'image quand quelqu'un passe, puis note-le.</li>`;
+  }
   function frame(ts) {
     const dt = last ? Math.min(100, ts - last) : 0; last = ts;
-    if (playing) { t += dt / 1000 * 0.5; if (t >= FOOTAGE_LEN) { t = FOOTAGE_LEN; setPlay(false); } rng.value = t; det.innerHTML = ""; }
-    drawFootage(ctx, t, 360, 220);
+    if (playing) { t += dt / 1000 * 0.5; if (t >= FOOTAGE_LEN) { t = FOOTAGE_LEN; setPlay(false); } rng.value = t; }
+    const { dl, dc } = dev();
+    drawFootage(ctx, t, 360, 220); nightFX(ctx, t, 360, 220, dl, dc);
+    zq.style.width = Math.round(quality() * 100) + "%";
     const mm = Math.floor(t), ss = Math.floor((t - mm) * 60);
     tt.textContent = `20:${pad2(mm)}:${pad2(ss)}`;
-    const items = scn().log.filter(([m]) => m <= t);
-    if (items.length !== logN) {
-      logN = items.length;
-      log.innerHTML = items.length ? items.slice().reverse().map(([m, x]) => `<li><span class="tnum">20:${pad2(Math.floor(m))}</span> ${x}</li>`).join("") : `<li class="empty">Rien pour l'instant. Lance la vidéo !</li>`;
-    }
+    nb2.disabled = playing || !footageVisible(t).length;
+    drawLog();
     st.zoom.t = t;
     raf = requestAnimationFrame(frame);
   }
+  [[zl, "l"], [zk, "c"]].forEach(([inp, k]) => inp.addEventListener("input", () => { st.zoom[k] = +inp.value; }));
+  [zl, zk].forEach(inp => inp.addEventListener("change", saveLS));
   pb.addEventListener("click", () => { if (t >= FOOTAGE_LEN) t = 0; setPlay(!playing); sfx(TICK); });
-  rng.addEventListener("input", () => { t = +rng.value; setPlay(false); det.innerHTML = ""; });
+  rng.addEventListener("input", () => { t = +rng.value; setPlay(false); });
+  nb2.addEventListener("click", () => {
+    setPlay(false); play("select", { vol: .5 });
+    if (quality() < .6) { form.innerHTML = `<p class="oops">L'image est trop brouillée pour reconnaître quelqu'un. Règle d'abord la luminosité et le contraste : la jauge « Netteté » doit être bien remplie.</p>`; return; }
+    pick = { who: null, ph: null };
+    const sus = ALL;
+    form.innerHTML = `<section class="card zform"><p class="qlabel">Qui passe à ${tt.textContent} ?</p>
+      <div class="zwho">${sus.map(id => `<button class="zp" data-who="${id}" aria-pressed="false">${av(id)}<span>${CHARS[id].name}</span></button>`).join("")}</div>
+      <p class="qlabel">Dans quel sens ?</p><div class="dt-btns"><button class="zdir" data-ph="out" aria-pressed="false">◀ Vers la salle à manger</button><button class="zdir" data-ph="in" aria-pressed="false">Vers ${S.label.toLowerCase()} ▶</button></div>
+      <p class="oops" id="zmsg" aria-live="polite"></p><button class="btn gold" id="zok" disabled>Noter dans le journal</button></section>`;
+  });
+  form.addEventListener("click", e => {
+    if (!pick) return;
+    const w = e.target.closest("[data-who]"), p = e.target.closest("[data-ph]"), ok = e.target.closest("#zok");
+    if (w) { pick.who = w.dataset.who; form.querySelectorAll("[data-who]").forEach(b => b.setAttribute("aria-pressed", b === w)); play("tick", { vol: .4 }); }
+    if (p) { pick.ph = p.dataset.ph; form.querySelectorAll("[data-ph]").forEach(b => b.setAttribute("aria-pressed", b === p)); play("tick", { vol: .4 }); }
+    const go = form.querySelector("#zok"); if (go) go.disabled = !(pick.who && pick.ph);
+    if (!ok || !pick.who || !pick.ph) return;
+    const vis = footageVisible(t), msg = form.querySelector("#zmsg");
+    const hit = vis.find(v => v.id === pick.who && v.ph === pick.ph);
+    if (hit) {
+      if (known()[camKey(hit.id, hit.ph)]) { msg.textContent = "C'est déjà dans le journal !"; return; }
+      intent("camnote", { k: camKey(hit.id, hit.ph) }); play("found", { vol: .6 }); buzz([20, 30, 20]);
+      form.innerHTML = `<p class="good-note">✅ Noté : ${nm(hit.id)} ${hit.ph === "in" ? "entre " + S.in : "sort " + S.from}.</p>`; pick = null; return;
+    }
+    play("error", { vol: .6 }); buzz(120);
+    const sameWho = vis.find(v => v.id === pick.who), v0 = vis[0];
+    if (sameWho) msg.textContent = "C'est la bonne personne, mais regarde dans quel sens elle marche.";
+    else if (!!CHARS[v0.id].dog !== !!CHARS[pick.who].dog) msg.textContent = CHARS[v0.id].dog ? "Regarde mieux : ça marche à quatre pattes !" : "Regarde mieux : ça marche sur deux jambes !";
+    else if (Math.abs(HT[v0.id] - HT[pick.who]) > .05) msg.textContent = `Compare la taille avec les lignes du mur : cette silhouette est plus ${HT[v0.id] > HT[pick.who] ? "grande" : "petite"}.`;
+    else msg.textContent = "La taille est bonne… regarde la coiffure et la couleur des cheveux.";
+  });
   el.querySelectorAll("[data-tool]").forEach(b => b.addEventListener("click", () => {
     setPlay(false); sfx(TICK);
     const kind = b.dataset.tool; let vis = footageVisible(t);
@@ -2031,7 +2217,8 @@ function mountZoom(el, ch) {
       t = best; rng.value = t; vis = footageVisible(t);
       note = `<p class="help">Personne à ${tt.textContent} : image recalée sur le passage le plus proche.</p>`;
     }
-    det.innerHTML = note + vis.map((v, i) => `<div class="clue open zcard"><canvas id="zd${i}"></canvas><p><b>${CHARS[v.id].name}</b> ${v.ph === "in" ? "(entre)" : "(sort)"} : ${kind === "feet" ? scn().feet(v.id) : scn().torso(v.id, v.ph)}</p></div>`).join("");
+    det.innerHTML = note + vis.map((v, i) => { const named = known()[camKey(v.id, v.ph)];
+      return `<div class="clue open zcard"><canvas id="zd${i}"></canvas><p><b>${named ? CHARS[v.id].name : "Silhouette pas encore identifiée"}</b> ${v.ph === "in" ? "(entre)" : "(sort)"} : ${kind === "feet" ? scn().feet(v.id) : scn().torso(v.id, v.ph)}</p></div>`; }).join("");
     vis.forEach((v, i) => { const c = setupCanvas(det.querySelector("#zd" + i), 240, 120); kind === "feet" ? drawFeet(c, v.id, 240, 120) : drawTorso(c, v.id, v.ph, 240, 120); });
   }));
   raf = requestAnimationFrame(frame);
@@ -2731,6 +2918,83 @@ MINI_UI.topie = {
   },
   reveal(m) {
     return m.result === "win" ? `<p>Topie est rentré dans sa niche en ${m.moves} pas. Le plus court chemin en faisait ${m.best}.</p>` : `<p>Le temps est écoulé : Topie dort à la belle étoile ce soir. Il a fait ${m.moves} pas.</p>`;
+  }
+};
+
+/* ---------- La lampe UV ---------- */
+function uvClassify(r, g, b) {
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), v = mx / 255, s = mx ? (mx - mn) / mx : 0;
+  if (v < .3 || s < .38) return -1;
+  let h = mx === r ? ((g - b) / (mx - mn)) % 6 : mx === g ? (b - r) / (mx - mn) + 2 : (r - g) / (mx - mn) + 4; h *= 60; if (h < 0) h += 360;
+  if (h < 22 || h >= 335) return 0; if (h >= 38 && h < 75) return 1; if (h >= 85 && h < 170) return 2; if (h >= 190 && h < 265) return 3; return -1;
+}
+MINI_UI.uv = {
+  mount(el, m) {
+    el.innerHTML = `<div id="uvz"></div>`;
+    const L = { det: -1, cand: -1, hits: 0, cam: false, manual: false, stream: null };
+    MINI_UI.uv._L = L;
+    let iv = 0;
+    const stop = () => { clearInterval(iv); try { L.stream && L.stream.getTracks().forEach(t => t.stop()); } catch (e) {} L.stream = null; };
+    miniClean.push(stop);
+    const ivT = setInterval(() => { const t = el.querySelector(".btimer"); if (t && G.mini && !G.mini.result) { const left = +t.dataset.end - hostNow(); t.textContent = mmss(left); t.classList.toggle("urgent", left < 30000); } }, 250);
+    miniClean.push(() => clearInterval(ivT));
+    el.addEventListener("click", async e => {
+      const b = e.target.closest("[data-u]"); if (!b || G.mini.result) return;
+      const a = b.dataset.u;
+      if (a === "on") {
+        try {
+          const st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 640 } }, audio: false });
+          L.stream = st; L.cam = true; MINI_UI.uv.update(el, G.mini, null, true);
+          const v = el.querySelector("#uvv"); v.srcObject = st; await v.play().catch(() => {});
+          const cv = document.createElement("canvas"); cv.width = cv.height = 24; const cx = cv.getContext("2d", { willReadFrequently: true });
+          iv = setInterval(() => {
+            if (!v.videoWidth) return;
+            const s = Math.min(v.videoWidth, v.videoHeight) * .3;
+            cx.drawImage(v, (v.videoWidth - s) / 2, (v.videoHeight - s) / 2, s, s, 0, 0, 24, 24);
+            const d = cx.getImageData(0, 0, 24, 24).data; let R = 0, Gg = 0, B = 0; for (let i = 0; i < d.length; i += 4) { R += d[i]; Gg += d[i + 1]; B += d[i + 2]; }
+            const k = d.length / 4, c = uvClassify(R / k, Gg / k, B / k);
+            if (c === L.cand) L.hits++; else { L.cand = c; L.hits = 1; }
+            if (c >= 0 && L.hits >= 2 && c !== L.det) { L.det = c; if (c >= 0) { play("open", { vol: .5 }); buzz(30); } MINI_UI.uv.show(el); }
+          }, 160);
+        } catch (err) { L.manual = true; MINI_UI.uv.update(el, G.mini, null, true); }
+      }
+      if (a === "manual") { stop(); L.cam = false; L.manual = true; L.det = -1; MINI_UI.uv.update(el, G.mini, null, true); }
+      if (a === "spot") { L.det = +b.dataset.c; play("open", { vol: .5 }); MINI_UI.uv.show(el); }
+      if (a === "pick" && L.det >= 0) { play("select", { vol: .6 }); intent("uvpick", { c: L.det }); }
+    });
+  },
+  show(el) {
+    const m = G.mini, L = MINI_UI.uv._L, box = el.querySelector("#uvshow"); if (!box || !m) return;
+    if (L.det < 0) { box.innerHTML = `<p class="uvwait">${L.cam ? "Vise une tache de couleur sur un autre téléphone…" : "Choisis une tache à éclairer."}</p>`; return; }
+    const col = UV_COLS[L.det];
+    box.innerHTML = `<div class="uvfound"><span class="uvdot" style="--uc:${col.c}"></span><b>Tache ${col.n}</b>${stainSVG(m.stains[L.det])}<button class="btn gold" data-u="pick">C'est la preuve !</button></div>`;
+  },
+  update(el, m, prev, local) {
+    const me = LS.id, box = el.querySelector("#uvz"), L = MINI_UI.uv._L;
+    if (m.last && prev && (!prev.last || prev.last.n !== m.last.n) && !local && !m.last.ok) { play("error"); buzz([200, 80, 200]); toast(`Ce n'est pas la bonne trace ! Erreurs : ${m.strikes}/${m.maxStrikes}`, "bad"); }
+    if (m.result) { setHTML(box, ""); try { L.stream && L.stream.getTracks().forEach(t => t.stop()); } catch (e) {} return; }
+    const top = `<div class="bombtop"><span class="btimer" data-end="${m.end}"></span><span class="strikes" aria-label="Erreurs ${m.strikes} sur ${m.maxStrikes}">${Array.from({ length: m.maxStrikes }, (_, i) => `<i class="${i < m.strikes ? "on" : ""}"></i>`).join("")}</span></div>`;
+    if (me === m.lamp) {
+      if (local || !box.querySelector(".uvlamp")) {
+        box.innerHTML = top + `<section class="card uvlamp"><p class="qlabel">🔦 Tu tiens la lampe UV</p><p>Les autres posent leur téléphone sur la table. Vise leurs taches de couleur avec ta caméra : les traces invisibles apparaissent ici. Décris ce que tu vois : eux seuls savent quelle trace a laissé le coupable.</p>
+          ${L.cam ? `<div class="uvcam"><video id="uvv" playsinline muted autoplay></video><i class="uvcross" aria-hidden="true"></i></div>`
+            : L.manual ? `<p class="help">Sans caméra : touche la couleur de la tache que tu éclaires.</p><div class="uvbtns">${UV_COLS.map((c, i) => `<button class="uvbtn" data-u="spot" data-c="${i}" style="--uc:${c.c}">Tache ${c.n}</button>`).join("")}</div>`
+            : `<button class="btn" data-u="on">Allumer la lampe (caméra)</button>`}
+          <div id="uvshow"></div>
+          ${L.manual ? "" : `<button class="mini" data-u="manual">La caméra ne marche pas ?</button>`}</section>`;
+        const v = box.querySelector("#uvv"); if (v && L.stream) { v.srcObject = L.stream; v.play().catch(() => {}); }
+        MINI_UI.uv.show(el);
+      } else { const t = box.querySelector(".strikes"); if (t) t.outerHTML = top.match(/<span class="strikes"[\s\S]*<\/span>/)[0]; }
+    } else {
+      const sp = m.spots[me] || [];
+      if (!box.querySelector(".uvnap")) box.innerHTML = top + `<section class="uvnap"><p class="uvhelp">Pose ton téléphone à plat, écran vers le haut, luminosité à fond. <b>${pname(m.lamp)}</b> va l'éclairer avec sa lampe.</p>
+        <p class="uvtarget">Le coupable a laissé <b>${STAINS[m.target].n}</b> : ${STAINS[m.target].d}. Ne le dis pas tout de suite : écoute ce que la lampe décrit !</p>
+        <div class="uvspots n${sp.length}">${sp.map(c => `<div class="uvspot" style="--uc:${UV_COLS[c].c}"></div>`).join("")}</div></section>`;
+      else { const t = box.querySelector(".strikes"); if (t) t.outerHTML = top.match(/<span class="strikes"[\s\S]*<\/span>/)[0]; }
+    }
+  },
+  reveal(m) {
+    return `<div class="uvrev">${stainSVG(m.target)}</div><p>${m.result === "win" ? "Trouvé ! C'était bien" : m.timeout ? "Le temps est écoulé. Il fallait trouver" : "Raté. Il fallait trouver"} ${STAINS[m.target].n}, sur la tache ${UV_COLS[m.good].n}.</p>`;
   }
 };
 
