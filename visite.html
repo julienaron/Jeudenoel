@@ -1602,6 +1602,43 @@ use.ghost,image.ghost,svg .ghost{opacity:.45;filter:grayscale(1)}
 .fp-sz{display:flex;gap:10px;align-items:center;justify-content:center;font-weight:800;color:#dfe6f5}
 .fp-sz input{flex:1;max-width:220px}
 @media (prefers-reduced-motion:reduce){.bigpola.dev .stage svg,.whiteout{animation:none}.whiteout{display:none}}
+/* ---------- v25 : Simon, serrure à boules de verre ---------- */
+.simonst{position:relative;z-index:26;min-height:4.6rem;display:grid;align-content:center;text-align:center}
+.simonst .sbig{margin:0;font-size:1.45rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.simonst .ssub{margin:4px 0 0;font-weight:800;color:#dfe6f5;min-height:1.3em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.95rem}
+.simonst,.spins,.sdots,.pads,.swait,.slives{position:relative;z-index:26}
+.simonst p{text-shadow:0 2px 6px rgba(0,0,0,.85)}
+.simonglow.on{opacity:.62}
+.simonglow.on.soft{opacity:.3}
+.spins{display:flex;justify-content:center;gap:14px;margin:2px 0 8px;height:30px;align-items:flex-end}
+.spins i{width:12px;height:16px;border-radius:5px 5px 2px 2px;background:linear-gradient(90deg,#8d6a2a,#e8c16a 45%,#a77b2c);border:2px solid #3b2516;box-shadow:0 2px 0 #3b2516;transition:height .35s cubic-bezier(.2,.9,.3,1),background .3s}
+.spins i.up{height:28px;background:linear-gradient(90deg,#c79a2e,#fff0b0 45%,#d9a52a);box-shadow:0 2px 0 #3b2516,0 0 10px rgba(255,210,63,.7)}
+.pads::before{font-size:.75rem}
+.pad img{opacity:.6;filter:saturate(1)}
+.pads.armed .pad img{opacity:1;filter:saturate(1.15)}
+.pads.armed .pad::after{content:"";position:absolute;inset:6%;border-radius:50%;box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 70%,#fff),0 0 22px var(--pc);animation:sbreathe 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes sbreathe{0%,100%{opacity:.25}50%{opacity:.85}}
+.pad.lit img,.pad.want img{opacity:1}
+.pad.want img{filter:brightness(1.1) drop-shadow(0 0 14px var(--pc))}
+.pad .crack{position:absolute;inset:14%;border-radius:50%;opacity:0;pointer-events:none;background:
+  linear-gradient(62deg,transparent 47%,rgba(255,255,255,.95) 48%,transparent 50%) 30% 20%/60% 60% no-repeat,
+  linear-gradient(-35deg,transparent 47%,rgba(255,255,255,.9) 48.5%,transparent 50%) 60% 55%/55% 55% no-repeat,
+  linear-gradient(15deg,transparent 47%,rgba(255,255,255,.85) 48.5%,transparent 50%) 25% 70%/45% 45% no-repeat}
+.pad.bad .crack{opacity:1;transition:opacity .05s}
+.pad.bad img{opacity:.7;filter:grayscale(1) brightness(.6)}
+.pad.bad{animation:shake .4s}
+.pad.nope{animation:shake .3s}
+.swait{min-height:1.4em;margin:8px 0 0;text-align:center;font-weight:800;color:var(--gold)}
+.slives{margin:4px 0 0;white-space:nowrap}
+.sfin{padding-top:34px}
+.chest .lid{transform-origin:6% 100%;transition:transform .7s 1.2s cubic-bezier(.2,.9,.3,1)}
+.chest.open .lid{transform:rotate(-38deg)}
+.chest .sclue{position:absolute;left:50%;top:18px;width:62px;height:62px;margin-left:-31px;object-fit:contain;opacity:0;transform:translateY(20px) scale(.6);z-index:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.chest.open .sclue{animation:clueup .8s 1.7s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes clueup{to{opacity:1;transform:translateY(-46px) scale(1)}}
+.sclue-t{margin:24px 0 0;text-align:center;font-weight:800}
+.sseq img{animation-timing-function:cubic-bezier(.2,.9,.3,1)}
+@media (prefers-reduced-motion:reduce){.pads.armed .pad::after{animation:none;opacity:.6}.chest.open .sclue{animation:none;opacity:1;transform:translateY(-46px)}}
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
@@ -2172,9 +2209,10 @@ function genLineup(r, size) {
 }
 
 /* ---------- Simon : 4 pastilles réparties sur les téléphones ---------- */
+/* Accordées sur « Vive le vent » : mi, sol, do, ré */
 const SIMON_PADS = [
-  { n: "Rouge", c: "#d42a20", f: 330 }, { n: "Vert", c: "#0f9a5a", f: 392 },
-  { n: "Or", c: "#ffc633", f: 494 }, { n: "Bleu", c: "#2f6fe0", f: 587 }
+  { n: "Rouge", nf: "rouge", art: "la rouge", c: "#d42a20", f: 659, hap: [120] }, { n: "Vert", nf: "verte", art: "la verte", c: "#0f9a5a", f: 784, hap: [40, 60, 40] },
+  { n: "Or", nf: "dorée", art: "la dorée", c: "#ffc633", f: 523, hap: [20, 40, 20, 40, 20] }, { n: "Bleu", nf: "bleue", art: "la bleue", c: "#2f6fe0", f: 587, hap: [100, 50, 30] }
 ];
 function genSimon(r) { const s = []; while (s.length < 8) { const k = Math.floor(r() * 4); if (s.length >= 2 && s[s.length - 1] === k && s[s.length - 2] === k) continue; s.push(k); } return s; }
 
@@ -3072,7 +3110,11 @@ function miniStart(slot) {
     /* À deux téléphones (essai), le dessinateur cherche aussi : le témoin ne doit jamais choisir */
     m.chains = n >= 4 ? [chain(p(0), p(1), p(2)), chain(p(3), p(2), p(1))] : [chain(p(0), p(1), n === 2 ? p(1) : p(2))];
   } else if (kind === "simon") {
-    Object.assign(m, { seq: genSimon(r), len: 3, goal: 6, pos: 0, lives: 3, pads: [0, 1, 2, 3].map(k => ph[k % n]), state: "show", showAt: Date.now() + 3000, flash: null });
+    /* Le téléphone aux deux boules change à chaque partie, et chaque téléphone joue dès la première manche */
+    const off = (G.seed + slot) % n, pads = [0, 1, 2, 3].map(k => ph[(k + off) % n]);
+    let seq = genSimon(r);
+    for (let t = 0; t < 300; t++) { const s3 = new Set(seq.slice(0, 3).map(k => pads[k])), s6 = new Set(seq.slice(0, 6)); if (s3.size >= Math.min(n, 3) && s6.size === 4 && new Set(seq.slice(0, 6).map(k => pads[k])).size === n) break; seq = genSimon(r); }
+    Object.assign(m, { seq, len: 3, goal: 6, pos: 0, lives: 3, pads, state: "show", showAt: Date.now() + 3000, flash: null });
   } else if (kind === "photos") {
     const F = G.fphoto, P = genPhotos(r, n, F ? { faces: F.faces, s: F.s, H: F.H } : { scene: scn().S.scene });
     m.base = P.base; m.mods = {}; ph.forEach((id, i) => { m.mods[id] = P.mods[i]; });
@@ -3155,15 +3197,15 @@ function miniIntent(from, k, d) {
     if (m.state !== "input" || m.pads[d.k] !== from) return false;
     const fn = (m.flash ? m.flash.n : 0) + 1;
     if (d.k === m.seq[m.pos]) {
-      m.pos++; m.flash = { k: d.k, n: fn, ok: true };
+      m.pos++; m.flash = { k: d.k, n: fn, ok: true, by: from, at: now };
       if (m.pos >= m.len) {
-        if (m.len >= m.goal) return miniEnd(true);
+        if (m.len >= m.goal) { m.carolAt = now + 900; return miniEnd(true); }
         m.len++; m.pos = 0; m.state = "show"; m.showAt = now + 1400;
       }
     } else {
-      m.lives--; m.flash = { k: d.k, n: fn, ok: false };
+      m.lives--; m.flash = { k: d.k, n: fn, ok: false, by: from, at: now, want: m.seq[m.pos] };
       if (m.lives <= 0) return miniEnd(false);
-      m.pos = 0; m.state = "show"; m.showAt = now + 1800;
+      m.pos = 0; m.state = "show"; m.showAt = now + 2600;
     }
     return true;
   }
@@ -5045,7 +5087,7 @@ function updateMini() {
   document.querySelector(".mini-head").classList.add("live");
   if (!miniMounted) { miniMounted = true; U.mount($("#mz"), m); if (miniPrev && !miniPrev.go) { play("select", { vol: .5 }); scrollTo({ top: 0 }); } }
   U.update($("#mz"), m, miniPrev);
-  if (m.result && miniFin !== m.at + m.result) { miniFin = m.at + m.result; if (U.seance) U.seance(m, () => miniFinale(m, true)); else miniFinale(m); }
+  if (m.result && miniFin !== m.at + m.result) { miniFin = m.at + m.result; if (U.seance) U.seance(m, q => miniFinale(m, q !== false)); else miniFinale(m); }
   if (!m.result) setHTML($("#mres"), "");
   miniPrev = JSON.parse(JSON.stringify(m));
 }
@@ -5248,64 +5290,118 @@ MINI_UI.portrait = {
   }
 };
 
-/* ---------- Simon ---------- */
+/* ---------- Simon : le coffre à preuves, une serrure à boules de verre ---------- */
 const SIMON_BALLS = ["boule_rouge", "boule_verte", "boule_or", "boule_bleue"];
 function tone(f, d) { sfx([[f, d || .25]], "sine"); }
+/* Une vraie boule de Noël en verre qu'on fait tinter : fondamentale + partiels de cloche, et un petit « tink » */
+function bell(f, at, vol) {
+  const a = audio(); if (!a || Music.muted) return;
+  try {
+    const t0 = a.currentTime + Math.max(0, at || 0), v = vol == null ? .22 : vol;
+    [[1, 1, 1.6], [2.76, .32, .7], [5.4, .14, .35]].forEach(([m, g, d]) => {
+      const o = a.createOscillator(), gn = a.createGain(); o.type = "sine"; o.frequency.value = f * m;
+      gn.gain.setValueAtTime(0, t0); gn.gain.linearRampToValueAtTime(v * g, t0 + .006); gn.gain.exponentialRampToValueAtTime(.0005, t0 + d);
+      o.connect(gn); gn.connect(a.destination); o.start(t0); o.stop(t0 + d + .05);
+    });
+    const n = a.createBufferSource(), b = a.createBuffer(1, a.sampleRate * .03, a.sampleRate), ch = b.getChannelData(0);
+    for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length);
+    const hp = a.createBiquadFilter(), gn = a.createGain(); hp.type = "highpass"; hp.frequency.value = 5000; gn.gain.value = v * .35;
+    n.buffer = b; n.connect(hp); hp.connect(gn); gn.connect(a.destination); n.start(t0);
+  } catch (e) {}
+}
+/* Une boule fêlée : note basse et grinçante */
+function crackSnd() { sfx([[196, .12], [185, .3]], "sawtooth"); play("drop", { vol: .45, rate: .7 }); }
+/* « Vive le vent » : mi mi mi, mi mi mi, mi sol do ré mi (temps en battements) */
+const CAROL = [[0, 1], [0, 1], [0, 2], [0, 1], [0, 1], [0, 2], [0, 1], [1, 1], [2, 1.5], [3, .5], [0, 3]];
+const CAROL_BEAT = .3;
+const carolDur = () => CAROL.reduce((s, n) => s + n[1], 0) * CAROL_BEAT * 1000;
+const simonWho = (m, k) => { const id = m.pads[k]; return id && G.players[id] ? G.players[id].name : ""; };
+const simonDone = m => Math.max(0, m.len - 3) + (m.result === "win" ? 1 : 0);
 MINI_UI.simon = {
   brief(m) { const mine = [0, 1, 2, 3].filter(k => m.pads[k] === LS.id);
-    return { ic: MI.ball, t: mine.length ? `Tu as ${mine.length > 1 ? "les boules" : "la boule"} ${listFr(mine.map(k => SIMON_PADS[k].n.toLowerCase()))}` : "Pas de boule pour toi",
-      x: phoneIds().length > 1 ? "Baissez la lumière : la séquence passe d'un téléphone à l'autre, et l'écran entier s'allume. Ensuite, chacun touche ses boules, dans le même ordre." : "L'écran s'allume de la couleur de chaque boule. Regarde la séquence, puis refais-la dans le même ordre." }; },
+    return { ic: MI.ball, t: mine.length ? `Tu as ${mine.length > 1 ? "les boules" : "la boule"} ${listFr(mine.map(k => SIMON_PADS[k].nf))}` : "Pas de boule pour toi",
+      x: phoneIds().length > 1 ? "Baissez la lumière : la séquence passe d'un téléphone à l'autre, l'écran entier s'allume et la boule tinte. Ensuite, chacun touche ses boules, dans le même ordre. Quatre goupilles à lever pour ouvrir le coffre." : "L'écran s'allume de la couleur de chaque boule. Regarde la séquence, puis refais-la dans le même ordre." }; },
   mount(el, m) {
-    const mine = [0, 1, 2, 3].filter(k => m.pads[k] === LS.id);
+    const mine = [0, 1, 2, 3].filter(k => m.pads[k] === LS.id), nPins = m.goal - 2;
     /* Le téléphone entier devient la boule : un voile de sa couleur recouvre l'écran quand elle s'allume */
     const glow = document.createElement("div"); glow.className = "simonglow"; glow.setAttribute("aria-hidden", "true"); document.body.appendChild(glow);
     miniClean.push(() => glow.remove());
-    el.innerHTML = `<div class="simonst" id="sst"></div><div class="sdots" id="sdots" aria-hidden="true"></div>
-      <div class="pads n${mine.length}" data-t="Coffre à preuves · serrure à lumières">${mine.map(k => `<button class="pad" data-k="${k}" style="--pc:${SIMON_PADS[k].c}" aria-label="Boule ${SIMON_PADS[k].n}"><img src="${ITEMS[SIMON_BALLS[k]]}" alt=""><span>${SIMON_PADS[k].n}</span></button>`).join("") || `<p class="help">Pas de boule sur ce téléphone : regarde et aide les autres.</p>`}</div>
-`;
-    const light = (k, ok, long) => { const b = el.querySelector(`.pad[data-k="${k}"]`); if (!b) return; b.classList.remove("lit", "bad"); void b.offsetWidth; b.classList.add(ok === false ? "bad" : "lit"); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove("lit", "bad"), 380);
-      if (ok !== false) { glow.style.setProperty("--pc", SIMON_PADS[k].c); glow.classList.add("on"); clearTimeout(glow._t); glow._t = setTimeout(() => glow.classList.remove("on"), long || 300); } };
+    el.innerHTML = `<div class="simonst" id="sst" aria-live="polite"><p class="sbig" id="ssb"></p><p class="ssub" id="ssu"></p></div>
+      <div class="spins" id="spins" aria-label="Goupilles de la serrure">${Array.from({ length: nPins }, () => `<i></i>`).join("")}</div>
+      <div class="sdots" id="sdots" aria-hidden="true"></div>
+      <div class="pads n${mine.length}" data-t="Coffre à preuves">${mine.map(k => `<button class="pad" data-k="${k}" style="--pc:${SIMON_PADS[k].c}" aria-label="Boule ${SIMON_PADS[k].nf}"><img src="${ITEMS[SIMON_BALLS[k]]}" alt=""><i class="crack" aria-hidden="true"></i><span>${SIMON_PADS[k].n}</span></button>`).join("") || `<p class="help">Pas de boule sur ce téléphone : regarde et aide les autres.</p>`}</div>
+      <p class="swait" id="swait"></p><p class="help center slives" id="slv"></p>`;
+    const light = (k, ok, long) => { const b = el.querySelector(`.pad[data-k="${k}"]`); if (!b) return; b.classList.remove("lit", "bad", "want"); void b.offsetWidth; b.classList.add(ok === false ? "bad" : ok === "want" ? "want" : "lit"); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove("lit", "bad", "want"), ok === false ? 1400 : ok === "want" ? 1300 : Math.max(380, long || 0));
+      if (ok !== false) { glow.style.setProperty("--pc", SIMON_PADS[k].c); glow.classList.toggle("soft", ok === "want"); glow.classList.add("on"); clearTimeout(glow._t); glow._t = setTimeout(() => glow.classList.remove("on"), long || 300); } };
     const dots = el.querySelector("#sdots"); let dotsKey = "";
     const drawDots = (len, at, mode) => { const k = len + ":" + at + ":" + mode; if (k === dotsKey) return; dotsKey = k; dots.innerHTML = Array.from({ length: len }, (_, i) => `<i class="${i < at ? "done" : i === at ? "now" : ""}"></i>`).join(""); dots.dataset.mode = mode; };
+    const sb = el.querySelector("#ssb"), su = el.querySelector("#ssu"), pz = el.querySelector(".pads"), wait = el.querySelector("#swait");
+    let stKey = "";
+    const setSt = (a, b) => { if (a + "|" + b === stKey) return; stKey = a + "|" + b; sb.textContent = a; su.textContent = b; };
+    /* On touche : on sait tout de suite si c'est la bonne boule (l'hôte confirme ensuite) */
     el.querySelectorAll(".pad").forEach(b => b.addEventListener("pointerdown", e => {
       e.preventDefault(); const k = +b.dataset.k, M = G.mini;
-      if (!M || M.result || M.state !== "input") { buzz(40); return; }
-      light(k); tone(SIMON_PADS[k].f, .2); buzz(15); intent("simon", { k });
+      if (!M || M.result) return;
+      if (M.state !== "input") { buzz(40); b.classList.remove("nope"); void b.offsetWidth; b.classList.add("nope"); wait.textContent = "Attends, on regarde d'abord !"; clearTimeout(wait._t); wait._t = setTimeout(() => { wait.textContent = ""; }, 1300); return; }
+      if (k === M.seq[M.pos]) { light(k, true, 320); bell(SIMON_PADS[k].f); buzz(SIMON_PADS[k].hap); }
+      else { light(k, false); crackSnd(); buzz([90, 40, 160]); }
+      intent("simon", { k });
     }));
-    let raf = 0, lastI = -1, lastShow = 0;
+    let raf = 0, lastI = -1, lastShow = 0, carolT = [];
     const frame = () => {
       const M = G.mini;
-      if (M && M.kind === "simon" && M.state === "show" && !M.result) {
-        if (M.showAt !== lastShow) { lastShow = M.showAt; lastI = -1; }
-        const t = hostNow() - M.showAt, step = SIMON_STEP() * 1000, i = Math.floor(t / step);
-        if (t >= 0 && i < M.len && i !== lastI && (t % step) < step * .6) { lastI = i; const k = M.seq[i]; if (M.pads[k] === LS.id) { light(k, true, step * .6); tone(SIMON_PADS[k].f, SIMON_STEP() * .55); } }
-        drawDots(M.len, t < 0 ? -1 : Math.min(i, M.len), "show");
-      } else if (M && M.kind === "simon" && !M.result) drawDots(M.len, M.pos, "input");
+      if (M && M.kind === "simon" && !M.result) {
+        const t = hostNow() - M.showAt, recent = M.flash && !M.flash.ok && hostNow() - M.flash.at < 1700;
+        if (M.state === "show") {
+          if (M.showAt !== lastShow) { lastShow = M.showAt; lastI = -1; }
+          const step = SIMON_STEP() * 1000, i = Math.floor(t / step);
+          if (t >= 0 && i < M.len && i !== lastI && (t % step) < step * .6) { lastI = i; const k = M.seq[i]; if (M.pads[k] === LS.id) { light(k, true, step * .6); bell(SIMON_PADS[k].f); buzz(SIMON_PADS[k].hap); } }
+          drawDots(M.len, t < 0 ? -1 : Math.min(i, M.len), "show");
+          if (recent) { const w = M.flash.want; setSt("La serrure résiste…", `c'était ${SIMON_PADS[w].art} de ${simonWho(M, w)}`); }
+          else setSt(t < 0 ? "Regardez bien…" : "Regardez et écoutez…", `${M.len} boules à retenir`);
+        } else { drawDots(M.len, M.pos, "input"); setSt(mine.length || phoneIds().length < 2 ? "À vous !" : "À eux !", mine.length ? `${M.pos} sur ${M.len} : touche tes boules au bon moment` : `${M.pos} sur ${M.len} : aide-les à se souvenir`); }
+        if (pz) pz.classList.toggle("armed", M.state === "input");
+      }
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
-    miniClean.push(() => cancelAnimationFrame(raf));
-    this._light = light;
+    miniClean.push(() => { cancelAnimationFrame(raf); carolT.forEach(clearTimeout); });
+    this._light = light; this._carol = carolT;
   },
   update(el, m, prev) {
-    const t = hostNow() - m.showAt;
-    const status = m.result ? "" : m.state === "show" ? (t < 0 ? `Prêts ? Regardez bien les écrans… séquence de ${m.len}` : `Regardez et écoutez… séquence de ${m.len}`) : `À vous ! ${m.pos} sur ${m.len}`;
-    setHTML(el.querySelector("#sst"), m.result ? "" : `<p class="sbig" aria-live="polite">${status}</p><p class="help center">Objectif : une séquence de ${m.goal} <span class="nb">· Chances : ${chancesHTML(3 - Math.max(0, m.lives), 3)}</span></p>`);
-    if (m.result) { const pz = el.querySelector(".pads"); if (pz) pz.hidden = true; const dz = el.querySelector("#sdots"); if (dz) dz.hidden = true; }
+    const slv = el.querySelector("#slv"); if (!slv) return;
+    setHTML(slv, m.result ? "" : `Chances : ${chancesHTML(3 - Math.max(0, m.lives), 3)}`);
+    /* Les goupilles : une par manche gagnée, avec un « clic » métallique */
+    const done = simonDone(m), pins = el.querySelectorAll("#spins i");
+    pins.forEach((p, i) => { const up = i < done; if (up && !p.classList.contains("up")) { p.classList.add("up"); if (prev && i >= simonDone(prev)) { play("tick", { vol: .7, rate: 1.6 }); setTimeout(() => bell(1568, 0, .08), 60); buzz(30); } } });
+    if (m.result) { el.querySelectorAll(".pads,#sdots,#sst,#swait").forEach(x => { x.hidden = true; }); const t = $("#toast"); if (t) t.className = "toast"; }
     if (m.flash && (!prev || !prev.flash || prev.flash.n !== m.flash.n)) {
-      if (!m.flash.ok) { toast("Raté ! On rejoue la séquence.", "bad"); play("error"); buzz(220); }
-      else if (m.pads[m.flash.k] === LS.id && this._light) this._light(m.flash.k);
+      const f = m.flash, mineK = m.pads[f.k] === LS.id;
+      if (!f.ok) {
+        /* Erreur douce : la boule se fêle sur le téléphone qui s'est trompé, la bonne s'allume doucement chez son propriétaire */
+        if (mineK && f.by === LS.id && this._light) { const b = el.querySelector(`.pad[data-k="${f.k}"]`); if (b && !b.classList.contains("bad")) { this._light(f.k, false); crackSnd(); } }
+        if (!m.result && m.pads[f.want] === LS.id && this._light) setTimeout(() => { this._light(f.want, "want", 900); bell(SIMON_PADS[f.want].f, 0, .12); }, 350);
+        if (!mineK && !m.result) play("drop", { vol: .3, rate: .8 });
+      } else if (mineK && f.by !== LS.id && this._light) this._light(f.k);
     }
-  }
-  ,
-  /* Fin : les quatre boules rejouent la séquence ; gagné, le coffre s'ouvre */
+    /* Victoire : la chorale de clochettes, chaque téléphone joue ses notes de « Vive le vent », en guirlande */
+    if (m.result === "win" && m.carolAt && this._carol && !this._carol.length) {
+      let beat = 0; CAROL.forEach(([k, d]) => { const at = m.carolAt + beat * CAROL_BEAT * 1000 - hostNow(); beat += d;
+        if (m.pads[k] === LS.id && at > -100) { this._carol.push(setTimeout(() => { if (this._light) this._light(k, true, Math.min(500, d * CAROL_BEAT * 900)); bell(SIMON_PADS[k].f, 0, .26); buzz(SIMON_PADS[k].hap); }, Math.max(0, at))); } });
+      this._carol.push(0);
+    }
+  },
+  /* Le rapport attend la fin de la chorale */
+  seance(m, done) { if (m.result !== "win" || !m.carolAt) return done(false); const t = setTimeout(() => done(false), Math.max(300, m.carolAt + carolDur() + 500 - hostNow())); miniClean.push(() => clearTimeout(t)); },
+  /* Fin : les boules rejouent la séquence ; gagné, le coffre s'ouvre et livre une preuve */
   finale(m) {
-    const seq = m.seq.slice(0, m.len), win = m.result === "win";
-    return `<div class="sfin"><div class="chest${win ? " open" : ""}" aria-hidden="true"><i class="lid"></i><i class="box"></i><i class="lock"></i><i class="shine"></i></div>
+    const seq = m.seq.slice(0, m.len), win = m.result === "win", L = ((scn().ch[G.ch] || {}).loupe || []), z = win && L.length ? L[(G.seed + m.slot) % L.length] : null;
+    return `<div class="sfin"><div class="chest${win ? " open" : ""}" aria-hidden="true"><i class="lid"></i><i class="box"></i><i class="lock"></i><i class="shine"></i>${z ? `<img class="sclue" src="${clueImg(z)}" alt="">` : ""}</div>
+      ${z ? `<p class="sclue-t">Dans le coffre : <b>${esc(z.t)}</b></p>` : ""}
       <div class="sseq" aria-label="${win ? "La séquence réussie" : "La séquence qu'il fallait faire"}">${seq.map((k, i) => `<img src="${ITEMS[SIMON_BALLS[k]]}" alt="${SIMON_PADS[k].n}" style="--d:${(i * .22).toFixed(2)}s">`).join("")}</div></div>`;
   },
-  finaleFx(m) { const seq = m.seq.slice(0, m.len); if (m.result === "win") seq.forEach((k, i) => setTimeout(() => tone(SIMON_PADS[k].f, .18), i * 130)); },
-  reveal(m) { return m.result === "win" ? `<p>Séquence de ${m.goal} réussie : le coffre à preuves est ouvert !</p>` : `<p>Le coffre reste fermé. Voici la séquence qu'il fallait refaire, dans l'ordre.</p>`; }
+  finaleFx(m) { if (m.result !== "win") m.seq.slice(0, m.len).forEach((k, i) => setTimeout(() => tone(SIMON_PADS[k].f / 2, .16), 600 + i * 160)); },
+  reveal(m) { return m.result === "win" ? `<p>Les ${m.goal - 2} goupilles sont levées : le coffre à preuves est ouvert !</p>` : `<p>Le coffre reste fermé. Voici la séquence qu'il fallait refaire, dans l'ordre.</p>`; }
 };
 
 /* ---------- Photos truquées ---------- */
