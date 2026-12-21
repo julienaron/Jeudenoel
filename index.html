@@ -875,6 +875,352 @@ html,body{overflow-x:clip}
 .p3load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#0f1a35;color:#f4f7fc;text-align:center;padding:20px}
 .p3load p{font-family:var(--display);font-size:1.5rem;color:var(--gold)}
 
+/* ============================================================
+   v17 : les épreuves rejoignent le dossier d'enquête
+   ============================================================ */
+.mi{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.24em;margin-right:6px}
+.nb{white-space:nowrap}
+/* En-tête : une pochette kraft, le tampon de l'épreuve posé de travers dans le coin */
+.mini-head{position:relative;background:#dcb980;color:var(--ink);border-radius:4px 16px 4px 4px;padding:14px 16px 12px;box-shadow:0 10px 18px rgba(0,0,0,.38);display:flex;flex-direction:column;gap:6px}
+.mini-head::before{content:"";position:absolute;left:0;top:-12px;width:42%;height:14px;background:#dcb980;border-radius:8px 14px 0 0}
+.mini-head .h-ch{color:var(--ink);text-shadow:none;margin:0;padding-right:92px;font-size:1.5rem}
+.mini-head .mini-pitch{color:#3d2f18;font-size:.98rem}
+.mini-stamp{position:absolute;right:10px;top:8px;transform:rotate(7deg);border:3px double var(--red);border-radius:6px;padding:3px 8px;color:var(--red);font:900 .7rem/1.15 var(--body);letter-spacing:.08em;text-transform:uppercase;text-align:center;background:rgba(255,253,246,.35)}
+.mini-stamp b{display:block;font-size:.95rem;letter-spacing:.02em}
+.mini-prize{margin:0;display:flex;align-items:center;gap:6px;font-size:.9rem;font-weight:800;color:#5a3d12}
+.mini-prize img{width:30px;height:auto}
+.mini-head.done .mini-pitch,.mini-head.done .mini-prize,.mini-head.live .mini-pitch,.mini-head.live .mini-prize{display:none}
+/* Avant le départ : la fiche de rôle et la liste des prêts */
+.rolecard{transform:rotate(-.6deg)}
+.rolecard .qlabel{font-size:1.15rem;display:flex;align-items:center}
+.rolecard p:last-child{font-size:1.05rem}
+.readylist{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.readylist li{padding:6px 12px;border-radius:999px;border:2px dashed var(--muted);color:var(--muted);font-weight:800;font-size:.95rem}
+.readylist li.ok{border-style:solid;border-color:var(--gold);background:var(--gold);color:var(--ink)}
+.readylist .ic{margin-right:4px}
+/* La barre du chrono reste visible quand on descend */
+.bombtop{position:sticky;top:54px;z-index:20;background:rgba(15,26,53,.96);padding:6px 8px;margin:0 -8px;border-radius:0 0 14px 14px}
+.btimer{font-size:1.8rem}
+.btimer.urgent{animation:urgent .5s infinite}
+@keyframes urgent{50%{background:#5a0e0a;color:#fff}}
+/* La fin d'une épreuve : une scène, un tampon, la part de bûche */
+.fin{position:relative;background:#fffdf6;color:var(--ink);border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.12),0 10px 18px rgba(0,0,0,.38);padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.fin-scene{width:100%;min-height:150px;display:grid;place-items:center}
+.fin-stamp{margin:4px 0 0;font:900 1.35rem/1 var(--body);letter-spacing:.06em;text-transform:uppercase;border:4px double currentColor;border-radius:8px;padding:8px 14px;transform:rotate(-4deg);animation:stampin .5s .5s cubic-bezier(.2,.9,.25,1.2) backwards}
+.fin.win .fin-stamp{color:var(--pine)}.fin.lose .fin-stamp{color:var(--red)}
+.fin-line{margin:6px 0 0;font-size:1.05rem}
+.fin-rev{width:100%;text-align:left;font-size:.98rem;color:#33405f}
+.fin-rev p{margin:6px 0 0}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:95}
+.burst i{position:absolute;width:9px;height:14px;border-radius:2px;animation:burst 1.3s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes burst{to{transform:translate(var(--dx),calc(var(--dy) + 190px)) rotate(var(--r));opacity:0}}
+.flyslice{position:fixed;z-index:96;width:56px;height:auto;pointer-events:none}
+#hsl.gain{animation:gain .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes gain{40%{transform:scale(1.25)}}
+/* Portrait-robot */
+.sketch.live{position:sticky;top:112px;z-index:4;background:#9ad8ff}
+.sketch.wait{opacity:.92;outline:3px dashed #46557a;outline-offset:3px}
+.sketch.empty{background:repeating-conic-gradient(#e9eef7 0 25%,#f7f9fc 0 50%) 0 0/20px 20px;display:grid;place-items:center}
+.sketch.empty::after{content:"?";font:400 2.4rem var(--display);color:#9aa6bf}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:sticky;top:112px;z-index:4;background:#fffdf6;padding:6px 0;border-bottom:2px dashed #b9c4d6}
+.compare figure{margin:0;text-align:center;font-weight:800;font-size:.85rem;color:#46557a}
+.compare .sketch{margin:0 auto 2px}
+.rvwrap{width:100%}
+.rv3 svg{height:auto}
+.rv3.flip figure{animation:flipin .6s var(--d) cubic-bezier(.16,1,.3,1) backwards}
+@keyframes flipin{from{transform:rotateY(90deg) scale(.8);opacity:0}}
+.rvstamp{display:inline-block;margin:10px auto 0;font:900 1rem/1 var(--body);text-transform:uppercase;letter-spacing:.05em;border:3px double currentColor;border-radius:6px;padding:6px 10px;transform:rotate(3deg);animation:stampin .5s var(--d) cubic-bezier(.2,.9,.25,1.2) backwards}
+.rvstamp.ok{color:var(--pine)}.rvstamp.ko{color:var(--red)}
+/* Simon : le téléphone entier devient la boule */
+.pad img{filter:saturate(.75);opacity:.42}
+.pad.lit img{opacity:1}
+.pad.bad img{opacity:.5}
+.simonglow{position:fixed;inset:0;z-index:25;pointer-events:none;background:radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--pc) 92%,#fff) 0,var(--pc) 45%,color-mix(in srgb,var(--pc) 60%,#000) 100%);opacity:0;transition:opacity .28s ease-out;mix-blend-mode:screen}
+.simonglow.on{opacity:.82;transition-duration:.06s}
+@media (prefers-reduced-motion:reduce){.simonglow.on{opacity:.4}}
+.sdots{display:flex;justify-content:center;gap:8px;min-height:16px}
+.sdots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--muted)}
+.sdots i.done{background:var(--muted)}
+.sdots i.now{background:var(--gold);border-color:var(--gold);transform:scale(1.3)}
+.sfin{display:flex;flex-direction:column;align-items:center;gap:12px}
+.sseq{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.sseq img{width:40px;height:40px;object-fit:contain;animation:popin .4s var(--d) cubic-bezier(.3,1.6,.5,1) backwards}
+@keyframes popin{from{transform:scale(0)}}
+.chest{position:relative;width:120px;height:92px}
+.chest .box{position:absolute;left:0;right:0;bottom:0;height:54px;background:#8a5a2b;border:4px solid var(--ink);border-radius:4px 4px 10px 10px}
+.chest .lid{position:absolute;left:0;right:0;top:8px;height:36px;background:#a56c34;border:4px solid var(--ink);border-radius:36px 36px 2px 2px;transform-origin:8% 100%;transition:transform .7s 1.2s cubic-bezier(.3,1.5,.5,1)}
+.chest .lock{position:absolute;left:50%;top:34px;width:20px;height:22px;margin-left:-10px;background:var(--gold);border:3px solid var(--ink);border-radius:4px;z-index:2}
+.chest .shine{position:absolute;left:14px;right:14px;top:30px;height:16px;border-radius:50%;background:var(--gold);opacity:0;filter:blur(6px);transition:opacity .5s 1.5s}
+.chest.open .lid{transform:rotate(-58deg)}
+.chest.open .shine{opacity:.95}
+.chest.open .lock{animation:drop .5s 1s forwards}
+@keyframes drop{to{transform:translateY(40px) rotate(40deg);opacity:0}}
+/* Photos truquées */
+#phst{touch-action:manipulation}
+.phring{animation:ringin .25s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
+@keyframes ringin{from{transform:scale(2);opacity:0}}
+.phfound{animation:ringin .4s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
+.stickers{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.stickers figure{margin:0;width:84px;text-align:center;font:900 .75rem/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--red);transform:rotate(var(--t));animation:peel .55s var(--d) cubic-bezier(.16,1,.3,1) backwards}
+.stickers img,.stickers .nothing{display:grid;place-items:center;width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(0,0,0,.3));font:400 2.4rem var(--display);color:#9aa6bf}
+@keyframes peel{from{transform:rotate(calc(var(--t) - 30deg)) translateY(-30px) scale(1.3);opacity:0}}
+/* Silence : c'est Nickie qui montre le bruit */
+.sleep{position:relative}
+.zz{position:absolute;right:6px;top:-6px;display:flex;align-items:flex-end;gap:2px;font:400 1.6rem/1 var(--display);color:var(--ice);transition:opacity .25s}
+.zz i{font-style:normal;animation:zz 2.4s ease-in-out infinite}
+.zz i:nth-child(2){font-size:1.2rem;animation-delay:.3s}.zz i:nth-child(3){font-size:.9rem;animation-delay:.6s}
+@keyframes zz{50%{transform:translateY(-6px);opacity:.5}}
+.sleep[data-lvl="1"] .zz{opacity:.5}.sleep[data-lvl="2"] .zz,.sleep[data-lvl="3"] .zz{opacity:0}
+.sleep[data-lvl="1"] .nk{animation:twitch .5s ease-in-out infinite}
+.sleep[data-lvl="2"] .nk{animation:twitch .28s ease-in-out infinite}
+.sleep[data-lvl="3"] .nk{animation:twitch .14s linear infinite;filter:drop-shadow(0 0 10px var(--red))}
+@keyframes twitch{50%{transform:rotate(2.5deg) translateY(-2px)}}
+.sprogrow{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.9rem;color:var(--muted)}
+.sprogrow .sprog{flex:1}
+.nkst{margin:0;text-align:center;font-weight:800;color:var(--ice);min-height:1.5em}
+.holdbtn{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.holdbtn span{position:relative}
+.holdfill{position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:left}
+.holdbtn.holding .holdfill{transform:scaleX(1);transition:transform 1s linear}
+.nkfin{position:relative;width:200px;height:150px}
+.nkfin .nk{position:absolute;left:0;bottom:0;width:200px;height:auto}
+.nkfin.win .nk{animation:sigh 2.4s ease-in-out 1}
+@keyframes sigh{30%{transform:scale(1.06,.96) rotate(-4deg)}60%{transform:scale(.98,1.03) rotate(3deg)}}
+.nkfin .slide{position:absolute;bottom:0;width:54px;height:auto;animation:slideout .7s 1.4s cubic-bezier(.16,1,.3,1) backwards}
+.nkfin .s1{left:-34px;--sx:70px;transform:rotate(-12deg)}.nkfin .s2{right:-34px;--sx:-70px;transform:rotate(10deg)}
+@keyframes slideout{from{transform:translateX(var(--sx)) scale(.4);opacity:0}}
+.nkfin.lose .nk{animation:wake .5s cubic-bezier(.3,1.6,.5,1)}
+/* Le cadeau piégé */
+.wires-m{touch-action:none}
+.wire:focus-visible{outline:3px solid var(--gold)}
+.cuthint{margin:2px 0 0;font-size:.9rem}
+.cuthint.nudge{animation:shake .45s;color:var(--red)}
+.wire.burnt .spark{transform-box:fill-box;transform-origin:center;animation:spark .5s cubic-bezier(.16,1,.3,1)}
+@keyframes spark{from{transform:scale(3) rotate(40deg);opacity:0}}
+.wc{display:inline-block;padding:0 6px;border-radius:6px;background:var(--cc);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.55);border:1.5px solid var(--ink)}
+.symcols{gap:5px}
+.symcols ol{cursor:pointer;transition:transform .15s,opacity .15s}
+.symcols li{font-size:1.8rem;line-height:1.3}
+.symcols:has(.zoom) ol:not(.zoom){opacity:.35}
+.symcols ol.zoom{background:var(--gold);transform:scale(1.12);z-index:1;position:relative}
+.symorder{font-family:Georgia,serif;font-size:1.5rem;letter-spacing:.2em;white-space:nowrap}
+.giftfin{position:relative;width:180px;height:160px}
+.giftfin .gbox{position:absolute;left:5px;bottom:0;width:170px}
+.giftfin .gift{margin:0}
+.giftfin.win .gbox{animation:hop .6s .2s cubic-bezier(.3,1.6,.5,1) backwards}
+@keyframes hop{from{transform:translateY(-20px) scale(.9)}}
+.giftfin .sock{position:absolute;bottom:60px;width:64px;height:auto;animation:sock .9s .7s cubic-bezier(.16,1,.3,1) backwards}
+.giftfin .sock.a{left:8px;transform:rotate(-24deg)}.giftfin .sock.b{right:8px;transform:rotate(22deg) scaleX(-1)}
+@keyframes sock{from{transform:translateY(70px) scale(.2);opacity:0}}
+.giftfin.lose .gbox{animation:pouf .5s .5s cubic-bezier(.5,0,.75,0) forwards}
+@keyframes pouf{to{transform:scale(1.5);opacity:0}}
+.pouf{position:absolute;inset:0;margin:0;display:grid;place-items:center;font:400 2.6rem var(--display);color:var(--red);text-shadow:0 3px 0 var(--gold);transform:rotate(-8deg);animation:popin .45s .9s cubic-bezier(.3,1.6,.5,1) backwards}
+/* La télécommande de Topie */
+.dpad{display:grid;grid-template-areas:". haut ." "gauche . droite" ". bas .";grid-template-columns:1fr 1fr 1fr;gap:8px;justify-items:stretch}
+.d-haut{grid-area:haut}.d-bas{grid-area:bas}.d-gauche{grid-area:gauche}.d-droite{grid-area:droite}
+.dpad.n1{grid-template-areas:"haut";grid-template-columns:1fr}.dpad.n1 .arrowbtn{grid-area:haut;min-height:220px}
+.dpad.n2{grid-template-areas:"a b";grid-template-columns:1fr 1fr}.dpad.n2 .arrowbtn{grid-area:auto;min-height:190px}
+.dpad .arrowbtn{position:relative;min-height:104px;padding:8px;overflow:hidden}
+.dpad.n3 .arrowbtn svg,.dpad.n4 .arrowbtn svg{width:52px;height:52px}
+.dpad.n3 .arrowbtn b,.dpad.n4 .arrowbtn b{font-size:1rem}
+.arrowbtn .paw{position:absolute;inset:0;display:grid;place-items:center;color:var(--gold);opacity:0;pointer-events:none}
+.arrowbtn .paw svg{width:70%;height:70%}
+.arrowbtn.step .paw{animation:pawp .7s cubic-bezier(.16,1,.3,1)}
+@keyframes pawp{0%{opacity:0;transform:scale(1.6) rotate(-20deg)}25%{opacity:.9;transform:scale(1) rotate(-8deg)}100%{opacity:0;transform:scale(1) rotate(-8deg)}}
+.arrowbtn.bonk{animation:shake .4s;border-color:var(--red)}
+.pawtrack{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:34px;color:var(--ice)}
+.pawtrack i{width:26px;height:26px;transform:rotate(var(--r));opacity:.75}
+.pawtrack i:last-child{opacity:1;color:var(--gold);animation:popin .3s cubic-bezier(.3,1.6,.5,1)}
+.dmap{align-self:center;display:grid;grid-template-areas:". haut ." "gauche . droite" ". bas .";gap:2px 10px;font-size:.85rem;font-weight:800;color:var(--muted);justify-items:center}
+.dmap span{display:flex;align-items:center;gap:4px}.dmap svg{width:16px;height:16px;color:var(--gold)}
+.dmap .me{color:var(--gold)}
+.dm-haut{grid-area:haut}.dm-bas{grid-area:bas}.dm-gauche{grid-area:gauche}.dm-droite{grid-area:droite}
+/* Le guide qui a aussi des flèches : le jardin et ses flèches tiennent dans le même écran */
+.topie-nav .garden{width:auto;max-width:100%;max-height:calc(100dvh - 380px);min-height:220px;margin:0 auto}
+.topie-nav .gardenwrap{align-self:center;display:flex;background:#12352b}
+.topie-nav .dpad{position:sticky;bottom:8px;z-index:10;background:rgba(15,26,53,.96);padding:8px;border-radius:18px;margin:0 -6px}
+.topie-nav .dpad .arrowbtn{min-height:64px;flex-direction:row;justify-content:center}
+.topie-nav .dpad .arrowbtn svg{width:36px;height:36px}
+.gardenwrap{border-color:#3b2a1a}
+.garden .lant{animation:lant 2.6s ease-in-out infinite}
+@keyframes lant{50%{opacity:.75}}
+.bigword{position:fixed;inset:0;z-index:92;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(11,18,40,.78);pointer-events:none;animation:bw 1.7s forwards}
+.bigword b{font:400 clamp(3rem,18vw,5.5rem)/1 var(--display);color:var(--gold);text-shadow:0 4px 0 var(--red);transform:rotate(-7deg);animation:popin .35s cubic-bezier(.3,1.6,.5,1)}
+.bigword span{font-weight:800;font-size:1.1rem;color:var(--snow)}
+@keyframes bw{0%{opacity:0}8%{opacity:1}80%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.bigword{opacity:1}}
+.topiefin{position:relative;width:220px;height:140px}
+.topiefin .niche{position:absolute;right:8px;bottom:0;width:110px;height:auto}
+.topiefin .tp{position:absolute;bottom:6px;left:10px;width:64px;height:64px;border-radius:50%;overflow:hidden;border:4px solid var(--gold);background:var(--gold)}
+.topiefin .tp img{width:100%;height:100%;object-fit:cover}
+.topiefin.win .tp{animation:home 1.6s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes home{0%{transform:translateX(0) rotate(0)}60%{transform:translateX(96px) rotate(1080deg)}100%{transform:translateX(112px) translateY(-6px) rotate(1080deg) scale(.78)}}
+.topiefin .os{position:absolute;left:24px;bottom:4px;width:44px;height:auto;animation:popin .4s 1.7s cubic-bezier(.3,1.6,.5,1) backwards}
+.topiefin.lose{background:#0b1228;border-radius:12px}
+.topiefin .st{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;animation:zz 2s infinite}
+.topiefin .st.a{left:40px;top:18px}.topiefin .st.b{left:120px;top:34px;animation-delay:.5s}.topiefin .st.c{left:180px;top:14px;animation-delay:1s}
+/* La lampe UV : la trace s'allume dans l'image */
+.uvcam #uvov{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.uvcam .uvcross{z-index:3;transition:width .25s cubic-bezier(.16,1,.3,1),border-color .25s,opacity .25s}
+.uvcam.lock .uvcross{opacity:0}
+.uvcam.lock{box-shadow:0 0 0 3px #9af3ff,0 0 24px rgba(154,243,255,.7)}
+.uvfound.incam{flex-direction:column;padding:8px 10px}
+.uvfound p{margin:0}
+.uvlamp .mini.dark{color:#22386f}
+.uvtarget{display:flex;flex-direction:column;gap:2px;color:#fff!important}
+.uvtarget span{font-size:.85rem;color:#d9d2ff}
+.uvtarget b{font:400 1.45rem/1.1 var(--display);color:var(--gold)}
+.uvtarget small{font-size:.9rem;color:#d9d2ff}
+.uvhelp{font-size:1rem}
+.uvfin{position:relative;background:#2a0f55;border-radius:14px;padding:10px;display:grid;place-items:center}
+.uvfin .stain{width:150px;height:150px}
+.uvfin .uvdot.big{position:absolute;left:10px;top:10px;width:26px;height:26px}
+.uvfin.win .stain{animation:uvglow 1.4s ease-in-out infinite}
+@keyframes uvglow{50%{filter:drop-shadow(0 0 14px #9af3ff)}}
+#phok:disabled{opacity:.6}
+@keyframes stampin{from{opacity:0;transform:rotate(-24deg) scale(2.6)}}
+
+/* ============================================================
+   v17 : le Pif, mode mesure plein écran et polygraphe partagé
+   ============================================================ */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pifsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;counter-reset:ps}
+.pifsteps li{counter-increment:ps;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:.86rem;line-height:1.2;font-weight:800;color:var(--snow);background:rgba(154,216,255,.1);border-radius:12px;padding:8px 4px}
+.pifsteps .ic{width:26px;height:26px;color:var(--gold)}
+.tok{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--gold);border:2px solid var(--ink)}
+.tok.used{background:transparent;border:2px dashed var(--muted)}
+.flairline{margin:0;align-self:flex-start;background:var(--gold);color:var(--ink);border-radius:999px;padding:3px 12px;font-size:.9rem;font-weight:800}
+.stmt:disabled{opacity:.55}
+.stmt .trad{font-size:.95rem;font-style:italic;opacity:.9}
+body.pm-open{overflow:hidden}
+.pifmeter{position:fixed;inset:0;z-index:85;background:var(--night);display:flex;flex-direction:column;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));overflow:auto;animation:pagein .2s}
+.pifmeter[hidden]{display:none}
+.pm-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pm-who{display:flex;align-items:center;gap:8px;font:400 1.3rem var(--display);color:var(--gold)}
+.pm-who .av{width:44px;height:44px}
+.pm-quote{margin:0;background:#fffdf6;color:var(--ink);border-radius:3px;padding:10px 12px;font-size:1.15rem;font-style:italic;font-weight:800;box-shadow:0 6px 12px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:2px}
+.pm-quote .trad{font-size:.95rem;color:#46557a}
+.poly.big canvas{aspect-ratio:340/150}
+.poly.big .pstat{font-size:.95rem;padding:3px 10px}
+.pm-msg{margin:0;min-height:3.9em;font-size:1.02rem;line-height:1.3;color:var(--snow)}
+.pm-msg b{color:var(--gold)}
+.pifmeter .sensor{flex:1;min-height:150px;max-height:260px;justify-content:center}
+.pifmeter .sensor .fp{font-size:3rem}.pifmeter .sensor b{font-size:1.2rem}.pifmeter .sensor small{font-size:.95rem;text-align:center}
+.sensor.beat .fp{animation:beat .25s ease-out}
+@keyframes beat{40%{transform:scale(1.25)}}
+.pifmeter .pjudge .btn{min-height:64px;font-size:1.2rem}
+.pifmeter .mini{color:var(--ice);min-height:44px}
+.pstamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-9deg);font:900 2.1rem/1 var(--body);letter-spacing:.05em;text-transform:uppercase;padding:8px 16px;border:5px double currentColor;border-radius:10px;background:rgba(255,253,246,.82);white-space:nowrap}
+.pstamp[hidden]{display:none}
+.pstamp.ok{color:var(--pine)}.pstamp.ko{color:var(--red)}
+.pstamp.slam{animation:pslam .5s cubic-bezier(.2,.9,.25,1.2)}
+@keyframes pslam{from{opacity:0;transform:translate(-50%,-50%) rotate(-30deg) scale(3)}}
+.polylive{position:fixed;left:10px;right:10px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:70;max-width:440px;margin:0 auto;background:var(--night-2);border-radius:16px;padding:10px;box-shadow:0 10px 24px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:6px;animation:pagein .25s}
+.pl-h{margin:0;display:flex;align-items:center;gap:8px;font-size:.92rem;line-height:1.25}
+.pl-h .av{width:34px;height:34px;flex:none}.pl-h b{color:var(--gold)}
+.pl-paper{position:relative;border-radius:8px;overflow:hidden}
+.pl-paper canvas{display:block;width:100%;height:auto}
+.pl-paper .pstamp{font-size:1.4rem;border-width:4px}
+.pl-x{align-self:flex-end;background:none;border:0;color:var(--ice);font:800 .9rem var(--body);text-decoration:underline;min-height:44px;padding:0 8px;margin:-8px 0}
+
+.pm-top .btn{flex:none;width:auto;padding-inline:18px}
+
+/* ============================================================
+   v17 : l'Oreille, une radio qui vit
+   ============================================================ */
+.casque{align-items:center}
+.casque .mi{width:28px;height:28px;margin:0}
+.casque.small{padding:6px 12px;font-size:.88rem}.casque.small .more{display:none}.casque.small .mi{width:20px;height:20px}
+.r-dial{height:46px}
+.r-scale{position:relative;z-index:1;font-size:14px}
+.r-needle{z-index:0;top:20px}
+.r-brand small{font-size:13px;opacity:1;color:#f4e6cc}
+.r-meter{font-size:14px}
+.knob{font-size:14px}
+.knob.k-a svg{width:70px;height:70px;margin-top:11px}
+.r-deck{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1b130d;border:2px solid var(--ink);border-radius:10px;padding:8px 14px;margin:8px 0}
+.reel{width:38px;height:38px;border-radius:50%;background:conic-gradient(#d9c3a0 0 12%,#3a2a1e 0 25%,#d9c3a0 0 37%,#3a2a1e 0 50%,#d9c3a0 0 62%,#3a2a1e 0 75%,#d9c3a0 0 87%,#3a2a1e 0);border:3px solid #0b1228;box-shadow:inset 0 0 0 9px #1b130d,inset 0 0 0 11px #d9c3a0}
+.r-deck.run .reel{animation:reel 1.6s linear infinite}
+@keyframes reel{to{transform:rotate(360deg)}}
+.r-tape{flex:1;text-align:center;font:700 1.25rem/1 var(--hand);color:#1b130d;background:#f4e6cc;border-radius:4px;padding:5px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-vu{position:absolute;right:58px;bottom:2px;width:2px;height:0}
+.r-vu b{position:absolute;left:0;bottom:0;width:3px;height:26px;background:var(--red);border-radius:2px;transform-origin:50% 100%;transition:transform .12s ease-out;display:none}
+.r-keys{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
+.r-keys[hidden]{display:none}
+.rkey{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;background:#d9c3a0;color:#1b130d;border:3px solid var(--ink);border-radius:10px;box-shadow:0 4px 0 var(--ink);font:800 1rem var(--body);cursor:pointer}
+.rkey:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.khelp{font-size:.95rem}
+.quote.fuzzy{filter:blur(var(--fz,8px));transition:filter .15s}
+.carnet li{align-items:flex-start}
+.carnet mark{background:linear-gradient(transparent 55%,#ffe27a 55%);color:inherit;font-weight:900;padding:0 2px}
+.carnet li.fresh{animation:carin .6s cubic-bezier(.16,1,.3,1)}
+.carnet li.fresh mark{font-family:var(--hand);font-size:1.35rem;line-height:1}
+@keyframes carin{from{transform:translateY(-26px) scale(1.08) rotate(-2deg);opacity:0}}
+.dt-slots .slot.wrong{background:var(--red);color:#fff;animation:shake .4s}
+.dt-ticket{margin:10px 0 0;background:#fffdf6;border:1px dashed #5b6785;padding:8px 10px;font:700 1.25rem/1.15 var(--hand);transform-origin:top;box-shadow:0 4px 8px rgba(0,0,0,.25)}
+.dt-ticket.out{animation:ticket .5s cubic-bezier(.16,1,.3,1)}
+@keyframes ticket{from{transform:scaleY(0);opacity:0}}
+
+/* Le colis en 3D : une scène à part, posée sous le chrono */
+.gift3d{position:relative;height:min(52dvh,400px);min-height:280px;border-radius:18px;background:radial-gradient(circle at 50% 60%,#2b3d73,#131d3d 75%);overflow:hidden}
+.gift3d[hidden]{display:none}
+.gift3d iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .3s}
+.gift3d.on iframe{opacity:1}
+.g3load{position:absolute;inset:0;margin:0;display:grid;place-items:center;color:var(--muted);font-weight:800}
+.gift3d.on .g3load{display:none}
+.modlist{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:800;font-size:.95rem}
+.modlist li{display:flex;align-items:center;gap:6px}.modlist li.ok{color:#7ee2a6}
+.tapsrow{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}
+.tapsrow .tapcount{margin:0;color:var(--snow)}
+.tapsrow .btn{width:auto}
+.led{box-shadow:none}
+
+/* ============================================================
+   v17 : le Zoom, une caméra qui alerte, qu'on oriente, et dont on garde les photos
+   ============================================================ */
+.cam{position:relative}
+.cam.is3d canvas{touch-action:none;cursor:grab}
+.cam3d{position:absolute;left:-9999px;top:0;width:360px;height:220px;border:0;visibility:hidden;pointer-events:none}
+.cam.pin{position:sticky;top:56px;z-index:12}
+.camalert{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:900 1.15rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--red);padding:8px 14px;border-radius:6px;box-shadow:0 0 0 9999px rgba(212,42,32,.16);animation:alertin .25s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.camalert[hidden],.camff[hidden],.camzoom[hidden]{display:none}
+@keyframes alertin{from{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
+.camff{position:absolute;right:10px;bottom:28px;font:800 .8rem/1 ui-monospace,Menlo,monospace;color:#fff;background:rgba(0,0,0,.55);padding:4px 8px;border-radius:4px;pointer-events:none}
+.camzoom{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}
+.camzoom button{width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:rgba(11,18,40,.7);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
+.cam.flashing::after{content:"";position:absolute;inset:0;background:#fff;pointer-events:none;animation:camflash .45s ease-out forwards}
+@keyframes camflash{from{opacity:.95}to{opacity:0}}
+.nv label{grid-template-columns:128px 1fr}
+.nv input[type=range],.frise input[type=range]{height:44px;margin:0}
+.nv .mi{margin-right:4px}
+.nmeter span{font-size:.9rem}
+.camctl{grid-template-columns:56px 48px 1fr 48px;justify-items:center}
+.camctl .tnum{font-size:1.5rem}
+.playb{display:grid;place-items:center;padding:0;width:56px;height:56px}
+.stepb{width:48px;height:48px;border-radius:14px;border:2px solid var(--ice);background:var(--night-2);color:var(--snow);display:grid;place-items:center;padding:0;cursor:pointer}
+.frise{position:relative}
+.frise input{width:100%;accent-color:var(--gold);position:relative;z-index:1}
+.frise-marks{position:absolute;left:10px;right:10px;top:0;height:8px;pointer-events:none}
+.frise-marks i{position:absolute;top:0;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--ice)}
+.frise-marks i.ok{background:#3ddc84;height:10px}
+.zp{font-size:.8rem;padding:4px 2px 5px;gap:3px}
+.zp .ztop{width:100%;aspect-ratio:70/52;border-radius:6px;display:block}
+.zp span{display:flex;align-items:center;gap:3px;justify-content:center}
+.zp .av{width:22px;height:22px;flex:none}
+.zform .oops[hidden]{display:none}
+.zform .mini{min-height:44px}
+.zpola{margin:6px auto;width:230px;background:#fffdf6;padding:8px 8px 6px;box-shadow:0 8px 16px rgba(0,0,0,.45);transform:rotate(-3deg);animation:poladrop .6s cubic-bezier(.16,1,.3,1)}
+.zpola img{display:block;width:100%;border-radius:1px}
+.zpola figcaption{font:700 1.3rem/1.1 var(--hand);color:var(--ink);text-align:center;padding-top:5px}
+@keyframes poladrop{from{transform:translateY(-70px) rotate(9deg) scale(1.15);opacity:0}}
+
+.zpicking .nv,.zpicking .camctl,.zpicking .frise,.zpicking .zbtns,.zpicking #zenhh,.zpicking #z3dh,.zpicking>.help:first-child{display:none}
+.zpicking .cam.pin{box-shadow:0 10px 20px rgba(0,0,0,.55)}
+.zp{position:relative}
+.zp .av{position:absolute;left:4px;top:4px;width:24px;height:24px;border-width:2px}
+.zp span{display:block;white-space:nowrap}
+.hmute{width:44px;height:44px}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 </head>
@@ -1463,12 +1809,14 @@ const GAGES = [
   "Gratte-toi la tête comme un singe.", "Regarde le plafond d'un air très surpris."
 ];
 const SILENCE_S = 25, GAGE_S = 5;
-const gageFor = (slot, idx, k) => GAGES[Math.floor(mkRng((G.seed || 1) + slot * 131 + idx * 977)() * 1000 + k * 7) % GAGES.length];
+const GAGES_SOLO = GAGES.filter(g => !/joueur|voisin/.test(g));
+const gageFor = (slot, idx, k) => { const L = phoneIds().length > 1 ? GAGES : GAGES_SOLO; return L[Math.floor(mkRng((G.seed || 1) + slot * 131 + idx * 977)() * 1000 + k * 7) % L.length]; };
 
 /* ---------- Tirage des trois mini-jeux de la partie ---------- */
 function pickMinis(seed, n) {
   const r = mkRng(seed + 4242), ok = MINI_IDS.filter(k => MINI_INFO[k].need <= n), order = mshuf(r, ok);
-  const out = order.slice(0, 3); while (out.length < 3) out.push(order[out.length % order.length]);
+  /* En solo, seules deux épreuves se jouent seul : on n'en répète aucune */
+  const out = order.slice(0, 3); while (out.length < 3 && n > 1) out.push(order[out.length % order.length]);
   return out;
 }
 
@@ -1883,6 +2231,8 @@ function becomeHost(g) {
 let stateWaiters = [];
 Net.onmsg = m => {
   if (!m || (m.to && m.to !== LS.id)) return;
+  /* Messages légers d'un téléphone à tous les autres (tracé du polygraphe…) : ils ne passent pas par l'état du jeu */
+  if (m.t === "live") { if (G && m.code === G.code && typeof onLive === "function") onLive(m); return; }
   if (m.t === "state") {
     stateWaiters.forEach(f => f(m.g)); stateWaiters = [];
     if (!IAM_HOST && G && m.g.code === G.code) { G = m.g; lastStateAt = Date.now(); onG(); }
@@ -1902,6 +2252,7 @@ Net.onmsg = m => {
   else if (m.t === "i") { ensurePlayer(m.from); onIntent(m.from, m.k, m.d || {}); }
 };
 
+function live(k, d) { if (G) Net.send({ t: "live", code: G.code, from: LS.id, k, d: d || {} }); }
 function intent(k, d) {
   if (IAM_HOST) { onIntent(LS.id, k, d || {}); }
   else Net.send({ t: "i", from: LS.id, k, d: d || {} });
@@ -2029,13 +2380,23 @@ function miniStart(slot) {
     let c = 0; naps.forEach((id, i) => { spots[id] = []; for (let j = 0; j < split[i]; j++) spots[id].push(c++); });
     Object.assign(m, { lamp, spots, target: U.target, stains: U.stains, good: U.good, strikes: 0, maxStrikes: 2, end: Date.now() + UV_S() * 1000, last: null });
   }
+  /* Les épreuves à chrono attendent que chaque téléphone ait dit « prêt » : on ne perd pas de temps à lire les règles */
+  m.go = !MINI_GATE.includes(kind); m.ready = {};
   G.phase = "mini"; G.mini = m;
+}
+const MINI_GATE = ["simon", "silence", "bombe", "topie", "uv"];
+function miniGo(m) {
+  const now = Date.now(); m.go = true;
+  if (m.end) m.end = now + (m.end - m.at);
+  if (m.kind === "simon") m.showAt = now + 3000;
+  if (m.kind === "silence") { m.runAt = now + 3500; m.wake = null; }
+  m.at = now;
 }
 
 function miniEnd(win) {
   const m = G.mini; m.result = win ? "win" : "lose";
   if (win) G.extra++;
-  fxSend(win ? "right" : "info", win ? "Épreuve réussie : une part de bûche en plus !" : "Épreuve ratée… pas grave, l'enquête continue.");
+  fxSend(win ? "miniwin" : "minilose", "");
   return true;
 }
 
@@ -2045,6 +2406,13 @@ function miniIntent(from, k, d) {
   if (k === "minicont") { if (G.phase !== "mini" || !m || !m.result) return false; G.mini = null; advanceAfterWin(); return true; }
   if (G.phase !== "mini" || !m || m.result) return false;
   const now = Date.now();
+  if (k === "miniready") {
+    if (m.go) return false;
+    m.ready[from] = true;
+    if (phoneIds().every(id => m.ready[id]) || (d.force && from === G.host)) miniGo(m);
+    return true;
+  }
+  if (!m.go) return false;
   if (m.kind === "simon" && k === "simon") {
     if (m.state !== "input" || m.pads[d.k] !== from) return false;
     const fn = (m.flash ? m.flash.n : 0) + 1;
@@ -2067,7 +2435,7 @@ function miniIntent(from, k, d) {
       m.found[from] = true; fxSend("right", "Trouvé ! Aide maintenant les autres.", from);
       if (phoneIds().every(id => m.found[id])) return miniEnd(true);
     } else {
-      m.wrong++; fxSend("info", `Pas ici ! Erreurs du groupe : ${m.wrong} sur ${m.maxWrong}.`, from);
+      m.wrong++; fxSend("info", `« Moi ? Je suis d'origine ! » Erreurs du groupe : ${m.wrong} sur ${m.maxWrong}.`, from);
       if (m.wrong >= m.maxWrong) return miniEnd(false);
     }
     return true;
@@ -2119,6 +2487,10 @@ function miniIntent(from, k, d) {
   }
   if (m.kind === "portrait") {
     const ch = m.chains[d.c]; if (!ch) return false;
+    if (k === "draft") {
+      if (ch.builder !== from || ch.sketch || !Array.isArray(d.f) || d.f.length !== 6) return false;
+      ch.draft = d.f.map(v => Math.max(0, Math.min(3, v | 0))); return true;
+    }
     if (k === "sketch") {
       if (ch.builder !== from || ch.sketch || !Array.isArray(d.f) || d.f.length !== 6) return false;
       ch.sketch = d.f.map(v => Math.max(0, Math.min(3, v | 0))); return true;
@@ -2135,7 +2507,7 @@ function miniIntent(from, k, d) {
 
 /* Appelé toutes les 250 ms par l'hôte : fin de la séquence du Simon, chrono du silence. */
 function miniTick() {
-  const m = G && G.mini; if (!m || m.result || G.phase !== "mini") return false;
+  const m = G && G.mini; if (!m || m.result || G.phase !== "mini" || !m.go) return false;
   const now = Date.now();
   if (m.kind === "simon" && m.state === "show" && now >= m.showAt + m.len * SIMON_STEP() * 1000 + 250) { m.state = "input"; m.pos = 0; return true; }
   if (m.kind === "silence" && m.runAt && now - m.runAt >= silenceDur() * 1000) return miniEnd(true);
@@ -2262,8 +2634,8 @@ function drawTop(ctx, id, x, y, t, dir, plain, sc0) {
   ctx.restore();
 }
 function footLabels(ctx, W) {
-  ctx.font = "700 9px system-ui,sans-serif"; ctx.textAlign = "left"; ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.fillText("◀ SALLE À MANGER", 6, 40);
-  ctx.textAlign = "right"; ctx.fillText(scn().S.label + " ▶", W - 6, 40);
+  ctx.font = "800 12px system-ui,sans-serif"; ctx.textAlign = "left"; ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.fillText("‹ SALLE À MANGER", 8, 40);
+  ctx.textAlign = "right"; ctx.fillText(scn().S.label + " ›", W - 8, 40);
 }
 function drawFootage(ctx, t, W, H) {
   const sc = scn();
@@ -2292,7 +2664,7 @@ function nightFX(ctx, t, W, H, dl, dc) {
   ctx.fillStyle = (Math.floor(t * 3) % 2) ? "#ff3b30" : "#7a1b16"; ctx.beginPath(); ctx.arc(14, 16, 5, 0, 7); ctx.fill();
   ctx.fillStyle = "#fff"; ctx.fillText("REC", 24, 20);
   ctx.textAlign = "right"; ctx.fillText(`20:${pad2(mm)}:${pad2(ss)}`, W - 10, 20);
-  ctx.textAlign = "left"; ctx.font = "700 10px ui-monospace,Menlo,monospace"; ctx.fillStyle = "rgba(255,255,255,.8)"; ctx.fillText("CAM 2 · COULOIR · VISION DE NUIT", 10, H - 8);
+  ctx.textAlign = "left"; ctx.font = "700 12px ui-monospace,Menlo,monospace"; ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.fillText("CAM 2 · COULOIR · NUIT", 10, H - 9);
 }
 /* Les suspects vus d'en haut, en pleine lumière, pour comparer */
 function drawLineup(ctx, W, H) {
@@ -2302,7 +2674,7 @@ function drawLineup(ctx, W, H) {
     const cx = cw * (i % 4) + cw / 2, cy = chh * Math.floor(i / 4) + chh / 2 - 8;
     ctx.fillStyle = "rgba(11,18,40,.06)"; rr(ctx, cw * (i % 4) + 4, chh * Math.floor(i / 4) + 4, cw - 8, chh - 8, 10); ctx.fill();
     drawTop(ctx, id, cx - (CHARS[id].dog ? 8 : 2), cy, 0, 1, true, CHARS[id].dog ? 1.05 : 1.6);
-    ctx.fillStyle = "#0b1228"; ctx.font = "800 11px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.fillText(CHARS[id].name, cx, chh * Math.floor(i / 4) + chh - 10);
+    ctx.fillStyle = "#0b1228"; ctx.font = "800 13px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.fillText(CHARS[id].name, cx, chh * Math.floor(i / 4) + chh - 9);
   });
 }
 function drawFeet(ctx, id, W, H) {
@@ -2935,17 +3307,21 @@ function mountZoom(el, ch) {
   const r = mkRng((G.seed || 1) * 3 + ch * 101 + 17), T = { l: 15 + r() * 70, c: 15 + r() * 70 };
   st.zoom.l = st.zoom.l ?? (T.l > 50 ? 6 : 94); st.zoom.c = st.zoom.c ?? (T.c > 50 ? 8 : 92);
   const tools = scn().ch[ch].zoomTools, S = scn().S;
-  el.innerHTML = `<p class="help">La caméra est au plafond du couloir et filme dans le noir : on ne voit que le dessus des têtes. Règle la <b>vision de nuit</b>, lance la vidéo, et fige l'image à chaque passage pour <b>noter dans le journal</b> qui passe, et dans quel sens.</p>
-    <div class="cam"><canvas id="zc" aria-label="Vidéo de nuit de la caméra du couloir"></canvas></div>
-    <div class="nv"><label><span><i class="ic ic-fire" aria-hidden="true"></i>Luminosité</span><input type="range" id="zl" min="0" max="100" step="0.5" value="${st.zoom.l}"></label>
+  el.innerHTML = `<p class="help">La caméra du couloir filme dans le noir, depuis le plafond. Règle l'image, lance la vidéo, et <b>note chaque passage</b> : qui, et dans quel sens.</p>
+    <div class="cam" id="zcam"><canvas id="zc" aria-label="Vidéo de nuit de la caméra du couloir"></canvas><span class="camalert" id="zalert" hidden>Mouvement</span><span class="camff" id="zff" hidden>Avance rapide</span>
+      <div class="camzoom" id="zzoom" hidden><button data-z="-1" aria-label="Dézoomer"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button><button data-z="1" aria-label="Zoomer"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button></div></div>
+    <p class="help small" id="z3dh" hidden>Caméra orientable : fais glisser l'image pour tourner, + et − pour zoomer.</p>
+    <div class="nv"><label><span><svg class="mi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>Luminosité</span><input type="range" id="zl" min="0" max="100" step="0.5" value="${st.zoom.l}"></label>
       <label><span><i class="ic ic-contrast" aria-hidden="true"></i>Contraste</span><input type="range" id="zk" min="0" max="100" step="0.5" value="${st.zoom.c}"></label>
-      <div class="r-meter nmeter"><span>Netteté de l'image</span><b><i id="zq"></i><em class="target" aria-hidden="true"></em></b></div><p class="help small">Règle les deux curseurs jusqu'à dépasser le trait.</p></div>
-    <div class="camctl"><button class="playb" id="zplay" aria-label="Lecture">▶</button>
-      <input type="range" id="zr" min="0" max="${FOOTAGE_LEN}" step="0.01" value="${st.zoom.t}" aria-label="Heure de la vidéo">
-      <span id="zt" class="tnum">20:00</span></div>
+      <div class="r-meter nmeter"><span>Netteté</span><b><i id="zq"></i><em class="target" aria-hidden="true"></em></b></div><p class="help small" id="zqh">Règle les deux curseurs jusqu'à dépasser le trait.</p></div>
+    <div class="camctl"><button class="playb" id="zplay" aria-label="Lecture"></button>
+      <button class="stepb" data-step="-1" aria-label="Image précédente"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span id="zt" class="tnum">20:00</span>
+      <button class="stepb" data-step="1" aria-label="Image suivante"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <div class="frise"><input type="range" id="zr" min="0" max="${FOOTAGE_LEN}" step="0.01" value="${st.zoom.t}" aria-label="Heure de la vidéo"><div class="frise-marks" id="zmarks" aria-hidden="true"></div></div>
     <div class="zbtns"><button class="btn" id="znote" disabled><i class="ic ic-note" aria-hidden="true"></i>Noter ce passage</button>
     <button class="btn ghost" id="zenh" disabled><i class="ic ic-contrast" aria-hidden="true"></i>Améliorer l'image <b id="zenhn"></b></button></div>
-    <p class="help small" id="zenhh">C'est une vieille caméra : l'image est pixelisée. Tu as <b>3 améliorations</b> pour tout le chapitre. Fige la vidéo sur un passage et utilise-les où tu en as besoin.</p>
+    <p class="help small" id="zenhh"></p>
     <div id="zform"></div>
     ${tools.length ? `<p class="help" id="zbatt"></p>` : ""}<div class="zoomtools">${tools.map(k => `<button class="tool" data-tool="${k}">Zoom sur ${k === "feet" ? "les pieds" : "le pull"}</button>`).join("")}</div>
     <div id="zdet" class="zdet"></div>
@@ -2959,8 +3335,18 @@ function mountZoom(el, ch) {
   const passKey = tm => { const v = footageVisible(tm)[0]; return v ? camKey(v.id, v.ph) : null; };
   const enhLevel = tm => { const k = passKey(tm); return k ? (st.zoom.enh[k] || 0) : 0; };
   function pixelDraw(tm) {
-    drawFootage(octx, tm, 360, 220);
     const p = PIX[enhLevel(tm)];
+    if (C3.ok) try {
+      const w = Math.ceil(360 / p), h = Math.ceil(220 / p), sc = scn(), near = Object.values(sc.foot).some(f => Math.abs(tm - f.in) < .15 || (f.out != null && Math.abs(tm - f.out) < .15));
+      const c = C3.api.render(tm, footageVisible(tm).sort((a, b) => a.x - b.x).map(v => ({ id: v.id, x: (v.x - XS) / (XD - XS), dir: v.dir })), view, w, h, near);
+      ctx.imageSmoothingEnabled = p <= 1; ctx.drawImage(c, 0, 0, w, h, 0, 0, 360, 220); ctx.imageSmoothingEnabled = true;
+      ctx.fillStyle = "rgba(6,26,26,.3)"; ctx.fillRect(0, 0, 360, 220); ctx.fillStyle = "rgba(0,0,0,.14)"; for (let y = 0; y < 220; y += 3) ctx.fillRect(0, y, 360, 1);
+      const vg = ctx.createRadialGradient(180, 110, 77, 180, 110, 198); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.55)"); ctx.fillStyle = vg; ctx.fillRect(0, 0, 360, 220);
+      /* Trop lent sur ce téléphone : on revient au dessin vu du plafond */
+      if (++C3.n > 12) { C3.slow += C3.api.ms > 40 ? 1 : -.25; if (C3.slow > 14) { C3.ok = false; camBox.classList.remove("is3d"); el.querySelector("#zzoom").hidden = true; el.querySelector("#z3dh").hidden = true; } }
+      return;
+    } catch (e) { C3.ok = false; camBox.classList.remove("is3d"); }
+    drawFootage(octx, tm, 360, 220);
     if (p <= 1) { ctx.drawImage(off, 0, 0, 360, 220); return; }
     const w = Math.ceil(360 / p), h = Math.ceil(220 / p);
     if (small.width !== w) { small.width = w; small.height = h; }
@@ -2971,8 +3357,28 @@ function mountZoom(el, ch) {
   const rng = el.querySelector("#zr"), tt = el.querySelector("#zt"), pb = el.querySelector("#zplay"), log = el.querySelector("#zlog"), det = el.querySelector("#zdet");
   const zl = el.querySelector("#zl"), zk = el.querySelector("#zk"), zq = el.querySelector("#zq"), nb2 = el.querySelector("#znote"), form = el.querySelector("#zform"), cnt = el.querySelector("#zcount");
   const zenh = el.querySelector("#zenh"), zenhn = el.querySelector("#zenhn");
-  let t = +st.zoom.t || 0, playing = false, last = 0, raf = 0, logSig = null, pick = null;
-  const setPlay = p => { playing = p; pb.textContent = p ? "⏸" : "▶"; pb.setAttribute("aria-label", p ? "Pause" : "Lecture"); if (p) { form.innerHTML = ""; if (!st.zoom.shot) det.innerHTML = ""; } };
+  let t = +st.zoom.t || 0, playing = false, last = 0, raf = 0, logSig = null, pick = null, wasVis = false, alertT = 0, hotUntil = 0, miss = {}, marksSig = "";
+  st.zoom.seen = st.zoom.seen || [];
+  const camBox = el.querySelector("#zcam"), alertEl = el.querySelector("#zalert"), ffEl = el.querySelector("#zff"), marks = el.querySelector("#zmarks"), view = { pan: 0, zoom: 1 };
+  const PLAY = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 4.5v15l12-7.5Z" fill="currentColor"/></svg>`, PAUSE = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 5v14M17 5v14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>`;
+  const closeForm = () => { form.innerHTML = ""; pick = null; camBox.classList.remove("pin"); el.classList.remove("zpicking"); };
+  const setPlay = p => { playing = p; pb.innerHTML = p ? PAUSE : PLAY; pb.setAttribute("aria-label", p ? "Pause" : "Lecture"); if (p) { closeForm(); if (!st.zoom.shot) det.innerHTML = ""; } };
+  /* Le couloir en 3D : la scène est dessinée dans un cadre caché, puis recopiée ici en petits pixels (la « vieille caméra »). Sans elle, le dessin vu du plafond reste. */
+  const C3 = { ok: false, api: null, n: 0, slow: 0 };
+  if (typeof obj3dCheck === "function") obj3dCheck().then(ok => {
+    if (!ok || !el.isConnected) return; const fr = document.createElement("iframe"); fr.className = "cam3d"; fr.tabIndex = -1; fr.setAttribute("aria-hidden", "true"); fr.src = OBJ3D_URL + "?s=couloir";
+    fr.addEventListener("load", () => { try { const A = fr.contentWindow.Couloir, sc = scn(); if (!A) return;
+      A.init(ALL.map(id => { const c = CHARS[id], pk = sc.pl[id]; return { id, dog: !!c.dog, col: c.col, ear: c.ear, skin: c.skin, hair: c.hair, style: c.style, acc: c.acc, ht: HT[id], pull: { k: pk, a: PULLS[pk].a, b: PULLS[pk].b }, shoe: FW[sc.fw[id]].col }; }));
+      C3.api = A; C3.ok = true; camBox.classList.add("is3d"); el.querySelector("#zzoom").hidden = false; el.querySelector("#z3dh").hidden = false; } catch (e) { C3.ok = false; } });
+    el.appendChild(fr); C3.fr = fr; });
+  /* Orienter et zoomer la caméra 3D */
+  { let d = null; const pts = new Map(); let pinch = 0;
+    cv.addEventListener("pointerdown", e => { if (!C3.ok) return; pts.set(e.pointerId, e); d = { x: e.clientX }; try { cv.setPointerCapture(e.pointerId); } catch (x) {} });
+    cv.addEventListener("pointermove", e => { if (!C3.ok || !pts.has(e.pointerId)) return; pts.set(e.pointerId, e);
+      if (pts.size === 2) { const [a, b] = [...pts.values()], k = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); if (pinch) view.zoom = Math.max(1, Math.min(2.4, view.zoom * k / pinch)); pinch = k; }
+      else if (d) { view.pan = Math.max(-1, Math.min(1, view.pan - (e.clientX - d.x) / 170 / view.zoom)); d.x = e.clientX; } });
+    const up = e => { pts.delete(e.pointerId); pinch = 0; d = null; }; cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+    el.querySelector("#zzoom").addEventListener("click", e => { const b = e.target.closest("[data-z]"); if (!b) return; view.zoom = Math.max(1, Math.min(2.4, view.zoom + +b.dataset.z * .45)); if (view.zoom === 1) view.pan = 0; sfx(TICK); }); }
   const dev = () => ({ dl: (st.zoom.l - T.l) / 100, dc: (st.zoom.c - T.c) / 100 });
   const quality = () => { const { dl, dc } = dev(); return Math.max(0, 1 - Math.abs(dl) * 100 / 26) * Math.max(0, 1 - Math.abs(dc) * 100 / 30); };
   const known = () => (G.camlog || {});
@@ -2980,23 +3386,37 @@ function mountZoom(el, ch) {
     const ev = camEvents(), k = known(), sig = Object.keys(k).sort().join();
     if (sig === logSig) return; logSig = sig;
     const done = ev.filter(e => k[camKey(e.id, e.ph)]);
-    cnt.textContent = `· ${done.length} passage${done.length > 1 ? "s" : ""} noté${done.length > 1 ? "s" : ""}`;
+    cnt.textContent = `· ${done.length} passage${done.length > 1 ? "s" : ""} noté${done.length > 1 ? "s" : ""}`; marksSig = "";
     log.innerHTML = done.length ? done.map(e => `<li><span class="tnum">20:${pad2(Math.floor(e.m))}</span> ${nm(e.id)} ${e.ph === "in" ? "entre " + S.in : "sort " + S.from}.</li>`).join("")
       + (done.length === ev.length ? `<li class="done">Fin de l'enregistrement : personne d'autre n'est passé. ${listNames(scn().away)} n'apparaissent sur aucune image.</li>` : "")
       : `<li class="empty">Le journal est vide. Fige l'image quand quelqu'un passe, puis note-le.</li>`;
   }
   function frame(ts) {
     const dt = last ? Math.min(100, ts - last) : 0; last = ts;
-    if (playing) { t += dt / 1000 * 0.5; if (t >= FOOTAGE_LEN) { t = FOOTAGE_LEN; setPlay(false); } rng.value = t; }
+    const visNow = footageVisible(t), soon = playing && footageVisible(t + .12).length > 0, ff = playing && !visNow.length && !soon;
+    if (playing) { t += dt / 1000 * (ff ? 2.2 : .5); if (t >= FOOTAGE_LEN) { t = FOOTAGE_LEN; setPlay(false); } rng.value = t; }
+    ffEl.hidden = !ff;
+    /* Quelqu'un entre dans l'image : alerte, bruit de pas du bon côté, et un repère posé sur la frise */
+    if (visNow.length && !wasVis && playing) { alertT = ts; alertEl.hidden = false; buzz([30, 40, 30]); const v0 = visNow[0], dogW = CHARS[v0.id].dog;
+      for (let k = 0; k < (dogW ? 6 : 4); k++) setTimeout(() => { if (playing) sfx([[dogW ? 240 : 92, .045], [dogW ? 200 : 70, .05]], "sine"); }, k * (dogW ? 150 : 300));
+      const m0 = Math.round(t * 20) / 20; if (!st.zoom.seen.some(x => Math.abs(x - m0) < .5)) { st.zoom.seen.push(m0); marksSig = ""; } }
+    if (alertT && ts - alertT > 1500) { alertT = 0; alertEl.hidden = true; }
+    wasVis = visNow.length > 0;
     const { dl, dc } = dev();
     pixelDraw(t); footLabels(ctx, 360); nightFX(ctx, t, 360, 220, dl, dc);
+    const k0 = known(), sig = Object.keys(k0).length + ":" + st.zoom.seen.length;
+    if (sig !== marksSig) { marksSig = sig; const ev = camEvents(); marks.innerHTML = st.zoom.seen.map(x => `<i style="left:${(x / FOOTAGE_LEN * 100).toFixed(1)}%"></i>`).join("") + ev.filter(e => k0[camKey(e.id, e.ph)]).map(e => `<i class="ok" style="left:${((e.ph === "in" ? e.m - WALK / 2 : e.m + WALK / 2) / FOOTAGE_LEN * 100).toFixed(1)}%"></i>`).join(""); }
     const lv = enhLevel(t), left = ENH - st.zoom.used;
     zenh.disabled = playing || !passKey(t) || lv >= PIX.length - 1 || left <= 0;
     zenhn.textContent = `(${left} restante${left > 1 ? "s" : ""})`;
+    const eh = el.querySelector("#zenhh"), ehT = left > 0 ? `Vieille caméra : l'image est en gros pixels. Il te reste ${left} amélioration${left > 1 ? "s" : ""} pour tout le chapitre : fige un passage, puis choisis bien où t'en servir.` : "Plus d'amélioration pour ce chapitre : l'image restera en gros pixels sur les autres passages."; if (eh.textContent !== ehT) eh.textContent = ehT;
     zq.style.width = Math.round(quality() * 100) + "%";
     const mm = Math.floor(t), ss = Math.floor((t - mm) * 60);
     tt.textContent = `20:${pad2(mm)}:${pad2(ss)}`;
-    nb2.disabled = playing || !footageVisible(t).length;
+    /* « Noter » n'est proposé que quand il y a quelqu'un à l'image et que l'image est assez nette : le bouton dit ce qui manque */
+    const blurry = quality() < .6, hot = ts < hotUntil, lab = playing ? "Mets en pause pour noter" : !visNow.length ? "Personne à l'image" : blurry ? "Image trop brouillée : règle-la" : hot ? `La caméra chauffe… ${Math.ceil((hotUntil - ts) / 1000)} s` : "Noter ce passage";
+    nb2.disabled = playing || !visNow.length || blurry || hot; if (nb2._l !== lab) { nb2._l = lab; nb2.innerHTML = `<i class="ic ic-note" aria-hidden="true"></i>${lab}`; }
+    const qh = el.querySelector("#zqh"); if (qh) qh.hidden = !blurry;
     drawLog();
     st.zoom.t = t;
     raf = requestAnimationFrame(frame);
@@ -3005,36 +3425,47 @@ function mountZoom(el, ch) {
   [zl, zk].forEach(inp => inp.addEventListener("change", saveLS));
   pb.addEventListener("click", () => { if (t >= FOOTAGE_LEN) t = 0; setPlay(!playing); sfx(TICK); });
   rng.addEventListener("input", () => { t = +rng.value; setPlay(false); });
+  el.querySelectorAll(".stepb").forEach(b => b.addEventListener("click", () => { setPlay(false); t = Math.max(0, Math.min(FOOTAGE_LEN, t + +b.dataset.step * .06)); rng.value = t; sfx(TICK); }));
   zenh.addEventListener("click", () => {
     const k = passKey(t); if (!k || st.zoom.used >= ENH) return;
     st.zoom.enh[k] = Math.min(PIX.length - 1, (st.zoom.enh[k] || 0) + 1); st.zoom.used++; saveLS();
     play("found", { vol: .45 }); buzz(30);
   });
+  const dirTo = S.from.replace(/^de la /, "la ").replace(/^du /, "le ").replace(/^des /, "les ").replace(/^de l'/, "l'");
   nb2.addEventListener("click", () => {
     setPlay(false); play("select", { vol: .5 });
-    if (quality() < .6) { form.innerHTML = `<p class="oops">L'image est trop brouillée pour reconnaître quelqu'un. Règle d'abord la luminosité et le contraste : la jauge « Netteté » doit être bien remplie.</p>`; return; }
     pick = { who: null, ph: null };
-    const sus = ALL;
-    form.innerHTML = `<section class="card zform"><p class="qlabel">Qui passe à ${tt.textContent} ?</p>
-      <div class="zwho">${sus.map(id => `<button class="zp" data-who="${id}" aria-pressed="false">${av(id)}<span>${CHARS[id].name}</span></button>`).join("")}</div>
-      <p class="qlabel">Dans quel sens ?</p><div class="dt-btns"><button class="zdir" data-ph="out" aria-pressed="false">◀ Vers la salle à manger</button><button class="zdir" data-ph="in" aria-pressed="false">Vers ${S.label.toLowerCase()} ▶</button></div>
-      <p class="oops" id="zmsg" aria-live="polite"></p><button class="btn gold" id="zok" disabled>Noter dans le journal</button></section>`;
+    const sus = ALL, v0 = footageVisible(t)[0], ev0 = v0 && camEvents().find(e => e.id === v0.id && e.ph === v0.ph), mm = Math.floor(ev0 ? ev0.m : t);
+    /* L'image figée reste épinglée en haut : on compare chaque suspect, vu de dessus, avec ce qu'on voit */
+    camBox.classList.add("pin"); el.classList.add("zpicking");
+    form.innerHTML = `<section class="card zform"><p class="qlabel">Qui passe à 20:${pad2(mm)} ?</p>
+      <div class="zwho">${sus.map((id, i) => `<button class="zp" data-who="${id}" aria-pressed="false"><canvas class="ztop" data-top="${id}" aria-hidden="true"></canvas><span>${av(id)}${CHARS[id].name}</span></button>`).join("")}</div>
+      <p class="qlabel">Dans quel sens ?</p><div class="dt-btns"><button class="zdir" data-ph="out" aria-pressed="false">Vers la salle à manger</button><button class="zdir" data-ph="in" aria-pressed="false">Vers ${dirTo}</button></div>
+      <p class="oops" id="zmsg" aria-live="polite" hidden></p><button class="btn gold" id="zok" disabled>Noter dans le journal</button><button class="mini dark" id="zcancel">Annuler</button></section>`;
+    form.querySelectorAll(".ztop").forEach(c => { const id = c.dataset.top, x = setupCanvas(c, 70, 52); x.fillStyle = "#e9e2d0"; x.fillRect(0, 0, 70, 52); drawTop(x, id, 35 - (CHARS[id].dog ? 5 : 1), 26, 0, 1, true, CHARS[id].dog ? .72 : 1.05); });
+    camBox.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" });
   });
   form.addEventListener("click", e => {
     if (!pick) return;
     const w = e.target.closest("[data-who]"), p = e.target.closest("[data-ph]"), ok = e.target.closest("#zok");
     if (w) { pick.who = w.dataset.who; form.querySelectorAll("[data-who]").forEach(b => b.setAttribute("aria-pressed", b === w)); play("tick", { vol: .4 }); }
     if (p) { pick.ph = p.dataset.ph; form.querySelectorAll("[data-ph]").forEach(b => b.setAttribute("aria-pressed", b === p)); play("tick", { vol: .4 }); }
+    if (e.target.closest("#zcancel")) return closeForm();
     const go = form.querySelector("#zok"); if (go) go.disabled = !(pick.who && pick.ph);
     if (!ok || !pick.who || !pick.ph) return;
     const vis = footageVisible(t), msg = form.querySelector("#zmsg");
     const hit = vis.find(v => v.id === pick.who && v.ph === pick.ph);
     if (hit) {
-      if (known()[camKey(hit.id, hit.ph)]) { msg.textContent = "C'est déjà dans le journal !"; return; }
-      intent("camnote", { k: camKey(hit.id, hit.ph) }); play("found", { vol: .6 }); buzz([20, 30, 20]);
-      form.innerHTML = `<p class="good-note"><i class="ic ic-check" aria-hidden="true"></i>Noté : ${nm(hit.id)} ${hit.ph === "in" ? "entre " + S.in : "sort " + S.from}.</p>`; pick = null; return;
+      if (known()[camKey(hit.id, hit.ph)]) { msg.hidden = false; msg.textContent = "C'est déjà dans le journal !"; return; }
+      intent("camnote", { k: camKey(hit.id, hit.ph) }); play("select", { vol: .7 }); setTimeout(() => play("found", { vol: .6 }), 250); buzz([20, 30, 20]);
+      /* Le passage noté devient une photo qui tombe dans le journal */
+      let shot = ""; try { shot = cv.toDataURL("image/jpeg", .7); } catch (x) {}
+      camBox.classList.remove("pin"); el.classList.remove("zpicking"); camBox.classList.remove("flashing"); void camBox.offsetWidth; camBox.classList.add("flashing"); setTimeout(() => form.scrollIntoView({ block: "center", behavior: calm() ? "auto" : "smooth" }), 60);
+      form.innerHTML = `<figure class="zpola">${shot ? `<img src="${shot}" alt="">` : ""}<figcaption>20:${pad2(Math.floor((camEvents().find(e => e.id === hit.id && e.ph === hit.ph) || { m: t }).m))} · ${nm(hit.id)} ${hit.ph === "in" ? "entre " + S.in : "sort " + S.from}</figcaption></figure>`; pick = null; return;
     }
-    play("error", { vol: .6 }); buzz(120);
+    play("error", { vol: .6 }); buzz(120); msg.hidden = false;
+    /* Deux erreurs sur le même passage : la caméra chauffe un quart de minute (on ne devine pas au hasard) */
+    const pk = passKey(t) || "x"; miss[pk] = (miss[pk] || 0) + 1; if (miss[pk] >= 2) { miss[pk] = 0; hotUntil = performance.now() + 15000; closeForm(); toast("Trop d'essais au hasard : la caméra chauffe. Regarde bien l'image, puis réessaie dans 15 secondes.", "info"); return; }
     const sameWho = vis.find(v => v.id === pick.who), v0 = vis[0];
     if (sameWho) msg.textContent = "C'est la bonne personne, mais regarde dans quel sens elle marche.";
     else if (!!CHARS[v0.id].dog !== !!CHARS[pick.who].dog) msg.textContent = CHARS[v0.id].dog ? "Regarde mieux : ça marche à quatre pattes !" : "Regarde mieux : ça marche sur deux jambes !";
@@ -3063,6 +3494,8 @@ function mountZoom(el, ch) {
   if (st.zoom.shot) showShot(st.zoom.shot);
   drawBatt();
   raf = requestAnimationFrame(frame);
+  setPlay(false);
+  window.__zoom = { tune() { st.zoom.l = T.l; st.zoom.c = T.c; zl.value = T.l; zk.value = T.c; }, seek(x) { t = x; rng.value = x; }, play: setPlay, first() { const e = camEvents()[0]; return e.ph === "in" ? e.m - WALK / 2 : e.m + WALK / 2; }, who() { return footageVisible(t).map(v => [v.id, v.ph]); }, state: () => ({ t, playing, c3: C3.ok, ms: C3.api && C3.api.ms, view, seen: st.zoom.seen }) };
   return () => { cancelAnimationFrame(raf); saveLS(); };
 }
 
@@ -3120,24 +3553,34 @@ function mountOreille(el, ch) {
   const C = scn().ch[ch], st = LC(ch); st.oreille = st.oreille || { played: {}, carnet: [] };
   st.oreille.tune = st.oreille.tune || {};
   const canSpeak = !!window.speechSynthesis;
-  el.innerHTML = `<p class="casque"><span aria-hidden="true">🎧</span><span><b>Mets un casque ou des écouteurs.</b> Les témoins parlent doucement et la radio grésille : sans casque, tu entendras mal, et les autres entendraient tout.</span></p><p class="help">Choisis une cassette, puis tourne les deux boutons de la radio jusqu'à entendre clairement. ${canSpeak ? "" : "<b>Ce téléphone ne sait pas lire à voix haute : le texte s'affichera.</b>"}</p>
+  const heard = () => Object.keys(st.oreille.played).length > 0;
+  el.innerHTML = `<p class="casque${heard() ? " small" : ""}" id="ocq"><span aria-hidden="true">${MI.ear}</span><span><b>Mets un casque ou des écouteurs.</b><span class="more"> Les témoins parlent doucement : sans casque, les autres entendraient tout.</span></span></p><p class="help" id="ohelp">Choisis une cassette, puis tourne les boutons de la radio jusqu'à bien entendre. ${canSpeak ? "" : "<b>Ce téléphone ne sait pas lire à voix haute : le texte s'affichera.</b>"}</p>
     <div class="cassettes" id="ocas"></div>
     <div id="opl"></div>
     <section class="carnet"><h3 class="h-sec"><i class="ic ic-pad" aria-hidden="true"></i>Mon carnet</h3><ul id="ocar"></ul></section>`;
   const cas = el.querySelector("#ocas"), pl = el.querySelector("#opl"), car = el.querySelector("#ocar");
   let stop = () => {};
   function drawCas(cur) {
-    cas.innerHTML = C.oreille.map((o, i) => `<button class="cassette${cur === i ? " on" : ""}" data-i="${i}">${av(o.who)}<span><b>${CHARS[o.who].name}</b><small>${st.oreille.played[i] ? "Écoutée · réécouter" : CHARS[o.who].dog ? "Cassette n°" + (i + 1) + " · aboiements" : "Cassette n°" + (i + 1)}</small></span><span class="pl" aria-hidden="true">▶</span></button>`).join("");
+    cas.innerHTML = C.oreille.map((o, i) => `<button class="cassette${cur === i ? " on" : ""}" data-i="${i}">${av(o.who)}<span><b>${CHARS[o.who].name}</b><small>${st.oreille.played[i] ? "Écoutée · réécouter" : CHARS[o.who].dog ? "Cassette n°" + (i + 1) + " · aboiements" : "Cassette n°" + (i + 1)}</small></span><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 4.5v15l12-7.5Z" fill="currentColor"/></svg></span></button>`).join("");
   }
   function drawCar() {
     car.innerHTML = st.oreille.carnet.length
-      ? st.oreille.carnet.map(n => `<li>${av(n.who)}<span><b>${CHARS[n.who].name}</b> : ${esc(n.tx)}</span></li>`).join("")
+      ? st.oreille.carnet.map((n, k) => `<li class="${fresh.includes(k) ? "fresh" : ""}">${av(n.who)}<span><b>${CHARS[n.who].name}</b> : ${n.s && n.s.includes(n.tx) ? esc(n.s).replace(esc(n.tx), `<mark>${esc(n.tx)}</mark>`) : `<mark>${esc(n.tx)}</mark>`}</span></li>`).join("")
       : `<li class="empty">Les mots importants s'inscrivent ici quand tu as bien entendu une cassette jusqu'au bout.</li>`;
   }
+  let fresh = [];
+  /* Une cassette se découpe en phrases : on peut faire pause, revenir d'une phrase, et chaque mot important file dans le carnet dès qu'il est entendu */
+  const plain = t => t.replace(/\[\[|\]\]/g, "");
+  const chunksOf = tx => (nb(tx).match(/[^.!?…]+[.!?…]+(?:\s*»)?|[^.!?…]+$/g) || [nb(tx)]).map(c => c.trim()).filter(Boolean);
+  function note(who, raw) {
+    const short = plain(raw).replace(/\u00a0/g, " ").trim(); fresh = [];
+    parseMarks(raw).filter(g => g.mark).forEach(g => { if (!st.oreille.carnet.some(c => c.who === who && c.tx === g.s)) { st.oreille.carnet.push({ who, tx: g.s, s: short.length <= 110 ? short : "" }); fresh.push(st.oreille.carnet.length - 1); } });
+    if (fresh.length) { saveLS(); drawCar(); play("feutre1", { vol: .5 }); buzz(12); }
+  }
   function done(i) {
-    const o = C.oreille[i];
-    parseMarks(o.tx).filter(g => g.mark).forEach(g => { if (!st.oreille.carnet.some(c => c.who === o.who && c.tx === g.s)) st.oreille.carnet.push({ who: o.who, tx: g.s }); });
+    const o = C.oreille[i]; note(o.who, o.tx);
     st.oreille.played[i] = true; saveLS(); drawCas(i); drawCar(); play("found", { vol: .5 });
+    const cq = el.querySelector("#ocq"); if (cq) cq.classList.add("small");
   }
   function open(i) {
     stop();
@@ -3150,13 +3593,15 @@ function mountOreille(el, ch) {
       <div class="r-top"><span class="r-brand">RADIO-K7 <small>3000</small></span><span class="r-who">${av(o.who)}${CHARS[o.who].name}</span></div>
       <div class="r-dial"><div class="r-scale">${[88, 92, 96, 100, 104, 108].map(n => `<span>${n}</span>`).join("")}</div><i class="r-needle" id="rnd"></i></div>
       <div class="r-row"><div class="r-meter" aria-label="Qualité du signal"><span>Signal</span><b><i id="rsig"></i></b></div><span class="r-led" id="rled"></span></div>
-      <div class="r-knobs">${[["f", "Fréquence"], ["a", "Anti-souffle"]].map(([k, n]) => `<div class="knob${st.oreille.taught ? "" : " teach"}" data-k="${k}" role="slider" tabindex="0" aria-label="${n}" aria-valuemin="0" aria-valuemax="100">${knobSVG()}<svg class="karc" viewBox="0 0 100 100" aria-hidden="true"><path d="M22 30 A38 38 0 0 1 78 30"/><path d="M70 20 L80 31 L66 34"/></svg><span>${n}</span></div>`).join("")}</div>
-      <p class="khelp">Pose le doigt sur un bouton et glisse <b>vers la droite</b> (ou vers le haut) pour tourner dans le sens des aiguilles d'une montre, vers la gauche pour revenir.</p>
-      <p class="r-state" id="rst" aria-live="polite">Trouve d'abord la bonne fréquence, puis règle l'anti-souffle. Glisse ton doigt sur un bouton pour le tourner.</p>
-      ${canSpeak ? "" : `<p class="quote">«\u00a0${esc(nb(text))}\u00a0»</p>`}
+      <div class="r-deck" id="rdeck" aria-hidden="true"><i class="reel"></i><span class="r-tape">${esc(CHARS[o.who].name)} · n°${i + 1}</span><i class="reel"></i><i class="r-vu"><b id="rvu"></b></i></div>
+      <div class="r-keys" id="rkeys" hidden><button class="rkey" data-k="back" aria-label="Revenir d'une phrase"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 5v14M19 5.5v13L8.5 12Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Phrase d'avant</button><button class="rkey" data-k="pause" id="rpause"></button></div>
+      <div class="r-knobs">${[["f", "Station"], ["a", "Grésillement"]].map(([k, n]) => `<div class="knob k-${k}${st.oreille.taught ? "" : " teach"}" data-k="${k}" role="slider" tabindex="0" aria-label="${n}" aria-valuemin="0" aria-valuemax="100">${knobSVG()}<svg class="karc" viewBox="0 0 100 100" aria-hidden="true"><path d="M22 30 A38 38 0 0 1 78 30"/><path d="M70 20 L80 31 L66 34"/></svg><span>${n}</span></div>`).join("")}</div>
+      <p class="khelp" ${st.oreille.taught ? "hidden" : ""}>Pose le doigt sur un bouton et glisse <b>vers la droite</b> pour le tourner.</p>
+      <p class="r-state" id="rst" aria-live="polite">Cherche d'abord la station, puis enlève le grésillement.</p>
+      ${canSpeak ? "" : `<p class="quote fuzzy" id="rtxt">«\u00a0${esc(nb(text))}\u00a0»</p>`}
       ${dog ? `<div class="dogtr" id="dtr" hidden><p class="dt-h">Traducteur canin</p><p class="help dark">Écoute les 4 aboiements, puis recopie-les dans l'ordre.</p>
         <div class="dt-slots" id="dts"></div><div class="dt-btns"><button class="btn small" data-d="ouaf">Ouaf ! (court)</button><button class="btn small" data-d="grrr">Grrr… (grognement)</button></div>
-        <div class="dt-btns"><button class="mini dark" data-d="redo">Réécouter</button><button class="mini dark" data-d="clr">Effacer</button></div></div>` : ""}
+        <div class="dt-btns"><button class="mini dark" data-d="redo">Réécouter</button><button class="mini dark" data-d="clr">Effacer</button></div><p class="dt-ticket" id="dtk" hidden></p></div>` : ""}
     </div>`;
     const $q = s => pl.querySelector(s), knobs = [...pl.querySelectorAll(".knob")];
     const a = audio(); let noise = null, whistle = null, wg = null, ng = null;
@@ -3168,7 +3613,23 @@ function mountOreille(el, ch) {
       noise.connect(bp); bp.connect(ng); ng.connect(a.destination); noise.start();
       whistle = a.createOscillator(); whistle.type = "sine"; wg = a.createGain(); wg.gain.value = 0; whistle.connect(wg); wg.connect(a.destination); whistle.start();
     } catch (e) {}
-    let state = "tune", lockT = 0, utter = null, raf = 0, barking = false, input = [];
+    let state = "tune", lockT = 0, utter = null, raf = 0, barking = false, input = [], ci = 0, paused = false, lost = false, vu = 0, wordT = 0;
+    const chunks = dog ? [] : chunksOf(o.tx), deck = $q("#rdeck"), keys = $q("#rkeys"), pbtn = $q("#rpause");
+    const drawKeys = () => { pbtn.innerHTML = paused ? `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l12-7.5Z" fill="currentColor"/></svg>Reprendre` : `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5v14M17 5v14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>Pause`; };
+    /* Une phrase à la fois : quand elle est finie, ses mots importants partent dans le carnet, puis la suivante démarre */
+    function sayChunk() {
+      if (state !== "play") return; try { speechSynthesis.cancel(); } catch (e) {}
+      if (ci >= chunks.length) { setState("done", "Fin de la cassette. Les mots importants sont dans ton carnet."); keys.hidden = true; done(i); return; }
+      if (paused || lost) return;
+      const mine = ci, t = plain(chunks[ci]); $q("#rst").textContent = `${CHARS[o.who].name} parle… (${ci + 1} sur ${chunks.length})`;
+      /* Certains téléphones ne signalent jamais la fin d'une phrase : un délai de secours fait avancer la cassette */
+      let over = false; const next = () => { if (over) return; over = true; clearTimeout(guard); if (state !== "play" || mine !== ci || paused || lost) return; note(o.who, chunks[mine]); ci++; setTimeout(sayChunk, 220); };
+      utter = speak(t, o.who, next); const guard = setTimeout(next, utter ? 5000 + t.length * 110 : 1400);
+      if (utter) utter.onboundary = () => { vu = 1; };
+    }
+    keys.addEventListener("click", e => { const b = e.target.closest(".rkey"); if (!b || state !== "play") return; play("select", { vol: .4 }); buzz(12);
+      if (b.dataset.k === "pause") { paused = !paused; drawKeys(); if (paused) { try { speechSynthesis.cancel(); } catch (x) {} $q("#rst").textContent = "Pause. La phrase reprendra au début."; } else sayChunk(); }
+      else { ci = Math.max(0, ci - 1); paused = false; drawKeys(); sayChunk(); } });
     const q = () => Math.max(0, 1 - Math.abs(cur.f - T.f) / 28) * (.4 + .6 * Math.max(0, 1 - Math.abs(cur.a - T.a) / 34));
     function render() {
       const Q = q();
@@ -3176,6 +3637,10 @@ function mountOreille(el, ch) {
       $q("#rnd").style.left = (6 + cur.f * .88) + "%";
       $q("#rsig").style.width = Math.round(Q * 100) + "%";
       $q("#rled").classList.toggle("on", Q >= .8);
+      const run = (state === "play" && !paused && !lost) || state === "bark" || state === "translate"; deck.classList.toggle("run", run);
+      if (run && performance.now() - wordT > 170) { wordT = performance.now(); vu = Math.max(vu * .6, .25 + Math.random() * .55); } else if (!run) vu *= .8;
+      $q("#rvu").style.transform = `rotate(${(-40 + vu * 80).toFixed(0)}deg)`;
+      const fz = $q("#rtxt"); if (fz) fz.style.setProperty("--fz", (Math.max(0, .85 - Q) * 9).toFixed(1) + "px");
       if (a && ng) {
         const t = a.currentTime, speaking = state === "play" || state === "bark";
         ng.gain.setTargetAtTime(Music.muted ? 0 : (speaking ? .28 : .45) * Math.pow(1 - Q, 1.3) + .012, t, .05);
@@ -3187,12 +3652,13 @@ function mountOreille(el, ch) {
     function setState(s, msg) { state = s; $q("#rst").textContent = msg; }
     function startTalk() {
       if (dog) { setState("dog", "Signal capté ! Le traducteur canin s'allume."); $q("#dtr").hidden = false; drawSlots(); setTimeout(playBarks, 400); return; }
-      setState("play", `Signal capté ! ${CHARS[o.who].name} parle…`);
-      if (!canSpeak) { setTimeout(() => { setState("done", "Cassette lue."); done(i); }, 1500); return; }
-      utter = speak(text, o.who, () => { if (state === "play") { setState("done", "Fin de la cassette. Les mots importants sont dans ton carnet."); done(i); } });
+      setState("play", `Signal capté ! ${CHARS[o.who].name} parle…`); play("select", { vol: .5 }); buzz([15, 30, 15]);
+      if (!canSpeak) { setTimeout(() => { setState("done", "Cassette lue. Les mots importants sont dans ton carnet."); done(i); }, 2500); return; }
+      ci = 0; paused = false; lost = false; keys.hidden = false; drawKeys(); sayChunk();
     }
+    let wrongShown = false;
     function drawSlots(lit) {
-      $q("#dts").innerHTML = [0, 1, 2, 3].map(k => `<span class="slot${lit === k ? " lit" : ""}${input[k] ? " " + input[k] : ""}">${input[k] === "ouaf" ? "Ouaf" : input[k] === "grrr" ? "Grrr" : lit === k ? "🔊" : "?"}</span>`).join("");
+      $q("#dts").innerHTML = [0, 1, 2, 3].map(k => `<span class="slot${lit === k ? " lit" : ""}${input[k] ? " " + input[k] : ""}${wrongShown && input[k] !== pat[k] ? " wrong" : ""}">${input[k] === "ouaf" ? "Ouaf" : input[k] === "grrr" ? "Grrr" : lit === k ? "♪" : "?"}</span>`).join("");
     }
     function playBarks() {
       if (barking) return; barking = true; state = "bark"; input = []; drawSlots();
@@ -3212,19 +3678,20 @@ function mountOreille(el, ch) {
       if (input.length < 4) { input.push(d); play(d === "ouaf" ? "select" : "toggle", { vol: .5 }); drawSlots(); }
       if (input.length === 4) {
         if (input.join() === pat.join()) { setState("translate", "Traduction réussie !"); play("ok"); setTimeout(() => speak(text, "labo", () => { setState("done", "Traduction terminée. Les mots importants sont dans ton carnet."); done(i); }), 500); }
-        else { setState("dog", "Ce n'est pas le bon message : la machine traduit n'importe quoi ! Réécoute."); play("error"); speak("Traduction : " + DOG_FAILS[Math.floor(Math.random() * DOG_FAILS.length)], "labo"); input = []; setTimeout(drawSlots, 300); }
+        else { const joke = DOG_FAILS[Math.floor(Math.random() * DOG_FAILS.length)]; setState("dog", "Ce n'est pas le bon message : la machine traduit n'importe quoi ! Réécoute.");
+          play("error"); speak("Traduction : " + joke, "labo"); const tk = $q("#dtk"); tk.hidden = false; tk.textContent = "Traduction : « " + joke + " »"; tk.classList.remove("out"); void tk.offsetWidth; tk.classList.add("out");
+          wrongShown = true; drawSlots(); setTimeout(() => { wrongShown = false; input = []; drawSlots(); }, 1500); }
       }
     });
     function loop(ts) {
       const Q = q();
       if (state === "tune") {
         if (Q >= .8) { if (!lockT) lockT = ts; if (ts - lockT > 600) startTalk(); } else lockT = 0;
-        $q("#rst").textContent = Q >= .8 ? "Presque… ne bouge plus !" : Q > .45 ? "On entend quelque chose… règle l'anti-souffle !" : Q > .1 ? "Ça grésille. Tourne doucement." : "Rien que du bruit. Cherche la fréquence.";
-      } else if (state === "play" && utter) {
-        try {
-          if (Q < .5 && !speechSynthesis.paused) { speechSynthesis.pause(); $q("#rst").textContent = "Signal perdu ! Réajuste les boutons."; }
-          else if (Q >= .75 && speechSynthesis.paused) { speechSynthesis.resume(); $q("#rst").textContent = `${CHARS[o.who].name} parle…`; }
-        } catch (e) {}
+        if (state === "tune") $q("#rst").textContent = Q >= .8 ? "Presque… ne bouge plus !" : Q > .45 ? "On entend quelque chose… enlève le grésillement !" : Q > .1 ? "Ça grésille. Tourne doucement." : "Rien que du bruit. Cherche la station.";
+      } else if (state === "play" && canSpeak) {
+        /* Le signal se perd : la phrase s'arrête, et reprend à son début quand il revient */
+        if (Q < .5 && !lost) { lost = true; try { speechSynthesis.cancel(); } catch (e) {} $q("#rst").textContent = "Signal perdu ! Réajuste les boutons."; play("glitch", { vol: .4 }); }
+        else if (Q >= .75 && lost) { lost = false; if (!paused) sayChunk(); }
       }
       render(); raf = requestAnimationFrame(loop);
     }
@@ -3232,13 +3699,14 @@ function mountOreille(el, ch) {
       let last = null;
       const mv = e => { if (!last) return; const dv = ((e.clientX - last.x) - (e.clientY - last.y)) * .35; last = { x: e.clientX, y: e.clientY };
         const key = k.dataset.k, nv = Math.max(0, Math.min(100, cur[key] + dv)); if (Math.floor(nv / 4) !== Math.floor(cur[key] / 4)) buzz(4); cur[key] = nv; };
-      k.addEventListener("pointerdown", e => { e.preventDefault(); audio(); last = { x: e.clientX, y: e.clientY }; if (!st.oreille.taught) { st.oreille.taught = true; knobs.forEach(q => q.classList.remove("teach")); } try { k.setPointerCapture(e.pointerId); } catch (x) {} k.classList.add("grab"); });
+      k.addEventListener("pointerdown", e => { e.preventDefault(); audio(); last = { x: e.clientX, y: e.clientY }; if (!st.oreille.taught) { st.oreille.taught = true; knobs.forEach(q => q.classList.remove("teach")); const kh = $q(".khelp"); if (kh) kh.hidden = true; } try { k.setPointerCapture(e.pointerId); } catch (x) {} k.classList.add("grab"); });
       k.addEventListener("pointermove", mv);
       const up = () => { last = null; k.classList.remove("grab"); saveLS(); };
       k.addEventListener("pointerup", up); k.addEventListener("pointercancel", up);
       k.addEventListener("keydown", e => { const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); cur[k.dataset.k] = Math.max(0, Math.min(100, cur[k.dataset.k] + d * 1.5)); } });
     });
     raf = requestAnimationFrame(loop);
+    window.__ore = { lock() { cur.f = T.f; cur.a = T.a; }, lose() { cur.f = (T.f + 50) % 100; }, state: () => ({ state, ci, n: chunks.length, paused, lost }) };
     stop = () => { cancelAnimationFrame(raf); try { noise && noise.stop(); whistle && whistle.stop(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} Music.ducking(false); stop = () => {}; };
   }
   cas.addEventListener("click", e => { const b = e.target.closest(".cassette"); if (b) { play("open", { vol: .5 }); open(+b.dataset.i); } });
@@ -3249,7 +3717,7 @@ function mountOreille(el, ch) {
 /* ============================================================
    PIF : le polygraphe, avec un nombre de tests limité
    ============================================================ */
-const POLY_OK = ["VRAI. L'aiguille reste toute calme.", "VRAI. Pas un frisson sur le graphique.", "VRAI. Le cœur bat tranquillement."];
+const POLY_OK = ["L'aiguille reste toute calme.", "Pas un frisson sur le graphique.", "Le cœur bat tranquillement."];
 const NERV = { elisabeth: .32, patrick: .2, julien: .28, stephanie: .5, virginie: .4, celia: .62, nickie: .72, topie: .45 };
 const PT1 = 2.6, PT2 = 4.4, PN = 150;
 const pband = who => (NERV[who] || .3) * .975 + .07;
@@ -3314,50 +3782,63 @@ function pifValue(it, seed, j) {
   if (!it.ok) { const r2 = mkRng(seed * 977); [.22, .5, .8].forEach(k => { const c = PT1 + k * PT2 + (r2() - .5) * .35; v = Math.max(v, (nv * .975 + .3) * Math.exp(-Math.pow((t - c) / .09, 2))); }); }
   return Math.max(-.97, Math.min(.97, v));
 }
+const cap1 = t => t.charAt(0).toUpperCase() + t.slice(1);
 function mountPif(el, ch) {
   const C = scn().ch[ch], P = C.pif, st = LC(ch); st.pif = st.pif || { res: {} };
   st.pif.tr = st.pif.tr || {}; st.pif.guess = st.pif.guess || {};
-  el.innerHTML = `<p class="help">Le polygraphe se branche sur <b>le vrai suspect</b> autour de la table. Choisis une phrase, tends-lui le téléphone : il garde le pouce sur le capteur pendant que tu l'interroges. Ensuite, c'est à toi de lire le graphique. Seulement <b>${P.tokens} tests</b> dans ce chapitre !</p>
-    <div class="tokens" id="ptok"></div>
-    <div class="pmode" id="pmode"><button class="btn small gold" id="pcam">Brancher le capteur de pouls (caméra)</button><p class="help small">Le suspect pose le bout de son index sur l'objectif arrière${" "}et le flash : le téléphone voit son cœur battre. Le micro écoute aussi sa voix.</p></div>
-    <div class="stmts" id="pst"></div>
-    <div class="pifdock"><p class="pmsg" id="pmsg" aria-live="polite"></p>
-      <div class="poly"><canvas id="pc" aria-label="Graphique du polygraphe"></canvas><span id="pstat" class="pstat">En attente</span></div>
-      <button class="sensor" id="psens"><span class="fp" aria-hidden="true"><i class="ic ic-hand"></i></span><b>Pouce ici</b><small id="psl">Choisis d'abord une phrase</small></button>
-      <div class="pjudge" id="pjudge" hidden><button class="btn small okb" data-g="v">Il dit vrai</button><button class="btn small kob" data-g="m">Mensonge !</button></div></div>`;
-  const cv = el.querySelector("#pc"), ctx = setupCanvas(cv, 340, 150), sens = el.querySelector("#psens"), stat = el.querySelector("#pstat"), msg = el.querySelector("#pmsg"), judge = el.querySelector("#pjudge");
-  let sel = null, test = null, raf = 0, jit = 0, lastPt = null, cam = false, vbuf = [];
-  el.querySelector("#pcam").addEventListener("click", async e => {
-    const b = e.currentTarget; b.disabled = true; b.textContent = "Connexion…"; audio();
-    cam = await Pulse.open(); const mic = await Mic.open();
-    el.querySelector("#pmode").innerHTML = cam ? `<p class="pmode-on"><b>Capteur de pouls branché</b>${Pulse.torch ? " (flash allumé)" : " (sans flash : restez près d'une lampe)"}${mic ? " · micro branché" : ""}. Le suspect pose son index sur l'objectif arrière pendant la mesure.</p>`
-      : `<p class="help small">Pas d'accès à la caméra ici : le capteur reste le pouce sur l'écran.${mic ? " Le micro écoute quand même la voix." : ""}</p>`;
-    play(cam ? "ok" : "error", { vol: .5 }); drawList();
-  });
+  el.innerHTML = `<ol class="pifsteps"><li><i class="ic ic-note" aria-hidden="true"></i>Choisis une phrase</li><li><i class="ic ic-hand" aria-hidden="true"></i>Tends le téléphone au suspect</li><li><i class="ic ic-zoom" aria-hidden="true"></i>Lis le graphique</li></ol>
+    <div class="tokens" id="ptok"></div><p class="flairline" id="pflair" hidden></p>
+    <div class="stmts" id="pst"></div>`;
+  /* Le mode mesure : la phrase, le papier en pleine largeur, le capteur. Il prend tout l'écran, parce que c'est le téléphone qu'on tend. */
+  const ov = document.createElement("div"); ov.className = "pifmeter"; ov.hidden = true; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Le polygraphe");
+  ov.innerHTML = `<div class="pm-top"><button class="btn small ghost" id="pmback">Retour</button><span class="pm-who" id="pmwho"></span></div>
+    <p class="pm-quote" id="pmq"></p>
+    <div class="poly big"><canvas id="pc" aria-label="Graphique du polygraphe"></canvas><span id="pstat" class="pstat">En attente</span><span class="pstamp" id="pstamp" hidden></span></div>
+    <p class="pm-msg" id="pmsg2" aria-live="polite"></p>
+    <button class="sensor" id="psens"><span class="fp" aria-hidden="true"><i class="ic ic-hand"></i></span><b>Pouce ici</b><small id="psl"></small></button>
+    <div class="pjudge" id="pjudge" hidden><button class="btn okb" data-g="v">Il dit vrai</button><button class="btn kob" data-g="m">Mensonge !</button></div>
+    <button class="btn gold" id="pmdone" hidden>Revenir aux phrases</button>
+    <button class="mini" id="pcam">Mesurer avec la caméra : doigt sur l'objectif</button>`;
+  document.body.appendChild(ov);
+  const cv = ov.querySelector("#pc"), ctx = setupCanvas(cv, 340, 150), sens = ov.querySelector("#psens"), stat = ov.querySelector("#pstat"), msg = ov.querySelector("#pmsg2"), judge = ov.querySelector("#pjudge"), stamp = ov.querySelector("#pstamp"), camBtn = ov.querySelector("#pcam"), doneBtn = ov.querySelector("#pmdone");
+  let sel = null, test = null, raf = 0, jit = 0, lastPt = null, cam = false, vbuf = [], lostAt = 0, sentAt = 0, sentN = 0, beatAt = 0, suspense = 0, scratch = null;
   const left = () => P.tokens - Object.keys(st.pif.res).length;
   const flair = () => { const g = Object.entries(st.pif.guess); return [g.filter(([i, v]) => (v === "v") === P.items[i].ok).length, g.length]; };
   const FLAIR = ["Flair de poisson rouge", "Flair de chaton enrhumé", "Flair de détective", "Flair de limier", "Flair légendaire de Nickie"];
-  const nameOf = id => CHARS[id].name;
+  const nameOf = id => CHARS[id].name, pron = id => (CHARS[id].f ? "elle" : "il");
+  /* Une phrase de chien tient sur deux lignes : l'aboiement, puis sa traduction */
+  const quoteHTML = it => { const m = /^(.*?) \(Traduction : « (.*) »\)$/.exec(it.tx); return m ? `<span class="quote">${esc("« " + m[1] + " »")}</span><span class="trad">Traduction : ${esc(nb(m[2]))}</span>` : `<span class="quote">${esc(nb("« " + it.tx + " »"))}</span>`; };
+  /* Le grattement de la plume sur le papier, plus fort quand l'aiguille s'affole */
+  function scratchOn() { const a = audio(); if (!a || Music.muted || scratch) return; try { const n = a.sampleRate, buf = a.createBuffer(1, n, n), d = buf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); src.buffer = buf; src.loop = true; f.type = "bandpass"; f.frequency.value = 3200; f.Q.value = .8; g.gain.value = 0; src.connect(f).connect(g).connect(a.destination); src.start(); scratch = { src, g }; } catch (e) {} }
+  function scratchOff() { if (scratch) { try { scratch.src.stop(); } catch (e) {} scratch = null; } }
   function drawList() {
     const [fo, fn] = flair();
-    el.querySelector("#ptok").innerHTML = `Tests restants : ${Array.from({ length: P.tokens }, (_, i) => `<span class="tok${i < left() ? "" : " used"}">●</span>`).join("")}${fn ? `<span class="flair">${FLAIR[Math.min(4, Math.round(fo / fn * 3) + (fo === fn && fn >= 2 ? 1 : 0))]} · ${fo}/${fn}</span>` : ""}`;
+    el.querySelector("#ptok").innerHTML = `Tests restants : ${Array.from({ length: P.tokens }, (_, i) => `<span class="tok${i < left() ? "" : " used"}" aria-hidden="true"></span>`).join("")}<span class="sr">${left()} sur ${P.tokens}</span>`;
+    const fl = el.querySelector("#pflair"); fl.hidden = !fn; if (fn) fl.textContent = `${FLAIR[Math.min(4, Math.round(fo / fn * 3) + (fo === fn && fn >= 2 ? 1 : 0))]} : ${fo} bonne${fo > 1 ? "s" : ""} lecture${fo > 1 ? "s" : ""} sur ${fn}`;
     el.querySelector("#pst").innerHTML = P.items.map((it, i) => {
       const done = st.pif.res[i], g = st.pif.guess[i];
-      return `<button class="stmt${sel === i ? " on" : ""}${done ? " done" : ""}" data-i="${i}">
-        <span class="who">${av(it.who)} ${nameOf(it.who)} dit :</span><span class="quote">${esc(nb("« " + it.tx + " »"))}</span>
+      return `<button class="stmt${done ? " done" : ""}" data-i="${i}" ${!done && left() <= 0 ? "disabled" : ""}>
+        <span class="who">${av(it.who)} ${nameOf(it.who)} dit :</span>${quoteHTML(it)}
         ${done && !g ? `<span class="verdict wait">Graphique à lire : touche pour juger</span>` : ""}
-        ${g ? `<span class="verdict ${it.ok ? "ok" : "ko"}">${it.ok ? "VRAI" : "MENSONGE"} · ${esc(it.v || POLY_OK[i % 3])}</span>` : ""}</button>`;
+        ${g ? `<span class="verdict ${it.ok ? "ok" : "ko"}">${it.ok ? "VRAI" : "MENSONGE"} · ${esc(cap1((it.v || POLY_OK[i % 3]).replace(/^(MENSONGE|VRAI)\s*[.!]\s*/i, "")))}</span>` : ""}</button>`;
     }).join("");
-    const it = sel != null ? P.items[sel] : null, done = sel != null && st.pif.res[sel];
-    el.querySelector("#psl").textContent = !it ? "Choisis d'abord une phrase" : done ? "Déjà testée" : left() <= 0 ? "Plus de tests" : cam ? "Lancer la mesure" : `Pouce de ${nameOf(it.who)}`;
-    sens.querySelector("b").textContent = cam ? "Doigt sur la caméra" : "Pouce ici";
-    sens.classList.toggle("ready", !!it && !done && left() > 0);
-    sens.hidden = !!(it && done);
-    judge.hidden = !(it && done && !st.pif.guess[sel]);
-    if (!test) msg.innerHTML = !it ? "Choisis une phrase à tester." : done ? (st.pif.guess[sel] ? verdictMsg(sel) : `<b>Pif, à toi de lire !</b> La zone verte, c'est ${nameOf(it.who)} quand ${CHARS[it.who].f ? "elle" : "il"} dit la vérité. Si la courbe de la phrase en sort, c'est un mensonge.`)
-      : left() <= 0 ? "Plus de tests dans ce chapitre." : CHARS[it.who].dog ? `Pose délicatement la patte de ${nameOf(it.who)} sur le capteur (ou ton pouce, si ${nameOf(it.who)} préfère dormir).` : cam ? `Tends le téléphone à <b>${nameOf(it.who)}</b>. ${CHARS[it.who].f ? "Elle" : "Il"} pose le bout de son index sur l'objectif arrière, puis tu touches « Lancer la mesure ».` : `Tends le téléphone à <b>${nameOf(it.who)}</b>. ${CHARS[it.who].f ? "Elle" : "Il"} pose son pouce sur le capteur et ne le lève plus. Si ${CHARS[it.who].f ? "elle" : "il"} n'est pas là, quelqu'un joue son rôle.`;
   }
-  function verdictMsg(i) { const ok = (st.pif.guess[i] === "v") === P.items[i].ok; return ok ? "<b>Bien lu !</b> Tu as l'œil d'un vrai détective." : `<b>Raté…</b> ${P.items[i].ok ? "La courbe restait dans la zone verte : c'était la vérité." : "Regarde les pics : ils sortent de la zone verte."}`; }
+  function drawMeter() {
+    const it = P.items[sel], done = st.pif.res[sel], g = st.pif.guess[sel];
+    ov.querySelector("#pmwho").innerHTML = `${av(it.who)} ${nameOf(it.who)}`; ov.querySelector("#pmq").innerHTML = quoteHTML(it);
+    ov.querySelector("#psl").textContent = cam ? "Touche pour lancer la mesure" : `Le pouce de ${nameOf(it.who)}, sans le lever`;
+    sens.querySelector("b").textContent = cam ? "Doigt sur la caméra" : "Pouce ici";
+    sens.hidden = !!done; judge.hidden = !(done && !g) || suspense > 0; doneBtn.hidden = !g || suspense > 0; camBtn.hidden = !!done || !!test;
+    camBtn.textContent = cam ? "Revenir au pouce sur l'écran" : "Mesurer avec la caméra : doigt sur l'objectif";
+    stamp.hidden = !g || suspense > 0; if (g) { stamp.textContent = it.ok ? "Vrai !" : "Mensonge !"; stamp.className = "pstamp " + (it.ok ? "ok" : "ko"); }
+    if (test || suspense > 0) return;
+    msg.innerHTML = g ? verdictMsg(sel) : done ? `<b>Pif, à toi de lire !</b> La zone verte, c'est ${nameOf(it.who)} quand ${pron(it.who)} dit la vérité. Si la courbe de la phrase en sort, c'est un mensonge.`
+      : CHARS[it.who].dog ? `Pose délicatement la patte de <b>${nameOf(it.who)}</b> sur le capteur (ou ton pouce, si ${nameOf(it.who)} préfère dormir).`
+      : cam ? `Tends le téléphone à <b>${nameOf(it.who)}</b>. Le bout de son index va sur l'objectif arrière, puis touche le capteur.`
+      : `Tends le téléphone à <b>${nameOf(it.who)}</b>. ${pron(it.who) === "elle" ? "Si elle" : "S'il"} n'est pas là, quelqu'un joue son rôle.`;
+  }
+  function verdictMsg(i) { const ok = (st.pif.guess[i] === "v") === P.items[i].ok; return ok ? "<b>Bien lu !</b> Tu as l'œil d'un vrai détective." : `<b>Raté, flair de poisson rouge !</b> ${P.items[i].ok ? "La courbe restait dans la zone verte : c'était la vérité." : "Regarde les pics : ils sortent de la zone verte."}`; }
   const cx = j => j / PN * 340, cy = v => 75 - v * 62;
   function paper() {
     ctx.fillStyle = "#f6f1e3"; ctx.fillRect(0, 0, 340, 150);
@@ -3365,54 +3846,63 @@ function mountPif(el, ch) {
     for (let x = 0; x < 340; x += 17) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 150); ctx.stroke(); }
     for (let y = 0; y < 150; y += 15) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(340, y); ctx.stroke(); }
   }
-  function drawTrace(who, arr, showBand) {
+  function drawTrace(who, arr, showBand, shake) {
     paper();
     const xs = 340 * PT1 / (PT1 + PT2), b = pband(who);
     if (showBand) { ctx.fillStyle = "rgba(15,122,77,.18)"; ctx.fillRect(0, cy(b), 340, cy(-b) - cy(b)); ctx.strokeStyle = "rgba(15,122,77,.7)"; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(0, cy(b)); ctx.lineTo(340, cy(b)); ctx.moveTo(0, cy(-b)); ctx.lineTo(340, cy(-b)); ctx.stroke(); ctx.setLineDash([]); }
     ctx.strokeStyle = "rgba(11,18,40,.5)"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(xs, 0); ctx.lineTo(xs, 150); ctx.stroke();
-    ctx.fillStyle = "#0b1228"; ctx.font = "800 10px system-ui,sans-serif"; ctx.textAlign = "left"; ctx.fillText("CONTRÔLE", 5, 12); ctx.fillText("LA PHRASE", xs + 5, 12);
+    ctx.fillStyle = "#0b1228"; ctx.font = "800 12px system-ui,sans-serif"; ctx.textAlign = "right"; ctx.fillText("CONTRÔLE", xs - 6, 145); ctx.textAlign = "left"; ctx.fillText("LA PHRASE", xs + 6, 145);
     ctx.strokeStyle = "#0b1228"; ctx.lineWidth = 2.2; ctx.beginPath(); arr.forEach((v, j) => { j ? ctx.lineTo(cx(j), cy(v)) : ctx.moveTo(cx(j), cy(v)); }); ctx.stroke();
-    if (arr.length) { ctx.fillStyle = "#d42a20"; ctx.beginPath(); ctx.arc(cx(arr.length - 1), cy(arr[arr.length - 1]), 4, 0, 7); ctx.fill(); }
-    if (test && vbuf.some(v => v > .02)) { ctx.strokeStyle = "rgba(47,111,224,.75)"; ctx.lineWidth = 1.5; ctx.beginPath(); vbuf.forEach((v, j) => { const y = 146 - v * 22; j ? ctx.lineTo(cx(j), y) : ctx.moveTo(cx(j), y); }); ctx.stroke(); ctx.fillStyle = "#2f6fe0"; ctx.font = "800 9px system-ui,sans-serif"; ctx.fillText("VOIX", 5, 120); }
+    if (arr.length) { const jx = shake ? (Math.random() - .5) * 5 : 0; ctx.fillStyle = "#d42a20"; ctx.beginPath(); ctx.arc(cx(arr.length - 1), cy(arr[arr.length - 1]) + jx, 5, 0, 7); ctx.fill(); }
+    if (test && vbuf.some(v => v > .02)) { ctx.strokeStyle = "rgba(47,111,224,.75)"; ctx.lineWidth = 1.5; ctx.beginPath(); vbuf.forEach((v, j) => { const y = 128 - v * 22; j ? ctx.lineTo(cx(j), y) : ctx.moveTo(cx(j), y); }); ctx.stroke(); ctx.fillStyle = "#2f6fe0"; ctx.font = "800 11px system-ui,sans-serif"; ctx.fillText("VOIX", 5, 104); }
   }
+  /* Toute la table suit la mesure : le tracé part vers les autres téléphones, quelques points à la fois */
+  function share(end) { if (!test && !end) return; const now = performance.now(); if (!end && now - sentAt < 240) return; sentAt = now;
+    if (test) { const it = P.items[test.i]; live("poly", { who: it.who, i: test.i, from: sentN, pts: test.rec.slice(sentN).map(v => Math.round(v * 100) / 100), ph: test.el >= PT1 ? 2 : 1, band: pband(it.who), by: LS.id }); sentN = test.rec.length; } }
   function frame(ts) {
     if (test) {
       const it = P.items[test.i], seed = (G.seed || 1) + ch * 17 + test.i;
       if (cam) test.holding = Pulse.covered || test.skip;
-      if (test.holding) { test.el += Math.min(100, ts - (test.last || ts)) / 1000; }
+      if (test.holding) { test.el += Math.min(100, ts - (test.last || ts)) / 1000; lostAt = 0; } else if (cam && !lostAt) lostAt = ts;
       test.last = ts;
+      /* La caméra ne voit pas le doigt depuis 6 secondes : on revient tout seul au pouce sur l'écran */
+      if (cam && lostAt && ts - lostAt > 6000) { cam = false; Pulse.close(); lostAt = 0; test.holding = false; sens.classList.remove("holding"); toast("La caméra ne voit pas le doigt : on repasse au pouce sur l'écran.", "info"); drawMeter(); }
       const T = PT1 + PT2, want = Math.min(PN, Math.floor(test.el / T * PN));
+      let dv = 0;
       while (test.rec.length < want) {
         const j = test.rec.length, nv = NERV[it.who] || .3, real = cam && Pulse.R.length > 20 && !test.skip;
         const base = real ? Pulse.wave() * nv * .9 : pifValue(it, seed, j) - pifSpike(it, seed, j);
-        const v = Math.max(base + (Math.random() - .5) * jit, pifSpike(it, seed, j));
-        test.rec.push(Math.max(-.97, Math.min(.97, v))); jit *= .9;
+        const v = Math.max(-.97, Math.min(.97, Math.max(base + (Math.random() - .5) * jit, pifSpike(it, seed, j))));
+        if (j) dv = Math.max(dv, Math.abs(v - test.rec[j - 1]));
+        test.rec.push(v); jit *= .9;
         vbuf.push(Mic.an ? Math.min(1, Mic.level() * 6) : 0);
       }
+      if (scratch) scratch.g.gain.setTargetAtTime(test.holding ? Math.min(.09, .012 + dv * .5) : 0, audio().currentTime, .04);
       const ph = test.el < PT1 ? 1 : 2;
       if (ph !== test.ph) { test.ph = ph; play(ph === 2 ? "select" : "tick", { vol: .5 }); buzz(30); }
       const bpm = cam && Pulse.bpm ? Pulse.bpm : Math.round(66 + (NERV[it.who] || .3) * 40);
       const shown = bpm + (it.ok || test.el < PT1 ? 0 : Math.round(18 * Math.min(1, (test.el - PT1) / 2)));
+      /* Le cœur se sent dans la main : une petite vibration à chaque battement */
+      if (test.holding && ts - beatAt > 60000 / shown) { beatAt = ts; buzz(8); sens.classList.remove("beat"); void sens.offsetWidth; sens.classList.add("beat"); }
       if (!test.holding) { msg.innerHTML = cam ? `<b>Le doigt a glissé !</b> Remets le bout de l'index bien à plat sur l'objectif arrière.` : `<b>Le pouce a glissé !</b> Remets-le sur le capteur pour continuer.`; stat.textContent = "En pause"; }
       else if (ph === 1) { msg.innerHTML = CHARS[it.who].dog ? `<b>Question de contrôle.</b> Pif demande : « ${nameOf(it.who)}, tu es bien un gentil chien ? »` : `<b>Question de contrôle.</b> Pif demande : « Tu t'appelles bien ${nameOf(it.who)} ? » Réponds « Oui ».`; stat.textContent = "Calibrage…"; }
-      else { msg.innerHTML = `<b>Maintenant, la phrase !</b> ${nameOf(it.who)} la répète à voix haute en regardant Pif dans les yeux : « ${esc(nb(it.tx))} »`; stat.textContent = "Mesure…"; }
-      if (test.holding) stat.textContent += ` · ♥ ${shown}`;
-      drawTrace(it.who, test.rec, test.el >= PT1);
+      else { msg.innerHTML = `<b>Maintenant, la phrase !</b> ${nameOf(it.who)} la répète à voix haute en regardant Pif dans les yeux.`; stat.textContent = "Mesure…"; }
+      if (test.holding) stat.textContent += ` · ${shown} battements`;
+      drawTrace(it.who, test.rec, test.el >= PT1); share();
       if (test.rec.length >= PN) finish();
-    } else if (sel != null && st.pif.tr[sel]) { drawTrace(P.items[sel].who, st.pif.tr[sel], true); stat.textContent = st.pif.guess[sel] ? (P.items[sel].ok ? "VRAI" : "MENSONGE") : "À toi de juger"; }
-    else { paper(); ctx.strokeStyle = "#0b1228"; ctx.lineWidth = 2; ctx.beginPath(); for (let x = 0; x <= 340; x += 4) { const y = 75 + Math.sin(ts / 260 + x / 30) * 3; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); stat.textContent = "En attente"; }
+    } else if (sel != null && st.pif.tr[sel]) { drawTrace(P.items[sel].who, st.pif.tr[sel], true, suspense > 0); stat.textContent = suspense > 0 ? "Verdict…" : st.pif.guess[sel] ? (P.items[sel].ok ? "VRAI" : "MENSONGE") : "À toi de juger"; }
+    else if (!ov.hidden) { paper(); ctx.strokeStyle = "#0b1228"; ctx.lineWidth = 2; ctx.beginPath(); for (let x = 0; x <= 340; x += 4) { const y = 75 + (calm() ? 0 : Math.sin(ts / 260 + x / 30) * 3); x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); stat.textContent = "En attente"; }
     raf = requestAnimationFrame(frame);
   }
   function finish() {
-    const i = test.i; st.pif.res[i] = true; st.pif.tr[i] = test.rec.map(v => Math.round(v * 1000) / 1000); test = null; saveLS();
+    const i = test.i; share(true); st.pif.res[i] = true; st.pif.tr[i] = test.rec.map(v => Math.round(v * 1000) / 1000); test = null; saveLS(); scratchOff();
     sens.classList.remove("holding"); play("drop", { vol: .6 }); buzz([40, 40, 40]);
-    drawList(); msg.innerHTML = `<b>Mesure terminée. Rends le téléphone à Pif !</b> ` + msg.innerHTML;
+    drawList(); drawMeter(); msg.innerHTML = `<b>Mesure terminée. Rends le téléphone à Pif !</b> ` + msg.innerHTML;
   }
   function begin() {
-    if (sel == null) { msg.textContent = "Choisis d'abord une phrase."; play("error", { vol: .5 }); buzz(60); return false; }
-    if (st.pif.res[sel]) return false;
+    if (sel == null || st.pif.res[sel]) return false;
     if (left() <= 0) { msg.textContent = "Plus de tests dans ce chapitre !"; play("error", { vol: .5 }); return false; }
-    if (!test || test.i !== sel) { test = { i: sel, el: 0, rec: [], ph: 0, holding: true, last: 0 }; vbuf = []; }
+    if (!test || test.i !== sel) { test = { i: sel, el: 0, rec: [], ph: 0, holding: true, last: 0 }; vbuf = []; sentN = 0; scratchOn(); camBtn.hidden = true; }
     test.holding = true; sens.classList.add("holding"); buzz(20); return true;
   }
   sens.addEventListener("pointerdown", e => { e.preventDefault(); lastPt = [e.clientX, e.clientY]; begin(); });
@@ -3421,15 +3911,53 @@ function mountPif(el, ch) {
   sens.addEventListener("pointerup", lift); sens.addEventListener("pointerleave", lift); sens.addEventListener("pointercancel", lift);
   sens.addEventListener("contextmenu", e => e.preventDefault());
   sens.addEventListener("click", e => { if (e.detail === 0 && begin()) { test.skip = true; test.el = PT1 + PT2 + .01; test.holding = false; } });
-  judge.addEventListener("click", e => {
-    const b = e.target.closest("[data-g]"); if (!b || sel == null || st.pif.guess[sel]) return;
-    st.pif.guess[sel] = b.dataset.g; saveLS(); const it = P.items[sel], good = (b.dataset.g === "v") === it.ok;
-    play(it.ok ? "found" : "ko", { vol: .7 }); if (good) setTimeout(() => play("ok", { vol: .5 }), 500);
-    buzz(it.ok ? 40 : [80, 40, 80, 40, 80]); drawList();
+  camBtn.addEventListener("click", async () => {
+    if (cam) { cam = false; Pulse.close(); drawMeter(); return; }
+    camBtn.disabled = true; camBtn.textContent = "Connexion…"; audio();
+    cam = await Pulse.open(); await Mic.open(); camBtn.disabled = false;
+    if (!cam) toast("Pas d'accès à la caméra ici : le capteur reste le pouce sur l'écran.", "info"); else toast(Pulse.torch ? "Capteur de pouls branché, flash allumé." : "Capteur de pouls branché. Sans flash : restez près d'une lampe.", "good");
+    play(cam ? "ok" : "error", { vol: .5 }); drawMeter();
   });
-  el.querySelector("#pst").addEventListener("click", e => { const b = e.target.closest(".stmt"); if (!b || test && test.rec.length) return; sel = +b.dataset.i; test = null; play("tick", { vol: .4 }); drawList(); el.querySelector(".pifdock").scrollIntoView({ block: "nearest", behavior: "smooth" }); });
+  /* Le verdict : une seconde de silence, l'aiguille tremble, puis le tampon tombe sur le papier (ici et chez les autres) */
+  judge.addEventListener("click", e => {
+    const b = e.target.closest("[data-g]"); if (!b || sel == null || st.pif.guess[sel] || suspense) return;
+    const i = sel, it = P.items[i]; st.pif.guess[i] = b.dataset.g; saveLS(); const good = (b.dataset.g === "v") === it.ok;
+    suspense = 1; judge.hidden = true; msg.innerHTML = "<b>Le polygraphe réfléchit…</b>"; play("tick", { vol: .4 }); live("polyend", { who: it.who, i, ok: it.ok, good, by: LS.id });
+    setTimeout(() => { suspense = 0; if (sel !== i) { drawList(); return; } stamp.hidden = false; stamp.textContent = it.ok ? "Vrai !" : "Mensonge !"; stamp.className = "pstamp slam " + (it.ok ? "ok" : "ko");
+      play("tampon", { vol: .9 }); setTimeout(() => play(good ? "ok" : "ko", { vol: .5 }), 450); buzz(it.ok ? [60, 40, 30] : [120, 50, 120, 50, 160]); drawList(); drawMeter(); }, calm() ? 200 : 1100);
+  });
+  function openMeter(i) { sel = i; test = null; suspense = 0; lostAt = 0; ov.hidden = false; document.body.classList.add("pm-open"); stamp.classList.remove("slam"); drawMeter(); ov.querySelector("#pmback").focus({ preventScroll: true }); }
+  function closeMeter() { if (test && test.rec.length && !confirm("La mesure est en cours. L'arrêter ? Le test n'est pas compté.")) return; test = null; scratchOff(); sens.classList.remove("holding"); ov.hidden = true; document.body.classList.remove("pm-open"); sel = null; drawList(); }
+  ov.querySelector("#pmback").addEventListener("click", closeMeter); doneBtn.addEventListener("click", closeMeter);
+  el.querySelector("#pst").addEventListener("click", e => { const b = e.target.closest(".stmt"); if (!b || b.disabled) return; play("tick", { vol: .4 }); openMeter(+b.dataset.i); });
   drawList(); raf = requestAnimationFrame(frame);
-  return () => { cancelAnimationFrame(raf); Pulse.close(); Mic.close(); };
+  window.__pif = { open: openMeter, skip() { if (begin()) { test.skip = true; test.el = PT1 + PT2 + .01; test.holding = false; } }, state: () => ({ sel, test: !!test, cam, suspense }) };
+  return () => { cancelAnimationFrame(raf); scratchOff(); Pulse.close(); Mic.close(); ov.remove(); document.body.classList.remove("pm-open"); };
+}
+/* Sur les autres téléphones : une petite fenêtre montre le polygraphe en direct, puis le tampon du verdict */
+const PolyLive = { el: null, pts: [], who: null, t: 0 };
+function onLive(m) {
+  if (m.from === LS.id || !G || !G.players[m.from]) return;
+  if (m.k !== "poly" && m.k !== "polyend") return;
+  const d = m.d || {}, L = PolyLive; if (!CHARS[d.who]) return;
+  if (!L.el || !L.el.isConnected) { L.el = document.createElement("aside"); L.el.className = "polylive"; L.el.innerHTML = `<p class="pl-h"></p><div class="pl-paper"><canvas width="300" height="90" aria-hidden="true"></canvas><span class="pstamp" hidden></span></div><button class="pl-x" aria-label="Fermer">Fermer</button>`; document.body.appendChild(L.el); L.el.querySelector(".pl-x").addEventListener("click", () => { L.el.remove(); L.el = null; }); L.pts = []; L.who = null; }
+  clearTimeout(L.t); const st = L.el.querySelector(".pstamp"), h = L.el.querySelector(".pl-h"), by = esc(G.players[m.from].name || "Pif");
+  if (m.k === "poly") {
+    if (L.who !== d.who + ":" + d.i || d.from === 0) { L.pts = []; L.who = d.who + ":" + d.i; st.hidden = true; }
+    if (Array.isArray(d.pts) && d.from === L.pts.length) d.pts.slice(0, 200).forEach(v => L.pts.push(Math.max(-1, Math.min(1, +v || 0))));
+    h.innerHTML = `${av(d.who)}<span><b>${by}</b> passe <b>${esc(CHARS[d.who].name)}</b> au polygraphe…</span>`;
+    const c = L.el.querySelector("canvas"), g = c.getContext("2d"), W = 300, H = 90, b = Math.min(.9, +d.band || .3), y = v => H / 2 - v * 38, x = j => j / PN * W, xs = W * PT1 / (PT1 + PT2);
+    g.fillStyle = "#f6f1e3"; g.fillRect(0, 0, W, H); if (d.ph === 2) { g.fillStyle = "rgba(15,122,77,.18)"; g.fillRect(0, y(b), W, y(-b) - y(b)); }
+    g.strokeStyle = "rgba(11,18,40,.4)"; g.lineWidth = 1; g.beginPath(); g.moveTo(xs, 0); g.lineTo(xs, H); g.stroke();
+    g.strokeStyle = "#0b1228"; g.lineWidth = 2; g.beginPath(); L.pts.forEach((v, j) => { j ? g.lineTo(x(j), y(v)) : g.moveTo(x(j), y(v)); }); g.stroke();
+    if (L.pts.length) { g.fillStyle = "#d42a20"; g.beginPath(); g.arc(x(L.pts.length - 1), y(L.pts[L.pts.length - 1]), 4, 0, 7); g.fill(); }
+    L.t = setTimeout(() => { if (L.el) { L.el.remove(); L.el = null; } }, 30000);
+  } else {
+    st.hidden = false; st.textContent = d.ok ? "Vrai !" : "Mensonge !"; st.className = "pstamp " + (d.ok ? "ok" : "ko");
+    h.innerHTML = `${av(d.who)}<span><b>${esc(CHARS[d.who].name)}</b> : ${by} a ${d.good ? "bien lu le graphique" : "mal lu le graphique"}.</span>`;
+    setTimeout(() => { if (!L.el) return; st.classList.add("slam"); play("tampon", { vol: .7 }); buzz(d.ok ? 40 : [80, 40, 80]); }, calm() ? 0 : 1100);
+    L.t = setTimeout(() => { if (L.el) { L.el.remove(); L.el = null; } }, 8000);
+  }
 }
 
 const MOUNT = { loupe: mountLoupe, zoom: mountZoom, oreille: mountOreille, pif: mountPif };
@@ -3528,6 +4056,7 @@ function mountWires(svg, cap, ch) {
 /* ============================================================
    MINI-JEUX : écrans des joueurs
    ============================================================ */
+const listFr = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " et " + a[a.length - 1];
 const pname = id => (G.players[id] ? esc(G.players[id].name) : "?");
 const myIdx = () => phoneIds().indexOf(LS.id);
 
@@ -3563,26 +4092,95 @@ function faceSVG(f) {
 const faceLabel = f => FACE_CATS.map((c, i) => `${c.k.toLowerCase()} : ${c.o[f[i]].toLowerCase()}`).join(", ");
 
 /* ---------- Écran commun ---------- */
-let miniPrev = null, miniClean = [];
+/* Petites icônes maison au trait (à la place des émojis) */
+const mi = d => `<svg class="mi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const MI = {
+  eye: mi(`<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>`),
+  pen: mi(`<path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.5 4 20Z"/><path d="M14.5 6l3 3"/>`),
+  find: mi(`<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>`),
+  map: mi(`<path d="M3 6.5l6-2.5 6 2.5 6-2.5v13l-6 2.5-6-2.5-6 2.5v-13Z"/><path d="M9 4v13M15 6.5v13"/>`),
+  remote: mi(`<rect x="7" y="2.5" width="10" height="19" rx="3"/><circle cx="12" cy="8" r="2"/><path d="M10.5 14h3M10.5 17.5h3"/>`),
+  ear: mi(`<path d="M7 9a5 5 0 0 1 10 0c0 3.5-3 4-3 7a3 3 0 0 1-5.5 1.6"/><path d="M10 9.5a2 2 0 0 1 4 0c0 1.4-1.5 1.7-1.5 3"/>`),
+  mic: mi(`<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>`),
+  zzz: mi(`<path d="M4 6h6l-6 7h6M14 11h5l-5 6h5"/>`),
+  lamp: mi(`<path d="M7 3h10l-2 7H9L7 3Z"/><path d="M10 10v8a2 2 0 0 0 4 0v-8M12 13v2"/>`),
+  phone: mi(`<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18h2"/>`),
+  ball: mi(`<circle cx="12" cy="14" r="7"/><path d="M10.5 7V4.5h3V7"/>`),
+  photo: mi(`<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/>`)
+};
+let miniPrev = null, miniClean = [], miniMounted = false, miniFin = null;
+const miniTotal = () => (G.minis || []).filter(Boolean).length || 3;
 function vMini() {
   const m = G.mini, I = MINI_INFO[m.kind];
-  $app.innerHTML = `${hudHTML()}<main class="wrap">
-    <p class="mini-tag">Épreuve ${m.slot + 1} sur 3 · une part de bûche à gagner</p>
-    <h1 class="h-ch">${I.title}</h1>
-    <p class="mini-pitch">${I.pitch}</p>
+  $app.innerHTML = `${hudHTML()}<main class="wrap mini-wrap">
+    <header class="mini-head"><h1 class="h-ch">${I.title}</h1><span class="mini-stamp">Épreuve<b>${m.slot + 1} sur ${miniTotal()}</b></span>
+      <p class="mini-pitch">${I.pitch}</p><p class="mini-prize"><img src="${ITEMS.part}" alt="">Une part de bûche à gagner</p></header>
+    <div id="mgate" class="stack"></div>
     <div id="mz" class="stack"></div>
     <div id="mres" class="stack"></div>
   </main>`;
-  miniPrev = null; miniClean.forEach(f => f()); miniClean = [];
+  miniPrev = null; miniMounted = false; miniFin = null; miniClean.forEach(f => f()); miniClean = [];
   mounted.clean.push(() => { miniClean.forEach(f => { try { f(); } catch (e) {} }); miniClean = []; });
-  MINI_UI[m.kind].mount($("#mz"), m);
+  $("#mgate").addEventListener("click", async e => {
+    const b = e.target.closest("[data-g]"); if (!b) return;
+    if (b.dataset.g === "ready") { b.disabled = true; audio(); const U = MINI_UI[G.mini.kind]; if (U.prep && b.dataset.prep !== "0") await U.prep(); sfx(TICK); buzz(20); intent("miniready"); }
+    if (b.dataset.g === "force") intent("miniready", { force: true });
+  });
+}
+/* Avant le départ : chacun lit son rôle, puis dit « prêt ». Le chrono ne part que quand tout le monde l'a dit. */
+function gateHTML(m) {
+  const U = MINI_UI[m.kind], B = U.brief ? U.brief(m) : null, ids = phoneIds(), mine = !!m.ready[LS.id], left = ids.filter(id => !m.ready[id]);
+  return `${B ? `<section class="card rolecard"><p class="qlabel">${B.ic}${B.t}</p><p>${B.x}</p></section>` : ""}
+    ${ids.length > 1 ? `<ul class="readylist">${ids.map(id => `<li class="${m.ready[id] ? "ok" : ""}">${m.ready[id] ? `<i class="ic ic-check" aria-hidden="true"></i>` : ""}${pname(id)}</li>`).join("")}</ul>` : ""}
+    ${mine ? `<p class="help center" aria-live="polite">On attend ${left.map(pname).join(", ")}…</p>` : `<button class="btn gold" data-g="ready">${B && B.go || "Je suis prêt !"}</button>${B && B.alt ? `<button class="mini" data-g="ready" data-prep="0">${B.alt}</button>` : ""}`}
+    ${IAM_HOST && mine && left.length ? `<button class="mini" data-g="force">Commencer sans attendre</button>` : ""}
+    ${m.end ? `<p class="help center">Le chrono (${mmss(m.end - m.at)}) démarre quand tout le monde est prêt.</p>` : ""}`;
 }
 function updateMini() {
   const m = G.mini; if (!m || !$("#mz")) return;
-  MINI_UI[m.kind].update($("#mz"), m, miniPrev);
-  if (m.result && updateMini._r !== m.startAt + m.result) { updateMini._r = m.startAt + m.result; play(m.result === "win" ? "miniwin" : "minilose", { vol: .8 }); }
-  setHTML($("#mres"), m.result ? `<section class="card result ${m.result}"><p class="rank">${m.result === "win" ? "Épreuve réussie !" : "Épreuve ratée…"}</p><p>${m.result === "win" ? "Le groupe gagne une part de bûche." : "Pas de part de bûche cette fois, mais rien n'est perdu."}</p>${MINI_UI[m.kind].reveal ? MINI_UI[m.kind].reveal(m) : ""}</section><button class="btn gold" data-a="minicont">Continuer l'enquête</button>` : "");
+  const U = MINI_UI[m.kind];
+  if (!m.go && !m.result) { setHTML($("#mgate"), gateHTML(m)); miniPrev = JSON.parse(JSON.stringify(m)); return; }
+  setHTML($("#mgate"), "");
+  document.querySelector(".mini-head").classList.add("live");
+  if (!miniMounted) { miniMounted = true; U.mount($("#mz"), m); if (miniPrev && !miniPrev.go) { play("select", { vol: .5 }); scrollTo({ top: 0 }); } }
+  U.update($("#mz"), m, miniPrev);
+  if (m.result && miniFin !== m.at + m.result) { miniFin = m.at + m.result; miniFinale(m); }
+  if (!m.result) setHTML($("#mres"), "");
   miniPrev = JSON.parse(JSON.stringify(m));
+}
+/* La fin d'une épreuve se joue à l'écran : une scène par épreuve, un tampon, et la part de bûche qui vole vers le compteur */
+function miniFinale(m) {
+  const U = MINI_UI[m.kind], win = m.result === "win", box = $("#mres");
+  document.querySelector(".mini-head").classList.add("done");
+  box._h = null; box.innerHTML = `<section class="fin ${m.result} fin-${m.kind}" aria-live="polite">
+      <div class="fin-scene">${U.finale ? U.finale(m) : ""}</div>
+      <p class="fin-stamp">${win ? "Épreuve réussie !" : "Épreuve ratée"}</p>
+      <p class="fin-line">${win ? "Le groupe gagne une part de bûche." : "Pas de part de bûche cette fois, mais l'enquête continue."}</p>
+      ${U.reveal ? `<div class="fin-rev">${U.reveal(m)}</div>` : ""}
+    </section><button class="btn gold" data-a="minicont">Continuer l'enquête</button>`;
+  scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" });
+  play(win ? "miniwin" : "minilose", { vol: .8 }); buzz(win ? [30, 40, 30, 40, 80] : [160, 60, 160]);
+  if (U.finaleFx) U.finaleFx(m, box);
+  if (win) { burst(box.querySelector(".fin-scene")); setTimeout(flySlice, calm() ? 0 : 900); }
+}
+/* Une pluie courte de confettis qui part d'un élément */
+function burst(from, n = 26) {
+  if (calm() || !from) return;
+  const r = from.getBoundingClientRect(), colors = ["#d42a20", "#ffc633", "#0f7a4d", "#9ad8ff", "#f4f7fc"], wrap = document.createElement("div");
+  wrap.className = "burst"; wrap.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < n; i++) { const a = prand(i * 7 + 3) * 6.283, d = 70 + prand(i * 5 + 1) * 150, e = document.createElement("i");
+    e.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height * .45}px;background:${colors[i % 5]};--dx:${(Math.cos(a) * d).toFixed(0)}px;--dy:${(Math.sin(a) * d - 60).toFixed(0)}px;--r:${(prand(i) * 720 - 360).toFixed(0)}deg;animation-delay:${(prand(i + 9) * .12).toFixed(2)}s`; wrap.appendChild(e); }
+  document.body.appendChild(wrap); setTimeout(() => wrap.remove(), 1700);
+}
+/* La part gagnée quitte la scène et va se ranger dans le compteur du bandeau */
+function flySlice() {
+  const from = document.querySelector(".fin-scene"), to = document.getElementById("hsl"); if (!from || !to) return;
+  const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), im = document.createElement("img");
+  im.src = ITEMS.part; im.alt = ""; im.className = "flyslice"; im.style.left = (a.left + a.width / 2 - 28) + "px"; im.style.top = (a.top + a.height / 2 - 28) + "px"; document.body.appendChild(im);
+  const dx = b.right - 20 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+  const done = () => { im.remove(); to.classList.remove("gain"); void to.offsetWidth; to.classList.add("gain"); play("found", { vol: .5 }); };
+  if (calm() || !im.animate) return done();
+  im.animate([{ transform: "translate(0,0) scale(.4)", opacity: 0 }, { transform: "translate(0,-30px) scale(1.5)", opacity: 1, offset: .25 }, { transform: `translate(${dx}px,${dy}px) scale(.5)`, opacity: 1 }], { duration: 950, easing: "cubic-bezier(.5,0,.2,1)" }).onfinish = done;
 }
 
 /* ---------- Portrait-robot ---------- */
@@ -3600,7 +4198,7 @@ MINI_UI.portrait = {
         ov.innerHTML = `<div class="flash-in"><p class="kicker">Regarde bien… ${L.peek === 1 ? "" : "(dernière fois)"}</p><div class="flash-face">${faceSVG(ch.target)}</div><i class="flash-bar"></i></div>`;
         document.body.appendChild(ov); setTimeout(() => { ov.remove(); MINI_UI.portrait.update(el, G.mini, null); }, 2000);
       }
-      if (b.dataset.p === "opt") { L.draft[+b.dataset.k] = +b.dataset.v; saveLS(); sfx(TICK); MINI_UI.portrait.update(el, G.mini, null); }
+      if (b.dataset.p === "opt") { L.draft[+b.dataset.k] = +b.dataset.v; saveLS(); sfx(TICK); intent("draft", { c, f: L.draft }); MINI_UI.portrait.update(el, G.mini, null); }
       if (b.dataset.p === "send") { intent("sketch", { c, f: L.draft }); sfx(OKS); }
       if (b.dataset.p === "sel") { L.sel = +b.dataset.i; saveLS(); sfx(TICK); MINI_UI.portrait.update(el, G.mini, null); }
       if (b.dataset.p === "pick" && L.sel != null) { intent("pick", { c, i: L.sel }); }
@@ -3612,50 +4210,64 @@ MINI_UI.portrait = {
     let h = "";
     m.chains.forEach((ch, c) => {
       const tag = m.chains.length > 1 ? ` <span class="chain">complice ${c ? "B" : "A"}</span>` : "";
-      if (ch.viewer === me) h += `<section class="card"><p class="qlabel">👁️ Tu es le témoin${tag}</p>
+      if (ch.viewer === me) h += `<section class="card"><p class="qlabel">${MI.eye}Tu es le témoin${tag}</p>
         <p>Une photo du complice va s'afficher <b>2 secondes</b>. Ensuite, chuchote à l'oreille de <b>${pname(ch.builder)}</b> tout ce que tu as vu. Les autres ne doivent rien entendre !</p>
         ${L.peek < 2 ? `<button class="btn gold" data-p="peek" data-c="${c}">${L.peek ? "Revoir la photo (dernière fois)" : "Voir la photo"}</button>` : `<p class="help dark">Tu as vu la photo deux fois. Chuchote ! ${pname(ch.builder)} peut te poser des questions à l'oreille.</p>`}</section>`;
       if (ch.builder === me) {
-        if (!ch.sketch) h += `<section class="card"><p class="qlabel">✏️ Tu dessines le portrait-robot${tag}</p>
+        if (!ch.sketch) h += `<section class="card"><p class="qlabel">${MI.pen}Tu dessines le portrait-robot${tag}</p>
           <p>Écoute ce que <b>${pname(ch.viewer)}</b> te chuchote et compose le visage. Tu peux lui poser des questions à l'oreille.</p>
-          <div class="sketch">${faceSVG(L.draft)}</div>
+          <div class="sketch live">${faceSVG(L.draft)}</div>
           ${FACE_CATS.map((cat, k) => `<div class="cat"><span>${cat.k}</span><div class="opts4">${cat.o.map((o, v) => `<button class="o4${L.draft[k] === v ? " on" : ""}" data-p="opt" data-c="${c}" data-k="${k}" data-v="${v}" aria-pressed="${L.draft[k] === v}">${o}</button>`).join("")}</div></div>`).join("")}
           <button class="btn gold" data-p="send" data-c="${c}">Envoyer le portrait à ${pname(ch.finder)}</button></section>`;
-        else h += `<section class="card"><p class="qlabel">✏️ Portrait envoyé${tag}</p><div class="sketch small">${faceSVG(ch.sketch)}</div><p class="help dark">${pname(ch.finder)} le cherche dans la galerie.</p></section>`;
+        else h += `<section class="card"><p class="qlabel">${MI.pen}Portrait envoyé${tag}</p><div class="sketch small">${faceSVG(ch.sketch)}</div><p class="help dark">${pname(ch.finder)} le cherche dans la galerie.</p></section>`;
       }
       if (ch.finder === me) {
-        if (!ch.sketch) h += `<section class="card"><p class="qlabel">🔎 Tu retrouves le complice${tag}</p><p>Attends le portrait-robot de <b>${pname(ch.builder)}</b>…</p></section>`;
-        else if (ch.pick == null) h += `<section class="card"><p class="qlabel">🔎 Retrouve le complice${tag}</p>
-          <p>Voici le portrait-robot de ${pname(ch.builder)}. Lequel de ces 12 visages est le vrai complice ? Un seul essai !</p>
-          <div class="sketch small">${faceSVG(ch.sketch)}</div>
+        if (!ch.sketch) h += `<section class="card"><p class="qlabel">${MI.find}Tu retrouves le complice${tag}</p><p><b>${pname(ch.builder)}</b> compose le portrait-robot. Regarde-le apparaître :</p><div class="sketch small wait">${faceSVG(ch.draft || [0, 0, 0, 0, 0, 0])}</div></section>`;
+        else if (ch.pick == null) h += `<section class="card"><p class="qlabel">${MI.find}Retrouve le complice${tag}</p>
+          <p>Lequel de ces 12 visages ressemble au portrait-robot de ${pname(ch.builder)} ? Touche un visage pour le comparer. Un seul essai !</p>
+          <div class="compare"><figure><div class="sketch small">${faceSVG(ch.sketch)}</div><figcaption>Le portrait-robot</figcaption></figure>
+            <figure><div class="sketch small${L.sel == null ? " empty" : ""}">${L.sel == null ? "" : faceSVG(ch.lineup[L.sel])}</div><figcaption>${L.sel == null ? "Ton choix" : `Visage n°${L.sel + 1}`}</figcaption></figure></div>
           <div class="lineup">${ch.lineup.map((f, i) => `<button class="lu${L.sel === i ? " on" : ""}" data-p="sel" data-c="${c}" data-i="${i}" aria-label="Visage ${i + 1} : ${faceLabel(f)}" aria-pressed="${L.sel === i}">${faceSVG(f)}</button>`).join("")}</div>
           <button class="btn gold" data-p="pick" data-c="${c}" ${L.sel == null ? "disabled" : ""}>C'est ce complice !</button></section>`;
-        else h += `<section class="card"><p class="qlabel">🔎 Choix envoyé${tag}</p><p class="help dark">Réponse au moment de la révélation…</p></section>`;
+        else h += `<section class="card"><p class="qlabel">${MI.find}Choix envoyé${tag}</p><p class="help dark">Réponse au moment de la révélation…</p></section>`;
       }
     });
-    if (!h) h = `<section class="card"><p>Regarde les autres jouer… sans souffler la réponse !</p></section>`;
+    if (!h) h = `<section class="card"><p class="qlabel">${MI.eye}Tu regardes</p><p>Sans souffler la réponse ! Voici le portrait-robot en train de naître :</p>${m.chains.map(ch => `<div class="sketch small wait">${faceSVG(ch.sketch || ch.draft || [0, 0, 0, 0, 0, 0])}</div>`).join("")}</section>`;
     const waiting = m.chains.filter(ch => ch.pick == null).length;
     h += `<p class="help center">${waiting ? `En attente : ${m.chains.map((ch, c) => ch.pick != null ? "" : !ch.sketch ? `portrait de ${pname(ch.builder)}` : `choix de ${pname(ch.finder)}`).filter(Boolean).join(" · ")}` : ""}</p>`;
     setHTML(el.querySelector("#prole"), h);
   },
-  reveal(m) {
-    return m.chains.map((ch, c) => `<div class="reveal">${m.chains.length > 1 ? `<p class="qlabel">Complice ${c ? "B" : "A"}</p>` : ""}
-      <div class="rv3"><figure>${faceSVG(ch.target)}<figcaption>La vraie photo<br><small>vue par ${pname(ch.viewer)}</small></figcaption></figure>
-      <figure>${faceSVG(ch.sketch)}<figcaption>Le portrait-robot<br><small>de ${pname(ch.builder)}</small></figcaption></figure>
-      <figure class="${ch.pick === ch.ti ? "ok" : "ko"}">${faceSVG(ch.lineup[ch.pick])}<figcaption>${ch.pick === ch.ti ? "✓ Retrouvé" : "✗ Mauvais choix"}<br><small>par ${pname(ch.finder)}</small></figcaption></figure></div></div>`).join("");
-  }
+  /* La révélation : les trois visages se retournent un par un, puis le tampon dit ce qui clochait */
+  finale(m) {
+    return m.chains.map((ch, c) => { const ok = ch.pick === ch.ti, got = ch.lineup[ch.pick] || ch.target, bad = FACE_CATS.map((cat, i) => got[i] !== ch.target[i] ? cat.k.toLowerCase() : null).filter(Boolean);
+      return `<div class="rvwrap">${m.chains.length > 1 ? `<p class="qlabel">Complice ${c ? "B" : "A"}</p>` : ""}
+      <div class="rv3 flip"><figure style="--d:0s">${faceSVG(ch.target)}<figcaption>La vraie photo<br><small>vue par ${pname(ch.viewer)}</small></figcaption></figure>
+      <figure style="--d:.7s">${faceSVG(ch.sketch || ch.draft || [0, 0, 0, 0, 0, 0])}<figcaption>Le portrait-robot<br><small>de ${pname(ch.builder)}</small></figcaption></figure>
+      <figure style="--d:1.6s" class="${ok ? "ok" : "ko"}">${faceSVG(got)}<figcaption>${ok ? "Retrouvé" : "Mauvais visage"}<br><small>par ${pname(ch.finder)}</small></figcaption></figure></div>
+      <p class="rvstamp ${ok ? "ok" : "ko"}" style="--d:2.4s">${ok ? "Retrouvé !" : `Raté : ${bad.slice(0, 2).join(" et ")}`}</p></div>`; }).join("");
+  },
+  finaleFx() { [0, 700, 1600].forEach((d, i) => setTimeout(() => play(i < 2 ? "tick" : "tampon", { vol: .7 }), calm() ? 0 : d + 250)); }
 };
 
 /* ---------- Simon ---------- */
 const SIMON_BALLS = ["boule_rouge", "boule_verte", "boule_or", "boule_bleue"];
 function tone(f, d) { sfx([[f, d || .25]], "sine"); }
 MINI_UI.simon = {
+  brief(m) { const mine = [0, 1, 2, 3].filter(k => m.pads[k] === LS.id);
+    return { ic: MI.ball, t: mine.length ? `Tu as ${mine.length > 1 ? "les boules" : "la boule"} ${listFr(mine.map(k => SIMON_PADS[k].n.toLowerCase()))}` : "Pas de boule pour toi",
+      x: phoneIds().length > 1 ? "Baissez la lumière : la séquence passe d'un téléphone à l'autre, et l'écran entier s'allume. Ensuite, chacun touche ses boules, dans le même ordre." : "L'écran s'allume de la couleur de chaque boule. Regarde la séquence, puis refais-la dans le même ordre." }; },
   mount(el, m) {
     const mine = [0, 1, 2, 3].filter(k => m.pads[k] === LS.id);
-    el.innerHTML = `<div class="simonst" id="sst"></div>
+    /* Le téléphone entier devient la boule : un voile de sa couleur recouvre l'écran quand elle s'allume */
+    const glow = document.createElement("div"); glow.className = "simonglow"; glow.setAttribute("aria-hidden", "true"); document.body.appendChild(glow);
+    miniClean.push(() => glow.remove());
+    el.innerHTML = `<div class="simonst" id="sst"></div><div class="sdots" id="sdots" aria-hidden="true"></div>
       <div class="pads n${mine.length}">${mine.map(k => `<button class="pad" data-k="${k}" style="--pc:${SIMON_PADS[k].c}" aria-label="Boule ${SIMON_PADS[k].n}"><img src="${ITEMS[SIMON_BALLS[k]]}" alt=""><span>${SIMON_PADS[k].n}</span></button>`).join("") || `<p class="help">Pas de boule sur ce téléphone : regarde et aide les autres.</p>`}</div>
-      <p class="help center">Chaque téléphone a ses boules de Noël. Regardez la séquence passer d'un écran à l'autre, puis touchez chacun vos boules, dans l'ordre.</p>`;
-    const light = (k, ok) => { const b = el.querySelector(`.pad[data-k="${k}"]`); if (!b) return; b.classList.remove("lit", "bad"); void b.offsetWidth; b.classList.add(ok === false ? "bad" : "lit"); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove("lit", "bad"), 380); };
+`;
+    const light = (k, ok, long) => { const b = el.querySelector(`.pad[data-k="${k}"]`); if (!b) return; b.classList.remove("lit", "bad"); void b.offsetWidth; b.classList.add(ok === false ? "bad" : "lit"); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove("lit", "bad"), 380);
+      if (ok !== false) { glow.style.setProperty("--pc", SIMON_PADS[k].c); glow.classList.add("on"); clearTimeout(glow._t); glow._t = setTimeout(() => glow.classList.remove("on"), long || 300); } };
+    const dots = el.querySelector("#sdots"); let dotsKey = "";
+    const drawDots = (len, at, mode) => { const k = len + ":" + at + ":" + mode; if (k === dotsKey) return; dotsKey = k; dots.innerHTML = Array.from({ length: len }, (_, i) => `<i class="${i < at ? "done" : i === at ? "now" : ""}"></i>`).join(""); dots.dataset.mode = mode; };
     el.querySelectorAll(".pad").forEach(b => b.addEventListener("pointerdown", e => {
       e.preventDefault(); const k = +b.dataset.k, M = G.mini;
       if (!M || M.result || M.state !== "input") { buzz(40); return; }
@@ -3667,8 +4279,9 @@ MINI_UI.simon = {
       if (M && M.kind === "simon" && M.state === "show" && !M.result) {
         if (M.showAt !== lastShow) { lastShow = M.showAt; lastI = -1; }
         const t = hostNow() - M.showAt, step = SIMON_STEP() * 1000, i = Math.floor(t / step);
-        if (t >= 0 && i < M.len && i !== lastI && (t % step) < step * .6) { lastI = i; const k = M.seq[i]; if (M.pads[k] === LS.id) { light(k); tone(SIMON_PADS[k].f, SIMON_STEP() * .55); } }
-      }
+        if (t >= 0 && i < M.len && i !== lastI && (t % step) < step * .6) { lastI = i; const k = M.seq[i]; if (M.pads[k] === LS.id) { light(k, true, step * .6); tone(SIMON_PADS[k].f, SIMON_STEP() * .55); } }
+        drawDots(M.len, t < 0 ? -1 : Math.min(i, M.len), "show");
+      } else if (M && M.kind === "simon" && !M.result) drawDots(M.len, M.pos, "input");
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
@@ -3678,12 +4291,22 @@ MINI_UI.simon = {
   update(el, m, prev) {
     const t = hostNow() - m.showAt;
     const status = m.result ? "" : m.state === "show" ? (t < 0 ? `Prêts ? Regardez bien les écrans… séquence de ${m.len}` : `Regardez et écoutez… séquence de ${m.len}`) : `À vous ! ${m.pos} sur ${m.len}`;
-    setHTML(el.querySelector("#sst"), `<p class="sbig">${status}</p><p class="help center">Objectif : une séquence de ${m.goal} · Chances : ${chancesHTML(3 - Math.max(0, m.lives), 3)}</p>`);
+    setHTML(el.querySelector("#sst"), m.result ? "" : `<p class="sbig" aria-live="polite">${status}</p><p class="help center">Objectif : une séquence de ${m.goal} <span class="nb">· Chances : ${chancesHTML(3 - Math.max(0, m.lives), 3)}</span></p>`);
+    if (m.result) { const pz = el.querySelector(".pads"); if (pz) pz.hidden = true; const dz = el.querySelector("#sdots"); if (dz) dz.hidden = true; }
     if (m.flash && (!prev || !prev.flash || prev.flash.n !== m.flash.n)) {
       if (!m.flash.ok) { toast("Raté ! On rejoue la séquence.", "bad"); play("error"); buzz(220); }
       else if (m.pads[m.flash.k] === LS.id && this._light) this._light(m.flash.k);
     }
   }
+  ,
+  /* Fin : les quatre boules rejouent la séquence ; gagné, le coffre s'ouvre */
+  finale(m) {
+    const seq = m.seq.slice(0, m.len), win = m.result === "win";
+    return `<div class="sfin"><div class="chest${win ? " open" : ""}" aria-hidden="true"><i class="lid"></i><i class="box"></i><i class="lock"></i><i class="shine"></i></div>
+      <div class="sseq" aria-label="${win ? "La séquence réussie" : "La séquence qu'il fallait faire"}">${seq.map((k, i) => `<img src="${ITEMS[SIMON_BALLS[k]]}" alt="${SIMON_PADS[k].n}" style="--d:${(i * .22).toFixed(2)}s">`).join("")}</div></div>`;
+  },
+  finaleFx(m) { const seq = m.seq.slice(0, m.len); if (m.result === "win") seq.forEach((k, i) => setTimeout(() => tone(SIMON_PADS[k].f, .18), i * 130)); },
+  reveal(m) { return m.result === "win" ? `<p>Séquence de ${m.goal} réussie : le coffre à preuves est ouvert !</p>` : `<p>Le coffre reste fermé. Voici la séquence qu'il fallait refaire, dans l'ordre.</p>`; }
 };
 
 /* ---------- Photos truquées ---------- */
@@ -3694,56 +4317,73 @@ MINI_UI.photos = {
       <div class="stage photo" id="phst"><svg viewBox="0 0 100 134" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Photo de la scène">
         <image href="${ART.s[scn().S.scene]}" width="100" height="134" preserveAspectRatio="none"/>
         ${items.map(it => `<image href="${ITEMS[it.e]}" x="${it.x - 6.5}" y="${it.y - 6.5}" width="13" height="13"/>`).join("")}<g id="phmark"></g></svg></div>
+      <button class="btn gold" id="phok" disabled>Touche d'abord un détail sur la photo</button>
       <div id="phst2"></div>`;
     const svg = el.querySelector("svg");
     svg.addEventListener("click", e => {
       const M = G.mini; if (!M || M.result || M.found[LS.id]) return;
       const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 134;
-      const mk = el.querySelector("#phmark"); mk.innerHTML = `<circle cx="${x}" cy="${y}" r="6" fill="none" stroke="#ffc633" stroke-width="1.4"/>`;
-      sfx(TICK); intent("phototap", { x, y });
+      const mk = el.querySelector("#phmark"); mk.innerHTML = `<circle class="phring" cx="${x}" cy="${y}" r="7" fill="rgba(255,198,51,.18)" stroke="#ffc633" stroke-width="1.6"/>`;
+      sfx(TICK); pick = { x, y }; ok.disabled = false; ok.textContent = "C'est ce détail !";
     });
+    /* Le toucher ne compte pas tout de suite : on vise, puis on confirme (une erreur coûte une chance au groupe) */
+    let pick = null; const ok = el.querySelector("#phok");
+    ok.addEventListener("click", () => { const M = G.mini; if (!pick || !M || M.result || M.found[LS.id]) return; intent("phototap", pick); pick = null; ok.disabled = true; ok.textContent = "Touche un détail sur la photo"; });
   },
   update(el, m) {
     const md = m.mods[LS.id];
-    if (m.found[LS.id] && md) setHTML(el.querySelector("#phmark"), `<circle cx="${md.x}" cy="${md.y}" r="8" fill="rgba(61,220,132,.25)" stroke="#3ddc84" stroke-width="1.8"/>`);
+    const okb = el.querySelector("#phok");
+    if (m.found[LS.id] && md) { setHTML(el.querySelector("#phmark"), `<g class="phfound"><circle cx="${md.x}" cy="${md.y}" r="9" fill="rgba(61,220,132,.25)" stroke="#3ddc84" stroke-width="1.8"/><g transform="translate(${Math.min(78, Math.max(22, md.x))} ${md.y > 20 ? md.y - 13 : md.y + 17}) rotate(-7)"><rect x="-19" y="-5.5" width="38" height="11" rx="1.5" fill="#fffdf6" stroke="#d42a20" stroke-width="1.2"/><text y="3" text-anchor="middle" font-size="7.5" font-weight="900" fill="#d42a20" font-family="Nunito,system-ui,sans-serif">TRUQUÉ</text></g></g>`); if (okb) okb.hidden = true; }
+    else if (!m.found[LS.id] && okb && m.wrong !== (el._w || 0)) { el._w = m.wrong; const st = el.querySelector("#phst"); st.classList.remove("shake"); void st.offsetWidth; st.classList.add("shake"); setHTML(el.querySelector("#phmark"), ""); }
+    if (m.result) { el.querySelectorAll(".help,#phst,#phok,#phst2").forEach(x => { x.hidden = true; }); return; }
     setHTML(el.querySelector("#phst2"), `<ul class="players">${phoneIds().map(id => `<li><b>${pname(id)}</b><span class="rl">${m.found[id] ? `<i class="ic ic-check" aria-hidden="true"></i>trouvé` : "cherche…"}</span></li>`).join("")}</ul>
       <p class="help center">Chances du groupe : ${chancesHTML(m.wrong, m.maxWrong)}</p>`);
   },
   reveal(m) {
     const words = { swap: "un objet différent", remove: "un objet en moins", add: "un objet en plus" };
     return `<ul class="revlist">${phoneIds().map(id => `<li><b>${pname(id)}</b> avait ${words[m.mods[id].type]}${m.mods[id].e ? ` : ${PHOTO_FR[m.mods[id].e]}` : ""}.</li>`).join("")}</ul>`;
+  },
+  /* Fin : les objets truqués, décollés comme des autocollants */
+  finale(m) {
+    return `<div class="stickers">${phoneIds().map((id, i) => { const e = m.mods[id].e; return `<figure style="--d:${(i * .35).toFixed(2)}s;--t:${i % 2 ? 5 : -6}deg">${e && ITEMS[e] ? `<img src="${ITEMS[e]}" alt="">` : `<span class="nothing">?</span>`}<figcaption>${m.found[id] ? "Truqué" : "Pas vu"}</figcaption></figure>`; }).join("")}</div>`;
   }
 };
 
 /* ---------- Silence, Nickie dort ! ---------- */
+/* Le micro se demande au moment de dire « prêt », sur chaque téléphone */
+const SILMIC = { stream: null, actx: null, an: null, buf: null };
 MINI_UI.silence = {
+  brief() { return { ic: MI.zzz, t: "Chut, Nickie dort sur les preuves", x: `Pendant <b>${silenceDur()} secondes</b>, ton téléphone te donne des gages muets. Fais-les sans un bruit ni un rire : le micro écoute, et Nickie aussi.`, go: "Prêt, j'allume le micro", alt: "Jouer sans micro" }; },
+  async prep() {
+    try {
+      SILMIC.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } });
+      SILMIC.actx = new (window.AudioContext || window.webkitAudioContext)(); SILMIC.an = SILMIC.actx.createAnalyser(); SILMIC.an.fftSize = 1024; SILMIC.buf = new Float32Array(SILMIC.an.fftSize);
+      SILMIC.actx.createMediaStreamSource(SILMIC.stream).connect(SILMIC.an);
+    } catch (x) { SILMIC.an = null; }
+  },
   mount(el, m) {
-    el.innerHTML = `<div class="sleep"><img class="nk" id="nkimg" src="${ITEMS.nickie_dort}" alt="Nickie dort dans son panier"></div>
-      <button class="btn ghost" data-s="mic" id="smic">D'abord : activer le micro de ce téléphone (conseillé)</button>
-      <p class="help center" id="smicst">Sans micro, c'est à vous de dénoncer les rires !</p>
+    el.innerHTML = `<div class="sleep" id="slp" data-lvl="0"><img class="nk" id="nkimg" src="${ITEMS.nickie_dort}" alt="Nickie dort dans son panier"><span class="zz" aria-hidden="true"><i>Z</i><i>z</i><i>z</i></span></div>
+      <p class="help center" id="smicst" aria-live="polite">${SILMIC.an ? "Micro allumé : Nickie entend tout." : "Sans micro : c'est à vous de dénoncer les rires."}</p>
       <div id="silst" class="stack"></div>`;
-    let stream = null, actx = null, an = null, buf = null, raf = 0, base = 0, loud = 0, lastSent = 0;
+    const an = SILMIC.an, buf = SILMIC.buf; let raf = 0, base = 0, loud = 0, lastSent = 0, holdT = 0;
+    const NK = ["Nickie dort profondément.", "Une oreille a bougé…", "Il ouvre un œil !", "Il va se réveiller !"];
     const level = () => { an.getFloatTimeDomainData(buf); let s = 0; for (const v of buf) s += v * v; return Math.sqrt(s / buf.length); };
     el.addEventListener("click", async e => {
       const b = e.target.closest("[data-s]"); if (!b) return;
       if (b.dataset.s === "go") { sfx(TICK); intent("silgo"); }
-      if (b.dataset.s === "report") { intent("noise", { why: "report" }); }
-      if (b.dataset.s === "mic") {
-        try {
-          stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } });
-          actx = new (window.AudioContext || window.webkitAudioContext)(); an = actx.createAnalyser(); an.fftSize = 1024; buf = new Float32Array(an.fftSize);
-          actx.createMediaStreamSource(stream).connect(an);
-          b.hidden = true; el.querySelector("#smicst").textContent = "Micro activé : Nickie entend tout.";
-        } catch (x) { el.querySelector("#smicst").textContent = "Micro indisponible ici. Dénoncez les rires avec le bouton !"; }
-      }
     });
+    /* Dénoncer un rire coûte une chance : il faut garder le doigt appuyé une seconde */
+    const hold = on => e => { const b = e.target.closest("[data-s=report]"); clearTimeout(holdT); el.querySelectorAll("[data-s=report]").forEach(x => x.classList.remove("holding")); if (!on || !b) return; e.preventDefault(); b.classList.add("holding"); holdT = setTimeout(() => { b.classList.remove("holding"); buzz(40); intent("noise", { why: "report" }); }, 1000); };
+    el.addEventListener("pointerdown", hold(true)); ["pointerup", "pointercancel", "pointerleave"].forEach(t => el.addEventListener(t, hold(false)));
+    el.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.closest("[data-s=report]")) { e.preventDefault(); intent("noise", { why: "report" }); } });
     const frame = () => {
       const M = G.mini, now = hostNow();
       if (an && M && M.kind === "silence" && !M.result) {
-        const v = level(), meter = el.querySelector(".meter i");
+        const v = level();
         if (M.runAt && now < M.runAt) base = base ? base * .9 + v * .1 : v;
-        const thr = Math.max(base * 4, .045);
-        if (meter) meter.style.width = Math.min(100, v / thr * 100).toFixed(0) + "%";
+        const thr = Math.max(base * 4, .045), q = Math.min(1, v / thr), lvl = !M.runAt || now < M.runAt ? 0 : q > .85 ? 3 : q > .6 ? 2 : q > .35 ? 1 : 0, sl = el.querySelector("#slp"), st = el.querySelector("#nkst");
+        /* C'est Nickie qui montre le bruit : il remue, puis ouvre un œil */
+        if (sl && sl.dataset.lvl !== String(lvl)) { sl.dataset.lvl = lvl; if (st) st.textContent = NK[lvl]; if (lvl >= 2) buzz(12); }
         if (M.runAt && now >= M.runAt) { loud = v > thr ? loud + 1 : 0; if (loud > 8 && Date.now() - lastSent > 1500) { lastSent = Date.now(); intent("noise", { why: "bruit" }); } }
       }
       const g = el.querySelector("#gage");
@@ -3756,28 +4396,46 @@ MINI_UI.silence = {
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
-    miniClean.push(() => { cancelAnimationFrame(raf); try { stream && stream.getTracks().forEach(t => t.stop()); actx && actx.close(); } catch (x) {} });
+    miniClean.push(() => { cancelAnimationFrame(raf); clearTimeout(holdT); try { SILMIC.stream && SILMIC.stream.getTracks().forEach(t => t.stop()); SILMIC.actx && SILMIC.actx.close(); } catch (x) {} SILMIC.stream = SILMIC.actx = SILMIC.an = SILMIC.buf = null; });
   },
   update(el, m, prev) {
     const now = hostNow();
     let h = "";
     if (m.result) h = "";
     else if (!m.runAt) h = `${m.wake ? `<p class="oops">Nickie s'est réveillé ! ${m.wake.why === "report" ? `${pname(m.wake.who)} a dénoncé un rire.` : `Le téléphone de ${pname(m.wake.who)} a entendu un bruit.`} Il se rendort… Chances : ${chancesHTML(3 - m.tries, 3)}</p>` : ""}
-      <section class="card"><p>Pendant <b>${silenceDur()} secondes</b>, chaque téléphone donne des gages muets à son joueur. Faites-les… sans un bruit ni un rire !</p></section>
-      <button class="btn gold" data-s="go">Chut… on commence</button>`;
+      <button class="btn gold" data-s="go">Chut… on recommence</button>`;
     else h = `<p class="cd" ${now >= m.runAt ? "hidden" : ""}>Chut… <b id="scd">3</b></p>
       <div class="gagebox"><p class="kicker">Ton gage, en silence :</p><p id="gage" class="gage">…</p></div>
-      <div class="sprog"><i></i></div><div class="meter" aria-hidden="true"><i></i></div>
-      <button class="btn ghost" data-s="report">😆 On a entendu un rire !</button>`;
+      <div class="sprogrow"><span>Temps</span><div class="sprog"><i></i></div></div>
+      <p class="nkst" id="nkst" aria-live="polite">Nickie dort profondément.</p>
+      <button class="btn ghost holdbtn" data-s="report"><i class="holdfill" aria-hidden="true"></i><span>Un rire ? Garde le doigt appuyé ici</span></button>`;
     const nk = el.querySelector("#nkimg"), awake = m.wake && hostNow() - m.wake.at < 5000;
     if (nk) { const want = awake ? ITEMS.nickie_reveil : ITEMS.nickie_dort; if (nk.getAttribute("src") !== want) { nk.src = want; nk.alt = awake ? "Nickie est réveillé et vous regarde, les pattes en l'air" : "Nickie dort dans son panier"; nk.classList.toggle("awake", !!awake); } if (awake) setTimeout(() => G.mini && MINI_UI.silence.update(el, G.mini, null), 5200); }
     const key = (m.runAt || 0) + ":" + (m.wake ? m.wake.at : 0) + ":" + !!m.result;
     const box = el.querySelector("#silst");
     if (box._k !== key) { box._k = key; box.innerHTML = h; }
     if (m.wake && (!prev || !prev.wake || prev.wake.at !== m.wake.at)) { bark("nickie"); buzz([100, 60, 100]); }
-  }
+    if (m.result) { el.querySelectorAll(".sleep,#smicst").forEach(x => { x.hidden = true; }); }
+  },
+  /* Fin : gagné, Nickie se retourne en soupirant et les preuves glissent du panier ; perdu, il est debout */
+  finale(m) {
+    return m.result === "win" ? `<div class="nkfin win"><img class="nk" src="${ITEMS.nickie_dort}" alt="Nickie dort toujours"><span class="zz" aria-hidden="true"><i>Z</i><i>z</i><i>z</i></span><img class="slide s1" src="${ITEMS.empreinte}" alt=""><img class="slide s2" src="${ITEMS.polaroid}" alt=""></div>`
+      : `<div class="nkfin lose"><img class="nk" src="${ITEMS.nickie_reveil}" alt="Nickie est réveillé, les pattes en l'air"></div>`;
+  },
+  finaleFx(m) { if (m.result !== "win") setTimeout(() => bark("nickie"), 300); },
+  reveal(m) { return m.result === "win" ? `<p>Pas un bruit : Nickie s'est retourné en soupirant, et les preuves ont glissé hors du panier.</p>` : `<p>Trop de bruit : Nickie est bien réveillé et ne lâche plus les preuves.</p>`; }
 };
 
+/* ---------- Les objets en 3D (colis, couloir) : un fichier à part, chargé dans un cadre. Sans lui, tout reste en 2D. ---------- */
+const OBJ3D_URL = "objets3d.html";
+let OBJ3D_CHECK = null;
+function obj3dCheck() {
+  if (OBJ3D_CHECK) return OBJ3D_CHECK;
+  let gl = false; try { const c = document.createElement("canvas"); gl = !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) {}
+  /* ?no3d=1 dans l'adresse : tout reste en 2D (utile sur un téléphone qui rame) */
+  if (!gl || !/^https?:$/.test(location.protocol) || /[?&]no3d=1/.test(location.search)) return OBJ3D_CHECK = Promise.resolve(false);
+  return OBJ3D_CHECK = fetch(OBJ3D_URL, { method: "HEAD" }).then(r => r.ok).catch(() => false);
+}
 /* ---------- Le cadeau piégé ---------- */
 function tickTimer(el) { const t = el.querySelector(".btimer"); if (t) t.textContent = mmss(+t.dataset.end - hostNow()); }
 const mmss = ms => { const t = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(t / 60)}:${pad2(t % 60)}`; };
@@ -3793,17 +4451,46 @@ function giftSVG(m) {
     <rect x="44" y="8" width="12" height="58" fill="${rb}" stroke="#0b1228" stroke-width="2"/><rect x="4" y="30" width="92" height="10" fill="${rb}" stroke="#0b1228" stroke-width="2"/>
     <path d="M50 8 C38 -6 26 4 40 9 Z M50 8 C62 -6 74 4 60 9 Z" fill="${rb}" stroke="#0b1228" stroke-width="2"/></svg>`;
 }
+const SYM_FR = { "Ψ": "trident", "Ω": "fer à cheval", "¶": "P retourné", "Ж": "insecte à six pattes", "★": "étoile", "λ": "lambda", "♣": "trèfle", "§": "double S", "Ø": "O barré", "∞": "huit couché", "♪": "note de musique", "ß": "B allongé", "Ξ": "trois traits", "¿": "point d'interrogation à l'envers", "Ф": "rond barré debout", "Я": "R à l'envers", "©": "C dans un rond", "π": "pi" };
+const wireWords = t => t.replace(/\b(rouge|vert|bleu|jaune|blanc)\b/g, w => `<b class="wc" style="--cc:${WIRE_COLS.find(x => x.n === w).c}">${w}</b>`);
 MINI_UI.bombe = {
+  brief(m) { return LS.id === m.dem ? { ic: `<i class="ic ic-boom" aria-hidden="true"></i>`, t: "Tu es le démineur", x: `Toi seul vois le colis. Tu n'as pas le manuel : décris ce que tu vois, les autres te diront quoi faire. Trois modules à désamorcer : les fils, le bouton, les symboles.` }
+    : { ic: `<i class="ic ic-book" aria-hidden="true"></i>`, t: "Tu as le manuel", x: `Seul <b>${pname(m.dem)}</b> voit le colis. Pose-lui des questions, lis ta page, et dis-lui quoi faire. Ne montre pas ton écran !` }; },
   mount(el, m) {
     const L = LC("mini" + m.slot); L.taps = 0;
-    el.innerHTML = `<div id="bz"></div>`;
+    el.innerHTML = `<div id="btop"></div><div id="b3d" class="gift3d" hidden></div><div id="bz"></div>`;
+    /* Le démineur reçoit le colis en 3D quand le téléphone le permet : il le tourne au doigt pour décrire chaque face */
+    const T3 = MINI_UI.bombe._3d = { ok: false, fr: null, dead: false, sent: "" };
+    const stateOf = M => ({ ribbon: RIBBONS.find(x => x.n === M.B.ribbon).c, wires: M.B.wires.map(w => WIRE_COLS.find(x => x.n === w).c), wire: M.B.wire, label: M.B.label, bcol: BTN_COLS[M.B.bcol], keys: M.B.keys,
+      cut: M.cut, lit: M.done.symboles ? M.B.keys : M.B.order.slice(0, M.keyPos), done: M.done, taps: L.taps });
+    T3.push = M => { if (!T3.ok || !T3.fr) return; const s = stateOf(M), k = JSON.stringify(s); if (k === T3.sent) return; T3.sent = k; T3.fr.contentWindow.postMessage({ t: "colis-state", s }, location.origin); };
+    const fall = () => { if (T3.dead) return; T3.dead = true; T3.ok = false; const b = el.querySelector("#b3d"); b.hidden = true; b.innerHTML = ""; T3.fr = null; removeEventListener("message", onMsg); MINI_UI.bombe.update(el, G.mini, null, true); };
+    const onMsg = e => { const d = e.data || {}; if (!T3.fr || e.source !== T3.fr.contentWindow || typeof d.t !== "string") return; const M = G.mini; if (!M || M.kind !== "bombe") return;
+      if (d.t === "colis-hello") T3.fr.contentWindow.postMessage({ t: "colis-init", s: stateOf(M) }, location.origin);
+      else if (d.t === "colis-ready") { clearTimeout(T3.to); T3.ok = true; el.querySelector("#b3d").classList.add("on"); MINI_UI.bombe.update(el, M, null, true); }
+      else if (d.t === "colis-slow" || d.t === "colis-fail") fall();
+      else if (d.t === "colis-act" && !M.result) {
+        if (d.a === "cut") { play("glitch", { vol: .8 }); buzz(25); intent("cut", { i: d.i | 0 }); }
+        else if (d.a === "tap") { L.taps = d.n | 0; sfx(TICK); buzz(12); MINI_UI.bombe.update(el, M, null, true); }
+        else if (d.a === "key") { play("select", { vol: .6 }); buzz(12); intent("key", { s: String(d.s) }); }
+        else if (d.a === "turn") sfx(TICK);
+        else if (d.a === "hint") { const h = el.querySelector(".cuthint"); if (h) { h.classList.remove("nudge"); void h.offsetWidth; h.classList.add("nudge"); } buzz(10); } } };
+    if (LS.id === m.dem) obj3dCheck().then(ok => { if (!ok || T3.dead || !el.isConnected || !G.mini || G.mini.result) return; addEventListener("message", onMsg);
+      const b = el.querySelector("#b3d"); b.hidden = false; b.innerHTML = `<iframe title="Le colis en 3D, à tourner au doigt" src="${OBJ3D_URL}?s=colis" allow="accelerometer; gyroscope"></iframe><p class="g3load">Le colis arrive…</p>`; T3.fr = b.querySelector("iframe"); T3.to = setTimeout(fall, 7000); });
+    miniClean.push(() => { removeEventListener("message", onMsg); clearTimeout(T3.to); clearTimeout(T3.endT); });
+    /* Un fil ne se coupe pas d'un simple toucher : il faut glisser le doigt en travers */
+    let sw = null;
+    el.addEventListener("pointerdown", e => { const w = e.target.closest(".wire:not(.cut)"); sw = w ? { i: +w.dataset.i, y: e.clientY, x: e.clientX } : null; });
+    el.addEventListener("pointermove", e => { if (!sw || G.mini.result) return; if (Math.abs(e.clientY - sw.y) > 16) { const i = sw.i; sw = null; play("glitch", { vol: .8 }); buzz(25); intent("cut", { i }); } });
+    ["pointerup", "pointercancel"].forEach(t => el.addEventListener(t, e => { if (sw && Math.hypot(e.clientX - sw.x, e.clientY - sw.y) < 8) { const h = el.querySelector(".cuthint"); if (h) { h.classList.remove("nudge"); void h.offsetWidth; h.classList.add("nudge"); } buzz(10); } sw = null; }));
+    el.addEventListener("keydown", e => { const w = e.target.closest && e.target.closest(".wire:not(.cut)"); if (w && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); play("glitch", { vol: .8 }); intent("cut", { i: +w.dataset.i }); } });
+    el.addEventListener("click", e => { const c = e.target.closest(".symcols ol"); if (c) { const on = c.classList.contains("zoom"); el.querySelectorAll(".symcols ol").forEach(x => x.classList.remove("zoom")); c.classList.toggle("zoom", !on); L.col = on ? null : [...c.parentNode.children].indexOf(c); sfx(TICK); } });
     el.addEventListener("click", e => {
       const b = e.target.closest("[data-b]"); if (!b || G.mini.result) return;
       const a = b.dataset.b;
-      if (a === "cut") { play("glitch", { vol: .8 }); buzz(25); intent("cut", { i: +b.dataset.i }); }
       if (a === "tap") { L.taps++; sfx(TICK); buzz(12); MINI_UI.bombe.update(el, G.mini, null, true); }
       if (a === "reset") { L.taps = 0; MINI_UI.bombe.update(el, G.mini, null, true); }
-      if (a === "press") { if (L.taps) intent("press", { n: L.taps }); L.taps = 0; }
+      if (a === "press") { if (L.taps) intent("press", { n: L.taps }); L.taps = 0; MINI_UI.bombe.update(el, G.mini, null, true); }
       if (a === "key") { play("select", { vol: .6 }); buzz(12); intent("key", { s: b.dataset.s }); }
     });
     const iv = setInterval(() => { const t = el.querySelector(".btimer"); if (t && G.mini && !G.mini.result) { const left = +t.dataset.end - hostNow(); t.textContent = mmss(left); t.classList.toggle("urgent", left < 30000); if (left < 30000 && left > 0 && Math.floor(left / 1000) !== t._s) { t._s = Math.floor(left / 1000); sfx([[1200, .03]]); } } }, 250);
@@ -3815,52 +4502,83 @@ MINI_UI.bombe = {
       if (!m.last.ok) { play("error"); buzz([200, 80, 200]); box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake"); }
       else sfx(OKS);
     }
-    if (m.result) { setHTML(box, ""); return; }
-    let h = bombTop(m);
-    if (me === m.dem) {
+    const T3 = MINI_UI.bombe._3d || {}, top = el.querySelector("#btop"), st3 = el.querySelector("#b3d");
+    if (m.result) { setHTML(box, ""); setHTML(top, "");
+      /* En 3D, la fin se joue sur le colis lui-même (le couvercle saute, ou tout part en confettis), puis la fiche de résultat prend la place */
+      if (T3.ok && T3.fr && !T3.ending) { T3.ending = true; T3.fr.contentWindow.postMessage({ t: "colis-end", win: m.result === "win" }, location.origin); T3.endT = setTimeout(() => { st3.hidden = true; st3.innerHTML = ""; T3.fr = null; }, calm() ? 600 : 2600); }
+      else if (!T3.ending && st3) { st3.hidden = true; st3.innerHTML = ""; }
+      return; }
+    setHTML(top, bombTop(m)); if (T3.push) T3.push(m);
+    let h = "";
+    if (me === m.dem && T3.ok) {
+      const names = { fils: "Les fils", bouton: "Le bouton", symboles: "Les symboles" };
+      h += `<ul class="modlist" aria-label="Les trois modules">${Object.keys(names).map(k => `<li class="${m.done[k] ? "ok" : ""}"><i class="led${m.done[k] ? " ok" : ""}" aria-hidden="true"></i>${names[k]}${m.done[k] ? " : désamorcé" : ""}</li>`).join("")}</ul>
+        <p class="cuthint help">Tourne le colis avec ton doigt ou les flèches, et décris chaque face. Pour couper un fil, glisse le doigt en travers.</p>
+        ${m.done.bouton ? "" : `<div class="tapsrow"><p class="tapcount">Appuis sur le bouton : <b>${L.taps}</b></p><button class="btn small ghost" data-b="reset" ${L.taps ? "" : "disabled"}>Recommencer</button><button class="btn small gold" data-b="press" ${L.taps ? "" : "disabled"}>Valider</button></div>`}`;
+    } else if (me === m.dem) {
       const B = m.B, led = k => `<i class="led${m.done[k] ? " ok" : ""}" aria-label="${m.done[k] ? "désamorcé" : "actif"}"></i>`;
       h += `<section class="card bombcard"><p class="qlabel"><i class="ic ic-boom" aria-hidden="true"></i>Tu es le démineur</p><p>Tu n'as pas le manuel ! Décris le colis aux autres : couleur du ruban, fils, bouton, symboles. Ils te diront quoi faire.</p>${giftSVG(m)}
-        <div class="module"><p class="mod-h">${led("fils")} Les fils <small>(touche un fil pour le couper)</small></p>
+        <div class="module"><p class="mod-h">${led("fils")} Les fils</p><p class="cuthint help dark">${m.done.fils ? "Désamorcé." : "Pour couper un fil, glisse ton doigt en travers, de haut en bas."}</p>
           <svg viewBox="0 0 100 ${B.wires.length * 14 + 4}" class="wires-m">${B.wires.map((w, i) => { const y = 9 + i * 14, c = WIRE_COLS.find(x => x.n === w).c, cut = m.cut.includes(i);
-            return `<g data-b="cut" data-i="${i}" class="wire${cut ? " cut" : ""}" role="button" aria-label="Fil ${i + 1}, ${w}${cut ? ", coupé" : ""}"><rect x="0" y="${y - 7}" width="100" height="14" fill="transparent"/><circle cx="6" cy="${y}" r="3.4" fill="#8a94a8" stroke="#0b1228"/><circle cx="94" cy="${y}" r="3.4" fill="#8a94a8" stroke="#0b1228"/>
-            ${cut ? `<path d="M9 ${y} Q30 ${y - 4} 44 ${y + 3}" stroke="#0b1228" stroke-width="5" fill="none"/><path d="M9 ${y} Q30 ${y - 4} 44 ${y + 3}" stroke="${c}" stroke-width="3" fill="none"/><path d="M56 ${y - 3} Q72 ${y + 4} 91 ${y}" stroke="#0b1228" stroke-width="5" fill="none"/><path d="M56 ${y - 3} Q72 ${y + 4} 91 ${y}" stroke="${c}" stroke-width="3" fill="none"/>`
+            const bad = cut && i !== B.wire;
+            return `<g data-i="${i}" class="wire${cut ? " cut" : ""}${bad ? " burnt" : ""}" role="button" ${cut ? "" : `tabindex="0"`} aria-label="Fil ${i + 1}, ${w}${cut ? (bad ? ", coupé : mauvais fil" : ", coupé : bon fil") : ""}"><rect x="0" y="${y - 7}" width="100" height="14" fill="transparent"/><circle cx="6" cy="${y}" r="3.4" fill="#8a94a8" stroke="#0b1228"/><circle cx="94" cy="${y}" r="3.4" fill="#8a94a8" stroke="#0b1228"/>
+            ${cut ? `<path d="M9 ${y} Q30 ${y - 4} 44 ${y + 3}" stroke="#0b1228" stroke-width="5" fill="none"/><path d="M9 ${y} Q30 ${y - 4} 44 ${y + 3}" stroke="${c}" stroke-width="3" fill="none"/><path d="M56 ${y - 3} Q72 ${y + 4} 91 ${y}" stroke="#0b1228" stroke-width="5" fill="none"/><path d="M56 ${y - 3} Q72 ${y + 4} 91 ${y}" stroke="${c}" stroke-width="3" fill="none"/>${bad ? `<circle cx="44" cy="${y + 3}" r="2.6" fill="#141414"/><circle cx="56" cy="${y - 3}" r="2.6" fill="#141414"/><path class="spark" d="M50 ${y - 6} l1.6 4 4 .6 -3 2.8 .8 4.2 -3.4 -2.2 -3.4 2.2 .8 -4.2 -3 -2.8 4 -.6Z" fill="#ffc633" stroke="#0b1228" stroke-width=".6"/>` : `<circle cx="50" cy="${y}" r="3" fill="#3ddc84" stroke="#0b1228" stroke-width=".8"/>`}`
               : `<path d="M9 ${y} Q50 ${y + (i % 2 ? 5 : -5)} 91 ${y}" stroke="#0b1228" stroke-width="5" fill="none"/><path d="M9 ${y} Q50 ${y + (i % 2 ? 5 : -5)} 91 ${y}" stroke="${c}" stroke-width="3" fill="none"/>`}</g>`; }).join("")}</svg></div>
         <div class="module"><p class="mod-h">${led("bouton")} Le bouton</p>${m.done.bouton ? `<p class="help dark">Désamorcé.</p>` : `<div class="bigbtn-row"><button class="bigbtn" data-b="tap" style="--bc:${BTN_COLS[B.bcol]}">${B.label}</button><div class="stack"><p class="tapcount">Appuis : <b>${L.taps}</b></p><button class="mini dark" data-b="reset">Recommencer</button><button class="btn small" data-b="press" ${L.taps ? "" : "disabled"}>Valider</button></div></div>`}</div>
         <div class="module"><p class="mod-h">${led("symboles")} Les symboles <small>(appuie dans le bon ordre)</small></p><div class="keys">${B.keys.map(s => { const lit = !m.done.symboles && B.order.indexOf(s) < m.keyPos || m.done.symboles;
-          return `<button class="key${lit ? " lit" : ""}" data-b="key" data-s="${s}" ${lit ? "disabled" : ""}>${s}</button>`; }).join("")}</div></div></section>`;
+          return `<button class="key${lit ? " lit" : ""}" data-b="key" data-s="${s}" aria-label="Symbole : ${SYM_FR[s] || s}" ${lit ? "disabled" : ""}>${s}</button>`; }).join("")}</div></div></section>`;
     } else {
       const pages = m.pages[me] || [];
-      h += `<section class="card"><p class="qlabel"><i class="ic ic-book" aria-hidden="true"></i>Tu as ${pages.length > 1 ? "des pages" : "une page"} du manuel</p><p>Seul <b>${pname(m.dem)}</b> voit le colis. Pose-lui des questions et dis-lui quoi faire. Ne montre pas ton écran !</p></section>`;
+      h += `<p class="help">Seul <b>${pname(m.dem)}</b> voit le colis. Ne montre pas ton écran !</p>`;
       if (pages.includes("fils")) h += `<section class="card manual"><p class="mod-h">${m.done.fils ? `<i class="ic ic-check" aria-hidden="true"></i>` : `<i class="ic ic-warn" aria-hidden="true"></i>`} Les fils</p><p class="help dark">Demande d'abord la couleur du <b>ruban</b> du colis, puis combien il y a de fils et de quelles couleurs (de haut en bas).</p>
-        <ul class="rules">${WIRE_RULES.map(([rb, t]) => `<li><span class="chip" style="--cc:${RIBBONS.find(x => x.n === rb).c}">Ruban ${rb}</span>${t}</li>`).join("")}</ul></section>`;
+        <ul class="rules">${WIRE_RULES.map(([rb, t]) => `<li><span class="chip" style="--cc:${RIBBONS.find(x => x.n === rb).c}">Ruban ${rb}</span>${wireWords(t)}</li>`).join("")}</ul></section>`;
       if (pages.includes("bouton")) h += `<section class="card manual"><p class="mod-h">${m.done.bouton ? `<i class="ic ic-check" aria-hidden="true"></i>` : `<i class="ic ic-warn" aria-hidden="true"></i>`} Le bouton</p><p class="help dark">Demande la couleur du bouton et le mot écrit dessus. Lis les règles dans l'ordre : la première qui marche gagne.</p><ol class="rules">${BTN_RULES.map(t => `<li>${t}</li>`).join("")}</ol></section>`;
-      if (pages.includes("symboles")) h += `<section class="card manual"><p class="mod-h">${m.done.symboles ? `<i class="ic ic-check" aria-hidden="true"></i>` : `<i class="ic ic-warn" aria-hidden="true"></i>`} Les symboles</p><p class="help dark">Le démineur voit 4 symboles. Trouvez la seule colonne qui les contient tous les 4. Il doit appuyer dans l'ordre de cette colonne, de haut en bas.</p>
-        <div class="symcols">${KEY_COLS.map(c => `<ol>${c.map(x => `<li>${x}</li>`).join("")}</ol>`).join("")}</div></section>`;
+      if (pages.includes("symboles")) h += `<section class="card manual"><p class="mod-h">${m.done.symboles ? `<i class="ic ic-check" aria-hidden="true"></i>` : `<i class="ic ic-warn" aria-hidden="true"></i>`} Les symboles</p><p class="help dark">Le démineur voit 4 symboles. Trouvez la seule colonne qui les contient tous les 4 : il appuie dans l'ordre de cette colonne, de haut en bas. Touche une colonne pour la voir en grand.</p>
+        <div class="symcols">${KEY_COLS.map((c, ci) => `<ol class="${L.col === ci ? "zoom" : ""}" aria-label="Colonne ${ci + 1}">${c.map(x => `<li>${x}</li>`).join("")}</ol>`).join("")}</div></section>`;
     }
     setHTML(box, h); tickTimer(el);
   },
   reveal(m) {
-    return m.result === "win" ? `<p>Le colis est désamorcé. À l'intérieur : une paire de chaussettes de Noël. Ouf !</p>` : `<p>${m.timeout ? "Le temps est écoulé" : "Trop d'erreurs"} : le colis explose… de confettis et de paillettes. Il fallait couper le fil n°${m.B.wire + 1} et appuyer ${m.B.taps} fois sur le bouton.</p>`;
-  }
+    return m.result === "win" ? `<p>Le colis est désamorcé. À l'intérieur : une paire de chaussettes de Noël. Ouf !</p>` : `<p>${m.timeout ? "Le temps est écoulé" : "Trop d'erreurs"} : le colis explose… de confettis et de paillettes. Il fallait couper le fil n°${m.B.wire + 1}, appuyer ${m.B.taps} fois sur le bouton, et toucher les symboles dans cet ordre : <span class="symorder">${m.B.order.join(" ")}</span></p>`;
+  },
+  /* Fin : gagné, le couvercle saute et les chaussettes sortent ; perdu, un vrai « POUF » de confettis */
+  finale(m) {
+    return m.result === "win" ? `<div class="giftfin win"><img class="sock a" src="${ITEMS.chaussette}" alt=""><img class="sock b" src="${ITEMS.chaussette}" alt=""><div class="gbox">${giftSVG(m)}</div></div>`
+      : `<div class="giftfin lose"><div class="gbox">${giftSVG(m)}</div><p class="pouf" aria-hidden="true">POUF !</p></div>`;
+  },
+  finaleFx(m, box) { if (m.result !== "win") { setTimeout(() => { play("drop", { vol: .8, rate: .6 }); burst(box.querySelector(".fin-scene"), 44); }, calm() ? 0 : 500); } }
 };
 
+/* Un grand mot qui traverse l'écran de tous les téléphones (MIAOU !, SPLASH !) */
+function bigWord(w, sub) {
+  document.querySelectorAll(".bigword").forEach(x => x.remove());
+  const o = document.createElement("div"); o.className = "bigword"; o.setAttribute("role", "status"); o.innerHTML = `<b>${w}</b>${sub ? `<span>${sub}</span>` : ""}`;
+  document.body.appendChild(o); setTimeout(() => o.remove(), calm() ? 1400 : 1700);
+}
 /* ---------- La télécommande de Topie ---------- */
 const ARROW = { haut: 0, droite: 90, bas: 180, gauche: 270 }, DIR_FR = { haut: "HAUT", bas: "BAS", gauche: "GAUCHE", droite: "DROITE" };
 const arrowSVG = d => `<svg viewBox="0 0 40 40" aria-hidden="true" style="transform:rotate(${ARROW[d]}deg)"><path d="M20 4 L36 22 H26 V36 H14 V22 H4 Z" fill="currentColor" stroke="#0b1228" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
 function gardenSVG(m) {
   let h = `<svg viewBox="0 0 ${GW * 10} ${GH * 10}" class="garden" role="img" aria-label="Le jardin vu du ciel">
-    <defs><pattern id="lawn" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#1d4a34"/><rect width="5" height="5" fill="#215339"/><rect x="5" y="5" width="5" height="5" fill="#215339"/></pattern></defs>
+    <defs><pattern id="lawn" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#12352b"/><rect width="5" height="5" fill="#153d31"/><rect x="5" y="5" width="5" height="5" fill="#153d31"/></pattern>
+      <radialGradient id="lant"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset=".5" stop-color="#ffd76a" stop-opacity=".18"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient></defs>
     <rect width="${GW * 10}" height="${GH * 10}" fill="url(#lawn)"/>`;
   m.cells.forEach((c, i) => { if (!c) return; const x = (i % GW) * 10, y = Math.floor(i / GW) * 10; h += `<image href="${ITEMS[c.o || c.h]}" x="${x + .6}" y="${y + .6}" width="8.8" height="8.8"/>`; });
   h += `<image href="${ITEMS.niche}" x="${m.goal[0] * 10 + .4}" y="${m.goal[1] * 10 + .4}" width="9.2" height="9.2"/>`;
-  h += `<g class="topie" style="transform:translate(${m.pos[0] * 10}px,${m.pos[1] * 10}px)"><circle cx="5" cy="5" r="4.6" fill="#ffc633"/><clipPath id="tpc"><circle cx="5" cy="5" r="4.1"/></clipPath><image href="${ART.p.topie}" x=".9" y=".9" width="8.2" height="8.2" clip-path="url(#tpc)"/></g></svg>`;
+  h += `<rect width="${GW * 10}" height="${GH * 10}" fill="#081226" opacity=".28"/>`;
+  h += `<g class="topie" style="transform:translate(${m.pos[0] * 10}px,${m.pos[1] * 10}px)"><circle class="lant" cx="5" cy="5" r="17" fill="url(#lant)"/><circle cx="5" cy="5" r="4.6" fill="#ffc633"/><clipPath id="tpc"><circle cx="5" cy="5" r="4.1"/></clipPath><image href="${ART.p.topie}" x=".9" y=".9" width="8.2" height="8.2" clip-path="url(#tpc)"/></g></svg>`;
   return h;
 }
+const PAW = `<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="26" rx="9" ry="7.5"/><circle cx="9" cy="16" r="4"/><circle cx="16.5" cy="9.5" r="4"/><circle cx="24.5" cy="9.5" r="4"/><circle cx="31.5" cy="16" r="4"/></g></svg>`;
 MINI_UI.topie = {
+  brief(m) { const mine = Object.keys(m.owner).filter(d => m.owner[d] === LS.id).map(d => DIR_FR[d]);
+    return LS.id === m.nav ? { ic: MI.map, t: "Toi seul vois le jardin", x: `Guide Topie jusqu'à sa niche en criant les directions : « haut ! », « droite ! ». Évite le chat et la boue.${mine.length ? ` Tu as aussi ${mine.length > 1 ? "les flèches" : "la flèche"} ${listFr(mine)}.` : ""}` }
+      : { ic: MI.remote, t: `Tu as ${mine.length > 1 ? "les flèches" : "la flèche"} ${listFr(mine)}`, x: `Tu ne vois pas le jardin. Appuie sur ta flèche quand <b>${pname(m.nav)}</b> la crie : un appui, un pas.` }; },
   mount(el, m) {
-    el.innerHTML = `<div id="tz" class="stack"></div><div id="tarrows" class="arrows"></div>`;
     const mine = Object.keys(m.owner).filter(d => m.owner[d] === LS.id);
-    el.querySelector("#tarrows").innerHTML = mine.map(d => `<button class="arrowbtn" data-d="${d}" aria-label="Flèche ${DIR_FR[d]}">${arrowSVG(d)}<b>${DIR_FR[d]}</b></button>`).join("");
+    el.innerHTML = `<div id="tz" class="stack"></div><div id="tarrows" class="dpad n${mine.length}${LS.id === m.nav ? " nav" : ""}"></div>`;
+    el.classList.toggle("topie-nav", LS.id === m.nav && mine.length > 0);
+    el.querySelector("#tarrows").innerHTML = mine.map(d => `<button class="arrowbtn d-${d}" data-d="${d}" aria-label="Flèche ${DIR_FR[d]}">${arrowSVG(d)}<b>${DIR_FR[d]}</b><i class="paw" aria-hidden="true">${PAW}</i></button>`).join("");
     el.querySelectorAll(".arrowbtn").forEach(b => b.addEventListener("pointerdown", e => { e.preventDefault(); if (G.mini.result) return; play("toggle", { vol: .5 }); buzz(15); b.classList.remove("hit"); void b.offsetWidth; b.classList.add("hit"); intent("move", { d: b.dataset.d }); }));
     const iv = setInterval(() => { const t = el.querySelector(".btimer"); if (t && G.mini && !G.mini.result) { const left = +t.dataset.end - hostNow(); t.textContent = mmss(left); t.classList.toggle("urgent", left < 20000); } }, 250);
     miniClean.push(() => clearInterval(iv));
@@ -3868,22 +4586,29 @@ MINI_UI.topie = {
   update(el, m, prev) {
     const me = LS.id, box = el.querySelector("#tz");
     if (m.last && prev && (!prev.last || prev.last.n !== m.last.n)) {
-      if (m.last.kind === "peur") { bark("nickie"); buzz([120, 60, 120]); }
-      else if (m.last.kind === "bump" || m.last.kind === "mur") { play("drop", { vol: .6, rate: .7 }); if (me === m.nav) buzz(60); }
+      const K = m.last.kind, btn = m.last.by === me && m.last.d ? el.querySelector(`.arrowbtn.d-${m.last.d}`) : null;
+      if (K === "peur") { bark("topie"); buzz([120, 60, 120]); bigWord(m.last.h === "chat" ? "MIAOU !" : "SPLASH !", m.last.h === "chat" ? "Le chat ! Retour au départ." : "La boue ! Retour au départ."); }
+      else if (K === "bump" || K === "mur") { play("drop", { vol: .6, rate: .7 }); buzz(60); if (btn) { btn.classList.remove("bonk"); void btn.offsetWidth; btn.classList.add("bonk"); } }
+      else if (K === "ok") { play("tick", { vol: .5 }); if (btn) { btn.classList.remove("step"); void btn.offsetWidth; btn.classList.add("step"); buzz(18); } }
     }
     if (m.result) { setHTML(box, ""); el.querySelector("#tarrows").hidden = true; return; }
-    const mine = Object.keys(m.owner).filter(d => m.owner[d] === me);
+    const mine = Object.keys(m.owner).filter(d => m.owner[d] === me), cross = `<div class="dmap" role="img" aria-label="Qui a quelle flèche : ${Object.keys(DIR_FR).map(d => `${DIR_FR[d]}, ${pname(m.owner[d])}`).join(" ; ")}">${Object.keys(DIR_FR).map(d => `<span class="dm-${d}${m.owner[d] === me ? " me" : ""}">${arrowSVG(d)}${pname(m.owner[d])}</span>`).join("")}</div>`;
     const ev = m.last ? (m.last.kind === "bump" ? `Bonk ! Topie s'est cogné ${m.last.o === "mare" ? "à la mare" : "contre un obstacle"}.` : m.last.kind === "mur" ? "Topie bute contre la clôture du jardin." : m.last.kind === "peur" ? (m.last.h === "chat" ? "Le chat ! Topie est reparti au départ." : "Splash, la boue ! Topie est reparti au départ.") : `Topie avance ${{ haut: "vers le haut", bas: "vers le bas", gauche: "vers la gauche", droite: "vers la droite" }[m.last.d]}.`) : "";
     let h = `<div class="bombtop"><span class="btimer" data-end="${m.end}"></span><span class="tmoves">${m.moves} pas · ${m.falls} retour${m.falls > 1 ? "s" : ""} au départ</span></div>`;
-    if (me === m.nav) h += `<section class="card"><p class="qlabel">🗺️ Toi seul vois le jardin</p><p>Guide Topie jusqu'à sa niche en criant les directions. ${mine.length ? `Tu as aussi ${mine.length > 1 ? "des flèches" : "une flèche"}.` : ""} Évite le chat et la boue !</p></section><div class="gardenwrap">${gardenSVG(m)}</div>`;
-    else h += `<section class="card"><p class="qlabel">🎮 Ta part de la télécommande</p><p>Tu ne vois pas le jardin. Appuie sur ta flèche quand <b>${pname(m.nav)}</b> le dit, une fois par pas !</p></section>`;
+    if (me === m.nav) h += `<div class="gardenwrap">${gardenSVG(m)}</div>`;
+    else h += `<div class="pawtrack" aria-hidden="true">${Array.from({ length: Math.min(m.moves, 14) }, (_, i) => `<i style="--r:${i % 2 ? 14 : -14}deg">${PAW}</i>`).join("")}</div>`;
     h += `<p class="tev" aria-live="polite">${esc(ev)}</p>`;
-    h += `<p class="help center">Qui a quelle flèche : ${Object.keys(DIR_FR).map(d => `${DIR_FR[d]} → ${pname(m.owner[d])}`).join(" · ")}</p>`;
+    if (phoneIds().length > 1) h += cross;
     setHTML(box, h); tickTimer(el);
   },
   reveal(m) {
     return m.result === "win" ? `<p>Topie est rentré dans sa niche en ${m.moves} pas. Le plus court chemin en faisait ${m.best}.</p>` : `<p>Le temps est écoulé : Topie dort à la belle étoile ce soir. Il a fait ${m.moves} pas.</p>`;
-  }
+  },
+  /* Fin : gagné, Topie tourne trois fois sur lui-même et se couche dans sa niche ; perdu, il regarde les étoiles */
+  finale(m) {
+    return `<div class="topiefin ${m.result}"><img class="niche" src="${ITEMS.niche}" alt=""><span class="tp"><img src="${ART.p.topie}" alt="Topie"></span>${m.result === "win" ? `<img class="os" src="${ITEMS.os}" alt="">` : `<i class="st a"></i><i class="st b"></i><i class="st c"></i>`}</div>`;
+  },
+  finaleFx(m) { if (m.result === "win") setTimeout(() => bark("topie"), calm() ? 0 : 1300); }
 };
 
 /* ---------- La lampe UV ---------- */
@@ -3894,6 +4619,8 @@ function uvClassify(r, g, b) {
   if (h < 22 || h >= 335) return 0; if (h >= 38 && h < 75) return 1; if (h >= 85 && h < 170) return 2; if (h >= 190 && h < 265) return 3; return -1;
 }
 MINI_UI.uv = {
+  brief(m) { return LS.id === m.lamp ? { ic: MI.lamp, t: "Tu tiens la lampe UV", x: "Les autres posent leur téléphone sur la table. Filme leurs taches de couleur : une trace invisible s'allume sur chacune. Décris-la à voix haute, eux seuls savent laquelle est celle du coupable.", go: "Je suis prêt !" }
+    : { ic: MI.phone, t: "Ton téléphone cache des taches", x: `Pose-le à plat sur la table, écran vers le haut, luminosité à fond. <b>${pname(m.lamp)}</b> va le filmer avec sa lampe. Toi, tu sais quelle trace a laissé le coupable.` }; },
   mount(el, m) {
     el.innerHTML = `<div id="uvz"></div>`;
     const L = { det: -1, cand: -1, hits: 0, cam: false, manual: false, stream: null };
@@ -3909,18 +4636,34 @@ MINI_UI.uv = {
       if (a === "on") {
         try {
           const st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 640 } }, audio: false });
-          L.stream = st; L.cam = true; MINI_UI.uv.update(el, G.mini, null, true);
+          L.stream = st; L.cam = true; L.since = Date.now(); MINI_UI.uv.update(el, G.mini, null, true);
           const v = el.querySelector("#uvv"); v.srcObject = st; await v.play().catch(() => {});
-          const cv = document.createElement("canvas"); cv.width = cv.height = 24; const cx = cv.getContext("2d", { willReadFrequently: true });
+          /* La trace s'allume dans l'image filmée, là où se trouve la tache : on cherche la tache sur une image réduite */
+          const AW = 48, AH = 36, cv = document.createElement("canvas"); cv.width = AW; cv.height = AH; const cx = cv.getContext("2d", { willReadFrequently: true });
+          const imgs = G.mini.stains.map(k => { const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(stainSVG(k).replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" `)); return im; });
+          const P = { x: .5, y: .5, r: .2, a: 0 };
           iv = setInterval(() => {
             if (!v.videoWidth) return;
-            const s = Math.min(v.videoWidth, v.videoHeight) * .3;
-            cx.drawImage(v, (v.videoWidth - s) / 2, (v.videoHeight - s) / 2, s, s, 0, 0, 24, 24);
-            const d = cx.getImageData(0, 0, 24, 24).data; let R = 0, Gg = 0, B = 0; for (let i = 0; i < d.length; i += 4) { R += d[i]; Gg += d[i + 1]; B += d[i + 2]; }
-            const k = d.length / 4, c = uvClassify(R / k, Gg / k, B / k);
+            const vw = v.videoWidth, vh = v.videoHeight, sw = Math.min(vw, vh * 4 / 3), sh = sw * 3 / 4;
+            cx.drawImage(v, (vw - sw) / 2, (vh - sh) / 2, sw, sh, 0, 0, AW, AH);
+            const d = cx.getImageData(0, 0, AW, AH).data, n = [0, 0, 0, 0], sx = [0, 0, 0, 0], sy = [0, 0, 0, 0];
+            for (let y = 0, i = 0; y < AH; y++) for (let x = 0; x < AW; x++, i += 4) { const c = uvClassify(d[i], d[i + 1], d[i + 2]); if (c >= 0) { n[c]++; sx[c] += x; sy[c] += y; } }
+            let c = -1, best = 40; for (let k = 0; k < 4; k++) if (n[k] > best) { best = n[k]; c = k; }
             if (c === L.cand) L.hits++; else { L.cand = c; L.hits = 1; }
-            if (c >= 0 && L.hits >= 2 && c !== L.det) { L.det = c; if (c >= 0) { play("open", { vol: .5 }); buzz(30); } MINI_UI.uv.show(el); }
-          }, 160);
+            if (c >= 0) { L.tx = sx[c] / n[c] / AW; L.ty = sy[c] / n[c] / AH; L.tr = Math.min(.42, Math.max(.14, Math.sqrt(n[c] / (AW * AH)) * .62)); }
+            if (L.hits >= 2 && c !== L.det) { L.det = c; if (c >= 0) { play("open", { vol: .5 }); buzz([20, 30, 40]); L.since = 1e15; } MINI_UI.uv.show(el); }
+            if (L.det < 0 && Date.now() - L.since > 8000 && !L.offered) { L.offered = true; MINI_UI.uv.show(el); }
+          }, 130);
+          const draw = () => {
+            const ov = el.querySelector("#uvov"); if (!ov || !L.stream) return; raf = requestAnimationFrame(draw);
+            const g = ov.getContext("2d"), W = ov.width, H = ov.height, on = L.det >= 0 && L.cand === L.det;
+            P.a += ((on ? 1 : 0) - P.a) * .18; if (on) { P.x += (L.tx - P.x) * .3; P.y += (L.ty - P.y) * .3; P.r += (L.tr - P.r) * .3; }
+            g.clearRect(0, 0, W, H); const box = ov.parentNode; box.classList.toggle("lock", on);
+            if (P.a > .02 && L.det >= 0 && imgs[L.det].complete) { const s = P.r * W * 2, t = performance.now() / 1000;
+              g.save(); g.globalAlpha = P.a * (calm() ? 1 : .86 + .14 * Math.sin(t * 5)); g.shadowColor = "#9af3ff"; g.shadowBlur = 18; g.drawImage(imgs[L.det], P.x * W - s / 2, P.y * H - s / 2, s, s); g.restore();
+              g.strokeStyle = `rgba(233,251,255,${.8 * P.a})`; g.lineWidth = 3; g.setLineDash([10, 8]); g.lineDashOffset = calm() ? 0 : -t * 30; g.beginPath(); g.arc(P.x * W, P.y * H, s * .62, 0, 6.283); g.stroke(); }
+          };
+          let raf = requestAnimationFrame(draw); miniClean.push(() => cancelAnimationFrame(raf));
         } catch (err) { L.manual = true; MINI_UI.uv.update(el, G.mini, null, true); }
       }
       if (a === "manual") { stop(); L.cam = false; L.manual = true; L.det = -1; MINI_UI.uv.update(el, G.mini, null, true); }
@@ -3930,9 +4673,9 @@ MINI_UI.uv = {
   },
   show(el) {
     const m = G.mini, L = MINI_UI.uv._L, box = el.querySelector("#uvshow"); if (!box || !m) return;
-    if (L.det < 0) { box.innerHTML = `<p class="uvwait">${L.cam ? "Vise une tache de couleur sur un autre téléphone…" : "Choisis une tache à éclairer."}</p>`; return; }
+    if (L.det < 0) { box.innerHTML = `<p class="uvwait">${L.cam ? "Vise une tache de couleur sur un autre téléphone…" : "Choisis une tache à éclairer."}</p>${L.cam && L.offered ? `<button class="btn ghost dark" data-u="manual">La lampe ne voit rien ? Passer aux boutons</button>` : ""}`; return; }
     const col = UV_COLS[L.det];
-    box.innerHTML = `<div class="uvfound"><span class="uvdot" style="--uc:${col.c}"></span><b>Tache ${col.n}</b>${stainSVG(m.stains[L.det])}<button class="btn gold" data-u="pick">C'est la preuve !</button></div>`;
+    box.innerHTML = `<div class="uvfound${L.cam ? " incam" : ""}"><p><span class="uvdot" style="--uc:${col.c}"></span><b>Tache ${col.n}</b>${L.cam ? " : la trace brille dans l'image" : ""}</p>${L.cam ? "" : stainSVG(m.stains[L.det])}<button class="btn gold" data-u="pick">C'est la trace du coupable !</button></div>`;
   },
   update(el, m, prev, local) {
     const me = LS.id, box = el.querySelector("#uvz"), L = MINI_UI.uv._L;
@@ -3941,26 +4684,27 @@ MINI_UI.uv = {
     const top = `<div class="bombtop"><span class="btimer" data-end="${m.end}"></span>${chancesHTML(m.strikes, m.maxStrikes)}</div>`;
     if (me === m.lamp) {
       if (local || !box.querySelector(".uvlamp")) {
-        box.innerHTML = top + `<section class="card uvlamp"><p class="qlabel"><i class="ic ic-target" aria-hidden="true"></i>Tu tiens la lampe UV</p><p>Les autres posent leur téléphone sur la table. Vise leurs taches de couleur avec ta caméra : les traces invisibles apparaissent ici. Décris ce que tu vois : eux seuls savent quelle trace a laissé le coupable.</p>
-          ${L.cam ? `<div class="uvcam"><video id="uvv" playsinline muted autoplay></video><i class="uvcross" aria-hidden="true"></i></div>`
+        box.innerHTML = top + `<section class="card uvlamp"><p class="qlabel">${MI.lamp}Vise une tache, décris la trace</p>
+          ${L.cam ? `<div class="uvcam"><video id="uvv" playsinline muted autoplay></video><canvas id="uvov" width="360" height="270" aria-hidden="true"></canvas><i class="uvcross" aria-hidden="true"></i></div>`
             : L.manual ? `<p class="help">Sans caméra : touche la couleur de la tache que tu éclaires.</p><div class="uvbtns">${UV_COLS.map((c, i) => `<button class="uvbtn" data-u="spot" data-c="${i}" style="--uc:${c.c}">Tache ${c.n}</button>`).join("")}</div>`
             : `<button class="btn" data-u="on">Allumer la lampe (caméra)</button>`}
           <div id="uvshow"></div>
-          ${L.manual ? "" : `<button class="mini" data-u="manual">La caméra ne marche pas ?</button>`}</section>`;
+          ${L.manual || L.cam ? "" : `<button class="mini dark" data-u="manual">Jouer sans caméra</button>`}</section>`;
         const v = box.querySelector("#uvv"); if (v && L.stream) { v.srcObject = L.stream; v.play().catch(() => {}); }
         MINI_UI.uv.show(el);
       } else { const t = box.querySelector(".chances"); if (t) t.outerHTML = top.match(/<span class="chances[\s\S]*<\/span>/)[0]; }
     } else {
       const sp = m.spots[me] || [];
       if (!box.querySelector(".uvnap")) box.innerHTML = top + `<section class="uvnap"><p class="uvhelp">Pose ton téléphone à plat, écran vers le haut, luminosité à fond. <b>${pname(m.lamp)}</b> va l'éclairer avec sa lampe.</p>
-        <p class="uvtarget">Le coupable a laissé <b>${STAINS[m.target].n}</b> : ${STAINS[m.target].d}. Ne le dis pas tout de suite : écoute ce que la lampe décrit !</p>
+        <p class="uvtarget"><span>Le coupable a laissé</span><b>${STAINS[m.target].n}</b><small>${STAINS[m.target].d}. Garde-le pour toi : écoute d'abord ce que la lampe décrit.</small></p>
         <div class="uvspots n${sp.length}">${sp.map(c => `<div class="uvspot" style="--uc:${UV_COLS[c].c}"></div>`).join("")}</div></section>`;
       else { const t = box.querySelector(".chances"); if (t) t.outerHTML = top.match(/<span class="chances[\s\S]*<\/span>/)[0]; }
     }
   },
   reveal(m) {
-    return `<div class="uvrev">${stainSVG(m.target)}</div><p>${m.result === "win" ? "Trouvé ! C'était bien" : m.timeout ? "Le temps est écoulé. Il fallait trouver" : "Raté. Il fallait trouver"} ${STAINS[m.target].n}, sur la tache ${UV_COLS[m.good].n}.</p>`;
-  }
+    return `<p>${m.result === "win" ? "Trouvé ! C'était bien" : m.timeout ? "Le temps est écoulé. Il fallait trouver" : "Raté. Il fallait trouver"} ${STAINS[m.target].n}, sur la tache ${UV_COLS[m.good].n}.</p>`;
+  },
+  finale(m) { return `<div class="uvfin ${m.result}"><span class="uvdot big" style="--uc:${UV_COLS[m.good].c}"></span>${stainSVG(m.target)}</div>`; }
 };
 
 /* ============================================================
@@ -3972,7 +4716,7 @@ let mounted = { key: null, clean: [] };
 let lastFx = -1, activeRole = null, panelClean = null, netDown = false, callOpen = false, ringT = 0;
 const sheet = { open: false, pick: [], msg: "" };
 function setHTML(el, html) { if (el && el._h !== html) { el._h = html; el.innerHTML = html; } }
-function unmount() { if (panelClean) { try { panelClean(); } catch (e) {} panelClean = null; } mounted.clean.forEach(f => { try { f(); } catch (e) {} }); mounted.clean = []; }
+function unmount() { document.querySelectorAll(".polylive,.bigword,.burst,.flyslice").forEach(x => x.remove()); if (panelClean) { try { panelClean(); } catch (e) {} panelClean = null; } mounted.clean.forEach(f => { try { f(); } catch (e) {} }); mounted.clean = []; }
 function toast(msg, kind) {
   const t = $("#toast"); if (!t) return;
   t.className = "toast show " + (kind || ""); t.textContent = msg;
@@ -4043,6 +4787,7 @@ function handleFx() {
   } else if (f.k === "right") { sfx(OKS); buzz([30, 40, 30]); if (f.msg) toast(f.msg, "good"); }
   else if (f.k === "hint") { play("hint"); toast("Le Père Noël a donné un indice !", "good"); }
   else if (f.k === "info") toast(f.msg, "info");
+  else if (f.k === "miniwin" || f.k === "minilose") { /* la fin de l'épreuve se joue dans sa scène, sans bandeau par-dessus le compteur */ }
 }
 
 /* ---------- Bandeau du haut ---------- */
