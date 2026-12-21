@@ -2793,7 +2793,7 @@ addEventListener("message", e => {
   const m = e.data || {};
   if (m.t === "loupe-hello") { R3.hello = true; if (R3.onHello) R3.onHello(); }
   else if (m.t === "loupe-ready") { if (R3.onReady) R3.onReady(); }
-  else if (m.t === "loupe-pick") { if (R3.onPick) R3.onPick(m.id); }
+  else if (m.t === "loupe-pick") { if (R3.onPick) R3.onPick(m.id); } else if (m.t === "loupe-done") { if (R3.onExit) R3.onExit(); }
   else if (m.t === "loupe-exit") { if (R3.onExit) R3.onExit(); }
   else if (m.t === "loupe-fail") { if (R3.onFail) R3.onFail(); }
 });
@@ -2815,7 +2815,8 @@ function mountRoom(host, ch, onPick, opts = {}) {
   function fail() { if (!alive) return; R3_BAD = true; const fn = close; fn(false, true); try { R3.ov.remove(); } catch (e) {} R3 = null; const c2 = mountPano(host, ch, onPick, opts); ret.swap = c2; }
   R3.onHello = send; R3.onFail = fail; R3.onExit = () => close();
   R3.onReady = () => { clearTimeout(timer); load.hidden = true; try { R3.fr.focus(); } catch (e) {} };
-  R3.onPick = id => { const z = C.loupe.find(s => s.id === id); close(); if (z) onPick(z); };
+  /* On reste dans la pièce : chaque trouvaille est notée tout de suite, on nettoie les preuves en sortant. */
+  let picked = 0; R3.onPick = id => { const z = C.loupe.find(s => s.id === id); if (!z || st.loupe[id]) return; picked++; onPick(z, true); };
   ov.querySelector("#p3simple").onclick = fail;
   timer = setTimeout(fail, 15000);
   if (R3.hello) send();
@@ -2827,7 +2828,7 @@ function mountRoom(host, ch, onPick, opts = {}) {
     if (!fromPop && history.state && history.state.pano) { PANO_BACKS++; try { history.back(); } catch (e) { PANO_BACKS--; } }
     if (!quiet) { try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
       try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); } catch (e) {} }
-    R3.ov.hidden = true; }
+    R3.ov.hidden = true; if (picked && opts.onLeave) opts.onLeave(); }
   const ret = (a, b) => (ret.swap ? ret.swap(a, b) : close(a, b));
   window.__room3d = { get frame() { return R3 && R3.fr; }, get bad() { return R3_BAD; }, fail };
   return ret;
@@ -2846,7 +2847,7 @@ function mountLoupe(el, ch) {
   panoPreview(el.querySelector("#lprev"), ch);
   el.querySelector("#lenter").addEventListener("click", () => {
     audio(); if (panoClose) panoClose();
-    panoClose = mountRoom(document.body, ch, z => { panoClose = null; reveal(z); });
+    panoClose = mountRoom(document.body, ch, (z, stay) => { if (stay) return note(z); panoClose = null; reveal(z); }, { onLeave() { panoClose = null; afterRoom(); } });
   });
   let gclean = [], lastDecoy = false; const shownAt = st.shown = st.shown || {};
   const gu = setInterval(() => el.querySelectorAll(".giveup:not(.show)").forEach(b => { if (Date.now() - +b.dataset.since > 20000) b.classList.add("show"); }), 1000);
@@ -2906,6 +2907,11 @@ function mountLoupe(el, ch) {
     sn.textContent = ok ? (sn.dataset.sensor === "mic" ? "Micro allumé : souffle !" : "Inclinaison active : penche le téléphone !") : "Pas d'accès ici : tape ou balaie avec ton doigt.";
     sn.disabled = true; play(ok ? "ok" : "error", { vol: .5 });
   });
+  /* Trouvé dans la pièce 3D : noté sans quitter la pièce ; en sortant, la première preuve à nettoyer s'ouvre. */
+  function note(s) { st.loupe[s.id] = s.decoy ? "d" : true; if (s.decoy) lastDecoy = true; saveLS(); drawClues(); }
+  function afterRoom() { drawClues(); const s = C.loupe.find(z => !z.decoy && st.loupe[z.id] === true); const card = s && el.querySelector(`[data-clue="${s.id}"]`);
+    if (card) { const sz = Math.min(innerWidth, innerHeight) * .3; play("open", { vol: .6 }); openClue({ left: innerWidth / 2 - sz / 2, top: innerHeight / 2 - sz / 2, width: sz, height: sz }, card); }
+    else { const c = el.querySelector("#lclues"); if (c && c.scrollIntoView) c.scrollIntoView({ behavior: "smooth", block: "start" }); } }
   function reveal(s) {
     const sz = Math.min(innerWidth, innerHeight) * .3, from = { left: innerWidth / 2 - sz / 2, top: innerHeight / 2 - sz / 2, width: sz, height: sz };
     st.loupe[s.id] = s.decoy ? "d" : true; if (s.decoy) lastDecoy = true; saveLS(); s.decoy ? play("drop", { vol: .6 }) : play("open", { vol: .6 }); buzz(30); drawClues();
