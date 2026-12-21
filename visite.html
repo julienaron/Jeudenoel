@@ -5319,7 +5319,6 @@ MINI_UI.topie = {
    Les téléphones posés côte à côte forment un sol plongé dans le noir. Chaque tache « respire » doucement (elle pâlit et se rallume),
    ce qui permet à la caméra de la distinguer d'une main, d'un pull ou d'une guirlande. Quand la lampe vise une tache,
    la piste d'empreintes qui y mène s'allume sur tous les téléphones qu'elle traverse. */
-const UV_GLYPH = ["★", "●", "▲", "■"];
 function uvClassify(r, g, b) {
   const mx = Math.max(r, g, b), mn = Math.min(r, g, b), v = mx / 255, s = mx ? (mx - mn) / mx : 0;
   if (v < .42 || s < .4) return -1;
@@ -5349,7 +5348,6 @@ function uvFloorSVG(m, me) {
   const spots = sp.map((c, j) => { const [x, y] = P[j], r = sp.length === 1 ? 26 : sp.length === 2 ? 22 : 17;
     return `<g class="uvsp${lit === c ? " on" : ""}${out[c] ? " out" : ""}" style="--uc:${UV_COLS[c].c}"><circle class="glint" cx="${x}" cy="${y}" r="${r}" fill="url(#uvg${c})"/>
       <use class="mark" href="#uvs${c}" x="${x - r * 1.05}" y="${y - r * 1.05}" width="${r * 2.1}" height="${r * 2.1}"/>
-      <text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" fill="#05030c">${UV_GLYPH[c]}</text>
       ${out[c] ? `<path d="M${x - r} ${y - r}L${x + r} ${y + r}M${x + r} ${y - r}L${x - r} ${y + r}" stroke="#d42a20" stroke-width="3"/>` : ""}</g>`; }).join("");
   return `<svg viewBox="0 0 100 160" class="uvfloor" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs>${defs}${UV_COLS.map((u, c) => `<radialGradient id="uvg${c}"><stop offset="0" stop-color="${u.c}"/><stop offset=".7" stop-color="${u.c}"/><stop offset="1" stop-color="${u.c}" stop-opacity="0"/></radialGradient>`).join("")}</defs>
     <rect width="100" height="160" fill="#05030c"/>${trails}${spots}</svg>`;
@@ -5459,10 +5457,10 @@ MINI_UI.uv = {
   secret(el) { const L = MINI_UI.uv._L, s = el.querySelector(".uvsecret"); if (s) s.classList.toggle("open", L.lifted || L.held); },
   show(el) {
     const m = G.mini, L = MINI_UI.uv._L, box = el.querySelector("#uvshow"); if (!box || !m) return;
-    const strip = `<div class="uvstrip" aria-label="Traces déjà photographiées">${m.stains.map((k, c) => `<figure class="${L.seen[c] ? "seen" : ""}${(m.out || {})[c] ? " out" : ""}${L.det === c ? " cur" : ""}" style="--uc:${UV_COLS[c].c}">${L.seen[c] ? stainSVG(k) : `<span>?</span>`}<figcaption>${UV_GLYPH[c]} ${UV_COLS[c].n}</figcaption></figure>`).join("")}</div>`;
+    const strip = `<div class="uvstrip" aria-label="Traces déjà photographiées">${m.stains.map((k, c) => `<figure class="${L.seen[c] ? "seen" : ""}${(m.out || {})[c] ? " out" : ""}${L.det === c ? " cur" : ""}" style="--uc:${UV_COLS[c].c}">${L.seen[c] ? stainSVG(k) : `<span>?</span>`}<figcaption>${UV_COLS[c].n}</figcaption></figure>`).join("")}</div>`;
     if (L.det < 0) { box.innerHTML = `<p class="uvwait">${L.cam ? "Vise une tache sur un téléphone posé, à 10 ou 20 cm…" : "Touche la couleur de la tache que tu éclaires."}</p>${strip}`; return; }
     const col = UV_COLS[L.det], out = (m.out || {})[L.det];
-    box.innerHTML = `<div class="uvfound"><p><span class="uvdot" style="--uc:${col.c}"></span><b>${UV_GLYPH[L.det]} Tache ${col.n}</b></p>${stainSVG(m.stains[L.det])}
+    box.innerHTML = `<div class="uvfound"><p><span class="uvdot" style="--uc:${col.c}"></span><b>Tache ${col.n}</b></p>${stainSVG(m.stains[L.det])}
       ${out ? `<p class="uvout">Déjà essayée : ce n'est pas celle-là.</p>` : `<button class="btn gold" data-u="pick">C'est la trace du coupable !</button>`}</div>${strip}`;
   },
   update(el, m, prev, local) {
@@ -5481,7 +5479,7 @@ MINI_UI.uv = {
         box.innerHTML = top + `<section class="card uvlamp"><p class="doc-h">Police scientifique · lampe UV</p><p class="qlabel">${MI.lamp}Éclaire le sol, décris les traces</p>
           ${L.cam ? `<div class="uvcam"><video id="uvv" playsinline muted autoplay></video><canvas id="uvov" width="360" height="270" aria-hidden="true"></canvas><i class="uvcross" aria-hidden="true"></i><i class="uvflash" aria-hidden="true"></i></div>
             <button class="mini dark" data-u="manual">La lampe se trompe ? Passer aux boutons</button>`
-            : L.manual ? `<p class="help">${L.denied ? "La caméra n'est pas autorisée : on joue avec les boutons. " : ""}Touche la couleur de la tache que tu éclaires.</p><div class="uvbtns">${UV_COLS.map((c, i) => `<button class="uvbtn${L.det === i ? " on" : ""}" data-u="spot" data-c="${i}" style="--uc:${c.c}" aria-pressed="${L.det === i}">${UV_GLYPH[i]} Tache ${c.n}</button>`).join("")}</div>`
+            : L.manual ? `<p class="help">${L.denied ? "La caméra n'est pas autorisée : on joue avec les boutons. " : ""}Touche la couleur de la tache que tu éclaires.</p><div class="uvbtns">${UV_COLS.map((c, i) => `<button class="uvbtn${L.det === i ? " on" : ""}" data-u="spot" data-c="${i}" style="--uc:${c.c}" aria-pressed="${L.det === i}">Tache ${c.n}</button>`).join("")}</div>`
             : `<button class="btn" data-u="on">Allumer la lampe (caméra)</button><button class="mini dark" data-u="manual">Jouer sans caméra</button>`}
           <div id="uvshow"></div></section>`;
         const v = box.querySelector("#uvv"); if (v && L.stream) { v.srcObject = L.stream; v.play().catch(() => {}); }
