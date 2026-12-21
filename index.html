@@ -869,6 +869,12 @@ html,body{overflow-x:clip}
 .vchk{display:flex;align-items:center;gap:8px;margin:8px 0;font-weight:700}
 .vchk select{font:inherit;padding:4px 8px;border-radius:8px}
 
+/* Loupe en 3D : la pièce modélisée dans un cadre plein écran */
+.p3d{background:#0f1a35}
+.p3d iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.p3load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#0f1a35;color:#f4f7fc;text-align:center;padding:20px}
+.p3load p{font-family:var(--display);font-size:1.5rem;color:var(--gold)}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 </head>
@@ -2769,9 +2775,67 @@ function mountPano(host, ch, onPick, opts = {}) {
   window.__pano = { ov, look(yaw, h) { forced = { yaw, h }; }, state: () => ({ ...view, hot: hot && hot.id, found: C.loupe.filter(z => st.loupe[z.id]).map(z => z.id), dragYaw, items: items.map(o => o.z.id), zones: zonesOn ? C.loupe.length : 0, ...geo }), zones(on) { zonesOn = on; }, tap() { if (hot) { const z = hot; close(); onPick(z); } } };
   return close;
 }
+/* ============================================================
+   LOUPE EN 3D : la pièce modélisée (pieces3d.html), affichée dans un cadre.
+   Le jeu lui envoie les zones à fouiller ; elle répond quand le joueur en touche une.
+   Si la 3D n'est pas là ou ne démarre pas, on retombe sur l'image à 360°.
+   ============================================================ */
+const ROOM3D_URL = "pieces3d.html?embed=1";
+let R3 = null, R3_BAD = false, R3_CHECK = null;
+function room3dCheck() {
+  if (R3_CHECK) return R3_CHECK;
+  let gl = false; try { const c = document.createElement("canvas"); gl = !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) {}
+  if (!gl || !/^https?:$/.test(location.protocol)) { R3_BAD = true; return R3_CHECK = Promise.resolve(false); }
+  return R3_CHECK = fetch(ROOM3D_URL, { method: "HEAD" }).then(r => { if (!r.ok) R3_BAD = true; return r.ok; }).catch(() => { R3_BAD = true; return false; });
+}
+addEventListener("message", e => {
+  if (!R3 || e.source !== R3.fr.contentWindow || e.origin !== location.origin) return;
+  const m = e.data || {};
+  if (m.t === "loupe-hello") { R3.hello = true; if (R3.onHello) R3.onHello(); }
+  else if (m.t === "loupe-ready") { if (R3.onReady) R3.onReady(); }
+  else if (m.t === "loupe-pick") { if (R3.onPick) R3.onPick(m.id); }
+  else if (m.t === "loupe-exit") { if (R3.onExit) R3.onExit(); }
+  else if (m.t === "loupe-fail") { if (R3.onFail) R3.onFail(); }
+});
+function mountRoom(host, ch, onPick, opts = {}) {
+  if (R3_BAD) return mountPano(host, ch, onPick, opts);
+  const sc = scn(), C = sc.ch[ch], st = LC(ch);
+  if (!R3) {
+    const ov = document.createElement("div"); ov.className = "pano p3d"; ov.hidden = true; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "La pièce en 3D");
+    ov.innerHTML = `<iframe title="La pièce en 3D" allow="accelerometer; gyroscope; magnetometer; fullscreen; screen-wake-lock; autoplay"></iframe><div class="p3load"><p>Je prépare la pièce…</p><button class="btn small" id="p3simple">Passer à la version simple</button></div>`;
+    document.body.appendChild(ov); R3 = { ov, fr: ov.querySelector("iframe"), hello: false }; R3.fr.src = ROOM3D_URL;
+  }
+  const ov = R3.ov, load = ov.querySelector(".p3load"); let alive = true, timer = 0;
+  ov.hidden = false; load.hidden = false;
+  try { const fs = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen({ navigationUI: "hide" });
+    if (fs && fs.then) fs.then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape")).catch(() => {}); } catch (e) {}
+  const send = () => { try { R3.fr.contentWindow.postMessage({ t: "loupe-init", room: sc.S.scene, ch, seed: G.seed, mute: Music.muted, shoe: ch === 1 ? FW[sc.fw[sc.X]].col : null, fiber: ch === 2 ? PULLS[sc.pl[sc.X]].a : null,
+    zones: C.loupe.map(z => ({ id: z.id, decoy: !!z.decoy, found: !!st.loupe[z.id] })) }, location.origin); } catch (e) { fail(); } };
+  /* Rien ne vient : la 3D ne marche pas ici. On passe à l'image à 360° pour toute la partie. */
+  function fail() { if (!alive) return; R3_BAD = true; const fn = close; fn(false, true); try { R3.ov.remove(); } catch (e) {} R3 = null; const c2 = mountPano(host, ch, onPick, opts); ret.swap = c2; }
+  R3.onHello = send; R3.onFail = fail; R3.onExit = () => close();
+  R3.onReady = () => { clearTimeout(timer); load.hidden = true; try { R3.fr.focus(); } catch (e) {} };
+  R3.onPick = id => { const z = C.loupe.find(s => s.id === id); close(); if (z) onPick(z); };
+  ov.querySelector("#p3simple").onclick = fail;
+  timer = setTimeout(fail, 15000);
+  if (R3.hello) send();
+  if (!PANO_BACKS) try { history.pushState({ pano: 1 }, ""); } catch (e) {}
+  PANO_OPEN = close;
+  function close(fromPop, quiet) { if (!alive) return; alive = false; clearTimeout(timer); if (PANO_OPEN === close) PANO_OPEN = null;
+    R3.onHello = R3.onReady = R3.onPick = R3.onExit = R3.onFail = null;
+    try { R3.fr.contentWindow.postMessage({ t: "loupe-pause" }, location.origin); } catch (e) {}
+    if (!fromPop && history.state && history.state.pano) { PANO_BACKS++; try { history.back(); } catch (e) { PANO_BACKS--; } }
+    if (!quiet) { try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
+      try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); } catch (e) {} }
+    R3.ov.hidden = true; }
+  const ret = (a, b) => (ret.swap ? ret.swap(a, b) : close(a, b));
+  window.__room3d = { get frame() { return R3 && R3.fr; }, get bad() { return R3_BAD; }, fail };
+  return ret;
+}
 function mountLoupe(el, ch) {
   const C = scn().ch[ch], st = LC(ch); st.loupe = st.loupe || {};
-  el.innerHTML = `<p class="help">Entre dans la pièce et tourne sur toi-même. Quand le viseur devient doré, <b>touche l'écran</b> pour ramasser. Attention aux <b>fausses pistes</b> ! Les vraies preuves se relèvent au pinceau : frotte-les.</p>
+  room3dCheck();
+  el.innerHTML = `<p class="help">Entre dans la pièce et tourne sur toi-même. Vise un sachet, une trace ou un meuble à ouvrir, puis <b>touche l'écran</b>. Attention aux <b>fausses pistes</b> ! Les vraies preuves se relèvent au pinceau : frotte-les.</p>
     <div class="stage pstage" id="lstage"><canvas id="lprev" aria-label="Aperçu de la pièce"></canvas></div>
     <button class="btn gold" id="lenter"><i class="ic ic-hint" aria-hidden="true"></i>Entrer dans la pièce</button>
     <p class="help small">Tiens ton téléphone droit devant toi, à hauteur des yeux, et tourne sur toi-même. Pas de capteur ? Fais glisser la pièce avec ton doigt.</p>
@@ -2782,7 +2846,7 @@ function mountLoupe(el, ch) {
   panoPreview(el.querySelector("#lprev"), ch);
   el.querySelector("#lenter").addEventListener("click", () => {
     audio(); if (panoClose) panoClose();
-    panoClose = mountPano(document.body, ch, z => { panoClose = null; reveal(z); });
+    panoClose = mountRoom(document.body, ch, z => { panoClose = null; reveal(z); });
   });
   let gclean = [], lastDecoy = false; const shownAt = st.shown = st.shown || {};
   const gu = setInterval(() => el.querySelectorAll(".giveup:not(.show)").forEach(b => { if (Date.now() - +b.dataset.since > 20000) b.classList.add("show"); }), 1000);
