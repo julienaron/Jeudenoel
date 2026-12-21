@@ -1639,15 +1639,182 @@ use.ghost,image.ghost,svg .ghost{opacity:.45;filter:grayscale(1)}
 .sclue-t{margin:24px 0 0;text-align:center;font-weight:800}
 .sseq img{animation-timing-function:cubic-bezier(.2,.9,.3,1)}
 @media (prefers-reduced-motion:reduce){.pads.armed .pad::after{animation:none;opacity:.6}.chest.open .sclue{animation:none;opacity:1;transform:translateY(-46px)}}
+/* ---------- v26 : accueil en dossier, deux portes ---------- */
+.home .h-title{font-size:clamp(2rem,10vw,2.7rem)}
+.door{background:var(--paper);color:var(--ink);border-radius:4px 14px 14px 14px;padding:14px 14px 16px;position:relative;box-shadow:0 6px 0 rgba(0,0,0,.4);margin-top:10px}
+.door::before{content:"";position:absolute;left:0;top:-14px;width:46%;height:16px;background:inherit;border-radius:8px 8px 0 0}
+.door h2{margin:0 0 4px;font:400 1.5rem/1.1 var(--display);color:var(--red)}
+.door p{margin:0 0 12px;font-size:.95rem}
+.door-join{background:#fff3c9}
+.door-host{background:var(--paper-2)}
+.door-host h2{color:#0f7a4d}
+.codebox{font-size:1.9rem!important;letter-spacing:.55em!important;padding-left:.55em!important;min-height:58px;background:repeating-linear-gradient(90deg,#fffdf6 0 calc(25% - 6px),transparent calc(25% - 6px) 25%) padding-box;border:3px solid var(--ink)!important}
+.btn .busy{display:inline-flex;align-items:center;gap:8px}
+.btn .busy::before{content:"";width:16px;height:16px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+details.other{margin-top:4px}
+details.other>summary{min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#b9c3da;cursor:pointer}
+details.other[open]{display:grid;gap:8px}
+.cover{position:fixed;inset:0;z-index:58;border:0;padding:24px 18px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:pointer;color:var(--ink);
+  background:#c9a46a;background-image:radial-gradient(rgba(90,60,20,.18) 1px,transparent 1.4px),linear-gradient(160deg,#d7b57c,#b98d52);background-size:7px 7px,100% 100%;
+  transform-origin:0 50%;transition:transform 1s cubic-bezier(.4,0,.2,1),opacity .4s .7s;box-shadow:inset -14px 0 30px rgba(0,0,0,.25)}
+.cover.open{transform:perspective(1400px) rotateY(-100deg);opacity:0}
+.cv-tab{position:absolute;top:18px;left:18px;background:#e7c98f;border:2px solid #7a5527;border-radius:6px 6px 0 0;padding:6px 12px;font:800 .85rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:#5a3a14}
+.cv-stamp{position:absolute;top:62px;right:16px;transform:rotate(9deg);border:4px double #b3241b;color:#b3241b;border-radius:8px;padding:6px 12px;font:900 1.05rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.85;animation:stampin .5s .3s cubic-bezier(.2,.9,.3,1) backwards}
+@keyframes stampin{0%{transform:rotate(9deg) scale(2.2);opacity:0}100%{transform:rotate(9deg) scale(1);opacity:.85}}
+.cv-label{background:#fffdf6;border:2px solid #7a5527;padding:10px 16px 12px;transform:rotate(-1.5deg);box-shadow:0 4px 0 rgba(0,0,0,.25);text-align:center;max-width:92%}
+.cv-label small{display:block;font:800 .72rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#7a5527}
+.cv-label b{display:block;font:400 clamp(1.7rem,8.4vw,2.3rem)/1.05 var(--display);color:var(--red);margin-top:4px}
+.cv-lu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:420px;padding:12px 10px;background:repeating-linear-gradient(180deg,transparent 0 21px,rgba(255,255,255,.35) 21px 23px),#5b6a86;border-radius:6px;box-shadow:inset 0 0 14px rgba(0,0,0,.35)}
+.cv-pol{background:#fffdf6;padding:4px 4px 2px;transform:rotate(var(--r));box-shadow:0 3px 6px rgba(0,0,0,.35);text-align:center}
+.cv-pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.cv-pol small{display:block;font:700 .9rem/1.2 var(--hand);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv-pitch{font:800 1.02rem/1.3 var(--body);text-align:center;color:#3b2516;max-width:320px}
+.cv-open{background:var(--ink);color:var(--gold);border-radius:99px;padding:12px 22px;font:800 1rem/1 var(--body);animation:sbreathe2 2s ease-in-out infinite}
+@keyframes sbreathe2{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.cover,.cover.open{transition:none}.cv-open,.cv-stamp{animation:none}}
+/* corrections générales */
+.mutebtn{width:44px!important;height:44px!important}
+summary{min-height:44px;display:flex;align-items:center;gap:6px}
+details.gazette>summary{min-height:0;display:block}
+.gazette .mast span{font-size:.75rem!important}
+.mini-stamp{font-size:.78rem}
+.pin-empty{background:rgba(11,18,40,.78);color:#fff;border-radius:6px;padding:8px 10px;font-size:.85rem}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.two .opt{min-width:0}
+.opts.two .opt span{min-width:0;overflow-wrap:anywhere}
+main.wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.launchbar{background:linear-gradient(transparent,var(--night) 22%);padding-top:22px}
+.credits-d{margin-top:10px}.credits-d>summary{justify-content:center;color:#b9c3da;font-weight:800;cursor:pointer}
+.shakehero{display:grid;place-items:center;gap:6px;width:100%;min-height:150px;border:4px solid var(--ink);border-radius:18px;background:var(--gold);color:var(--ink);box-shadow:0 6px 0 var(--ink);cursor:pointer;padding:14px}
+.shakehero b{font:400 2.4rem/1 var(--display)}
+.shakehero small{font-weight:800;font-size:.95rem}
+.shakehero .sh-ph .mi{width:48px;height:48px;animation:shakeph .5s ease-in-out infinite alternate}
+@keyframes shakeph{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.tapb{min-height:44px}
+.door .joinrow{grid-template-columns:minmax(0,1fr) 124px}
+.door .joinrow .btn{width:100%;padding-left:6px;padding-right:6px;white-space:nowrap;font-size:.95rem}
+/* ---------- v26 : salon en tableau de liège ---------- */
+.house-box{gap:2px;padding:10px 14px 14px}
+.house{width:min(62vw,230px);height:auto;display:block}
+.house .win .lit{opacity:0;transition:opacity .4s}
+.house .win.on .lit{opacity:1;filter:drop-shadow(0 0 6px #ffd66b);animation:winon .6s var(--d) ease-out backwards}
+@keyframes winon{0%{opacity:0}40%{opacity:1}55%{opacity:.4}100%{opacity:1}}
+.hplayers{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.hplayers li{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border-radius:99px;padding:4px 10px 4px 4px;font-size:.9rem;opacity:.55}
+.hplayers li.on{opacity:1}
+.hplayers .av{width:28px;height:28px;border-width:2px}
+.hplayers small{font-size:.7rem;font-weight:800;color:var(--gold);text-transform:uppercase}
+.av.blank{display:grid;place-items:center;background:#5b6a86;color:#fff;font:400 1rem var(--display);width:34px;height:34px;border-radius:50%}
+.lboard{margin-top:14px}
+.h-cork{display:inline-block;margin:6px 0 4px;background:#fffdf6;color:var(--red);font:400 1.15rem/1 var(--display);padding:6px 12px 7px;transform:rotate(-1.5deg);box-shadow:0 2px 4px rgba(0,0,0,.35)}
+.cork-help{margin:4px 0 10px;background:rgba(11,18,40,.72);color:#fff;border-radius:6px;padding:6px 9px;font-size:.88rem;font-weight:700}
+.wholist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}
+.whop{position:relative;border:0;background:#fffdf6;padding:5px 5px 4px;transform:rotate(var(--r));box-shadow:0 3px 6px rgba(0,0,0,.4);cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;min-width:0}
+.whop img,.whop .av.blank{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:0}
+.whop>span:not(.av){font:700 1.05rem/1.1 var(--hand);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.whop small{font-size:.72rem;font-weight:800;color:#7a5527;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.whop.taken{filter:grayscale(.6);opacity:.75}
+.whop.on{outline:4px solid var(--gold);outline-offset:2px}
+.whop::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a7a,#b3241b);box-shadow:0 2px 2px rgba(0,0,0,.4);z-index:2}
+.whop .bonnet{position:absolute;left:8%;top:-26%;width:84%;height:auto;z-index:3;pointer-events:none;animation:hatdrop .5s cubic-bezier(.2,.9,.3,1)}
+@keyframes hatdrop{from{transform:translateY(-40px) rotate(-20deg);opacity:0}}
+.selfie-b{margin-top:12px}
+#lself .mini{display:block;margin:6px auto 0}
+.mycard-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mycard-row small{font-weight:800;background:rgba(11,18,40,.72);color:#fff;border-radius:6px;padding:5px 8px}
+.mycard{display:flex;flex-direction:column;align-items:center;width:76px;background:#fffdf6;padding:4px 4px 3px;box-shadow:0 4px 8px rgba(0,0,0,.45);transform:rotate(-3deg);touch-action:none;cursor:grab;color:var(--ink)}
+.mycard img,.mycard .av.blank{width:100%;aspect-ratio:1;object-fit:cover;border-radius:0;height:auto}
+.mycard b{font:700 1rem/1.1 var(--hand);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dragghost{position:fixed;z-index:70;pointer-events:none;transform:translate(-50%,-50%) rotate(6deg) scale(1.08);box-shadow:0 12px 20px rgba(0,0,0,.5)}
+.lboard .roles{display:grid;gap:10px}
+.lboard .role{position:relative;background:#fffdf6;border-radius:4px;transform:rotate(-.6deg)}
+.lboard .role:nth-child(even){transform:rotate(.7deg)}
+.lboard .role.drop{outline:4px dashed var(--gold);outline-offset:3px}
+.lboard .role.mine{background:#fff3c9}
+.rpin{position:absolute;right:-6px;top:-10px;width:46px;background:#fffdf6;padding:3px;transform:rotate(8deg);box-shadow:0 3px 6px rgba(0,0,0,.4)}
+.rpin img,.rpin .av.blank{width:100%;aspect-ratio:1;object-fit:cover;display:block;height:auto;border-radius:0}
+.chosen{display:grid;grid-template-columns:88px 1fr;gap:12px;align-items:center;background:#fffdf6;color:var(--ink);padding:10px;transform:rotate(-1deg);box-shadow:0 4px 8px rgba(0,0,0,.4);margin-bottom:10px}
+.chosen img,.chosen .qm{width:88px;height:88px;object-fit:cover;border:2px solid var(--ink)}
+.chosen small{font-weight:800;color:#7a5527;text-transform:uppercase;font-size:.72rem;letter-spacing:.08em}
+.chosen b{display:block;font:400 1.2rem/1.1 var(--display);color:var(--red)}
+.chosen p{margin:4px 0 0;font-size:.88rem}
+.qm{display:grid;place-items:center;background:var(--ink);color:var(--gold);font:400 2.6rem var(--display)}
+.fan{display:flex;gap:8px;overflow-x:auto;padding:14px 6px 10px;scroll-snap-type:x mandatory;margin:0 -10px}
+.fcard{flex:0 0 108px;scroll-snap-align:center;border:0;background:#fffdf6;padding:5px 5px 6px;transform:rotate(var(--r));box-shadow:0 4px 8px rgba(0,0,0,.4);cursor:pointer;color:var(--ink);display:flex;flex-direction:column;gap:4px;transition:transform .2s}
+.fcard img,.fcard .qm{width:100%;aspect-ratio:1;object-fit:cover}
+.fcard b{font-size:.78rem;line-height:1.15;font-weight:800}
+.fcard.on{transform:rotate(0) translateY(-8px);outline:4px solid var(--gold)}
+.fcard.flying{position:fixed;z-index:70;margin:0;transition:transform .55s cubic-bezier(.3,.7,.2,1),opacity .55s .2s;pointer-events:none}
+.fppin{margin:4px auto 10px;max-width:260px;background:#fffdf6;padding:6px 6px 18px;transform:rotate(2deg);box-shadow:0 4px 8px rgba(0,0,0,.4)}
+.fppin img{display:block;width:100%}
+.lboard .fplobby .btn{margin-top:4px}
+.fp-view.sq{aspect-ratio:1;overflow:hidden}
+.fp-view.sq video{width:100%;height:100%;object-fit:cover}
+.fp-oval{position:absolute;left:22%;top:14%;width:56%;height:70%;border:4px dashed rgba(255,255,255,.85);border-radius:50%;pointer-events:none;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.accrow{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:2px 0}
+.accrow>span{flex:0 0 78px;font-weight:800;font-size:.85rem;color:#dfe6f5;text-align:left}
+.accb{flex:0 0 48px;height:48px;border-radius:12px;border:3px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#dfe6f5;font-size:1.2rem;display:grid;place-items:center;padding:4px;cursor:pointer}
+.accb svg{width:100%;height:100%;overflow:visible}
+.accb.on{border-color:var(--gold);background:rgba(255,198,51,.2)}
+@media (prefers-reduced-motion:reduce){.house .win.on .lit,.whop .bonnet{animation:none}}
+/* ---------- v26 : petites touches ---------- */
+.gz-sp{display:block;width:100%;text-align:center;font:italic 700 .85rem/1.2 var(--serif);color:#b3241b;border-top:1px solid rgba(11,18,40,.3);margin-top:4px;padding-top:3px;background:repeating-linear-gradient(90deg,#2f8a3a 0 8px,#d42a20 8px 16px) bottom/100% 3px no-repeat;padding-bottom:6px}
+.blizzard{position:fixed;inset:0;z-index:57;pointer-events:none;overflow:hidden}
+.blizzard i{position:absolute;top:-14px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.8);animation:snow linear forwards}
+.blizzard p{position:absolute;left:50%;top:38%;transform:translateX(-50%);margin:0;background:rgba(11,18,40,.85);color:#fff;font-weight:800;border-radius:99px;padding:10px 16px;white-space:nowrap;animation:fadeout 3.4s forwards}
+@keyframes fadeout{0%,70%{opacity:1}100%{opacity:0}}
+.globe{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;width:52px;height:52px;border-radius:50%;border:3px solid var(--ink);background:var(--night-2);padding:4px;box-shadow:0 3px 0 var(--ink);cursor:pointer;animation:globewob 3s ease-in-out infinite}
+.globe svg{width:100%;height:100%}
+@keyframes globewob{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-12deg)}95%{transform:rotate(10deg)}}
+.crumbs{position:absolute;left:0;right:0;bottom:100%;height:10px;pointer-events:none}
+.crumbs i{position:absolute;bottom:0;width:var(--s);height:calc(var(--s) * .75);background:#7a4a22;border-radius:40% 55% 45% 50%;transform:rotate(var(--r));box-shadow:inset 0 -1px 0 rgba(0,0,0,.3)}
+.votebar{position:sticky}
+.crumbfall{position:fixed;inset:0;z-index:57;pointer-events:none}
+.crumbfall i{position:absolute;width:var(--s);height:calc(var(--s) * .8);background:#7a4a22;border-radius:45%;animation:crumb 1.8s cubic-bezier(.4,0,.9,.6) forwards}
+@keyframes crumb{to{transform:translate(var(--dx),80vh) rotate(260deg);opacity:.9}}
+.slice{position:relative}
+.slice .flame{position:absolute;left:50%;top:-12px;width:7px;height:12px;margin-left:-3.5px;border-radius:50% 50% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff3b0,#ffb020 60%,#e85d04);animation:flick .5s var(--d) ease-in-out infinite alternate;box-shadow:0 0 8px #ffb020}
+@keyframes flick{from{transform:scaleY(1) rotate(-4deg)}to{transform:scaleY(1.25) rotate(4deg)}}
+.itsme{position:fixed;inset:0;z-index:80;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle,#2a3350,#0b1228);color:#fff;text-align:center;padding:24px;cursor:pointer;animation:itsin .35s ease-out;transition:opacity .5s}
+.itsme.me{background:radial-gradient(circle,#e0241b,#7a0f0a);animation:itsin .35s ease-out,itsflash .5s .35s 4 alternate}
+.itsme img{width:min(52vw,220px);aspect-ratio:1;object-fit:cover;border:6px solid #fffdf6;border-radius:8px;transform:rotate(-4deg);box-shadow:0 10px 20px rgba(0,0,0,.5)}
+.itsme.me img{object-fit:contain;border:0;box-shadow:none;background:none}
+.itsme b{font:400 clamp(2.2rem,12vw,3.4rem)/1 var(--display);color:var(--gold);text-shadow:0 4px 0 #7a0f0a}
+.itsme small{font-weight:800;font-size:1.05rem;max-width:300px}
+.itsme.bye{opacity:0}
+@keyframes itsin{from{transform:scale(1.2);opacity:0}}
+@keyframes itsflash{to{filter:brightness(1.35)}}
+@media (prefers-reduced-motion:reduce){.globe,.slice .flame,.itsme.me{animation:none}}
+.dipbtns{display:grid;gap:8px}
+.giant{position:fixed;inset:0;z-index:85;background:#0b1228;cursor:pointer}
+.giant canvas{position:absolute;inset:0;width:100%;height:100%}
+.giant p{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;background:rgba(11,18,40,.85);color:#fff;font-weight:800;border-radius:12px;padding:8px 14px;text-align:center;white-space:nowrap;animation:fadeout 5s forwards}
+.wall.gold{box-shadow:inset 0 0 0 10px #ffc633,inset 0 0 60px #ffc633}
+/* ---------- v26 : ouverture — la gazette passe de téléphone en téléphone ---------- */
+.deliver{position:fixed;inset:0;z-index:65;display:grid;place-items:center;background:rgba(6,10,24,.92);pointer-events:none;transition:opacity .5s}
+.deliver.out{opacity:0}
+.dv-paper{position:relative;width:min(80vw,320px);background:var(--paper);color:var(--ink);padding:16px 16px 22px;box-shadow:0 14px 30px rgba(0,0,0,.6);transform:translateX(-130vw) rotate(-14deg);transition:transform .75s cubic-bezier(.2,.9,.3,1)}
+.from-top .dv-paper{transform:translateY(-120vh) rotate(10deg)}
+.from-center .dv-paper{transform:scale(.2) rotate(-30deg);opacity:0;transition:transform .75s cubic-bezier(.2,.9,.3,1),opacity .3s}
+.deliver.in .dv-paper{transform:rotate(-2deg);opacity:1}
+.dv-mast{margin:0;font:900 1.35rem/1.1 var(--serif);text-align:center;border-bottom:3px double var(--ink);padding-bottom:6px}
+.dv-sp{margin:4px 0 0;text-align:center;font:italic 700 .85rem var(--serif);color:#b3241b}
+.dv-h{margin:10px 0 8px;font:900 1.25rem/1.15 var(--serif);text-align:center}
+.dv-lines{display:grid;gap:7px}.dv-lines i{height:7px;background:rgba(11,18,40,.18);border-radius:2px}.dv-lines i:nth-child(2n){width:82%}
+.dv-stamp{position:absolute;right:-10px;bottom:-26px;display:flex;align-items:center;gap:8px;border:5px double #b3241b;color:#b3241b;background:rgba(255,253,246,.92);border-radius:10px;padding:8px 12px;font:400 1.4rem/1 var(--display);transform:rotate(-10deg) scale(2.4);opacity:0;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .2s}
+.dv-stamp .ic,.dv-stamp img{width:38px;height:38px}
+.deliver.stamped .dv-stamp{transform:rotate(-10deg) scale(1);opacity:1}
 
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
+<script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js" onload="window.__sbok=1" onerror="window.__sbko=1"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2226%22 cy=%2226%22 r=%2218%22 fill=%22%23ffc633%22 stroke=%22%230b1228%22 stroke-width=%226%22/%3E%3Cpath d=%22M39 39l17 17%22 stroke=%22%230b1228%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
 </head>
 <body>
 <div id="snow" aria-hidden="true"></div>
 <button id="mute" class="mutebtn" type="button" aria-label="Couper le son"></button>
-<div id="app" aria-live="polite"></div>
-<div id="toast" class="toast" role="status"></div>
+<div id="app"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="net" class="netbar" hidden></div>
 <div id="call" class="call" hidden></div>
 <script>
@@ -2604,6 +2771,18 @@ const LC = ch => (LS.ch[ch] = LS.ch[ch] || {});
 const lieu = () => Q.get("lieu") || CONFIG.lieuFinal;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+/* Le module de connexion se charge sans bloquer la page ; s'il tarde, on l'attend un peu, s'il a échoué on le recharge */
+function sbReady() {
+  if (window.supabase) return Promise.resolve();
+  return new Promise((res, rej) => {
+    let el = document.getElementById("sbjs");
+    if (!el || window.__sbko) { window.__sbko = 0; const n = document.createElement("script"); n.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"; n.async = true; n.onerror = () => { window.__sbko = 1; }; if (el) el.remove(); n.id = "sbjs"; document.head.appendChild(n); el = n; }
+    const t0 = Date.now(), iv = setInterval(() => {
+      if (window.supabase) { clearInterval(iv); res(); }
+      else if (window.__sbko || Date.now() - t0 > 12000) { clearInterval(iv); rej(new Error("Pas de connexion internet pour relier les téléphones. Vérifie le wifi.")); }
+    }, 100);
+  });
+}
 /* ---------- Transport : Supabase (réel), BroadcastChannel (tests), rien (solo) ---------- */
 const Net = {
   mode: "none", ch: null, bc: null, sb: null, onmsg: null, onstatus: null, offset: 0, rtt: 1e9, rttAt: 0,
@@ -2615,7 +2794,7 @@ const Net = {
         Net.bc.onmessage = e => Net.onmsg && Net.onmsg(e.data);
         Net.mode = "local"; return resolve("local");
       }
-      if (!window.supabase) return reject(new Error("Pas de connexion au serveur."));
+      sbReady().then(() => {
       try {
         Net.sb = Net.sb || window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey);
         const ch = Net.sb.channel("buche-" + code, { config: { broadcast: { self: false } } });
@@ -2632,6 +2811,7 @@ const Net = {
           }
         });
       } catch (e) { reject(e); }
+      }, reject);
     });
   },
   solo() { Net.close(); Net.mode = "solo"; },
@@ -2765,6 +2945,12 @@ function onIntent(from, k, d) {
   const P = G.players[from]; if (!P) return;
   const lvl = levelOf(G);
   switch (k) {
+    case "selfie": {
+      if (!d || !HUMANS.includes(d.who) || P.who !== d.who) return;
+      G.selfies = G.selfies || {};
+      if (d.id && typeof d.id === "string") G.selfies[d.who] = d.id.slice(0, 12); else delete G.selfies[d.who];
+      break;
+    }
     case "fphoto": {
       if (!d || typeof d.id !== "string" || !Array.isArray(d.faces) || !d.faces.length) return;
       G.fphoto = { id: d.id.slice(0, 12), faces: d.faces.slice(0, 6).map(f => [+f[0] || 0, +f[1] || 0]), s: Math.min(40, Math.max(8, +d.s || 18)), H: Math.min(200, Math.max(40, +d.H || 75)) };
@@ -2922,19 +3108,82 @@ function becomeHost(g) {
 const FPhoto = {
   id: null, data: null, parts: {},
   key: id => "buche-fp-" + id,
-  load(id) { if (this.id === id && this.data) return this.data; try { const d = localStorage.getItem(this.key(id)); if (d) { this.id = id; this.data = d; return d; } } catch (e) {} return null; },
-  set(id, data) { this.id = id; this.data = data; try { Object.keys(localStorage).filter(k => k.startsWith("buche-fp-") && k !== this.key(id)).forEach(k => localStorage.removeItem(k)); localStorage.setItem(this.key(id), data); } catch (e) {} },
+  load(id) { if (!id) return null; if (this.mem[id]) return this.mem[id]; try { const d = localStorage.getItem(this.key(id)); if (d) { this.mem[id] = d; return d; } } catch (e) {} return null; },
+  mem: {},
+  set(id, data) { this.id = id; this.data = data; this.mem[id] = data;
+    /* On garde les 12 dernières photos (famille + portraits), les plus anciennes s'effacent */
+    try { let idx = JSON.parse(localStorage.getItem("buche-fp-idx") || "[]").filter(x => x !== id); idx.push(id);
+      while (idx.length > 12) localStorage.removeItem(this.key(idx.shift()));
+      localStorage.setItem("buche-fp-idx", JSON.stringify(idx));
+      try { localStorage.setItem(this.key(id), data); } catch (e) { const o = idx.shift(); if (o && o !== id) { localStorage.removeItem(this.key(o)); localStorage.setItem("buche-fp-idx", JSON.stringify(idx)); localStorage.setItem(this.key(id), data); } } } catch (e) {} },
   send(id) { const d = this.load(id); if (!d || !G) return; const N = 24000, n = Math.ceil(d.length / N); for (let i = 0; i < n; i++) Net.send({ t: "fp", code: G.code, id, i, n, c: d.slice(i * N, (i + 1) * N) }); },
-  ask(id) { if (G && !this.load(id) && Date.now() - (this.askedAt || 0) > 3000) { this.askedAt = Date.now(); Net.send({ t: "fpreq", code: G.code, id }); } },
+  asked: {},
+  ask(id) { if (G && !this.load(id) && Date.now() - (this.asked[id] || 0) > 3000) { this.asked[id] = Date.now(); Net.send({ t: "fpreq", code: G.code, id }); } },
   onMsg(m) {
     if (!G || m.code !== G.code) return;
     if (m.t === "fpreq") { if (this.load(m.id)) setTimeout(() => this.send(m.id), Math.random() * 600); return; }
     if (this.load(m.id)) return;
     const P = this.parts[m.id] = this.parts[m.id] || { n: m.n, c: [] }; P.c[m.i] = m.c;
-    if (P.c.filter(Boolean).length === P.n) { this.set(m.id, P.c.join("")); delete this.parts[m.id]; if (typeof updateDynamic === "function") updateDynamic(); if (G.mini && G.mini.kind === "photos") { miniMounted = false; updateMini(); } }
+    if (P.c.filter(Boolean).length === P.n) { this.set(m.id, P.c.join("")); delete this.parts[m.id]; if (typeof refreshPics === "function") refreshPics(); if (typeof updateDynamic === "function") updateDynamic(); if (G.mini && G.mini.kind === "photos") { miniMounted = false; updateMini(); } }
   },
-  ready() { return !!(G && G.fphoto && this.load(G.fphoto.id)); }
+  ready() { return !!(G && G.fphoto && this.load(G.fphoto.id)); },
+  /* Toutes les photos dont la partie a besoin : on demande celles qui manquent */
+  need() { if (!G) return; const ids = [G.fphoto && G.fphoto.id, ...Object.values(G.selfies || {})].filter(Boolean); ids.forEach(id => { if (!this.load(id)) this.ask(id); }); }
 };
+/* Le portrait d'un personnage : sa vraie photo déguisée s'il en a pris une, sinon le dessin */
+const pic = id => (G && G.selfies && G.selfies[id] && FPhoto.load(G.selfies[id])) || ART.p[id];
+/* Les dessins des portraits utilisés dans les animations suivent les vraies photos */
+function refreshPics() { if (typeof AVIMG === "undefined") return; ALL.forEach(id => { const s = pic(id); if (AVIMG[id] && AVIMG[id].src !== s) AVIMG[id] = mkImg(s); }); }
+/* Mon vrai portrait déguisé : photo dans le rond, puis bonnet, lunettes, nez rouge… */
+function takeSelfie(who) {
+  if (!who) return toast("Choisis d'abord qui tu es.", "info");
+  const ov = document.createElement("div"); ov.className = "fpcap"; document.body.appendChild(ov);
+  let st = null, shot = null, nose = [50, 54], size = 44; const pick = { tete: "bonnet", yeux: "lunettes", nez: "", bouche: "", cou: "" };
+  const stop = () => { try { st && st.getTracks().forEach(t => t.stop()); } catch (e) {} st = null; };
+  const close = () => { stop(); ov.remove(); };
+  async function cam() {
+    stop(); ov.innerHTML = `<div class="fp-in"><p class="fp-h">Ton portrait de suspect</p><p class="fp-x">Mets ton visage dans le rond. La photo reste sur les téléphones de la partie.</p>
+      <div class="fp-view sq"><video playsinline muted autoplay class="mir"></video><i class="fp-oval" aria-hidden="true"></i><p class="fp-cd" hidden></p></div>
+      <div class="fp-btns"><button class="btn gold" data-f="snap">Prendre la photo</button></div><button class="mini" data-f="close">Annuler</button></div>`;
+    try { st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 720 } }, audio: false }); const v = ov.querySelector("video"); v.srcObject = st; await v.play().catch(() => {}); }
+    catch (e) { ov.querySelector(".fp-view").innerHTML = `<p class="fp-x">La caméra n'est pas autorisée sur ce téléphone. Ton portrait dessiné reste en place.</p>`; }
+  }
+  function snap() {
+    const v = ov.querySelector("video"); if (!v || !v.videoWidth) return; const cd = ov.querySelector(".fp-cd"); cd.hidden = false; let k = 3;
+    const t = () => { if (k > 0) { cd.textContent = k; cd.classList.remove("pop"); void cd.offsetWidth; cd.classList.add("pop"); sfx(TICK); k--; setTimeout(t, 700); return; }
+      const S = Math.min(v.videoWidth, v.videoHeight), c = document.createElement("canvas"); c.width = c.height = 360; const x = c.getContext("2d");
+      x.translate(360, 0); x.scale(-1, 1); x.drawImage(v, (v.videoWidth - S) / 2, (v.videoHeight - S) / 2, S, S, 0, 0, 360, 360);
+      shot = c.toDataURL("image/jpeg", .8); hitSnd("click"); buzz(40); stop(); dress(); };
+    t();
+  }
+  const items = () => Object.values(pick).filter(Boolean).map(e => ({ e, x: nose[0], y: +(nose[1] + ACC[e].dy * size).toFixed(2), w: +(ACC[e].k * size).toFixed(2) }));
+  const portrait = () => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" id="sfsvg"><defs>${stkDefs()}</defs><image href="${shot}" width="100" height="100"/>${items().map(it => stkItem(it)).join("")}</svg>`;
+  /* Les déguisements, par place sur le visage */
+  function dress() {
+    const slots = [["tete", "Sur la tête"], ["yeux", "Les yeux"], ["nez", "Le nez"], ["bouche", "La bouche"], ["cou", "Le cou"]];
+    ov.innerHTML = `<div class="fp-in"><p class="fp-h">Déguise-toi !</p><p class="fp-x">Touche ton nez sur la photo pour bien placer les accessoires.</p>
+      <div class="fp-view sq" id="sfv">${portrait()}</div>
+      <label class="fp-sz">Taille <input type="range" id="sfsz" min="26" max="64" value="${size}"></label>
+      ${slots.map(([t, l]) => `<div class="accrow"><span>${l}</span>${["", ...ACC_BY(t)].map(e => `<button class="accb${pick[t] === e ? " on" : ""}" data-t="${t}" data-e="${e}" aria-label="${e ? PHOTO_FR[e] : "rien"}">${e ? `<svg viewBox="0 0 100 100"><use href="#stk-${e}"/></svg>` : "∅"}</button>`).join("")}</div>`).join("")}
+      <div class="fp-btns"><button class="btn ghost" data-f="again">Reprendre</button><button class="btn gold" data-f="ok">C'est moi !</button></div><button class="mini" data-f="close">Annuler</button></div>`;
+    const redraw = () => { ov.querySelector("#sfv").innerHTML = portrait(); bind(); };
+    const bind = () => { const svg = ov.querySelector("#sfsvg"); svg.addEventListener("click", e => { const r = svg.getBoundingClientRect(); nose = [+((e.clientX - r.left) / r.width * 100).toFixed(1), +((e.clientY - r.top) / r.height * 100).toFixed(1)]; sfx(TICK); redraw(); }); };
+    bind();
+    ov.querySelector("#sfsz").addEventListener("input", e => { size = +e.target.value; redraw(); });
+    ov.querySelectorAll(".accb").forEach(b => b.addEventListener("click", () => { pick[b.dataset.t] = b.dataset.e; ov.querySelectorAll(`.accb[data-t="${b.dataset.t}"]`).forEach(x => x.classList.toggle("on", x === b)); play("select", { vol: .4 }); redraw(); }));
+  }
+  /* On aplatit la photo et ses accessoires en une seule image */
+  function save() {
+    const svg = ov.querySelector("#sfsvg"), xml = new XMLSerializer().serializeToString(svg), im = new Image();
+    im.onload = () => { const c = document.createElement("canvas"); c.width = c.height = 320; c.getContext("2d").drawImage(im, 0, 0, 320, 320);
+      const id = rid(), data = c.toDataURL("image/jpeg", .78); FPhoto.set(id, data); FPhoto.send(id); intent("selfie", { who, id }); refreshPics(); toast("Ton portrait de suspect est sur tous les téléphones !", "ok"); close(); };
+    im.onerror = () => { toast("Impossible d'enregistrer ce portrait.", "info"); };
+    im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml);
+  }
+  ov.addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; const f = b.dataset.f;
+    if (f === "close") close(); if (f === "snap") snap(); if (f === "again") cam(); if (f === "ok") save(); });
+  cam();
+}
 /* La prise de vue : caméra (avant par défaut, pour un selfie de groupe), 3-2-1, puis on touche le nez de chacun */
 function takeFamilyPhoto() {
   const ov = document.createElement("div"); ov.className = "fpcap"; document.body.appendChild(ov);
@@ -3037,7 +3286,7 @@ async function joinRoom(code) {
     const g = await Promise.race([got, new Promise(r => setTimeout(() => r(null), 1500))]);
     if (g) { G = g; lastStateAt = Date.now(); break; }
   }
-  if (!G) { Net.close(); throw new Error("Aucune salle avec ce code. Vérifie les lettres."); }
+  if (!G) { Net.close(); throw new Error(`Aucune salle « ${code} ». Regarde le code sur le téléphone qui a lancé l'enquête.`); }
   saveLS(); startBeats(); onG();
 }
 
@@ -3343,7 +3592,7 @@ const FONT = "'Bagel Fat One','Trebuchet MS',system-ui,sans-serif";
 
 /* ---------- Illustrations ---------- */
 const clueImg = s => (s.id === "obj" ? ART.st[scn().story] : ITEMS[EMO2IMG[s.k]] || ITEMS.badge);
-const av = id => `<span class="av" aria-hidden="true"><img src="${ART.p[id]}" alt=""></span>`;
+const av = id => `<span class="av" aria-hidden="true"><img src="${pic(id)}" alt=""></span>`;
 const roleIco = r => `<img class="ri" src="${ART.r[r]}" alt="">`;
 const mkImg = src => { const im = new Image(); im.src = src; return im; };
 const AVIMG = {}, SCIMG = {}, STIMG = {};
@@ -3594,6 +3843,7 @@ function finaleRow() {
   for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
   const at = 2 + Math.floor(r() * 4); o.splice(at, 0, sc.X); return o;
 }
+let FINALE_STRIKES = [], FINALE_SX = {}, FINALE_X = 0;
 function drawFinale(ctx, t, W, H) {
   const sc = scn(), row = finaleRow(), n = row.length, s = Math.min(W, H * .8);
   const two = W / H < 1.1, per = two ? 4 : n, d = two ? Math.min(W / 4.6, H * .2) : Math.min(W / (n + 1.2), H * .34);
@@ -3625,6 +3875,14 @@ function drawFinale(ctx, t, W, H) {
     discImg(ctx, AVIMG[id], cx, cy, d * grow, glow > .6 || (isX && reveal > 0) ? "#ffc633" : "#2a3350"); ctx.restore();
   });
   FINALE_LIT = t > 1.2 && t < 8 && best < d * .5 ? lit : -1;
+  /* Le relais : les innocents sont barrés un à un, du plus loin du coupable au plus proche ; chaque téléphone entend le feutre sur ses visages */
+  const order = row.map((_, i) => i).filter(i => i !== iX).sort((a, b) => Math.hypot(xs[b] - xX, ys[b] - ys[iX]) - Math.hypot(xs[a] - xX, ys[a] - ys[iX]));
+  FINALE_STRIKES = []; FINALE_X = xX;
+  order.forEach((i, j) => { const at = 2.2 + j * (5.2 / Math.max(1, order.length)), p = clamp01((t - at) / .35); if (p <= 0) return;
+    FINALE_SX[i] = xs[i]; FINALE_STRIKES.push(i); if (dark > .98) return;
+    const r = d * .42, cx = xs[i], cy = ys[i]; ctx.save(); ctx.globalAlpha = 1 - dark; ctx.strokeStyle = "#e0241b"; ctx.lineWidth = Math.max(4, d * .09); ctx.lineCap = "round"; ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 4;
+    const a = Math.min(1, p * 2), b = Math.max(0, p * 2 - 1);
+    ctx.beginPath(); ctx.moveTo(cx - r, cy - r); ctx.lineTo(cx - r + 2 * r * a, cy - r + 2 * r * a); if (b > 0) { ctx.moveTo(cx + r, cy - r); ctx.lineTo(cx + r - 2 * r * b, cy - r + 2 * r * b); } ctx.stroke(); ctx.restore(); });
   if (t < 2.2) bigText(ctx, "Les preuves parlent…", W / 2, H * .16, s * .1 * clamp01(t / .5), "#9ad8ff", "#0b1228", 0, W * .9);
   else if (t < 8) bigText(ctx, t < 5.6 ? "Qui est le coupable ?" : "Ce serait… ?", W / 2, H * .16, s * .085, "#fff", "#0b1228", 0, W * .9);
   if (t >= 8.6) {
@@ -4909,6 +5167,7 @@ function mountPif(el, ch) {
 const PolyLive = { el: null, pts: [], who: null, t: 0 };
 function onLive(m) {
   if (m.from === LS.id || !G || !G.players[m.from]) return;
+  if (m.k === "snow") { blizzard((m.d && m.d.by) || G.players[m.from].name); return; }
   if (m.k !== "poly" && m.k !== "polyend") return;
   const d = m.d || {}, L = PolyLive; if (!CHARS[d.who]) return;
   if (!L.el || !L.el.isConnected) { L.el = document.createElement("aside"); L.el.className = "polylive"; L.el.innerHTML = `<p class="pl-h"></p><div class="pl-paper"><canvas width="300" height="90" aria-hidden="true"></canvas><span class="pstamp" hidden></span></div><button class="pl-x" aria-label="Fermer">Fermer</button>`; document.body.appendChild(L.el); L.el.querySelector(".pl-x").addEventListener("click", () => { L.el.remove(); L.el = null; }); L.pts = []; L.who = null; }
@@ -4986,7 +5245,7 @@ function mountWires(svg, cap, ch) {
     paths.push({ i, j, d }); h += `<path d="${d}" class="w-base"/><path d="${d}" class="w-lit" data-p="${paths.length - 1}"/>`;
   }));
   D.sus.forEach((id, j) => {
-    h += `<g class="w-sus" data-j="${j}"><circle class="w-ring" cx="${sx(j)}" cy="${sy}" r="${r}"/><clipPath id="wcl${j}"><circle cx="${sx(j)}" cy="${sy}" r="${r}"/></clipPath><image href="${ART.p[id]}" x="${sx(j) - r}" y="${sy - r}" width="${r * 2}" height="${r * 2}" clip-path="url(#wcl${j})"/><circle class="w-edge" cx="${sx(j)}" cy="${sy}" r="${r}"/><g class="w-x"><path d="M${sx(j) - r * .55},${sy - r * .55}L${sx(j) + r * .55},${sy + r * .55}M${sx(j) + r * .55},${sy - r * .55}L${sx(j) - r * .55},${sy + r * .55}"/></g>${named ? `<text x="${sx(j)}" y="${sy + r + 16}" text-anchor="middle" class="w-nm">${nm(id)}</text>` : ""}</g>`;
+    h += `<g class="w-sus" data-j="${j}"><circle class="w-ring" cx="${sx(j)}" cy="${sy}" r="${r}"/><clipPath id="wcl${j}"><circle cx="${sx(j)}" cy="${sy}" r="${r}"/></clipPath><image href="${pic(id)}" x="${sx(j) - r}" y="${sy - r}" width="${r * 2}" height="${r * 2}" clip-path="url(#wcl${j})"/><circle class="w-edge" cx="${sx(j)}" cy="${sy}" r="${r}"/><g class="w-x"><path d="M${sx(j) - r * .55},${sy - r * .55}L${sx(j) + r * .55},${sy + r * .55}M${sx(j) + r * .55},${sy - r * .55}L${sx(j) - r * .55},${sy + r * .55}"/></g>${named ? `<text x="${sx(j)}" y="${sy + r + 16}" text-anchor="middle" class="w-nm">${nm(id)}</text>` : ""}</g>`;
   });
   h += `<g id="wpulse"></g>`;
   svg.setAttribute("viewBox", `0 0 ${W} ${named ? sy + r + 24 : sy + r + 8}`);
@@ -6049,7 +6308,7 @@ function toast(msg, kind) {
 }
 let wake = null;
 async function keepAwake() { try { if ("wakeLock" in navigator && !wake) { wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => { wake = null; }); } } catch (e) {} }
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && G && G.phase !== "lobby") keepAwake(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && G) keepAwake(); });
 
 const me = () => (G && G.players[LS.id]) || null;
 const myRoles = () => (!me() ? [] : G.phase === "lobby" ? me().roles : rolesFor(LS.id, G.ch));
@@ -6082,12 +6341,15 @@ function onG() {
   if (Music.hushed && !(G && G.mini && G.mini.kind === "silence" && !G.mini.result)) Music.hush(false);   /* filet : la musique revient après l'épreuve de Nickie */
   Music.set(musicFor());
   if (lastFx < 0) lastFx = G.fx ? G.fx.n : 0;
+  if (G.selfies && Object.keys(G.selfies).length) { FPhoto.need(); refreshPics(); }
+  updateGlobe();
+  if (onG.err != null && G.errors > onG.err && !calm()) crumbFall(); onG.err = G.errors;
   if (G.gid && LS.gid !== G.gid) { LS.gid = G.gid; LS.ch = {}; LS.callId = null; saveLS(); }
   const k = screenKey();
   if (k !== mounted.key) {
     unmount(); mounted.key = k; sheet.open = false; sheet.msg = ""; sheet.pick = [];
     renderScreen();
-    if (G.phase !== "lobby") keepAwake();
+    keepAwake();
   }
   updateDynamic(); updateHud(); handleFx(); checkCall();
 }
@@ -6131,6 +6393,12 @@ function gameMenu(open) {
     <button class="btn gold" data-a="menuclose">Reprendre le jeu</button></div>`;
 }
 const fmtT = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${pad2(s % 60)}`; };
+/* Une part perdue : des miettes tombent du compteur et restent au pied de l'écran */
+function crumbFall() {
+  const h = $("#hsl"); if (!h) return; const r = h.getBoundingClientRect(), w = document.createElement("div"); w.className = "crumbfall"; w.setAttribute("aria-hidden", "true");
+  w.innerHTML = Array.from({ length: 18 }, (_, i) => `<i style="left:${(r.left + r.width * (.3 + prand(i + 7) * .5)).toFixed(0)}px;top:${(r.bottom - 6).toFixed(0)}px;--dx:${((prand(i) - .5) * 140).toFixed(0)}px;--s:${(4 + prand(i + 3) * 5).toFixed(1)}px;animation-delay:${(prand(i + 1) * .25).toFixed(2)}s"></i>`).join("");
+  document.body.appendChild(w); setTimeout(() => w.remove(), 2200);
+}
 function updateHud() {
   const nbn = $("#net");
   if (nbn) {
@@ -6140,7 +6408,9 @@ function updateHud() {
   }
   if (!G || !$("#hud")) return;
   const mx = maxSlices(G), left = mx - G.errors;
-  setHTML($("#hsl"), Array.from({ length: mx }, (_, i) => `<span class="slice${i < left ? "" : " eaten"}"></span>`).join("") + `<span class="sr">${left} parts restantes</span>`);
+  setHTML($("#hsl"), Array.from({ length: mx }, (_, i) => `<span class="slice${i < left ? "" : " eaten"}">${G.phase === "win" && i < left ? `<i class="flame" style="--d:${(i * .15).toFixed(2)}s"></i>` : ""}</span>`).join("") + `<span class="sr">${left} parts restantes</span>`);
+  const vb = $(".votebar"); if (vb) { let c = vb.querySelector(".crumbs"); if (!c) { c = document.createElement("div"); c.className = "crumbs"; c.setAttribute("aria-hidden", "true"); vb.prepend(c); }
+    setHTML(c, Array.from({ length: Math.min(40, G.errors * 7) }, (_, i) => `<i style="left:${(4 + prand(i + 31) * 92).toFixed(1)}%;--s:${(3 + prand(i + 2) * 4).toFixed(1)}px;--r:${(prand(i) * 90).toFixed(0)}deg"></i>`).join("")); }
   const parts = [`Chapitre ${Math.min(G.ch + 1, 3)}/3`];
   if (G.deadline) { const r = G.deadline - hostNow(); parts.push(`<span class="clock${r < 120000 ? " urgent" : ""}">⏱ ${fmtT(r)}</span>`); }
   { const h = maxHints(G) - G.hintsUsed; parts.push(`<span class="hh">${h} indice${h > 1 ? "s" : ""}</span>`); }
@@ -6150,7 +6420,9 @@ function updateHud() {
 setInterval(() => { if (G) updateHud(); }, 500);
 
 /* Une feuille de papier glisse sur l'écran (sans bouger les boutons, pour ne pas fausser les touchers). */
+let firstPaint = true;
 function turnPage() {
+  if (firstPaint) { firstPaint = false; return; }
   const w = $app.querySelector(".wrap"); if (w) { w.classList.remove("turn"); void w.offsetWidth; w.classList.add("turn"); }
   let t = document.getElementById("turnsheet");
   if (!t) { t = document.createElement("div"); t.id = "turnsheet"; t.setAttribute("aria-hidden", "true"); document.body.appendChild(t); }
@@ -6164,74 +6436,137 @@ function renderScreen() {
   window.scrollTo(0, 0);
 }
 
-/* ---------- Accueil ---------- */
+/* ---------- Accueil : un dossier fermé qu'on ouvre, puis deux portes ---------- */
+let homeOpened = Q.get("net") === "local" && !Q.get("cover");
+/* Grelots du traîneau + coup de tampon : c'est aussi le toucher qui débloque le son */
+function jingle() { audio(); [1319, 1568, 2093, 1760, 2637].forEach((f, i) => bell(f, .05 + i * .09, .07)); setTimeout(() => play("tampon", { vol: .8 }), 380); }
 function vHome(msg) {
   mounted.key = "home"; G = null; setTimeout(turnPage, 0);
-  $app.innerHTML = `<main class="wrap">
+  const cover = !homeOpened && !msg;
+  $app.innerHTML = `<main class="wrap home">
     <h1 class="h-title">Les enquêtes du réveillon</h1>
-    <div class="lineup" aria-hidden="true">${ALL.map(av).join("")}</div>
-    <section class="card"><p>Huit affaires délirantes, un coupable différent à chaque partie, et toute la famille sur la liste des suspects.</p>
-      <p><b>Chacun a son téléphone, ses outils et ses indices. Seule la logique ne ment pas.</b></p></section>
     <div class="field"><label for="pname">Ton prénom de détective</label><input id="pname" type="text" maxlength="20" autocomplete="off" value="${esc(LS.name)}" placeholder="Célia, Julien…"></div>
-    <button class="btn gold" data-a="create">Créer une salle</button>
-    <div class="joinrow"><input id="jcode" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" aria-label="Code de la salle"><button class="btn" data-a="join">Rejoindre</button></div>
-    <p class="oops" id="herr" ${msg ? "" : "hidden"}>${msg ? esc(msg) : ""}</p>
+    <section class="door door-join"><h2>J'ai un code</h2><p>Tape les 4 lettres affichées sur le téléphone qui lance l'enquête.</p>
+      <div class="joinrow"><input id="jcode" class="codebox" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="····" aria-label="Code de la salle, 4 lettres"><button class="btn gold" data-a="join">Entrer</button></div></section>
+    <p class="oops" id="herr" role="alert" ${msg ? "" : "hidden"}>${msg ? esc(msg) : ""}</p>
+    <section class="door door-host"><h2>C'est moi qui lance l'enquête</h2><p>Un seul téléphone, posé au milieu de la table : il choisit l'affaire et donne le code aux autres.</p>
+      <button class="btn" data-a="create">Lancer l'enquête</button></section>
     <section class="card"><h2 class="h-sec">Comment on joue</h2><ol>
-      <li>Un téléphone crée la salle. Les autres tapent son code de 4 lettres.</li>
+      <li>Un téléphone lance l'enquête. Les autres tapent son code de 4 lettres.</li>
       <li>Chacun dit qui il est, puis prend un rôle : Loupe, Oreille, Zoom ou Pif.</li>
       <li>Ne montrez pas votre écran : racontez ce que vous trouvez, à voix haute.</li>
       <li>Chaque erreur coûte une part de bûche. Plus de bûche : perdu !</li>
     </ol></section>
-    <button class="btn ghost" data-a="tryone">Tester un jeu tout de suite (un rôle, une épreuve)</button>
-    <button class="btn ghost" data-a="solo">Jouer une enquête seul, sans salle</button>
-    <button class="btn ghost" data-a="voicetest">Tester le son (écouteurs ou haut-parleur)</button>
-  </main>`;
+    <details class="other"><summary>Autres façons de jouer</summary>
+      <button class="btn ghost" data-a="tryone">Tester un jeu tout de suite</button>
+      <button class="btn ghost" data-a="solo">Jouer une enquête seul</button>
+      <button class="btn ghost" data-a="voicetest">Tester le son</button></details>
+  </main>
+  ${cover ? `<button class="cover" id="cover" aria-label="Ouvrir le dossier de l'enquête">
+    <span class="cv-tab">Dossier n° 24-12</span>
+    <span class="cv-stamp">Confidentiel</span>
+    <span class="cv-label"><small>Police scientifique du réveillon</small><b>Les enquêtes du réveillon</b></span>
+    <span class="cv-lu">${ALL.map((id, i) => `<span class="cv-pol" style="--r:${[-5, 3, -2, 4, -4, 2, -3, 5][i % 8]}deg"><img src="${pic(id)}" alt=""><small>${esc(CHARS[id].name)}</small></span>`).join("")}</span>
+    <span class="cv-pitch">Huit suspects. Un coupable. Toute la famille enquête.</span>
+    <span class="cv-open">Touchez pour ouvrir le dossier</span></button>` : ""}`;
+  const cv = $("#cover");
+  if (cv) cv.addEventListener("click", () => { if (cv.classList.contains("open")) return; homeOpened = true; jingle(); buzz([20, 30, 60]); cv.classList.add("open"); setTimeout(() => cv.remove(), calm() ? 50 : 1100); });
+  /* Le code : à la 4ᵉ lettre, on entre tout seul */
+  const jc = $("#jcode");
+  jc.addEventListener("input", () => { jc.value = jc.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4); clearTimeout(jc._t);
+    if (jc.value.length === 4) jc._t = setTimeout(() => { const b = $("[data-a=join]"); if (b && !b.disabled && jc.isConnected && jc.value.length === 4) b.click(); }, 450); });
 }
 const readName = () => { const n = $("#pname"); if (n) { LS.name = n.value.trim().slice(0, 20); saveLS(); } };
 
-/* ---------- Salle d'attente ---------- */
+/* ---------- Salle d'attente : la maison qui s'allume, puis le tableau de liège des détectives ---------- */
+/* Une fenêtre s'allume pour chaque téléphone connecté */
+function houseSVG(n) {
+  const W = [[62, 92], [100, 92], [138, 92], [62, 132], [138, 132], [100, 56]];
+  return `<svg class="house" viewBox="0 0 200 180" aria-hidden="true">
+    <path d="M20 80 L100 22 L180 80 Z" fill="#7a2b22" stroke="#0b1228" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M14 82 Q60 66 100 24 Q140 66 186 82 Q150 74 100 34 Q50 74 14 82Z" fill="#f4f7fc"/>
+    <rect x="132" y="30" width="16" height="30" fill="#5a3a1e" stroke="#0b1228" stroke-width="3"/><rect x="129" y="26" width="22" height="7" rx="2" fill="#f4f7fc"/>
+    <rect x="32" y="78" width="136" height="88" fill="#c98a4b" stroke="#0b1228" stroke-width="4"/>
+    <rect x="86" y="120" width="28" height="46" rx="12" fill="#5a3a1e" stroke="#0b1228" stroke-width="3"/><circle cx="108" cy="144" r="2.5" fill="#ffc633"/>
+    <path d="M90 128 a10 10 0 0 1 20 0" fill="none" stroke="#2f8a3a" stroke-width="4"/>
+    ${W.map(([x, y], i) => `<g class="win${i < n ? " on" : ""}" style="--d:${(i * .12).toFixed(2)}s"><rect x="${x - 13}" y="${y - 12}" width="26" height="24" rx="3" fill="#1b2a52" stroke="#0b1228" stroke-width="3"/><rect class="lit" x="${x - 11}" y="${y - 10}" width="22" height="20" rx="2" fill="#ffd66b"/><path d="M${x} ${y - 11}V${y + 11}M${x - 12} ${y}H${x + 12}" stroke="#0b1228" stroke-width="2"/></g>`).join("")}
+    <path d="M24 168 Q100 156 176 168 L180 178 L20 178Z" fill="#f4f7fc"/></svg>`;
+}
+let lobbySeen = null;
 function vLobby() {
-  $app.innerHTML = `<main class="wrap">
-    <div class="roombox">${G.code === "SOLO" ? `<span class="kicker">Partie solo</span><b class="code small">Tous les rôles</b>` : `<span class="kicker">Code de la salle</span><b class="code">${G.code}</b><small>Les autres détectives tapent ce code sur leur téléphone.</small>`}</div>
-    <section><h2 class="h-sec">Détectives connectés</h2><ul class="players" id="lpl"></ul></section>
-    <section class="stack"><h2 class="h-sec">Qui es-tu ?</h2><p class="help">Tout le monde est suspect, même les détectives. Tu pourras être interrogé pour de vrai !</p><div class="chips" id="lwho"></div></section>
-    <section class="stack"><h2 class="h-sec">Choisis ton rôle</h2><p class="help">Les 4 rôles doivent être pris. À 3, l'un de vous en prend deux. Les rôles tournent à chaque chapitre : tout le monde en essaiera plusieurs.</p><div class="roles" id="lro"></div></section>
-    <section class="stack" id="lsto"></section>
-    <section class="stack fplobby" id="lfp"></section>
-    <details class="settings"><summary>Réglages : niveau, épreuves, enveloppes</summary><section class="stack" id="llv"></section></details>
-    ${G.host === LS.id ? `<details class="settings" id="ltest" ${wantTest ? "open" : ""}><summary>Tester un jeu, sans lancer d'enquête</summary><section class="stack" id="ltestin"></section></details>` : ""}
+  lobbySeen = null;
+  const solo = G.code === "SOLO";
+  $app.innerHTML = `<main class="wrap lobby">
+    <div class="roombox house-box">${houseSVG(1)}${solo ? `<b class="code small">Partie solo : tous les rôles</b>` : `<span class="kicker">Code de la salle</span><b class="code">${G.code}</b><small>Les autres détectives tapent ce code sur leur téléphone.</small>`}<ul class="hplayers" id="lpl"></ul></div>
+    <section class="cork lboard">
+      <h2 class="h-cork">Qui es-tu ?</h2><p class="cork-help">Tout le monde est suspect, même les détectives. Tu pourras être interrogé pour de vrai !</p>
+      <div class="wholist" id="lwho"></div><div id="lself"></div>
+      <h2 class="h-cork">Ton rôle</h2><p class="cork-help">Glisse ta carte sur un rôle, ou touche-le. Les 4 rôles doivent être pris ; ils tournent à chaque chapitre.</p>
+      <div class="mycard-row" id="lmine"></div>
+      <div class="roles" id="lro"></div>
+      <div id="lsto"></div>
+      <div class="fplobby" id="lfp"></div>
+    </section>
+    ${G.host === LS.id ? `<details class="settings"><summary>Réglages : niveau, épreuves, enveloppes</summary><section class="stack" id="llv"></section></details>
+    <details class="settings" id="ltest" ${wantTest ? "open" : ""}><summary>Tester un jeu, sans lancer d'enquête</summary><section class="stack" id="ltestin"></section></details>` : `<div id="llv" hidden></div>`}
     <div id="lst" class="launchbar"></div>
     <button class="mini leave" data-a="leave">Quitter la salle</button>
   </main>`;
+  mountRoleDrag();
 }
+/* Glisser sa carte de détective sur un rôle (le simple toucher marche aussi) */
+function mountRoleDrag() {
+  let ghost = null, card = null;
+  const over = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest(".role[data-role]"); };
+  const down = e => { const c = e.target.closest(".mycard"); if (!c) return; e.preventDefault(); card = c; c.setPointerCapture && c.setPointerCapture(e.pointerId);
+    ghost = c.cloneNode(true); ghost.classList.add("dragghost"); document.body.appendChild(ghost); move(e); buzz(10); };
+  const move = e => { if (!ghost) return; ghost.style.left = e.clientX + "px"; ghost.style.top = e.clientY + "px"; document.querySelectorAll(".role.drop").forEach(r => r.classList.remove("drop")); const r = over(e.clientX, e.clientY); if (r) r.classList.add("drop"); };
+  const up = e => { if (!ghost) return; ghost.remove(); ghost = null; document.querySelectorAll(".role.drop").forEach(r => r.classList.remove("drop"));
+    const r = over(e.clientX, e.clientY); if (r && !r.classList.contains("mine")) { play("tampon", { vol: .5 }); buzz(20); intent("claim", { role: r.dataset.role }); } card = null; };
+  const app = $app; app.addEventListener("pointerdown", down); addEventListener("pointermove", move); addEventListener("pointerup", up); addEventListener("pointercancel", up);
+  mounted.clean.push(() => { app.removeEventListener("pointerdown", down); removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); if (ghost) ghost.remove(); });
+}
+const bonnetSVG = () => `<svg class="bonnet" viewBox="0 0 100 100" aria-hidden="true"><defs>${stkDefs()}</defs><use href="#stk-bonnet" width="100" height="100"/></svg>`;
 function updateLobby() {
   if (!$("#lpl")) return;
-  const isHost = G.host === LS.id, dis = isHost ? "" : "disabled";
-  setHTML($("#lpl"), G.order.filter(id => G.players[id]).map(id => {
-    const p = G.players[id];
-    return `<li><span class="dot${p.on ? " on" : ""}" aria-label="${p.on ? "connecté" : "déconnecté"}"></span>${p.who ? av(p.who) : ""}<b>${esc(p.name)}</b>${id === G.host ? ` <span class="tag">hôte</span>` : ""}${id === LS.id ? ` <span class="tag me">toi</span>` : ""}<span class="rl">${p.roles.map(roleIco).join("") || "pas de rôle"}</span></li>`;
-  }).join(""));
-  const taken = {}; G.order.forEach(id => { const p = G.players[id]; if (p && p.who) taken[p.who] = id; });
-  setHTML($("#lwho"), HUMANS.map(h => `<button class="chipb${taken[h] === LS.id ? " on" : ""}${taken[h] && taken[h] !== LS.id ? " taken" : ""}" data-a="who" data-who="${h}" aria-pressed="${taken[h] === LS.id}">${av(h)}${CHARS[h].name}</button>`).join("")
-    + `<button class="chipb${me() && !me().who ? " on" : ""}" data-a="who" data-who="">Un autre invité</button>`);
+  const isHost = G.host === LS.id, dis = isHost ? "" : "disabled", ids = G.order.filter(id => G.players[id]), on = ids.filter(id => G.players[id].on !== false);
+  /* Arrivées et identités : une clochette par nouveau détective, un mot quand quelqu'un dit qui il est */
+  const seen = { n: on.length, who: Object.fromEntries(ids.map(id => [id, G.players[id].who || ""])) };
+  if (lobbySeen) {
+    if (seen.n > lobbySeen.n) { const k = seen.n - 1; bell([659, 784, 988, 1175, 1319, 1568][k % 6], 0, .2); bell([659, 784, 988, 1175, 1319, 1568][k % 6] * 2, .12, .08); buzz(15); }
+    ids.forEach(id => { const w = seen.who[id]; if (w && w !== lobbySeen.who[id] && id !== LS.id) toast(`${CHARS[w].name} rejoint l'enquête… et reste ${CHARS[w].f ? "suspecte" : "suspect"} !`, "info"); });
+  }
+  lobbySeen = seen;
+  const hb = $(".house-box .house"); if (hb) hb.outerHTML = houseSVG(on.length);
+  setHTML($("#lpl"), ids.map(id => { const p = G.players[id];
+    return `<li class="${p.on !== false ? "on" : ""}">${p.who ? av(p.who) : `<span class="av blank">${esc((p.name || "?")[0])}</span>`}<b>${esc(p.name)}</b>${id === G.host ? `<small>hôte</small>` : ""}${id === LS.id ? `<small class="me">toi</small>` : ""}</li>`; }).join(""));
+  const taken = {}; ids.forEach(id => { const p = G.players[id]; if (p.who) taken[p.who] = id; });
+  setHTML($("#lwho"), HUMANS.map((h, i) => { const t = taken[h], mine = t === LS.id;
+    return `<button class="whop${mine ? " on" : ""}${t && !mine ? " taken" : ""}" data-a="who" data-who="${h}" aria-pressed="${mine}" style="--r:${[-4, 3, -2, 4, -3, 2][i % 6]}deg">${mine ? bonnetSVG() : ""}<img src="${pic(h)}" alt=""><span>${CHARS[h].name}</span>${t && !mine ? `<small>${esc(G.players[t].name)}</small>` : mine ? `<small>c'est toi</small>` : ""}</button>`; }).join("")
+    + `<button class="whop guest${me() && !me().who ? " on" : ""}" data-a="who" data-who="" style="--r:3deg"><span class="av blank">?</span><span>Un autre invité</span></button>`);
+  const mw = me() && me().who;
+  setHTML($("#lself"), mw ? `<button class="btn ghost selfie-b" data-a="selfie">${G.selfies && G.selfies[mw] ? "Refaire mon portrait déguisé" : "Prendre mon vrai portrait déguisé"}</button>${G.selfies && G.selfies[mw] ? `<button class="mini" data-a="selfieoff">Revenir au dessin</button>` : ""}` : "");
+  const mineR = me() ? me().roles : [];
+  setHTML($("#lmine"), `<span class="mycard" aria-hidden="true">${mw ? `<img src="${pic(mw)}" alt="">` : `<span class="av blank">${esc((LS.name || "?")[0])}</span>`}<b>${esc(me() ? me().name : "")}</b></span><small>${mineR.length ? `Tu es ${mineR.map(r => ROLES[r].short).join(" et ")}` : "← ta carte : glisse-la sur un rôle"}</small>`);
   setHTML($("#lro"), ROLE_IDS.map(r => {
-    const o = ownerOf(r), mine = o === LS.id;
+    const o = ownerOf(r), mine = o === LS.id, op = o && G.players[o];
     return `<button class="role${mine ? " mine" : ""}${o && !mine ? " taken" : ""}" data-a="claim" data-role="${r}" aria-pressed="${mine}">
       <span class="ico" aria-hidden="true">${roleIco(r)}</span><span><b>${ROLES[r].name}</b><span>${ROLES[r].tag}</span>
-      <em>${mine ? "C'est toi ✓" : o ? "Pris par " + esc(G.players[o].name) : "Libre : touche pour le prendre"}</em></span></button>`;
+      <em>${mine ? "C'est toi ✓" : o ? "Pris par " + esc(op.name) : "Libre"}</em></span>${op ? `<span class="rpin">${op.who ? `<img src="${pic(op.who)}" alt="">` : `<span class="av blank">${esc((op.name || "?")[0])}</span>`}</span>` : ""}</button>`;
   }).join(""));
-  const sp = STORIES[G.pick];
-  setHTML($("#lsto"), `<h2 class="h-sec">L'enquête</h2><p class="pickline">${sp ? `<b>${sp.title}</b> : ${sp.pitch}` : "<b>Au hasard</b> : une des huit affaires, tirée au sort au lancement."}</p><div class="stories">${STORY_IDS.map(k => `<button class="lvl story${G.pick === k ? " on" : ""}" data-a="story" data-story="${k}" ${dis} aria-pressed="${G.pick === k}"><img src="${ART.st[k]}" alt=""><b>${STORIES[k].title}</b></button>`).join("")}
-    </div><button class="lvl wide${G.pick === "hasard" ? " on" : ""}" data-a="story" data-story="hasard" ${dis} aria-pressed="${G.pick === "hasard"}"><b>Au hasard</b><small>Une des huit affaires, tirée au sort au lancement.</small></button>
-    <p class="help">Le coupable change à chaque partie.</p>`);
-  setHTML($("#llv"), `<p class="help">Actuellement : ${LEVELS[G.level].label}, épreuves ${G.minisOn !== false ? "oui" : "non"}.</p><h2 class="h-sec">Niveau</h2><div class="levels">${Object.entries(LEVELS).map(([k, l]) =>
-    `<button class="lvl${G.level === k ? " on" : ""}" data-a="level" data-level="${k}" ${dis} aria-pressed="${G.level === k}"><b>${l.label}</b><small>${l.desc}</small></button>`).join("")}</div>
-    <button class="lvl wide${G.minisOn !== false ? " on" : ""}" data-a="minison" ${dis} aria-pressed="${G.minisOn !== false}"><b>🎲 Épreuves entre les chapitres : ${G.minisOn !== false ? "oui" : "non"}</b><small>Sans épreuves, la partie est plus courte (environ 20 minutes).</small></button>
-    <button class="lvl wide${G.caches ? " on" : ""}" data-a="caches" ${dis} aria-pressed="${!!G.caches}"><b>📦 Enveloppes cachées dans la maison : ${G.caches ? "oui" : "non"}</b><small>À activer si les 3 enveloppes de la feuille à imprimer sont cachées.</small></button>
-    ${isHost ? "" : `<p class="help">C'est l'hôte qui choisit l'enquête et le niveau.</p>`}`);
+  /* L'affaire : l'hôte choisit parmi les dossiers en éventail, les autres voient le dossier choisi */
+  const sp = STORIES[G.pick], hn = G.players[G.host] ? esc(G.players[G.host].name) : "L'hôte";
+  setHTML($("#lsto"), `<h2 class="h-cork">L'affaire</h2>
+    <div class="chosen${sp ? "" : " rnd"}" id="lchosen">${sp ? `<img src="${ART.st[G.pick]}" alt="">` : `<span class="qm">?</span>`}<div><small>${isHost ? "Dossier choisi" : `${hn} a choisi`}</small><b>${sp ? sp.title : "Au hasard"}</b><p>${sp ? sp.pitch : "Une des huit affaires, tirée au sort au lancement."}</p></div></div>
+    ${isHost ? `<div class="fan" role="group" aria-label="Choisir l'affaire">${STORY_IDS.map((k, i) => `<button class="fcard${G.pick === k ? " on" : ""}" data-a="story" data-story="${k}" aria-pressed="${G.pick === k}" style="--r:${(i - 3.5) * 2.2}deg"><img src="${ART.st[k]}" alt=""><b>${STORIES[k].title}</b></button>`).join("")}<button class="fcard rnd${G.pick === "hasard" ? " on" : ""}" data-a="story" data-story="hasard" aria-pressed="${G.pick === "hasard"}" style="--r:8deg"><span class="qm">?</span><b>Au hasard</b></button></div><p class="cork-help">Le coupable change à chaque partie.</p>` : ""}`);
+  if ($("#llv") && isHost) setHTML($("#llv"), `<p class="help">Actuellement : ${LEVELS[G.level].label}, épreuves ${G.minisOn !== false ? "oui" : "non"}.</p><h2 class="h-sec">Niveau</h2><div class="levels">${Object.entries(LEVELS).map(([k, l]) =>
+    `<button class="lvl${G.level === k ? " on" : ""}" data-a="level" data-level="${k}" aria-pressed="${G.level === k}"><b>${l.label}</b><small>${l.desc}</small></button>`).join("")}</div>
+    <button class="lvl wide${G.minisOn !== false ? " on" : ""}" data-a="minison" aria-pressed="${G.minisOn !== false}"><b>🎲 Épreuves entre les chapitres : ${G.minisOn !== false ? "oui" : "non"}</b><small>Sans épreuves, la partie est plus courte (environ 20 minutes).</small></button>
+    <button class="lvl wide${G.caches ? " on" : ""}" data-a="caches" aria-pressed="${!!G.caches}"><b>📦 Enveloppes cachées dans la maison : ${G.caches ? "oui" : "non"}</b><small>À activer si les 3 enveloppes de la feuille à imprimer sont cachées.</small></button>`);
   if ($("#lfp")) { const F = G.fphoto, have = F && FPhoto.load(F.id); if (F && !have) FPhoto.ask(F.id);
-    setHTML($("#lfp"), `<h2 class="h-sec">La photo de famille</h2><p class="help">${F ? (have ? "Elle est prête : une épreuve va la truquer. Elle reste sur vos téléphones." : "Elle arrive sur ce téléphone…") : "Prenez-vous en photo tous ensemble : une épreuve la truquera (bonnets, nez rouges…). Sans photo, l'épreuve se joue sur une scène dessinée."}</p>
-      ${F && have ? `<img class="fpthumb" src="${FPhoto.load(F.id)}" alt="La photo de famille">` : ""}<button class="btn ghost" data-a="fptake">${F ? "Reprendre la photo de famille" : "Prendre la photo de famille"}</button>`); }
+    setHTML($("#lfp"), `<h2 class="h-cork">La photo de famille</h2>${F && have ? `<figure class="fppin"><img src="${FPhoto.load(F.id)}" alt="La photo de famille"></figure>` : `<p class="cork-help">${F ? "Elle arrive sur ce téléphone…" : "Prenez-vous en photo tous ensemble : une épreuve la truquera (bonnets, nez rouges…). Elle reste sur vos téléphones."}</p>`}
+      <button class="btn ghost" data-a="fptake">${F ? "Reprendre la photo de famille" : "Prendre la photo de famille"}</button>`); }
+  FPhoto.need();
   if ($("#ltestin")) { const np = G.order.filter(id => G.players[id] && G.players[id].on !== false).length || 1;
     setHTML($("#ltestin"), `<p class="help">Pour essayer tout de suite, sans enquête : rien n'est compté, et le menu en haut à droite permet d'arrêter. ${G.code === "SOLO" ? "" : "Tous les téléphones de la salle jouent ensemble."}</p>
       <h3 class="h-sec">Un rôle</h3><div class="testgrid">${ROLE_IDS.map(r => `<button class="lvl" data-a="testrole" data-role="${r}"><b>${roleIco(r)}${ROLES[r].short}</b></button>`).join("")}</div>
@@ -6242,6 +6577,25 @@ function updateLobby() {
     : `<p class="help center">${miss.length ? "Il manque : " + miss.map(r => ROLES[r].short).join(", ") : "Tout le monde est prêt. L'hôte va lancer l'enquête !"}</p>`);
 }
 
+/* Le 24 au soir, la gazette sort son édition spéciale */
+function gzSpecial() { const d = new Date(); if (d.getMonth() !== 11 || d.getDate() !== 24 || Q.get("nospecial")) return ""; return d.getHours() * 60 + d.getMinutes() >= 23 * 60 + 30 ? "Dernière édition avant minuit !" : "Édition spéciale du réveillon"; }
+/* ---------- Boule à neige : pendant les attentes, on la secoue et il neige sur tous les téléphones ---------- */
+function blizzard(by) {
+  if (calm()) return;
+  const b = document.createElement("div"); b.className = "blizzard"; b.setAttribute("aria-hidden", "true");
+  b.innerHTML = Array.from({ length: 70 }, (_, i) => `<i style="left:${(prand(i + 80 + Date.now() % 97) * 100).toFixed(1)}%;--s:${(5 + prand(i + 5) * 9).toFixed(1)}px;animation-duration:${(1.6 + prand(i + 2) * 1.6).toFixed(2)}s;animation-delay:${(prand(i + 13) * .8).toFixed(2)}s;--dx:${((prand(i + 3) - .5) * 120).toFixed(0)}px"></i>`).join("") + (by ? `<p>${esc(by)} secoue la boule à neige !</p>` : "");
+  document.body.appendChild(b); setTimeout(() => b.remove(), 3600);
+}
+const globeOn = () => G && (G.phase === "lobby" || G.phase === "wallSetup" || (G.phase === "mini" && G.mini && !G.mini.go && G.mini.ready && G.mini.ready[LS.id]));
+let globeAt = 0, globeE = 0, globeLast = null;
+function shakeGlobe() { const now = Date.now(); if (now - globeAt < 2500) return; globeAt = now; blizzard(); bell(1568, 0, .08); bell(2093, .08, .06); buzz(20); live("snow", { by: me() ? me().name : "" }); }
+function updateGlobe() {
+  let g = $("#globe"); const on = globeOn();
+  if (!on) { if (g) g.remove(); return; }
+  if (!g) { g = document.createElement("button"); g.id = "globe"; g.className = "globe"; g.setAttribute("aria-label", "Secouer la boule à neige"); g.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="28" r="22" fill="rgba(180,220,255,.35)" stroke="#f4f7fc" stroke-width="3"/><path d="M22 38 l10 -16 l10 16z" fill="#2f8a3a"/><rect x="30" y="38" width="4" height="5" fill="#5a3a1e"/><circle cx="24" cy="20" r="1.6" fill="#fff"/><circle cx="38" cy="16" r="1.4" fill="#fff"/><circle cx="42" cy="28" r="1.6" fill="#fff"/><path d="M14 46 h36 l-4 10 h-28z" fill="#7a2b22" stroke="#0b1228" stroke-width="2.5"/></svg>`; g.addEventListener("click", shakeGlobe); document.body.appendChild(g); }
+}
+addEventListener("devicemotion", e => { if (!globeOn()) return; const a = e.accelerationIncludingGravity; if (!a || a.x == null) return; if (globeLast) globeE += Math.abs(a.x - globeLast.x) + Math.abs(a.y - globeLast.y) + Math.abs(a.z - globeLast.z); globeLast = { x: a.x, y: a.y, z: a.z }; });
+setInterval(() => { if (globeE > 60 && globeOn()) shakeGlobe(); globeE = 0; }, 400);
 /* ---------- Mur d'écrans ---------- */
 const PLACES = { "1x1": ["au centre"], "2x1": ["à gauche", "à droite"], "3x1": ["à gauche", "au milieu", "à droite"], "2x2": ["en haut à gauche", "en haut à droite", "en bas à gauche", "en bas à droite"] };
 function vWallSetup() {
@@ -6281,6 +6635,10 @@ function vWallPlay() {
     else {
       const tt = Math.max(0, Math.min(full, t * (full / W.dur)));
       if (FINALE_LIT >= 0 && FINALE_LIT !== frame.lit) { play("tick", { vol: .5, rate: .8 + FINALE_LIT * .06 }); buzz(8); } frame.lit = FINALE_LIT;
+      /* le feutre ne crisse que sur le téléphone qui montre ce visage */
+      const mine = xx => pos == null || (xx >= col * w && xx < (col + 1) * w);
+      FINALE_STRIKES.forEach(i => { if (!frame.st) frame.st = {}; if (!frame.st[i]) { frame.st[i] = 1; if (mine(FINALE_SX[i])) { play(i % 2 ? "feutre1" : "feutre3", { vol: .8 }); buzz(25); } } });
+      if (tt > 8.1) cue("me", () => { if (mine(FINALE_X)) { buzz([200, 80, 400]); document.querySelector(".wall") && document.querySelector(".wall").classList.add("gold"); } });
       if (tt > 8) cue("d", () => { play("tampon", { vol: .9 }); buzz([60, 40, 160]); });
       if (tt > 8.6) cue("x", () => play("fanfare", { vol: .7 }));
       if (tt > 10.2) cue("w", () => play("win", { vol: .6 }));
@@ -6301,7 +6659,7 @@ function vChapter() {
     ${G.test ? `<p class="testnote">Essai du rôle <b>${ROLES[G.test.role] ? ROLES[G.test.role].short : ""}</b> : rien n'est compté. Pour arrêter, ouvre le menu en haut à droite.</p>` : ""}
     ${titleHTML(C.title)}
     ${G.ch > 0 && roles.length ? `<p class="rotnote">Les rôles ont tourné ! Tu es maintenant <b>${roles.map(r => ROLES[r].name).join(" et ")}</b>.</p>` : ""}
-    <details class="gazette" ${LC(G.ch).gzSeen ? "" : "open"}><summary class="mast"><span>N° ${G.ch + 1}</span><b>La Gazette du Réveillon</b><span>${day}</span><em class="g-toggle">Relire le journal</em></summary>
+    <details class="gazette" ${LC(G.ch).gzSeen ? "" : "open"}><summary class="mast"><span>N° ${G.ch + 1}</span><b>La Gazette du Réveillon</b><span>${day}</span>${gzSpecial() ? `<i class="gz-sp">${gzSpecial()}</i>` : ""}<em class="g-toggle">Relire le journal</em></summary>
       <figure class="g-photo"><img src="${ART.s[sc.S.scene]}" alt=""><figcaption>${cap(sc.S.label.toLowerCase())} : la scène du drame.</figcaption></figure>
       <p class="g-text">${C.scene}</p></details>
     <div id="extras" class="stack"></div>
@@ -6313,9 +6671,26 @@ function vChapter() {
     <button class="btn ghost" data-a="hint" id="bhint"><i class="ic ic-hint" aria-hidden="true"></i>Demander un indice au Père Noël</button>
     ${G.caches ? `<button class="btn ghost" data-a="opencaches">📦 Enveloppes cachées dans la maison</button>` : ""}
   </main><div class="votebar"><p class="vq">${C.question}</p><button class="btn gold" data-a="opensheet" id="bvote">On vote !</button></div><div class="sheet" id="sheet" hidden></div><div class="sheet" id="sheet2" hidden></div>`;
+  const firstGz = !LC(G.ch).gzSeen;
   LC(G.ch).gzSeen = true; saveLS();
   if (activeRole) panelClean = MOUNT[activeRole]($("#rp"), G.ch);
   animateTitle($(".mtitle"), sc.S.scene);
+  if (G.ch === 0 && firstGz && !G.test && G.code !== "SOLO") deliverGazette(roles);
+}
+/* L'ouverture : la gazette passe d'un téléphone à l'autre autour de la table, puis chacun reçoit le tampon de son rôle */
+function deliverGazette(roles) {
+  if (calm()) return;
+  const Wl = G.wall || {}, pos = Wl.pos && Wl.pos[LS.id] != null ? Wl.pos[LS.id] : phoneIds().indexOf(LS.id), cols = Wl.cols || 1, from = pos > 0 && pos % cols > 0 ? "left" : pos > 0 ? "top" : "center";
+  const ov = document.createElement("div"); ov.className = "deliver from-" + from; ov.setAttribute("aria-hidden", "true");
+  ov.innerHTML = `<div class="dv-paper"><p class="dv-mast">La Gazette du Réveillon</p>${gzSpecial() ? `<p class="dv-sp">${gzSpecial()}</p>` : ""}<p class="dv-h">${esc(scn().S.title)}</p><div class="dv-lines"><i></i><i></i><i></i><i></i></div>
+    ${roles.length ? `<div class="dv-stamp">${roleIco(roles[0])}<b>${roles.map(r => ROLES[r].short).join(" + ")}</b></div>` : ""}</div>`;
+  document.body.appendChild(ov);
+  const d0 = Math.max(0, pos) * 420;
+  setTimeout(() => { ov.classList.add("in"); play("open", { vol: .5 }); }, d0);
+  setTimeout(() => { ov.classList.add("stamped"); play("tampon", { vol: .9 }); buzz([40, 30, 90]); }, d0 + 900);
+  setTimeout(() => ov.classList.add("out"), d0 + 2300);
+  setTimeout(() => ov.remove(), d0 + 2900);
+  mounted.clean.push(() => ov.remove());
 }
 let boardSeen = null, pinsSeen = null, selPin = null, strSeen = {};
 const THREADS = ["#d42a20", "#2f6fe0", "#0f9a5a", "#e0a800", "#8e44c9", "#ff7a1a", "#e0457b", "#16a6a0"];
@@ -6345,7 +6720,7 @@ function drawStrings() {
   });
   if (svg._h !== h) { svg._h = h; svg.innerHTML = h; }
 }
-const boardHTML = () => ALL.map((id, i) => `<button class="pin${G.board[id] ? " out" : ""}${G.board[id] && boardSeen && !boardSeen[id] ? " fresh" : ""}" data-a="board" data-id="${id}" aria-pressed="${!!G.board[id]}" aria-label="${nm(id)}${G.board[id] ? ", barré" : ""}" style="--tilt:${[-3, 2, -1, 3, -2, 1, 2, -3][i]}deg"><img src="${ART.p[id]}" alt=""><span>${nm(id)}</span>${G.board[id] ? `<svg class="strike" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 14 Q48 52 90 84"/><path d="M88 12 Q54 46 12 86"/></svg>` : ""}</button>`).join("");
+const boardHTML = () => ALL.map((id, i) => `<button class="pin${G.board[id] ? " out" : ""}${G.board[id] && boardSeen && !boardSeen[id] ? " fresh" : ""}" data-a="board" data-id="${id}" aria-pressed="${!!G.board[id]}" aria-label="${nm(id)}${G.board[id] ? ", barré" : ""}" style="--tilt:${[-3, 2, -1, 3, -2, 1, 2, -3][i]}deg"><img src="${pic(id)}" alt=""><span>${nm(id)}</span>${G.board[id] ? `<svg class="strike" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 14 Q48 52 90 84"/><path d="M88 12 Q54 46 12 86"/></svg>` : ""}</button>`).join("");
 function voteLine() {
   const vs = voters(), n = vs.filter(id => G.votes[id]).length;
   return G.lock ? "Tout le monde est d'accord !" : n ? `On vote ! (${n} vote${n > 1 ? "s" : ""} sur ${vs.length})` : "On vote !";
@@ -6445,8 +6820,8 @@ function vLabo() {
     <h1 class="h-ch">Le labo de la police scientifique</h1>
     <section class="card"><p>L'échantillon est dans la centrifugeuse à ADN. Pour la faire tourner, <b>secouez TOUS vos téléphones en même temps</b>, comme des maracas.</p><p>Si un seul détective secoue, elle ralentit et s'arrête.</p></section>
     <div class="centri"><img class="tube" id="ltube" src="${ITEMS.centrifugeuse}" alt="La centrifugeuse à ADN"><div class="gauge"><i id="lgf"></i></div><p class="count center" id="lga"></p></div>
-    <button class="btn" data-a="motion">Activer le capteur de secousses</button>
-    <button class="btn gold tapb" data-a="tapshake">Pas de capteur ? Tape ici très vite</button>
+    <button class="shakehero" data-a="motion"><span class="sh-ph" aria-hidden="true">${MI.phone}</span><b>Secouez !</b><small>Touchez ici une fois, puis secouez fort, tous ensemble</small></button>
+    <button class="mini tapb" data-a="tapshake">Pas de capteur ? Tape ici très vite</button>
   </main>`;
   let energy = 0, last = null;
   const onM = e => { const a = e.accelerationIncludingGravity || e.acceleration; if (!a || a.x == null) return; if (last) energy += Math.abs(a.x - last.x) + Math.abs(a.y - last.y) + Math.abs(a.z - last.z); last = { x: a.x, y: a.y, z: a.z }; };
@@ -6495,6 +6870,11 @@ function vEnd() {
   const colors = ["#d42a20", "#ffc633", "#0f7a4d", "#9ad8ff", "#f4f7fc"];
   const conf = Array.from({ length: 40 }, (_, i) => `<i style="left:${(prand(i) * 100).toFixed(1)}%;background:${colors[i % 5]};animation-duration:${(2.6 + prand(i + 7) * 2.4).toFixed(2)}s;animation-delay:${(prand(i + 3) * 1.2).toFixed(2)}s"></i>`).join("");
   play("win", { vol: .8 }); setTimeout(() => play("fanfare", { vol: .6 }), 1100);
+  /* Le coupable est à table ? Son téléphone le dénonce, les autres se tournent vers lui */
+  const cul = G.order.find(id => G.players[id] && G.players[id].who === sc.X);
+  if (cul && !LC(2).itsme) { LC(2).itsme = true; saveLS(); const o = document.createElement("button"); o.className = "itsme" + (cul === LS.id ? " me" : "");
+    o.innerHTML = cul === LS.id ? `<img src="${ITEMS.menottes}" alt=""><b>C'EST MOI !</b><small>Lève les mains : tu es démasqué${fe(sc.X)} !</small>` : `<img src="${pic(sc.X)}" alt=""><b>Regardez ${esc(G.players[cul].name)} !</b><small>C'est ${nm(sc.X)} qui a fait le coup…</small>`;
+    o.addEventListener("click", () => o.remove()); document.body.appendChild(o); if (cul === LS.id) buzz([300, 100, 300, 100, 600]); setTimeout(() => o.isConnected && o.classList.add("bye"), 5200); setTimeout(() => o.remove(), 5800); }
   const names = phoneIds().map(id => G.players[id].name).filter(Boolean);
   const date = new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
   $app.innerHTML = `<div class="confetti" aria-hidden="true">${conf}</div><main class="wrap">
@@ -6506,18 +6886,66 @@ function vEnd() {
       <p>décerné à</p><p class="dip-names">${esc(listNames2(names))}</p>
       <p>pour avoir résolu l'affaire <b>« ${esc(sc.S.title)} »</b> au niveau ${esc(levelOf(G).label)}, en ${playTime()}, avec ${G.errors} part${G.errors > 1 ? "s" : ""} de bûche perdue${G.errors > 1 ? "s" : ""}.</p>
       <p class="dip-rank">${rank}</p><div class="dip-foot"><span>Le ${date}</span><span class="dip-sign">Le Père Noël</span></div></section>
-    <p class="help center">Prenez le diplôme en photo pour le garder !</p>
+    <div class="dipbtns"><button class="btn" data-a="dipsave">Garder le diplôme</button><button class="btn ghost" data-a="dipgiant">Diplôme géant sur tous les téléphones</button></div>
+    <p class="help center">Le diplôme géant : posez les téléphones comme au grand final, chacun en montre un morceau. Une photo, et c'est un souvenir !</p>
     ${replayBtn()}
     <button class="mini" data-a="leave">Quitter la salle</button>
-    <p class="credits">Musiques, bruitages et icônes libres : Kenney.nl, Emma_MA et 3xBlast (OpenGameArt), domaine public / CC0.</p>
-    <p class="credits">Voix de synthèse Piper : siwis (CC BY 4.0), UPMC (CC BY-SA 4.0), tom et tjiho (AGPL v3), miro (CC BY-NC-SA 4.0, usage non commercial).</p>
+    <details class="credits-d"><summary>Crédits</summary><p class="credits">Musiques, bruitages et icônes libres : Kenney.nl, Emma_MA et 3xBlast (OpenGameArt), domaine public / CC0.</p>
+    <p class="credits">Voix de synthèse Piper : siwis (CC BY 4.0), UPMC (CC BY-SA 4.0), tom et tjiho (AGPL v3), miro (CC BY-NC-SA 4.0, usage non commercial).</p></details>
   </main>`;
+}
+/* ---------- Le diplôme dessiné : à enregistrer, ou en géant sur tous les téléphones ---------- */
+const loadImg = src => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; });
+function wrapText(ctx, txt, x, y, maxW, lh) { const words = String(txt).split(" "); let line = "", yy = y; words.forEach(w => { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line) { ctx.fillText(line, x, yy); line = w; yy += lh; } else line = t; }); if (line) ctx.fillText(line, x, yy); return yy + lh; }
+async function diplomaCanvas() {
+  const sc = scn(), W = 1080, H = 1440, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  await (document.fonts && document.fonts.ready);
+  const k = G.errors / maxSlices(G), rank = G.errors === 0 ? "Détectives légendaires" : k < .35 ? "Détectives de génie" : k < .7 ? "Détectives courageux" : "Détectives sur le fil";
+  const ids = phoneIds(), names = listNames2(ids.map(id => G.players[id].name).filter(Boolean));
+  const [badge, cul, cuffs, fam, ...faces] = await Promise.all([loadImg(ITEMS.badge), loadImg(pic(sc.X)), loadImg(ITEMS.menottes), G.fphoto && FPhoto.load(G.fphoto.id) ? loadImg(FPhoto.load(G.fphoto.id)) : null, ...ids.map(id => G.players[id].who ? loadImg(pic(G.players[id].who)) : null)]);
+  x.fillStyle = "#fbf6ea"; x.fillRect(0, 0, W, H);
+  x.strokeStyle = "#b3241b"; x.lineWidth = 14; x.strokeRect(30, 30, W - 60, H - 60); x.strokeStyle = "#c9a240"; x.lineWidth = 5; x.strokeRect(56, 56, W - 112, H - 112);
+  x.textAlign = "center"; x.fillStyle = "#7a5527"; x.font = "800 30px Nunito, sans-serif"; x.fillText("POLICE SCIENTIFIQUE DU RÉVEILLON", W / 2, 150);
+  if (badge) x.drawImage(badge, W / 2 - 70, 175, 140, 140);
+  x.fillStyle = "#b3241b"; x.font = "400 86px 'Bagel Fat One', sans-serif"; x.fillText("Diplôme de détectives", W / 2, 400, W - 160);
+  x.fillStyle = "#0b1228"; x.font = "700 34px Nunito, sans-serif"; x.fillText("décerné à", W / 2, 460);
+  x.font = "700 66px Caveat, cursive"; let y = wrapText(x, names, W / 2, 535, W - 200, 70);
+  /* la photo de famille, ou les portraits des détectives */
+  const ph = 330; y += 10;
+  if (fam) { const r = fam.width / fam.height, w2 = Math.min(W - 260, ph * r), h2 = w2 / r; x.save(); x.translate(W / 2, y + h2 / 2 + 14); x.rotate(-.02); x.fillStyle = "#fff"; x.shadowColor = "rgba(0,0,0,.25)"; x.shadowBlur = 18; x.fillRect(-w2 / 2 - 14, -h2 / 2 - 14, w2 + 28, h2 + 56); x.shadowBlur = 0; x.drawImage(fam, -w2 / 2, -h2 / 2, w2, h2); x.restore(); y += h2 + 70; }
+  else if (faces.some(Boolean)) { const f = faces.filter(Boolean), d = Math.min(200, (W - 240) / f.length - 20); f.forEach((im, i) => { const cx = W / 2 + (i - (f.length - 1) / 2) * (d + 24); x.save(); x.beginPath(); x.arc(cx, y + d / 2, d / 2, 0, 7); x.clip(); x.drawImage(im, cx - d / 2, y, d, d); x.restore(); x.lineWidth = 6; x.strokeStyle = "#c9a240"; x.beginPath(); x.arc(cx, y + d / 2, d / 2, 0, 7); x.stroke(); }); y += d + 40; }
+  x.fillStyle = "#0b1228"; x.font = "600 34px Nunito, sans-serif";
+  y = wrapText(x, `pour avoir résolu l'affaire « ${sc.S.title} » au niveau ${levelOf(G).label}, en ${playTime()}, avec ${G.errors} part${G.errors > 1 ? "s" : ""} de bûche perdue${G.errors > 1 ? "s" : ""}.`, W / 2, y + 10, W - 220, 46);
+  x.save(); x.translate(W / 2, y + 50); x.rotate(-.04); x.strokeStyle = "#0f7a4d"; x.lineWidth = 6; x.strokeRect(-300, -52, 600, 92); x.fillStyle = "#0f7a4d"; x.font = "400 52px 'Bagel Fat One', sans-serif"; x.fillText(rank, 0, 12, 560); x.restore();
+  /* l'avis de recherche du coupable, en bas à gauche */
+  const py = H - 360; x.save(); x.translate(250, py + 140); x.rotate(-.05); x.fillStyle = "#f3e2b8"; x.fillRect(-150, -150, 300, 300); x.strokeStyle = "#7a5527"; x.lineWidth = 3; x.strokeRect(-150, -150, 300, 300);
+  x.fillStyle = "#b3241b"; x.font = "400 42px 'Bagel Fat One', sans-serif"; x.fillText(`Arrêté${fe(sc.X)} !`, 0, -105); if (cul) x.drawImage(cul, -80, -88, 160, 160); if (cuffs) x.drawImage(cuffs, 30, 20, 90, 90);
+  x.fillStyle = "#0b1228"; x.font = "800 30px Nunito, sans-serif"; x.fillText(nm(sc.X), 0, 118); x.restore();
+  x.fillStyle = "#0b1228"; x.font = "700 30px Nunito, sans-serif"; x.textAlign = "right"; x.fillText("Le " + new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }), W - 110, H - 210);
+  x.font = "700 64px Caveat, cursive"; x.fillStyle = "#b3241b"; x.fillText("Le Père Noël", W - 110, H - 130);
+  return c;
+}
+async function saveDiploma() {
+  const c = await diplomaCanvas(); c.toBlob(async b => {
+    const f = new File([b], "diplome-des-detectives.png", { type: "image/png" });
+    try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: "Diplôme de détectives" }); return; } } catch (e) {}
+    const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); toast("Diplôme enregistré !", "ok");
+  }, "image/png");
+}
+/* Le diplôme géant : chaque téléphone en montre un morceau, posés comme au grand final */
+async function giantDiploma() {
+  const Wl = G.wall || { cols: 1, rows: 1, pos: {} }, pos = Wl.pos ? Wl.pos[LS.id] : null, cols = pos == null ? 1 : Wl.cols, rows = pos == null ? 1 : Wl.rows, col = pos == null ? 0 : pos % Wl.cols, row = pos == null ? 0 : Math.floor(pos / Wl.cols);
+  const d = await diplomaCanvas(), ov = document.createElement("div"); ov.className = "giant"; ov.innerHTML = `<canvas></canvas><p>${pos == null ? "Le diplôme entier" : `Place ${pos + 1} : posez les téléphones comme au grand final`}<br><small>Touchez pour fermer</small></p>`; document.body.appendChild(ov);
+  const cv = ov.querySelector("canvas"), w = innerWidth, h = innerHeight, x = setupCanvas(cv, w, h), TW = cols * w, TH = rows * h, sc = Math.min(TW / d.width, TH / d.height) * .96;
+  const dpr = Math.min(3, devicePixelRatio || 1); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.fillStyle = "#0b1228"; x.fillRect(0, 0, w, h);
+  x.translate(-col * w, -row * h); x.drawImage(d, (TW - d.width * sc) / 2, (TH - d.height * sc) / 2, d.width * sc, d.height * sc);
+  ov.addEventListener("click", () => ov.remove()); keepAwake();
 }
 const listNames2 = a => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " et " + a[a.length - 1]);
 function posterHTML() {
   const sc = scn(), X = sc.X;
   return `<section class="poster-in inline"><p class="p-k">Police scientifique du réveillon</p><h2>Arrêté${fe(X)} !</h2>
-    <div class="p-photo"><img src="${ART.p[X]}" alt="${nm(X)}"><img class="p-cuffs" src="${ITEMS.menottes}" alt=""></div>
+    <div class="p-photo"><img src="${pic(X)}" alt="${nm(X)}"><img class="p-cuffs" src="${ITEMS.menottes}" alt=""></div>
     <p class="p-name">${nm(X)}</p><p class="p-crime">pour « ${esc(sc.S.title)} »</p>
     <p class="p-help">Tenez le téléphone à côté du vrai coupable, et tout le monde autour pour la photo de famille !</p></section>`;
 }
@@ -6533,20 +6961,21 @@ function updateDynamic() {
 /* ============================================================
    ACTIONS
    ============================================================ */
-async function withBusy(btn, fn) {
-  const err = $("#herr");
-  if (btn) btn.disabled = true;
-  try { await fn(); }
-  catch (e) { if (err) { err.hidden = false; err.textContent = (e && e.message ? e.message : "Erreur.") + " Vous pouvez aussi jouer seul, sans salle."; } }
-  finally { if (btn && btn.isConnected) btn.disabled = false; }
+async function withBusy(btn, fn, busy) {
+  const err = $("#herr"), t0 = btn ? btn.innerHTML : "";
+  if (err) err.hidden = true;
+  if (btn) { btn.disabled = true; btn.setAttribute("aria-busy", "true"); if (busy) btn.innerHTML = `<span class="busy">${busy}</span>`; }
+  try { await fn(); return true; }
+  catch (e) { if (err) { err.hidden = false; err.textContent = e && e.message ? e.message : "Erreur."; } play("error", { vol: .4 }); buzz([60, 40, 60]); return false; }
+  finally { if (btn && btn.isConnected) { btn.disabled = false; btn.removeAttribute("aria-busy"); btn.innerHTML = t0; } }
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-a]"); if (!b || b.disabled) return;
   const a = b.dataset.a;
   audio();
   switch (a) {
-    case "create": readName(); withBusy(b, createRoom); break;
-    case "join": readName(); withBusy(b, () => joinRoom($("#jcode").value)); break;
+    case "create": readName(); withBusy(b, createRoom, "On ouvre la salle…"); break;
+    case "join": readName(); withBusy(b, () => joinRoom($("#jcode").value), "On cherche…").then(ok => { const j = $("#jcode"); if (!ok && j) { j.value = ""; j.focus(); } }); break;
     case "solo": readName(); soloRoom(); break;
     case "voicetest": { const tx = "Bonjour détective. Si tu m'entends, le son fonctionne.";
       if (!window.speechSynthesis && !Rec.has("voisine", tx)) toast("Ce navigateur n'a pas de voix. Les textes s'afficheront quand même.", "info"); else { audio(); Rec.say(tx, "voisine", "voisine", null, "radio"); toast("Tu devrais entendre une voix. Sinon, monte le son.", "info"); } break; }
@@ -6555,7 +6984,14 @@ document.addEventListener("click", e => {
       gameMenu(false); leaveRoom(); vHome(); break;
     case "claim": sfx(TICK); intent("claim", { role: b.dataset.role }); break;
     case "who": sfx(TICK); intent("who", { who: b.dataset.who }); break;
-    case "story": sfx(TICK); intent("story", { story: b.dataset.story }); break;
+    case "story": { sfx(TICK); const r = b.getBoundingClientRect(), c = $("#lchosen");
+      if (c && !calm()) { const f = b.cloneNode(true), cr = c.getBoundingClientRect(); f.className = "fcard flying"; f.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`; document.body.appendChild(f);
+        requestAnimationFrame(() => { f.style.transform = `translate(${cr.left - r.left}px,${cr.top - r.top}px) rotate(-8deg) scale(.7)`; f.style.opacity = "0"; }); setTimeout(() => f.remove(), 650); play("open", { vol: .4 }); }
+      intent("story", { story: b.dataset.story }); break; }
+    case "dipsave": saveDiploma(); break;
+    case "dipgiant": giantDiploma(); break;
+    case "selfie": takeSelfie(me() && me().who); break;
+    case "selfieoff": intent("selfie", { who: me() && me().who, id: null }); break;
     case "caches": sfx(TICK); intent("caches", { on: !G.caches }); break;
     case "level": sfx(TICK); intent("level", { level: b.dataset.level }); break;
     case "start": intent("start"); break;
@@ -6587,8 +7023,8 @@ document.addEventListener("click", e => {
     case "cachego": { const i = $("#ccode"); if (i && i.value.trim().length === 4) { intent("cache", { code: i.value.trim() }); i.value = ""; } else toast("Le code a 4 chiffres.", "info"); break; }
     case "tapshake": intent("shake"); buzz(10); break;
     case "motion":
-      if (typeof DeviceMotionEvent !== "undefined" && DeviceMotionEvent.requestPermission) DeviceMotionEvent.requestPermission().then(r => toast(r === "granted" ? "Capteur activé : secoue !" : "Capteur refusé : utilise le gros bouton.", "info")).catch(() => toast("Capteur indisponible : utilise le gros bouton.", "info"));
-      else toast(typeof DeviceMotionEvent === "undefined" ? "Pas de capteur ici : utilise le gros bouton." : "Capteur prêt : secoue ton téléphone !", "info");
+      if (typeof DeviceMotionEvent !== "undefined" && DeviceMotionEvent.requestPermission) DeviceMotionEvent.requestPermission().then(r => toast(r === "granted" ? "Capteur activé : secoue !" : "Capteur refusé : tape vite sur « Tape ici ».", "info")).catch(() => toast("Capteur indisponible : tape vite sur « Tape ici ».", "info"));
+      else toast(typeof DeviceMotionEvent === "undefined" ? "Pas de capteur ici : tape vite sur « Tape ici »." : "Capteur prêt : secoue ton téléphone !", "info");
       break;
     case "callyes": {
       clearInterval(ringT); const el = $("#call"), tx = scn().call;
