@@ -1221,6 +1221,139 @@ body.pm-open{overflow:hidden}
 .zp span{display:block;white-space:nowrap}
 .hmute{width:44px;height:44px}
 
+/* ============================================================
+   v18 : menu de la partie, essais, caméra plus calme, dossier d'enquête complet
+   ============================================================ */
+.hud{gap:6px;padding:6px 10px}
+.slices{flex-shrink:1;min-width:0;flex-wrap:nowrap}
+.hud .slice{width:26px;height:26px;flex:0 1 26px;min-width:14px}
+.hmenu{width:44px;height:44px;border-radius:12px;border:2px solid var(--snow);background:transparent;color:var(--snow);display:grid;place-items:center;flex:none;cursor:pointer;padding:0}
+.gmenu{position:fixed;inset:0;z-index:97;background:rgba(5,9,22,.8);display:grid;place-items:end center;animation:pagein .15s}
+.gm-in{width:min(440px,100%);background:var(--night-2);border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.gm-h{margin:0;font:400 1.3rem var(--display);color:var(--gold)}
+.btn.ghost.danger{border-color:#ff8f86;color:#ffb3ac}
+.testgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.testgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.testgrid .lvl{min-height:56px;text-align:left}
+.testgrid .lvl b{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.testgrid:not(.two) .lvl b{flex-direction:column;font-size:.9rem}
+.testnote{margin:0;background:var(--gold);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:.92rem}
+/* La caméra : un état à la fois, des curseurs qui ne sautent pas, de l'air pour faire défiler */
+.cam.is3d canvas,.cam canvas{touch-action:pan-y}
+.camzoom{position:absolute;right:8px;bottom:26px;top:auto;transform:none;min-height:44px;padding:0 12px;border-radius:999px;border:2px solid #fff;background:rgba(11,18,40,.72);color:#fff;font:800 .9rem var(--body);display:block;cursor:pointer}
+.camff{left:50%;right:auto;top:30px;bottom:auto;transform:translateX(-50%)}
+.zstep{display:flex;flex-direction:column;gap:12px;background:rgba(154,216,255,.07);border-radius:16px;padding:14px 16px 16px}
+.zstep[hidden],.zpass[hidden],.zhint[hidden],.tool[hidden],#zenh[hidden]{display:none}
+.zs-h{margin:0;display:flex;align-items:center;gap:10px;font:400 1.15rem var(--display);color:var(--snow)}
+.zs-h b{width:30px;height:30px;flex:none;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font:900 1rem var(--body)}
+.zs-h .tnum{margin-left:auto;font-size:1.25rem;color:var(--gold)}
+.nvrow{display:grid;grid-template-columns:112px 1fr;align-items:center;gap:8px;font-weight:800;font-size:.95rem}
+.hs{position:relative;height:44px;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.hs:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:10px}
+.hs-track{position:absolute;left:0;right:0;top:50%;height:10px;margin-top:-5px;border-radius:5px;background:#0b1228;overflow:hidden}
+.hs-fill{display:block;height:100%;width:var(--hv);background:var(--gold)}
+.hs-thumb{position:absolute;top:50%;left:var(--hv);width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--gold);border:3px solid var(--ink);box-shadow:0 2px 0 rgba(0,0,0,.4);transition:transform .12s}
+.hs.grab .hs-thumb{transform:scale(1.18)}
+.hs-marks{position:absolute;left:0;right:0;top:4px;height:10px;pointer-events:none}
+.hs-marks i{position:absolute;top:0;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:var(--ice)}
+.hs-marks i.ok{background:#3ddc84}
+.frise{margin:0}
+.zstep .camctl{grid-template-columns:52px 64px 52px;justify-content:center;gap:18px}
+.zstep .playb{width:64px;height:64px}
+.zstep .stepb{width:52px;height:52px}
+.zhint{margin:0;text-align:center;font-weight:800;color:var(--ice);min-height:2.6em}
+.zpass{display:flex;flex-direction:column;gap:12px;border-top:2px dashed rgba(154,216,255,.35);padding-top:12px}
+.zpass .btn{margin:0}
+#zretune{color:var(--muted);min-height:44px;align-self:flex-start}
+.zpicking .zstep{display:none}
+
+/* ---------- Le dossier d'enquête jusque dans les épreuves : des pièces posées sur le bureau ---------- */
+.doc-h{margin:0 0 2px;font:900 .72rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#7a5a2a;border-bottom:1.5px solid rgba(122,90,42,.45);padding-bottom:4px}
+.doc-h.light{color:var(--muted);border-color:rgba(197,211,240,.35)}
+/* Le trombone de l'ordre de mission et du rapport */
+.rolecard::before,.fin::before{content:"";position:absolute;top:-14px;left:auto;right:24px;width:20px;height:46px;margin:0;background:none;box-shadow:none;transform:rotate(8deg);border:3px solid #8a94a8;border-radius:10px;border-bottom-color:transparent;clip-path:inset(0 0 30% 0)}
+.rolecard::after,.fin::after{content:"";position:absolute;top:-8px;right:29px;width:10px;height:30px;border:3px solid #8a94a8;border-radius:6px;transform:rotate(8deg);border-top-color:transparent;pointer-events:none}
+.rolecard .qlabel{font:700 1.7rem/1.05 var(--hand);color:var(--red)}
+.rolecard .qlabel .mi,.rolecard .qlabel .ic{width:26px;height:26px;margin-right:8px;flex:none}
+.readylist li{font-family:var(--hand);font-size:1.35rem;line-height:1;padding:6px 14px 8px;border-radius:3px;background:rgba(255,253,246,.08)}
+.readylist li.ok{background:#fffdf6;border-color:#fffdf6;color:var(--pine);transform:rotate(-1.5deg)}
+/* Le chrono : une étiquette kraft attachée au dossier */
+.bombtop{background:#dcb980;color:var(--ink);border-radius:4px;margin:0;padding:6px 10px 6px 26px;box-shadow:0 6px 12px rgba(0,0,0,.4);top:58px}
+.bombtop::before{content:"";position:absolute;left:8px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--night);box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
+.bombtop .tmoves{color:#3d2f18}
+.bombtop .chances .bulb.off{background:#b79a68}
+.btimer{font-size:1.6rem;border:0;border-radius:6px}
+/* Portrait-robot : des photos d'identité, une planche numérotée */
+.sketch{border-radius:6px;border:7px solid #fffdf6;border-bottom-width:18px;background:#9ad8ff;box-shadow:0 6px 12px rgba(0,0,0,.35);transform:rotate(-1.5deg)}
+.sketch.small{border-bottom-width:14px}
+.compare .sketch{transform:none}
+.compare figure:last-child .sketch{transform:rotate(1.5deg)}
+.sketch.wait{outline:0;opacity:1;animation:devel 1.6s ease-in-out infinite alternate}
+@keyframes devel{from{filter:saturate(.25) brightness(1.15)}to{filter:none}}
+.sketch.empty{background:#e9eef7}
+.lineup{counter-reset:lu;gap:8px;background:var(--cork);border-radius:6px;padding:10px 8px 6px;box-shadow:inset 0 0 14px rgba(0,0,0,.35)}
+.lu{counter-increment:lu;position:relative;aspect-ratio:auto;border-radius:3px;border:4px solid #fffdf6;border-bottom:0;background:#fffdf6;overflow:visible;box-shadow:0 3px 6px rgba(0,0,0,.4);display:flex;flex-direction:column}
+.lu .face{aspect-ratio:1;height:auto}
+.lu::after{content:"n° " counter(lu);font:800 .78rem/1.5 var(--body);color:var(--ink);text-align:center}
+.lu::before{content:"";position:absolute;left:50%;top:-8px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--red);box-shadow:0 2px 2px rgba(0,0,0,.4)}
+.lu.on{outline:4px solid var(--red);outline-offset:2px;transform:rotate(-2deg) scale(1.04)}
+.flash-face{border-radius:4px;border:10px solid #fffdf6;border-bottom-width:34px;box-shadow:0 12px 26px rgba(0,0,0,.6);transform:rotate(-2deg)}
+.rv3 svg{border-radius:3px;border:5px solid #fffdf6;border-bottom-width:12px;box-shadow:0 4px 8px rgba(0,0,0,.3)}
+.rv3 .ok svg{border-color:#fffdf6;outline:3px solid var(--pine)}.rv3 .ko svg{border-color:#fffdf6;outline:3px solid var(--red)}
+.rv3 figcaption{font:700 1.1rem/1.05 var(--hand)}
+.rv3 small{font:700 .72rem var(--body)}
+/* Simon : la serrure du coffre à preuves */
+.pads{position:relative;background:#5a3a1e;border-radius:14px;padding:34px 12px 14px;box-shadow:inset 0 0 0 4px #3b2516,inset 0 0 26px rgba(0,0,0,.45),0 10px 18px rgba(0,0,0,.4)}
+.pads::before{content:attr(data-t);position:absolute;left:50%;top:8px;transform:translateX(-50%);white-space:nowrap;font:900 .62rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#3b2516;background:#e0b04a;border-radius:3px;padding:4px 8px;box-shadow:0 1px 0 rgba(255,255,255,.3) inset}
+.pads .help{color:#f4e6cc}
+/* Photos truquées : un grand polaroïd */
+.bigpola{margin:0;background:#fffdf6;padding:10px 10px 6px;box-shadow:0 12px 22px rgba(0,0,0,.45);transform:rotate(-.8deg);position:relative}
+.bigpola::before{content:"";position:absolute;top:-10px;left:50%;width:86px;height:20px;margin-left:-43px;background:rgba(255,232,160,.8);transform:rotate(-2deg);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.bigpola .stage{border:0;border-radius:1px;box-shadow:none}
+.bigpola figcaption{font:700 1.45rem/1.2 var(--hand);color:var(--ink);text-align:center;padding-top:4px}
+.bigpola[hidden]{display:none}
+.roster .players li{background:#fffdf6;color:var(--ink);border-radius:3px;padding:8px 12px;font-family:var(--hand);font-size:1.3rem;line-height:1}
+.roster .players .rl{font:800 .85rem var(--body);color:#46557a}
+.roster .help{margin-top:8px}
+/* Silence : le gage est un post-it écrit à la main */
+.gagebox{background:#ffe866;border:0;border-radius:2px 2px 18px 2px;box-shadow:0 8px 12px rgba(0,0,0,.4);transform:rotate(-1.2deg);position:relative}
+.gagebox .kicker{font:900 .72rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:#7a5a00}
+.gage{font:700 2.1rem/1.02 var(--hand)}
+.sleep::after{content:"Ne pas réveiller";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%) rotate(-3deg);white-space:nowrap;font:900 .62rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--red);background:#fffdf6;border:2px solid var(--red);border-radius:3px;padding:3px 6px}
+/* Colis : des pages de manuel perforées */
+.manual{padding-left:30px;background-image:radial-gradient(circle at 12px 34px,var(--night) 5px,transparent 5.5px),radial-gradient(circle at 12px calc(100% - 34px),var(--night) 5px,transparent 5.5px);background-size:auto;background-repeat:no-repeat;border-radius:2px 14px 2px 2px}
+.manual::before{display:none}
+.manual .rules,.manual .help{font-family:var(--serif),Georgia,serif;font-weight:700}
+.bombcard::before{background:repeating-linear-gradient(135deg,#ffc633 0 8px,#0b1228 8px 16px);width:110px;margin-left:-55px;height:14px;transform:rotate(-1.5deg)}
+.gift3d{box-shadow:inset 0 0 0 3px #dcb980,0 10px 18px rgba(0,0,0,.4)}
+/* Topie : le plan du jardin punaisé, la télécommande en plastique */
+.plan{margin:0;background:#fffdf6;padding:8px 8px 4px;box-shadow:0 12px 22px rgba(0,0,0,.45);transform:rotate(.6deg);position:relative;align-self:center;max-width:100%}
+.plan::before,.plan::after{content:"";position:absolute;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 2px 3px rgba(0,0,0,.45)}
+.plan::before{left:14px}.plan::after{right:14px}
+.plan .gardenwrap{border:0;border-radius:1px;box-shadow:none}
+.plan figcaption{font:700 1.3rem/1.2 var(--hand);color:var(--ink);text-align:center}
+.topie-nav .plan .garden{max-height:calc(100dvh - 430px)}
+.dpad{position:relative;background:#232c45;border-radius:28px;padding:34px 14px 16px;box-shadow:inset 0 2px 0 rgba(255,255,255,.12),inset 0 -6px 0 rgba(0,0,0,.35),0 10px 18px rgba(0,0,0,.4)}
+.dpad::before{content:attr(data-t);position:absolute;left:0;right:0;top:11px;text-align:center;font:900 .62rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#9aa6c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 14px}
+.dpad:empty{display:none}
+.dpad .arrowbtn{background:#131a30;border-color:#3a476e;border-radius:18px;box-shadow:0 4px 0 rgba(0,0,0,.45)}
+.dpad .arrowbtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.45)}
+.topie-nav .dpad{padding:26px 10px 10px;border-radius:20px;margin:0}
+.pawtrack{background:#fffdf6;border-radius:3px;padding:8px;color:#8a6a3a;min-height:44px;box-shadow:0 6px 12px rgba(0,0,0,.35)}
+.pawtrack:empty::before{content:"Les pas de Topie s'impriment ici.";font:700 1.2rem var(--hand);color:#8a6a3a}
+.pawtrack i:last-child{color:var(--red)}
+/* Lampe UV */
+.uvlamp::before{background:rgba(190,150,255,.75)}
+.uvnap{position:relative}
+/* Rapport d'épreuve */
+.fin{padding-top:20px}
+.fin .doc-h{align-self:stretch;text-align:left}
+.fin-line{font:700 1.5rem/1.1 var(--hand)}
+.testgrid:not(.two) .lvl{padding:8px 2px;text-align:center;min-width:0}
+.testgrid:not(.two) .lvl b{align-items:center;gap:4px}
+.testgrid .ri{width:38px;height:38px;flex:none}
+.gmenu .btn.ghost.danger{background:transparent;border-color:#ff9d95;color:#ffd0cb}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 </head>
@@ -2187,6 +2320,21 @@ function onIntent(from, k, d) {
       fxSend("right", c.gift === "part" ? "Enveloppe trouvée : une part de bûche en plus !" : "Enveloppe trouvée : un indice du Père Noël en plus !");
       break;
     }
+    /* Essayer une épreuve ou un rôle tout de suite, depuis la salle, sans lancer d'enquête : rien n'est compté */
+    case "testmini": case "testrole": {
+      if (from !== G.host || G.phase !== "lobby") return;
+      if (k === "testmini" ? !MINI_INFO[d.kind] : !ROLES[d.role]) return;
+      const here = G.order.filter(id => G.players[id] && (G.players[id].on !== false || id === G.host));
+      if (k === "testrole" && ownerOf(d.role) !== G.host) { const o = ownerOf(d.role); if (o) G.players[o].roles = G.players[o].roles.filter(r => r !== d.role); G.players[G.host].roles.push(d.role); }
+      missingRoles().forEach(r => { const id = here.slice().sort((a, b) => G.players[a].roles.length - G.players[b].roles.length)[0]; G.players[id].roles.push(r); });
+      G.order.forEach((id, i) => { const p = G.players[id]; if (p && (!p.name || p.name === "Détective")) p.name = p.who ? CHARS[p.who].name : "Détective n°" + (i + 1); });
+      G.story = STORIES[G.pick] ? G.pick : "buche"; G.seed = 1 + Math.floor(Math.random() * 1e9); G.gid = rid(); G.ch = 0;
+      G.found = []; G.extra = 0; G.extraH = 0; G.errors = 0; G.hintsUsed = 0; G.hintLvl = [0, 0, 0]; G.lab = null; G.call = null; G.board = {}; G.camlog = {}; G.pins = {}; clearVotes();
+      G.startedAt = Date.now(); G.endedAt = null; G.lost = null; G.deadline = null; G.mini = null;
+      if (k === "testmini") { G.minis = [d.kind]; G.test = { mini: d.kind }; miniStart(0); }
+      else { G.minis = null; G.test = { role: d.role }; G.phase = "chapter"; }
+      break;
+    }
     case "replay":
       if (from !== G.host) return;
       startHostLoops(); /* arrête les minuteries de la partie, garde les boucles de l'hôte */
@@ -2395,7 +2543,7 @@ function miniGo(m) {
 
 function miniEnd(win) {
   const m = G.mini; m.result = win ? "win" : "lose";
-  if (win) G.extra++;
+  if (win && !G.test) G.extra++;
   fxSend(win ? "miniwin" : "minilose", "");
   return true;
 }
@@ -2403,7 +2551,9 @@ function miniEnd(win) {
 /* Renvoie true si l'état a changé (l'hôte le diffuse alors). */
 function miniIntent(from, k, d) {
   const m = G.mini;
-  if (k === "minicont") { if (G.phase !== "mini" || !m || !m.result) return false; G.mini = null; advanceAfterWin(); return true; }
+  if (k === "minicont") { if (G.phase !== "mini" || !m || !m.result) return false;
+    if (G.test) { startHostLoops(); G = freshG(G.code, G.host, G); return true; }   /* fin d'un essai : retour à la salle */
+    G.mini = null; advanceAfterWin(); return true; }
   if (G.phase !== "mini" || !m || m.result) return false;
   const now = Date.now();
   if (k === "miniready") {
@@ -3297,6 +3447,23 @@ function mountLoupe(el, ch) {
 /* ============================================================
    ZOOM : la caméra du couloir, à remonter dans le temps
    ============================================================ */
+/* Curseur maison : il ne bouge que si le doigt glisse à l'horizontale. Un simple toucher, ou un défilement de la page qui passe dessus, ne change rien. */
+function hslider(host, o) {
+  let v = o.value, drag = null; const span = o.max - o.min;
+  host.classList.add("hs"); host.setAttribute("role", "slider"); host.tabIndex = 0; host.setAttribute("aria-label", o.label); host.setAttribute("aria-valuemin", o.min); host.setAttribute("aria-valuemax", o.max);
+  host.innerHTML = `<i class="hs-track"><i class="hs-fill"></i></i><b class="hs-thumb"></b>` + (o.marks ? `<span class="hs-marks"></span>` : "");
+  const draw = () => { const k = (v - o.min) / span * 100; host.style.setProperty("--hv", k.toFixed(2) + "%"); host.setAttribute("aria-valuenow", Math.round(v * 10) / 10); if (o.text) host.setAttribute("aria-valuetext", o.text(v)); };
+  const set = (x, tell) => { x = Math.max(o.min, Math.min(o.max, x)); if (x === v) return; v = x; draw(); if (tell && o.onInput) o.onInput(v); };
+  host.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, v0: v, on: false, id: e.pointerId }; });
+  host.addEventListener("pointermove", e => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.on) { if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy) * 1.2) return; drag.on = true; drag.x = e.clientX; drag.v0 = v; host.classList.add("grab"); try { host.setPointerCapture(e.pointerId); } catch (x) {} return; }
+    set(drag.v0 + (e.clientX - drag.x) / host.clientWidth * span, true); });
+  const up = () => { if (drag && drag.on && o.onChange) o.onChange(v); drag = null; host.classList.remove("grab"); };
+  host.addEventListener("pointerup", up); host.addEventListener("pointercancel", up);
+  host.addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!d) return; e.preventDefault(); set(v + d * (o.step || span / 50), true); if (o.onChange) o.onChange(v); });
+  draw();
+  return { el: host, get value() { return v; }, set value(x) { set(+x, false); }, marks: host.querySelector(".hs-marks") };
+}
 const camKey = (id, ph) => id + ":" + ph;
 function camEvents() {
   const ev = []; Object.entries(scn().foot).forEach(([id, f]) => { ev.push({ id, ph: "in", m: f.in }); if (f.out != null) ev.push({ id, ph: "out", m: f.out }); });
@@ -3307,23 +3474,27 @@ function mountZoom(el, ch) {
   const r = mkRng((G.seed || 1) * 3 + ch * 101 + 17), T = { l: 15 + r() * 70, c: 15 + r() * 70 };
   st.zoom.l = st.zoom.l ?? (T.l > 50 ? 6 : 94); st.zoom.c = st.zoom.c ?? (T.c > 50 ? 8 : 92);
   const tools = scn().ch[ch].zoomTools, S = scn().S;
-  el.innerHTML = `<p class="help">La caméra du couloir filme dans le noir, depuis le plafond. Règle l'image, lance la vidéo, et <b>note chaque passage</b> : qui, et dans quel sens.</p>
+  el.innerHTML = `<p class="help">La caméra du couloir filme dans le noir, depuis le plafond. <b>Note chaque passage</b> : qui, et dans quel sens.</p>
     <div class="cam" id="zcam"><canvas id="zc" aria-label="Vidéo de nuit de la caméra du couloir"></canvas><span class="camalert" id="zalert" hidden>Mouvement</span><span class="camff" id="zff" hidden>Avance rapide</span>
-      <div class="camzoom" id="zzoom" hidden><button data-z="-1" aria-label="Dézoomer"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button><button data-z="1" aria-label="Zoomer"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button></div></div>
-    <p class="help small" id="z3dh" hidden>Caméra orientable : fais glisser l'image pour tourner, + et − pour zoomer.</p>
-    <div class="nv"><label><span><svg class="mi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>Luminosité</span><input type="range" id="zl" min="0" max="100" step="0.5" value="${st.zoom.l}"></label>
-      <label><span><i class="ic ic-contrast" aria-hidden="true"></i>Contraste</span><input type="range" id="zk" min="0" max="100" step="0.5" value="${st.zoom.c}"></label>
-      <div class="r-meter nmeter"><span>Netteté</span><b><i id="zq"></i><em class="target" aria-hidden="true"></em></b></div><p class="help small" id="zqh">Règle les deux curseurs jusqu'à dépasser le trait.</p></div>
-    <div class="camctl"><button class="playb" id="zplay" aria-label="Lecture"></button>
-      <button class="stepb" data-step="-1" aria-label="Image précédente"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <span id="zt" class="tnum">20:00</span>
-      <button class="stepb" data-step="1" aria-label="Image suivante"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-    <div class="frise"><input type="range" id="zr" min="0" max="${FOOTAGE_LEN}" step="0.01" value="${st.zoom.t}" aria-label="Heure de la vidéo"><div class="frise-marks" id="zmarks" aria-hidden="true"></div></div>
-    <div class="zbtns"><button class="btn" id="znote" disabled><i class="ic ic-note" aria-hidden="true"></i>Noter ce passage</button>
-    <button class="btn ghost" id="zenh" disabled><i class="ic ic-contrast" aria-hidden="true"></i>Améliorer l'image <b id="zenhn"></b></button></div>
-    <p class="help small" id="zenhh"></p>
+      <button class="camzoom" id="zzoom" hidden aria-label="Changer le zoom de la caméra">Zoom ×1</button></div>
+    <div class="zstep" id="zs1"><p class="zs-h"><b>1</b>Règle l'image</p>
+      <div class="nvrow"><span><svg class="mi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>Lumière</span><div id="zl"></div></div>
+      <div class="nvrow"><span><i class="ic ic-contrast" aria-hidden="true"></i>Contraste</span><div id="zk"></div></div>
+      <div class="r-meter nmeter"><span>Netteté</span><b><i id="zq"></i><em class="target" aria-hidden="true"></em></b></div>
+      <p class="help small" id="zqh">Fais glisser les deux curseurs, jusqu'à ce que la netteté dépasse le trait.</p></div>
+    <div class="zstep" id="zs2" hidden><p class="zs-h"><b>2</b>Regarde la vidéo<span id="zt" class="tnum">20:00</span></p>
+      <div class="camctl"><button class="stepb" data-step="-1" aria-label="Image précédente"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="playb" id="zplay" aria-label="Lecture"></button>
+        <button class="stepb" data-step="1" aria-label="Image suivante"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="frise" id="zr"></div>
+      <p class="zhint" id="zhint" aria-live="polite"></p>
+      <div class="zpass" id="zpass" hidden><p class="zs-h"><b>3</b>Quelqu'un passe !</p>
+        <button class="btn" id="znote"><i class="ic ic-note" aria-hidden="true"></i>Noter ce passage</button>
+        <button class="btn ghost" id="zenh"><i class="ic ic-contrast" aria-hidden="true"></i>Rendre l'image plus nette <b id="zenhn"></b></button>
+        <div class="zoomtools">${tools.map(k => `<button class="tool" data-tool="${k}">Zoom sur ${k === "feet" ? "les pieds" : "le pull"}</button>`).join("")}</div>
+        ${tools.length ? `<p class="help small" id="zbatt"></p>` : ""}</div>
+      <button class="mini" id="zretune">Image brouillée ? La régler à nouveau</button></div>
     <div id="zform"></div>
-    ${tools.length ? `<p class="help" id="zbatt"></p>` : ""}<div class="zoomtools">${tools.map(k => `<button class="tool" data-tool="${k}">Zoom sur ${k === "feet" ? "les pieds" : "le pull"}</button>`).join("")}</div>
     <div id="zdet" class="zdet"></div>
     <h3 class="h-sec">Journal de la caméra <small id="zcount"></small></h3><ol class="camlog" id="zlog"></ol>
     <details class="zlineup"><summary>Les suspects vus d'en haut (pour comparer)</summary><canvas id="zline" aria-label="Les huit suspects vus du plafond, côte à côte"></canvas></details>`;
@@ -3343,7 +3514,7 @@ function mountZoom(el, ch) {
       ctx.fillStyle = "rgba(6,26,26,.3)"; ctx.fillRect(0, 0, 360, 220); ctx.fillStyle = "rgba(0,0,0,.14)"; for (let y = 0; y < 220; y += 3) ctx.fillRect(0, y, 360, 1);
       const vg = ctx.createRadialGradient(180, 110, 77, 180, 110, 198); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.55)"); ctx.fillStyle = vg; ctx.fillRect(0, 0, 360, 220);
       /* Trop lent sur ce téléphone : on revient au dessin vu du plafond */
-      if (++C3.n > 12) { C3.slow += C3.api.ms > 40 ? 1 : -.25; if (C3.slow > 14) { C3.ok = false; camBox.classList.remove("is3d"); el.querySelector("#zzoom").hidden = true; el.querySelector("#z3dh").hidden = true; } }
+      if (++C3.n > 12) { C3.slow += C3.api.ms > 40 ? 1 : -.25; if (C3.slow > 14) { C3.ok = false; camBox.classList.remove("is3d"); zzoom.hidden = true; } }
       return;
     } catch (e) { C3.ok = false; camBox.classList.remove("is3d"); }
     drawFootage(octx, tm, 360, 220);
@@ -3354,12 +3525,12 @@ function mountZoom(el, ch) {
     ctx.imageSmoothingEnabled = false; ctx.drawImage(small, 0, 0, w, h, 0, 0, 360, 220); ctx.imageSmoothingEnabled = true;
   }
   drawLineup(setupCanvas(el.querySelector("#zline"), 360, 210), 360, 210);
-  const rng = el.querySelector("#zr"), tt = el.querySelector("#zt"), pb = el.querySelector("#zplay"), log = el.querySelector("#zlog"), det = el.querySelector("#zdet");
-  const zl = el.querySelector("#zl"), zk = el.querySelector("#zk"), zq = el.querySelector("#zq"), nb2 = el.querySelector("#znote"), form = el.querySelector("#zform"), cnt = el.querySelector("#zcount");
+  const rng = hslider(el.querySelector("#zr"), { min: 0, max: FOOTAGE_LEN, step: .05, value: +st.zoom.t || 0, label: "Heure de la vidéo", marks: true, text: x => `20 h ${pad2(Math.floor(x))}`, onInput: x => { t = x; setPlay(false); } }), tt = el.querySelector("#zt"), pb = el.querySelector("#zplay"), log = el.querySelector("#zlog"), det = el.querySelector("#zdet");
+  const zl = hslider(el.querySelector("#zl"), { min: 0, max: 100, step: 2, value: st.zoom.l, label: "Lumière", onInput: x => { st.zoom.l = x; }, onChange: saveLS }), zk = hslider(el.querySelector("#zk"), { min: 0, max: 100, step: 2, value: st.zoom.c, label: "Contraste", onInput: x => { st.zoom.c = x; }, onChange: saveLS }), zq = el.querySelector("#zq"), nb2 = el.querySelector("#znote"), form = el.querySelector("#zform"), cnt = el.querySelector("#zcount");
   const zenh = el.querySelector("#zenh"), zenhn = el.querySelector("#zenhn");
-  let t = +st.zoom.t || 0, playing = false, last = 0, raf = 0, logSig = null, pick = null, wasVis = false, alertT = 0, hotUntil = 0, miss = {}, marksSig = "";
+  let sharpT = 0, t = +st.zoom.t || 0, playing = false, last = 0, raf = 0, logSig = null, pick = null, wasVis = false, alertT = 0, hotUntil = 0, miss = {}, marksSig = "";
   st.zoom.seen = st.zoom.seen || [];
-  const camBox = el.querySelector("#zcam"), alertEl = el.querySelector("#zalert"), ffEl = el.querySelector("#zff"), marks = el.querySelector("#zmarks"), view = { pan: 0, zoom: 1 };
+  const camBox = el.querySelector("#zcam"), alertEl = el.querySelector("#zalert"), ffEl = el.querySelector("#zff"), marks = rng.marks, zs1 = el.querySelector("#zs1"), zs2 = el.querySelector("#zs2"), zpass = el.querySelector("#zpass"), zhint = el.querySelector("#zhint"), zzoom = el.querySelector("#zzoom"), view = { pan: 0, zoom: 1 };
   const PLAY = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 4.5v15l12-7.5Z" fill="currentColor"/></svg>`, PAUSE = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 5v14M17 5v14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>`;
   const closeForm = () => { form.innerHTML = ""; pick = null; camBox.classList.remove("pin"); el.classList.remove("zpicking"); };
   const setPlay = p => { playing = p; pb.innerHTML = p ? PAUSE : PLAY; pb.setAttribute("aria-label", p ? "Pause" : "Lecture"); if (p) { closeForm(); if (!st.zoom.shot) det.innerHTML = ""; } };
@@ -3369,16 +3540,16 @@ function mountZoom(el, ch) {
     if (!ok || !el.isConnected) return; const fr = document.createElement("iframe"); fr.className = "cam3d"; fr.tabIndex = -1; fr.setAttribute("aria-hidden", "true"); fr.src = OBJ3D_URL + "?s=couloir";
     fr.addEventListener("load", () => { try { const A = fr.contentWindow.Couloir, sc = scn(); if (!A) return;
       A.init(ALL.map(id => { const c = CHARS[id], pk = sc.pl[id]; return { id, dog: !!c.dog, col: c.col, ear: c.ear, skin: c.skin, hair: c.hair, style: c.style, acc: c.acc, ht: HT[id], pull: { k: pk, a: PULLS[pk].a, b: PULLS[pk].b }, shoe: FW[sc.fw[id]].col }; }));
-      C3.api = A; C3.ok = true; camBox.classList.add("is3d"); el.querySelector("#zzoom").hidden = false; el.querySelector("#z3dh").hidden = false; } catch (e) { C3.ok = false; } });
+      C3.api = A; C3.ok = true; camBox.classList.add("is3d"); zzoom.hidden = false; } catch (e) { C3.ok = false; } });
     el.appendChild(fr); C3.fr = fr; });
   /* Orienter et zoomer la caméra 3D */
   { let d = null; const pts = new Map(); let pinch = 0;
-    cv.addEventListener("pointerdown", e => { if (!C3.ok) return; pts.set(e.pointerId, e); d = { x: e.clientX }; try { cv.setPointerCapture(e.pointerId); } catch (x) {} });
+    cv.addEventListener("pointerdown", e => { if (!C3.ok) return; pts.set(e.pointerId, e); d = { x: e.clientX }; });
     cv.addEventListener("pointermove", e => { if (!C3.ok || !pts.has(e.pointerId)) return; pts.set(e.pointerId, e);
       if (pts.size === 2) { const [a, b] = [...pts.values()], k = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); if (pinch) view.zoom = Math.max(1, Math.min(2.4, view.zoom * k / pinch)); pinch = k; }
       else if (d) { view.pan = Math.max(-1, Math.min(1, view.pan - (e.clientX - d.x) / 170 / view.zoom)); d.x = e.clientX; } });
     const up = e => { pts.delete(e.pointerId); pinch = 0; d = null; }; cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
-    el.querySelector("#zzoom").addEventListener("click", e => { const b = e.target.closest("[data-z]"); if (!b) return; view.zoom = Math.max(1, Math.min(2.4, view.zoom + +b.dataset.z * .45)); if (view.zoom === 1) view.pan = 0; sfx(TICK); }); }
+    const ZL = [1, 1.6, 2.3]; zzoom.addEventListener("click", () => { const i = (ZL.findIndex(z => Math.abs(z - view.zoom) < .2) + 1) % ZL.length; view.zoom = ZL[i]; if (i === 0) view.pan = 0; zzoom.textContent = "Zoom ×" + String(ZL[i]).replace(".", ","); sfx(TICK); }); }
   const dev = () => ({ dl: (st.zoom.l - T.l) / 100, dc: (st.zoom.c - T.c) / 100 });
   const quality = () => { const { dl, dc } = dev(); return Math.max(0, 1 - Math.abs(dl) * 100 / 26) * Math.max(0, 1 - Math.abs(dc) * 100 / 30); };
   const known = () => (G.camlog || {});
@@ -3407,24 +3578,28 @@ function mountZoom(el, ch) {
     const k0 = known(), sig = Object.keys(k0).length + ":" + st.zoom.seen.length;
     if (sig !== marksSig) { marksSig = sig; const ev = camEvents(); marks.innerHTML = st.zoom.seen.map(x => `<i style="left:${(x / FOOTAGE_LEN * 100).toFixed(1)}%"></i>`).join("") + ev.filter(e => k0[camKey(e.id, e.ph)]).map(e => `<i class="ok" style="left:${((e.ph === "in" ? e.m - WALK / 2 : e.m + WALK / 2) / FOOTAGE_LEN * 100).toFixed(1)}%"></i>`).join(""); }
     const lv = enhLevel(t), left = ENH - st.zoom.used;
-    zenh.disabled = playing || !passKey(t) || lv >= PIX.length - 1 || left <= 0;
-    zenhn.textContent = `(${left} restante${left > 1 ? "s" : ""})`;
-    const eh = el.querySelector("#zenhh"), ehT = left > 0 ? `Vieille caméra : l'image est en gros pixels. Il te reste ${left} amélioration${left > 1 ? "s" : ""} pour tout le chapitre : fige un passage, puis choisis bien où t'en servir.` : "Plus d'amélioration pour ce chapitre : l'image restera en gros pixels sur les autres passages."; if (eh.textContent !== ehT) eh.textContent = ehT;
-    zq.style.width = Math.round(quality() * 100) + "%";
+    zenh.hidden = lv >= PIX.length - 1 || left <= 0;
+    zenhn.textContent = `(encore ${left})`;
+    const q01 = quality(); zq.style.width = Math.round(q01 * 100) + "%";
+    /* Étape 1 : tant que l'image n'a jamais été nette, on ne montre que les deux réglages. Dès qu'elle l'est, ils se rangent et le lecteur apparaît. */
+    if (!st.zoom.tuned) { if (q01 >= .6) { if (!sharpT) sharpT = ts; if (ts - sharpT > 700) { st.zoom.tuned = true; saveLS(); play("ok", { vol: .5 }); buzz([20, 30, 20]); } } else sharpT = 0; }
+    if (zs1.hidden !== !!st.zoom.tuned) { zs1.hidden = !!st.zoom.tuned; zs2.hidden = !st.zoom.tuned; }
     const mm = Math.floor(t), ss = Math.floor((t - mm) * 60);
     tt.textContent = `20:${pad2(mm)}:${pad2(ss)}`;
     /* « Noter » n'est proposé que quand il y a quelqu'un à l'image et que l'image est assez nette : le bouton dit ce qui manque */
-    const blurry = quality() < .6, hot = ts < hotUntil, lab = playing ? "Mets en pause pour noter" : !visNow.length ? "Personne à l'image" : blurry ? "Image trop brouillée : règle-la" : hot ? `La caméra chauffe… ${Math.ceil((hotUntil - ts) / 1000)} s` : "Noter ce passage";
-    nb2.disabled = playing || !visNow.length || blurry || hot; if (nb2._l !== lab) { nb2._l = lab; nb2.innerHTML = `<i class="ic ic-note" aria-hidden="true"></i>${lab}`; }
-    const qh = el.querySelector("#zqh"); if (qh) qh.hidden = !blurry;
+    const blurry = q01 < .6, hot = ts < hotUntil, onPass = !playing && visNow.length > 0 && !pick;
+    if (zpass.hidden === onPass) zpass.hidden = !onPass;
+    const lab = blurry ? "Image trop brouillée : règle-la d'abord" : hot ? `La caméra chauffe… ${Math.ceil((hotUntil - ts) / 1000)} s` : "Noter ce passage";
+    nb2.disabled = blurry || hot; if (nb2._l !== lab) { nb2._l = lab; nb2.innerHTML = `<i class="ic ic-note" aria-hidden="true"></i>${lab}`; }
+    const hint = onPass || pick ? "" : playing ? (ff ? "Couloir vide : la vidéo avance vite." : "Quelqu'un passe : mets en pause !") : t >= FOOTAGE_LEN ? "Fin de la vidéo. Fais glisser la barre pour revenir en arrière." : "Lance la vidéo. Quand quelqu'un passe, mets-la en pause.";
+    if (zhint.textContent !== hint) { zhint.textContent = hint; zhint.hidden = !hint; }
+    const qh = el.querySelector("#zqh"); if (qh) qh.textContent = q01 >= .6 ? "Image nette !" : "Fais glisser les deux curseurs, jusqu'à ce que la netteté dépasse le trait.";
     drawLog();
     st.zoom.t = t;
     raf = requestAnimationFrame(frame);
   }
-  [[zl, "l"], [zk, "c"]].forEach(([inp, k]) => inp.addEventListener("input", () => { st.zoom[k] = +inp.value; }));
-  [zl, zk].forEach(inp => inp.addEventListener("change", saveLS));
   pb.addEventListener("click", () => { if (t >= FOOTAGE_LEN) t = 0; setPlay(!playing); sfx(TICK); });
-  rng.addEventListener("input", () => { t = +rng.value; setPlay(false); });
+  el.querySelector("#zretune").addEventListener("click", () => { setPlay(false); st.zoom.tuned = false; sharpT = 0; saveLS(); sfx(TICK); });
   el.querySelectorAll(".stepb").forEach(b => b.addEventListener("click", () => { setPlay(false); t = Math.max(0, Math.min(FOOTAGE_LEN, t + +b.dataset.step * .06)); rng.value = t; sfx(TICK); }));
   zenh.addEventListener("click", () => {
     const k = passKey(t); if (!k || st.zoom.used >= ENH) return;
@@ -3482,12 +3657,12 @@ function mountZoom(el, ch) {
   function drawBatt() {
     if (!batt) return; const left = st.zoom.shot ? 0 : charges;
     batt.innerHTML = `<i class="ic ic-power" aria-hidden="true"></i>Batterie du zoom : <b>${left}</b> photo${left > 1 ? "s" : ""}. ${left ? "Un seul zoom pour tout le chapitre : choisis bien le passage, et décide avec les autres !" : "Batterie vide pour ce chapitre."}`;
-    el.querySelectorAll("[data-tool]").forEach(b => { b.disabled = !left; });
+    el.querySelectorAll("[data-tool]").forEach(b => { b.hidden = !left; });
   }
   el.querySelectorAll("[data-tool]").forEach(b => b.addEventListener("click", () => {
     setPlay(false);
     if (st.zoom.shot) return;
-    if (!footageVisible(t).length) { det.innerHTML = `<p class="oops">Personne à l'image ! Fige la vidéo sur un passage avant de zoomer : tu n'as qu'une seule photo.</p>`; play("error", { vol: .5 }); return; }
+    if (!footageVisible(t).length) return;
     if (quality() < .6) { det.innerHTML = `<p class="oops">L'image est trop brouillée pour zoomer. Règle d'abord la vision de nuit.</p>`; play("error", { vol: .5 }); return; }
     play("select", { vol: .6 }); st.zoom.shot = { kind: b.dataset.tool, t }; saveLS(); showShot(st.zoom.shot); drawBatt();
   }));
@@ -3495,7 +3670,7 @@ function mountZoom(el, ch) {
   drawBatt();
   raf = requestAnimationFrame(frame);
   setPlay(false);
-  window.__zoom = { tune() { st.zoom.l = T.l; st.zoom.c = T.c; zl.value = T.l; zk.value = T.c; }, seek(x) { t = x; rng.value = x; }, play: setPlay, first() { const e = camEvents()[0]; return e.ph === "in" ? e.m - WALK / 2 : e.m + WALK / 2; }, who() { return footageVisible(t).map(v => [v.id, v.ph]); }, state: () => ({ t, playing, c3: C3.ok, ms: C3.api && C3.api.ms, view, seen: st.zoom.seen }) };
+  window.__zoom = { tune() { st.zoom.l = T.l; st.zoom.c = T.c; zl.value = T.l; zk.value = T.c; st.zoom.tuned = true; }, seek(x) { t = x; rng.value = x; }, play: setPlay, first() { const e = camEvents()[0]; return e.ph === "in" ? e.m - WALK / 2 : e.m + WALK / 2; }, who() { return footageVisible(t).map(v => [v.id, v.ph]); }, state: () => ({ t, playing, c3: C3.ok, ms: C3.api && C3.api.ms, view, seen: st.zoom.seen }) };
   return () => { cancelAnimationFrame(raf); saveLS(); };
 }
 
@@ -3506,8 +3681,8 @@ const VOICE = { voisine: { p: 1.1, r: 1, f: 1 }, appel: { p: 1.1, r: 1, f: 1 }, 
 ALL.forEach(i => { VOICE[i] = { ...CHARS[i].voice, dog: CHARS[i].dog, f: CHARS[i].f }; });
 const parseMarks = tx => nb(tx).split(/\[\[(.+?)\]\]/).map((s, i) => ({ s, mark: i % 2 === 1 })).filter(x => x.s);
 /* Les voix les plus naturelles du téléphone : voix « améliorées », « premium » ou Google d'abord. */
-const FEM = /am[ée]lie|audrey|aur[ée]lie|marie|julie|hortense|denise|c[ée]line|virginie|chantal|l[ée]a|sophie|claire|ana[iï]s|eloise|vivienne|brigitte/i;
-const MAL = /thomas|daniel|nicolas|paul|henri|mathieu|antoine|claude|guillaume|yves|jacques|r[ée]my|jean|fabrice|gr[ée]goire/i;
+const FEM = /\bfemale\b|femme|f[ée]minin|x-fr[ac]-|x-vlf-|am[ée]lie|audrey|aur[ée]lie|marie|julie|hortense|denise|c[ée]line|virginie|chantal|l[ée]a|sophie|claire|ana[iï]s|eloise|vivienne|brigitte/i;
+const MAL = /\bmale\b|homme|masculin|x-fr[bd]-|thomas|daniel|nicolas|paul|henri|mathieu|antoine|claude|guillaume|yves|jacques|r[ée]my|jean|fabrice|gr[ée]goire/i;
 const SILLY = /grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|ralph|fred|junior|kathy/i;
 let VOICES = null;
 function frVoices() {
@@ -3515,7 +3690,7 @@ function frVoices() {
   try {
     VOICES = speechSynthesis.getVoices().filter(v => /^fr/i.test(v.lang) && !SILLY.test(v.name)).map(v => ({ v,
       sc: (/premium|enhanced|am[ée]lior|natural|neural|online/i.test(v.name) ? 6 : 0) + (/google/i.test(v.name) ? 4 : 0) + (/^fr[-_]FR/i.test(v.lang) ? 2 : 0) + (v.localService === false ? 1 : 0),
-      g: FEM.test(v.name) ? "f" : MAL.test(v.name) ? "m" : "?" })).sort((a, b) => b.sc - a.sc);
+      g: FEM.test(v.name + " " + v.voiceURI) ? "f" : MAL.test(v.name + " " + v.voiceURI) ? "m" : "?" })).sort((a, b) => b.sc - a.sc);
   } catch (e) { VOICES = []; }
   return VOICES;
 }
@@ -3526,14 +3701,19 @@ function voiceFor(who) {
   const idx = Math.max(0, ALL.indexOf(who)) % Math.min(pool.length, 3);
   return pool[Math.min(idx, pool.length - 1)];
 }
+/* Une phrase prête à dire. Si le téléphone a une voix du bon genre, on la garde presque telle quelle ; sinon on joue sur la hauteur (grave pour les hommes, aiguë pour les femmes). */
+function mkUtter(text, who) {
+  const u = new SpeechSynthesisUtterance(String(text).replace(/\u00a0/g, " ")), V = VOICE[who] || VOICE.labo, pick = voiceFor(who);
+  u.lang = "fr-FR"; if (pick) u.voice = pick.v;
+  const want = V.f ? "f" : "m", sure = pick && pick.g === want, good = pick && pick.sc >= 4;
+  u.pitch = sure ? 1 + (V.p - 1) * .25 : pick && pick.g !== "?" ? (want === "m" ? Math.min(V.p, .55) : Math.max(V.p, 1.5)) : (good ? 1 + (V.p - 1) * .6 : V.p);
+  u.rate = good ? 1 + (V.r - 1) * .5 : V.r; return u;
+}
 function speak(text, who, onend) {
   try {
     const ss = window.speechSynthesis; if (!ss) return false;
     ss.cancel();
-    const u = new SpeechSynthesisUtterance(String(text).replace(/\u00a0/g, " ")), V = VOICE[who] || VOICE.labo, pick = voiceFor(who);
-    u.lang = "fr-FR"; if (pick) u.voice = pick.v;
-    const good = pick && pick.sc >= 4;
-    u.pitch = good ? 1 + (V.p - 1) * .25 : V.p; u.rate = good ? 1 + (V.r - 1) * .5 : V.r;
+    const u = mkUtter(text, who);
     Music.ducking(true);
     u.onend = u.onerror = () => { Music.ducking(false); onend && onend(); };
     ss.speak(u); return u;
@@ -3617,18 +3797,27 @@ function mountOreille(el, ch) {
     const chunks = dog ? [] : chunksOf(o.tx), deck = $q("#rdeck"), keys = $q("#rkeys"), pbtn = $q("#rpause");
     const drawKeys = () => { pbtn.innerHTML = paused ? `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l12-7.5Z" fill="currentColor"/></svg>Reprendre` : `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5v14M17 5v14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>Pause`; };
     /* Une phrase à la fois : quand elle est finie, ses mots importants partent dans le carnet, puis la suivante démarre */
+    /* Toutes les phrases restantes sont confiées d'un coup au téléphone : il les enchaîne sans blanc. Chaque fin de phrase envoie ses mots importants dans le carnet. */
+    let run = 0, due = 0;
+    const arm = j => { due = performance.now() + 6000 + plain(chunks[j]).length * 130; };
+    const finishTape = () => { run++; Music.ducking(false); setState("done", "Fin de la cassette. Les mots importants sont dans ton carnet."); keys.hidden = true; done(i); };
     function sayChunk() {
-      if (state !== "play") return; try { speechSynthesis.cancel(); } catch (e) {}
-      if (ci >= chunks.length) { setState("done", "Fin de la cassette. Les mots importants sont dans ton carnet."); keys.hidden = true; done(i); return; }
+      if (state !== "play") return; run++; try { speechSynthesis.cancel(); } catch (e) {}
+      if (ci >= chunks.length) return finishTape();
       if (paused || lost) return;
-      const mine = ci, t = plain(chunks[ci]); $q("#rst").textContent = `${CHARS[o.who].name} parle… (${ci + 1} sur ${chunks.length})`;
-      /* Certains téléphones ne signalent jamais la fin d'une phrase : un délai de secours fait avancer la cassette */
-      let over = false; const next = () => { if (over) return; over = true; clearTimeout(guard); if (state !== "play" || mine !== ci || paused || lost) return; note(o.who, chunks[mine]); ci++; setTimeout(sayChunk, 220); };
-      utter = speak(t, o.who, next); const guard = setTimeout(next, utter ? 5000 + t.length * 110 : 1400);
-      if (utter) utter.onboundary = () => { vu = 1; };
+      const my = run; Music.ducking(true); arm(ci);
+      const status = j => { $q("#rst").textContent = `${CHARS[o.who].name} parle… (${j + 1} sur ${chunks.length})`; };
+      status(ci);
+      try { for (let j = ci; j < chunks.length; j++) { const u = mkUtter(plain(chunks[j]), o.who);
+        u.onstart = () => { if (my !== run) return; ci = j; arm(j); status(j); };
+        u.onboundary = () => { if (my === run) vu = 1; };
+        u.onend = u.onerror = () => { if (my !== run || state !== "play" || j < ci) return; note(o.who, chunks[j]); ci = j + 1; if (ci >= chunks.length) finishTape(); else arm(ci); };
+        speechSynthesis.speak(u); } } catch (e) {}
     }
+    /* Certains téléphones ne signalent jamais la fin d'une phrase : passé un délai, la cassette avance quand même */
+    const watchdog = () => { if (state === "play" && !paused && !lost && canSpeak && performance.now() > due) { note(o.who, chunks[ci]); ci++; sayChunk(); } };
     keys.addEventListener("click", e => { const b = e.target.closest(".rkey"); if (!b || state !== "play") return; play("select", { vol: .4 }); buzz(12);
-      if (b.dataset.k === "pause") { paused = !paused; drawKeys(); if (paused) { try { speechSynthesis.cancel(); } catch (x) {} $q("#rst").textContent = "Pause. La phrase reprendra au début."; } else sayChunk(); }
+      if (b.dataset.k === "pause") { paused = !paused; drawKeys(); if (paused) { run++; try { speechSynthesis.cancel(); } catch (x) {} Music.ducking(false); $q("#rst").textContent = "Pause. La phrase reprendra au début."; } else sayChunk(); }
       else { ci = Math.max(0, ci - 1); paused = false; drawKeys(); sayChunk(); } });
     const q = () => Math.max(0, 1 - Math.abs(cur.f - T.f) / 28) * (.4 + .6 * Math.max(0, 1 - Math.abs(cur.a - T.a) / 34));
     function render() {
@@ -3690,8 +3879,9 @@ function mountOreille(el, ch) {
         if (state === "tune") $q("#rst").textContent = Q >= .8 ? "Presque… ne bouge plus !" : Q > .45 ? "On entend quelque chose… enlève le grésillement !" : Q > .1 ? "Ça grésille. Tourne doucement." : "Rien que du bruit. Cherche la station.";
       } else if (state === "play" && canSpeak) {
         /* Le signal se perd : la phrase s'arrête, et reprend à son début quand il revient */
-        if (Q < .5 && !lost) { lost = true; try { speechSynthesis.cancel(); } catch (e) {} $q("#rst").textContent = "Signal perdu ! Réajuste les boutons."; play("glitch", { vol: .4 }); }
+        if (Q < .5 && !lost) { lost = true; run++; try { speechSynthesis.cancel(); } catch (e) {} $q("#rst").textContent = "Signal perdu ! Réajuste les boutons."; play("glitch", { vol: .4 }); }
         else if (Q >= .75 && lost) { lost = false; if (!paused) sayChunk(); }
+        watchdog();
       }
       render(); raf = requestAnimationFrame(loop);
     }
@@ -3786,6 +3976,7 @@ const cap1 = t => t.charAt(0).toUpperCase() + t.slice(1);
 function mountPif(el, ch) {
   const C = scn().ch[ch], P = C.pif, st = LC(ch); st.pif = st.pif || { res: {} };
   st.pif.tr = st.pif.tr || {}; st.pif.guess = st.pif.guess || {};
+  Object.keys(st.pif.res).forEach(i => { if (!Array.isArray(st.pif.tr[i]) || st.pif.tr[i].length < 20) { delete st.pif.res[i]; delete st.pif.tr[i]; delete st.pif.guess[i]; } });
   el.innerHTML = `<ol class="pifsteps"><li><i class="ic ic-note" aria-hidden="true"></i>Choisis une phrase</li><li><i class="ic ic-hand" aria-hidden="true"></i>Tends le téléphone au suspect</li><li><i class="ic ic-zoom" aria-hidden="true"></i>Lis le graphique</li></ol>
     <div class="tokens" id="ptok"></div><p class="flairline" id="pflair" hidden></p>
     <div class="stmts" id="pst"></div>`;
@@ -4113,8 +4304,8 @@ const miniTotal = () => (G.minis || []).filter(Boolean).length || 3;
 function vMini() {
   const m = G.mini, I = MINI_INFO[m.kind];
   $app.innerHTML = `${hudHTML()}<main class="wrap mini-wrap">
-    <header class="mini-head"><h1 class="h-ch">${I.title}</h1><span class="mini-stamp">Épreuve<b>${m.slot + 1} sur ${miniTotal()}</b></span>
-      <p class="mini-pitch">${I.pitch}</p><p class="mini-prize"><img src="${ITEMS.part}" alt="">Une part de bûche à gagner</p></header>
+    <header class="mini-head"><h1 class="h-ch">${I.title}</h1><span class="mini-stamp">${G.test ? "Essai<b>pour voir</b>" : `Épreuve<b>${m.slot + 1} sur ${miniTotal()}</b>`}</span>
+      <p class="mini-pitch">${I.pitch}</p><p class="mini-prize">${G.test ? "C'est un essai : rien à gagner, rien à perdre." : `<img src="${ITEMS.part}" alt="">Une part de bûche à gagner`}</p></header>
     <div id="mgate" class="stack"></div>
     <div id="mz" class="stack"></div>
     <div id="mres" class="stack"></div>
@@ -4130,8 +4321,8 @@ function vMini() {
 /* Avant le départ : chacun lit son rôle, puis dit « prêt ». Le chrono ne part que quand tout le monde l'a dit. */
 function gateHTML(m) {
   const U = MINI_UI[m.kind], B = U.brief ? U.brief(m) : null, ids = phoneIds(), mine = !!m.ready[LS.id], left = ids.filter(id => !m.ready[id]);
-  return `${B ? `<section class="card rolecard"><p class="qlabel">${B.ic}${B.t}</p><p>${B.x}</p></section>` : ""}
-    ${ids.length > 1 ? `<ul class="readylist">${ids.map(id => `<li class="${m.ready[id] ? "ok" : ""}">${m.ready[id] ? `<i class="ic ic-check" aria-hidden="true"></i>` : ""}${pname(id)}</li>`).join("")}</ul>` : ""}
+  return `${B ? `<section class="card rolecard"><p class="doc-h">Ordre de mission</p><p class="qlabel">${B.ic}${B.t}</p><p>${B.x}</p></section>` : ""}
+    ${ids.length > 1 ? `<p class="doc-h light">Feuille de présence</p><ul class="readylist">${ids.map(id => `<li class="${m.ready[id] ? "ok" : ""}">${m.ready[id] ? `<i class="ic ic-check" aria-hidden="true"></i>` : ""}${pname(id)}</li>`).join("")}</ul>` : ""}
     ${mine ? `<p class="help center" aria-live="polite">On attend ${left.map(pname).join(", ")}…</p>` : `<button class="btn gold" data-g="ready">${B && B.go || "Je suis prêt !"}</button>${B && B.alt ? `<button class="mini" data-g="ready" data-prep="0">${B.alt}</button>` : ""}`}
     ${IAM_HOST && mine && left.length ? `<button class="mini" data-g="force">Commencer sans attendre</button>` : ""}
     ${m.end ? `<p class="help center">Le chrono (${mmss(m.end - m.at)}) démarre quand tout le monde est prêt.</p>` : ""}`;
@@ -4153,15 +4344,15 @@ function miniFinale(m) {
   const U = MINI_UI[m.kind], win = m.result === "win", box = $("#mres");
   document.querySelector(".mini-head").classList.add("done");
   box._h = null; box.innerHTML = `<section class="fin ${m.result} fin-${m.kind}" aria-live="polite">
-      <div class="fin-scene">${U.finale ? U.finale(m) : ""}</div>
+      <p class="doc-h">Rapport d'épreuve</p><div class="fin-scene">${U.finale ? U.finale(m) : ""}</div>
       <p class="fin-stamp">${win ? "Épreuve réussie !" : "Épreuve ratée"}</p>
-      <p class="fin-line">${win ? "Le groupe gagne une part de bûche." : "Pas de part de bûche cette fois, mais l'enquête continue."}</p>
+      <p class="fin-line">${G.test ? "C'était un essai : rien n'est compté." : win ? "Le groupe gagne une part de bûche." : "Pas de part de bûche cette fois, mais l'enquête continue."}</p>
       ${U.reveal ? `<div class="fin-rev">${U.reveal(m)}</div>` : ""}
-    </section><button class="btn gold" data-a="minicont">Continuer l'enquête</button>`;
+    </section><button class="btn gold" data-a="minicont">${G.test ? "Revenir à la salle" : "Continuer l'enquête"}</button>`;
   scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" });
   play(win ? "miniwin" : "minilose", { vol: .8 }); buzz(win ? [30, 40, 30, 40, 80] : [160, 60, 160]);
   if (U.finaleFx) U.finaleFx(m, box);
-  if (win) { burst(box.querySelector(".fin-scene")); setTimeout(flySlice, calm() ? 0 : 900); }
+  if (win) { burst(box.querySelector(".fin-scene")); if (!G.test) setTimeout(flySlice, calm() ? 0 : 900); }
 }
 /* Une pluie courte de confettis qui part d'un élément */
 function burst(from, n = 26) {
@@ -4210,11 +4401,11 @@ MINI_UI.portrait = {
     let h = "";
     m.chains.forEach((ch, c) => {
       const tag = m.chains.length > 1 ? ` <span class="chain">complice ${c ? "B" : "A"}</span>` : "";
-      if (ch.viewer === me) h += `<section class="card"><p class="qlabel">${MI.eye}Tu es le témoin${tag}</p>
+      if (ch.viewer === me) h += `<section class="card"><p class="doc-h">Déposition du témoin</p><p class="qlabel">${MI.eye}Tu es le témoin${tag}</p>
         <p>Une photo du complice va s'afficher <b>2 secondes</b>. Ensuite, chuchote à l'oreille de <b>${pname(ch.builder)}</b> tout ce que tu as vu. Les autres ne doivent rien entendre !</p>
         ${L.peek < 2 ? `<button class="btn gold" data-p="peek" data-c="${c}">${L.peek ? "Revoir la photo (dernière fois)" : "Voir la photo"}</button>` : `<p class="help dark">Tu as vu la photo deux fois. Chuchote ! ${pname(ch.builder)} peut te poser des questions à l'oreille.</p>`}</section>`;
       if (ch.builder === me) {
-        if (!ch.sketch) h += `<section class="card"><p class="qlabel">${MI.pen}Tu dessines le portrait-robot${tag}</p>
+        if (!ch.sketch) h += `<section class="card"><p class="doc-h">Portrait-robot</p><p class="qlabel">${MI.pen}Tu dessines le portrait-robot${tag}</p>
           <p>Écoute ce que <b>${pname(ch.viewer)}</b> te chuchote et compose le visage. Tu peux lui poser des questions à l'oreille.</p>
           <div class="sketch live">${faceSVG(L.draft)}</div>
           ${FACE_CATS.map((cat, k) => `<div class="cat"><span>${cat.k}</span><div class="opts4">${cat.o.map((o, v) => `<button class="o4${L.draft[k] === v ? " on" : ""}" data-p="opt" data-c="${c}" data-k="${k}" data-v="${v}" aria-pressed="${L.draft[k] === v}">${o}</button>`).join("")}</div></div>`).join("")}
@@ -4223,7 +4414,7 @@ MINI_UI.portrait = {
       }
       if (ch.finder === me) {
         if (!ch.sketch) h += `<section class="card"><p class="qlabel">${MI.find}Tu retrouves le complice${tag}</p><p><b>${pname(ch.builder)}</b> compose le portrait-robot. Regarde-le apparaître :</p><div class="sketch small wait">${faceSVG(ch.draft || [0, 0, 0, 0, 0, 0])}</div></section>`;
-        else if (ch.pick == null) h += `<section class="card"><p class="qlabel">${MI.find}Retrouve le complice${tag}</p>
+        else if (ch.pick == null) h += `<section class="card"><p class="doc-h">Planche des suspects</p><p class="qlabel">${MI.find}Retrouve le complice${tag}</p>
           <p>Lequel de ces 12 visages ressemble au portrait-robot de ${pname(ch.builder)} ? Touche un visage pour le comparer. Un seul essai !</p>
           <div class="compare"><figure><div class="sketch small">${faceSVG(ch.sketch)}</div><figcaption>Le portrait-robot</figcaption></figure>
             <figure><div class="sketch small${L.sel == null ? " empty" : ""}">${L.sel == null ? "" : faceSVG(ch.lineup[L.sel])}</div><figcaption>${L.sel == null ? "Ton choix" : `Visage n°${L.sel + 1}`}</figcaption></figure></div>
@@ -4262,7 +4453,7 @@ MINI_UI.simon = {
     const glow = document.createElement("div"); glow.className = "simonglow"; glow.setAttribute("aria-hidden", "true"); document.body.appendChild(glow);
     miniClean.push(() => glow.remove());
     el.innerHTML = `<div class="simonst" id="sst"></div><div class="sdots" id="sdots" aria-hidden="true"></div>
-      <div class="pads n${mine.length}">${mine.map(k => `<button class="pad" data-k="${k}" style="--pc:${SIMON_PADS[k].c}" aria-label="Boule ${SIMON_PADS[k].n}"><img src="${ITEMS[SIMON_BALLS[k]]}" alt=""><span>${SIMON_PADS[k].n}</span></button>`).join("") || `<p class="help">Pas de boule sur ce téléphone : regarde et aide les autres.</p>`}</div>
+      <div class="pads n${mine.length}" data-t="Coffre à preuves · serrure à lumières">${mine.map(k => `<button class="pad" data-k="${k}" style="--pc:${SIMON_PADS[k].c}" aria-label="Boule ${SIMON_PADS[k].n}"><img src="${ITEMS[SIMON_BALLS[k]]}" alt=""><span>${SIMON_PADS[k].n}</span></button>`).join("") || `<p class="help">Pas de boule sur ce téléphone : regarde et aide les autres.</p>`}</div>
 `;
     const light = (k, ok, long) => { const b = el.querySelector(`.pad[data-k="${k}"]`); if (!b) return; b.classList.remove("lit", "bad"); void b.offsetWidth; b.classList.add(ok === false ? "bad" : "lit"); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove("lit", "bad"), 380);
       if (ok !== false) { glow.style.setProperty("--pc", SIMON_PADS[k].c); glow.classList.add("on"); clearTimeout(glow._t); glow._t = setTimeout(() => glow.classList.remove("on"), long || 300); } };
@@ -4314,11 +4505,11 @@ MINI_UI.photos = {
   mount(el, m) {
     const i = myIdx(), P = { base: m.base, mods: phoneIds().map(id => m.mods[id]) }, items = photoItems(P, i);
     el.innerHTML = `<p class="help">Ta photo cache <b>un détail que les autres n'ont pas</b> : un objet en plus, en moins, ou différent. Décrivez-vous vos photos à voix haute, sans les montrer, puis touche ton détail.</p>
-      <div class="stage photo" id="phst"><svg viewBox="0 0 100 134" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Photo de la scène">
+      <figure class="bigpola"><div class="stage photo" id="phst"><svg viewBox="0 0 100 134" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Photo de la scène">
         <image href="${ART.s[scn().S.scene]}" width="100" height="134" preserveAspectRatio="none"/>
-        ${items.map(it => `<image href="${ITEMS[it.e]}" x="${it.x - 6.5}" y="${it.y - 6.5}" width="13" height="13"/>`).join("")}<g id="phmark"></g></svg></div>
+        ${items.map(it => `<image href="${ITEMS[it.e]}" x="${it.x - 6.5}" y="${it.y - 6.5}" width="13" height="13"/>`).join("")}<g id="phmark"></g></svg></div><figcaption>La scène, exemplaire de ${pname(LS.id)}</figcaption></figure>
       <button class="btn gold" id="phok" disabled>Touche d'abord un détail sur la photo</button>
-      <div id="phst2"></div>`;
+      <div id="phst2" class="roster"></div>`;
     const svg = el.querySelector("svg");
     svg.addEventListener("click", e => {
       const M = G.mini; if (!M || M.result || M.found[LS.id]) return;
@@ -4335,7 +4526,7 @@ MINI_UI.photos = {
     const okb = el.querySelector("#phok");
     if (m.found[LS.id] && md) { setHTML(el.querySelector("#phmark"), `<g class="phfound"><circle cx="${md.x}" cy="${md.y}" r="9" fill="rgba(61,220,132,.25)" stroke="#3ddc84" stroke-width="1.8"/><g transform="translate(${Math.min(78, Math.max(22, md.x))} ${md.y > 20 ? md.y - 13 : md.y + 17}) rotate(-7)"><rect x="-19" y="-5.5" width="38" height="11" rx="1.5" fill="#fffdf6" stroke="#d42a20" stroke-width="1.2"/><text y="3" text-anchor="middle" font-size="7.5" font-weight="900" fill="#d42a20" font-family="Nunito,system-ui,sans-serif">TRUQUÉ</text></g></g>`); if (okb) okb.hidden = true; }
     else if (!m.found[LS.id] && okb && m.wrong !== (el._w || 0)) { el._w = m.wrong; const st = el.querySelector("#phst"); st.classList.remove("shake"); void st.offsetWidth; st.classList.add("shake"); setHTML(el.querySelector("#phmark"), ""); }
-    if (m.result) { el.querySelectorAll(".help,#phst,#phok,#phst2").forEach(x => { x.hidden = true; }); return; }
+    if (m.result) { el.querySelectorAll(".help,.bigpola,#phok,#phst2").forEach(x => { x.hidden = true; }); return; }
     setHTML(el.querySelector("#phst2"), `<ul class="players">${phoneIds().map(id => `<li><b>${pname(id)}</b><span class="rl">${m.found[id] ? `<i class="ic ic-check" aria-hidden="true"></i>trouvé` : "cherche…"}</span></li>`).join("")}</ul>
       <p class="help center">Chances du groupe : ${chancesHTML(m.wrong, m.maxWrong)}</p>`);
   },
@@ -4405,7 +4596,7 @@ MINI_UI.silence = {
     else if (!m.runAt) h = `${m.wake ? `<p class="oops">Nickie s'est réveillé ! ${m.wake.why === "report" ? `${pname(m.wake.who)} a dénoncé un rire.` : `Le téléphone de ${pname(m.wake.who)} a entendu un bruit.`} Il se rendort… Chances : ${chancesHTML(3 - m.tries, 3)}</p>` : ""}
       <button class="btn gold" data-s="go">Chut… on recommence</button>`;
     else h = `<p class="cd" ${now >= m.runAt ? "hidden" : ""}>Chut… <b id="scd">3</b></p>
-      <div class="gagebox"><p class="kicker">Ton gage, en silence :</p><p id="gage" class="gage">…</p></div>
+      <div class="gagebox"><p class="kicker">Ton gage, en silence</p><p id="gage" class="gage">…</p></div>
       <div class="sprogrow"><span>Temps</span><div class="sprog"><i></i></div></div>
       <p class="nkst" id="nkst" aria-live="polite">Nickie dort profondément.</p>
       <button class="btn ghost holdbtn" data-s="report"><i class="holdfill" aria-hidden="true"></i><span>Un rire ? Garde le doigt appuyé ici</span></button>`;
@@ -4517,7 +4708,7 @@ MINI_UI.bombe = {
         ${m.done.bouton ? "" : `<div class="tapsrow"><p class="tapcount">Appuis sur le bouton : <b>${L.taps}</b></p><button class="btn small ghost" data-b="reset" ${L.taps ? "" : "disabled"}>Recommencer</button><button class="btn small gold" data-b="press" ${L.taps ? "" : "disabled"}>Valider</button></div>`}`;
     } else if (me === m.dem) {
       const B = m.B, led = k => `<i class="led${m.done[k] ? " ok" : ""}" aria-label="${m.done[k] ? "désamorcé" : "actif"}"></i>`;
-      h += `<section class="card bombcard"><p class="qlabel"><i class="ic ic-boom" aria-hidden="true"></i>Tu es le démineur</p><p>Tu n'as pas le manuel ! Décris le colis aux autres : couleur du ruban, fils, bouton, symboles. Ils te diront quoi faire.</p>${giftSVG(m)}
+      h += `<section class="card bombcard"><p class="doc-h">Colis suspect · scellé n° ${100 + (G.seed % 900)}</p><p class="qlabel"><i class="ic ic-boom" aria-hidden="true"></i>Tu es le démineur</p><p>Tu n'as pas le manuel ! Décris le colis aux autres : couleur du ruban, fils, bouton, symboles. Ils te diront quoi faire.</p>${giftSVG(m)}
         <div class="module"><p class="mod-h">${led("fils")} Les fils</p><p class="cuthint help dark">${m.done.fils ? "Désamorcé." : "Pour couper un fil, glisse ton doigt en travers, de haut en bas."}</p>
           <svg viewBox="0 0 100 ${B.wires.length * 14 + 4}" class="wires-m">${B.wires.map((w, i) => { const y = 9 + i * 14, c = WIRE_COLS.find(x => x.n === w).c, cut = m.cut.includes(i);
             const bad = cut && i !== B.wire;
@@ -4530,10 +4721,10 @@ MINI_UI.bombe = {
     } else {
       const pages = m.pages[me] || [];
       h += `<p class="help">Seul <b>${pname(m.dem)}</b> voit le colis. Ne montre pas ton écran !</p>`;
-      if (pages.includes("fils")) h += `<section class="card manual"><p class="mod-h">${m.done.fils ? `<i class="ic ic-check" aria-hidden="true"></i>` : `<i class="ic ic-warn" aria-hidden="true"></i>`} Les fils</p><p class="help dark">Demande d'abord la couleur du <b>ruban</b> du colis, puis combien il y a de fils et de quelles couleurs (de haut en bas).</p>
+      if (pages.includes("fils")) h += `<section class="card manual"><p class="doc-h">Manuel de déminage · page 1</p><p class="mod-h">${m.done.fils ? `<i class="ic ic-check" aria-hidden="true"></i>` : `<i class="ic ic-warn" aria-hidden="true"></i>`} Les fils</p><p class="help dark">Demande d'abord la couleur du <b>ruban</b> du colis, puis combien il y a de fils et de quelles couleurs (de haut en bas).</p>
         <ul class="rules">${WIRE_RULES.map(([rb, t]) => `<li><span class="chip" style="--cc:${RIBBONS.find(x => x.n === rb).c}">Ruban ${rb}</span>${wireWords(t)}</li>`).join("")}</ul></section>`;
-      if (pages.includes("bouton")) h += `<section class="card manual"><p class="mod-h">${m.done.bouton ? `<i class="ic ic-check" aria-hidden="true"></i>` : `<i class="ic ic-warn" aria-hidden="true"></i>`} Le bouton</p><p class="help dark">Demande la couleur du bouton et le mot écrit dessus. Lis les règles dans l'ordre : la première qui marche gagne.</p><ol class="rules">${BTN_RULES.map(t => `<li>${t}</li>`).join("")}</ol></section>`;
-      if (pages.includes("symboles")) h += `<section class="card manual"><p class="mod-h">${m.done.symboles ? `<i class="ic ic-check" aria-hidden="true"></i>` : `<i class="ic ic-warn" aria-hidden="true"></i>`} Les symboles</p><p class="help dark">Le démineur voit 4 symboles. Trouvez la seule colonne qui les contient tous les 4 : il appuie dans l'ordre de cette colonne, de haut en bas. Touche une colonne pour la voir en grand.</p>
+      if (pages.includes("bouton")) h += `<section class="card manual"><p class="doc-h">Manuel de déminage · page 2</p><p class="mod-h">${m.done.bouton ? `<i class="ic ic-check" aria-hidden="true"></i>` : `<i class="ic ic-warn" aria-hidden="true"></i>`} Le bouton</p><p class="help dark">Demande la couleur du bouton et le mot écrit dessus. Lis les règles dans l'ordre : la première qui marche gagne.</p><ol class="rules">${BTN_RULES.map(t => `<li>${t}</li>`).join("")}</ol></section>`;
+      if (pages.includes("symboles")) h += `<section class="card manual"><p class="doc-h">Manuel de déminage · page 3</p><p class="mod-h">${m.done.symboles ? `<i class="ic ic-check" aria-hidden="true"></i>` : `<i class="ic ic-warn" aria-hidden="true"></i>`} Les symboles</p><p class="help dark">Le démineur voit 4 symboles. Trouvez la seule colonne qui les contient tous les 4 : il appuie dans l'ordre de cette colonne, de haut en bas. Touche une colonne pour la voir en grand.</p>
         <div class="symcols">${KEY_COLS.map((c, ci) => `<ol class="${L.col === ci ? "zoom" : ""}" aria-label="Colonne ${ci + 1}">${c.map(x => `<li>${x}</li>`).join("")}</ol>`).join("")}</div></section>`;
     }
     setHTML(box, h); tickTimer(el);
@@ -4576,7 +4767,7 @@ MINI_UI.topie = {
       : { ic: MI.remote, t: `Tu as ${mine.length > 1 ? "les flèches" : "la flèche"} ${listFr(mine)}`, x: `Tu ne vois pas le jardin. Appuie sur ta flèche quand <b>${pname(m.nav)}</b> la crie : un appui, un pas.` }; },
   mount(el, m) {
     const mine = Object.keys(m.owner).filter(d => m.owner[d] === LS.id);
-    el.innerHTML = `<div id="tz" class="stack"></div><div id="tarrows" class="dpad n${mine.length}${LS.id === m.nav ? " nav" : ""}"></div>`;
+    el.innerHTML = `<div id="tz" class="stack"></div><div id="tarrows" class="dpad n${mine.length}${LS.id === m.nav ? " nav" : ""}" data-t="Télécommande · morceau de ${pname(LS.id)}"></div>`;
     el.classList.toggle("topie-nav", LS.id === m.nav && mine.length > 0);
     el.querySelector("#tarrows").innerHTML = mine.map(d => `<button class="arrowbtn d-${d}" data-d="${d}" aria-label="Flèche ${DIR_FR[d]}">${arrowSVG(d)}<b>${DIR_FR[d]}</b><i class="paw" aria-hidden="true">${PAW}</i></button>`).join("");
     el.querySelectorAll(".arrowbtn").forEach(b => b.addEventListener("pointerdown", e => { e.preventDefault(); if (G.mini.result) return; play("toggle", { vol: .5 }); buzz(15); b.classList.remove("hit"); void b.offsetWidth; b.classList.add("hit"); intent("move", { d: b.dataset.d }); }));
@@ -4595,7 +4786,7 @@ MINI_UI.topie = {
     const mine = Object.keys(m.owner).filter(d => m.owner[d] === me), cross = `<div class="dmap" role="img" aria-label="Qui a quelle flèche : ${Object.keys(DIR_FR).map(d => `${DIR_FR[d]}, ${pname(m.owner[d])}`).join(" ; ")}">${Object.keys(DIR_FR).map(d => `<span class="dm-${d}${m.owner[d] === me ? " me" : ""}">${arrowSVG(d)}${pname(m.owner[d])}</span>`).join("")}</div>`;
     const ev = m.last ? (m.last.kind === "bump" ? `Bonk ! Topie s'est cogné ${m.last.o === "mare" ? "à la mare" : "contre un obstacle"}.` : m.last.kind === "mur" ? "Topie bute contre la clôture du jardin." : m.last.kind === "peur" ? (m.last.h === "chat" ? "Le chat ! Topie est reparti au départ." : "Splash, la boue ! Topie est reparti au départ.") : `Topie avance ${{ haut: "vers le haut", bas: "vers le bas", gauche: "vers la gauche", droite: "vers la droite" }[m.last.d]}.`) : "";
     let h = `<div class="bombtop"><span class="btimer" data-end="${m.end}"></span><span class="tmoves">${m.moves} pas · ${m.falls} retour${m.falls > 1 ? "s" : ""} au départ</span></div>`;
-    if (me === m.nav) h += `<div class="gardenwrap">${gardenSVG(m)}</div>`;
+    if (me === m.nav) h += `<figure class="plan"><div class="gardenwrap">${gardenSVG(m)}</div><figcaption>Plan du jardin, vu du ciel</figcaption></figure>`;
     else h += `<div class="pawtrack" aria-hidden="true">${Array.from({ length: Math.min(m.moves, 14) }, (_, i) => `<i style="--r:${i % 2 ? 14 : -14}deg">${PAW}</i>`).join("")}</div>`;
     h += `<p class="tev" aria-live="polite">${esc(ev)}</p>`;
     if (phoneIds().length > 1) h += cross;
@@ -4684,7 +4875,7 @@ MINI_UI.uv = {
     const top = `<div class="bombtop"><span class="btimer" data-end="${m.end}"></span>${chancesHTML(m.strikes, m.maxStrikes)}</div>`;
     if (me === m.lamp) {
       if (local || !box.querySelector(".uvlamp")) {
-        box.innerHTML = top + `<section class="card uvlamp"><p class="qlabel">${MI.lamp}Vise une tache, décris la trace</p>
+        box.innerHTML = top + `<section class="card uvlamp"><p class="doc-h">Police scientifique · lampe UV</p><p class="qlabel">${MI.lamp}Vise une tache, décris la trace</p>
           ${L.cam ? `<div class="uvcam"><video id="uvv" playsinline muted autoplay></video><canvas id="uvov" width="360" height="270" aria-hidden="true"></canvas><i class="uvcross" aria-hidden="true"></i></div>`
             : L.manual ? `<p class="help">Sans caméra : touche la couleur de la tache que tu éclaires.</p><div class="uvbtns">${UV_COLS.map((c, i) => `<button class="uvbtn" data-u="spot" data-c="${i}" style="--uc:${c.c}">Tache ${c.n}</button>`).join("")}</div>`
             : `<button class="btn" data-u="on">Allumer la lampe (caméra)</button>`}
@@ -4713,10 +4904,10 @@ MINI_UI.uv = {
 const $app = document.getElementById("app");
 const $ = s => document.querySelector(s);
 let mounted = { key: null, clean: [] };
-let lastFx = -1, activeRole = null, panelClean = null, netDown = false, callOpen = false, ringT = 0;
+let wantTest = false, lastFx = -1, activeRole = null, panelClean = null, netDown = false, callOpen = false, ringT = 0;
 const sheet = { open: false, pick: [], msg: "" };
 function setHTML(el, html) { if (el && el._h !== html) { el._h = html; el.innerHTML = html; } }
-function unmount() { document.querySelectorAll(".polylive,.bigword,.burst,.flyslice").forEach(x => x.remove()); if (panelClean) { try { panelClean(); } catch (e) {} panelClean = null; } mounted.clean.forEach(f => { try { f(); } catch (e) {} }); mounted.clean = []; }
+function unmount() { document.querySelectorAll(".polylive,.bigword,.burst,.flyslice,#gmenu").forEach(x => x.remove()); if (panelClean) { try { panelClean(); } catch (e) {} panelClean = null; } mounted.clean.forEach(f => { try { f(); } catch (e) {} }); mounted.clean = []; }
 function toast(msg, kind) {
   const t = $("#toast"); if (!t) return;
   t.className = "toast show " + (kind || ""); t.textContent = msg;
@@ -4747,7 +4938,7 @@ function musicFor() {
   return "calme";
 }
 function muteBtn() {
-  document.querySelectorAll("#mute,.hmute").forEach(b => {
+  document.querySelectorAll("#mute").forEach(b => {
     b.innerHTML = `<i class="ic ic-${Music.muted ? "mute" : "music"}" aria-hidden="true"></i>`; b.setAttribute("aria-label", Music.muted ? "Remettre le son" : "Couper le son"); b.setAttribute("aria-pressed", Music.muted ? "true" : "false");
   });
 }
@@ -4791,7 +4982,19 @@ function handleFx() {
 }
 
 /* ---------- Bandeau du haut ---------- */
-const hudHTML = () => `<header class="hud" id="hud"><div class="slices" id="hsl" aria-label="Parts de bûche restantes"></div><div class="hmeta" id="hme"></div><button class="hmute" data-a="mute" aria-label="Couper le son"><i class="ic ic-music" aria-hidden="true"></i></button></header>`;
+const hudHTML = () => `<header class="hud" id="hud"><div class="slices" id="hsl" aria-label="Parts de bûche restantes"></div><div class="hmeta" id="hme"></div><button class="hmenu" data-a="menu" aria-label="Menu : son, quitter la partie"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button></header>`;
+/* Le menu du bandeau : le son, arrêter la partie, quitter */
+function gameMenu(open) {
+  let m = document.getElementById("gmenu"); if (!open) { if (m) m.remove(); return; }
+  if (!m) { m = document.createElement("div"); m.id = "gmenu"; m.className = "gmenu"; m.setAttribute("role", "dialog"); m.setAttribute("aria-label", "Menu de la partie"); document.body.appendChild(m); m.addEventListener("click", e => { if (e.target === m) gameMenu(false); }); }
+  const host = G && G.host === LS.id, solo = G && G.code === "SOLO";
+  m.innerHTML = `<div class="gm-in"><p class="gm-h">Menu</p>
+    <button class="btn ghost" data-a="mute">${Music.muted ? "Remettre le son" : "Couper le son"}</button>
+    ${host ? `<button class="btn ghost" data-a="stopgame">${solo ? "Arrêter et revenir à la salle" : "Arrêter la partie pour tout le monde"}</button>` : ""}
+    <button class="btn ghost danger" data-a="leave">Quitter la partie</button>
+    <p class="help center">${host && !solo ? "Si tu quittes, un autre téléphone pourra prendre le relais." : "Quitter te ramène à l'accueil."}</p>
+    <button class="btn gold" data-a="menuclose">Reprendre le jeu</button></div>`;
+}
 const fmtT = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${pad2(s % 60)}`; };
 function updateHud() {
   const nbn = $("#net");
@@ -4844,8 +5047,9 @@ function vHome(msg) {
       <li>Ne montrez pas votre écran : racontez ce que vous trouvez, à voix haute.</li>
       <li>Chaque erreur coûte une part de bûche. Plus de bûche : perdu !</li>
     </ol></section>
-    <button class="btn ghost" data-a="voicetest">🔊 Tester le son (écouteurs ou haut-parleur)</button>
-    <button class="btn ghost" data-a="solo">Essayer seul, sans salle</button>
+    <button class="btn ghost" data-a="tryone">Tester un jeu tout de suite (un rôle, une épreuve)</button>
+    <button class="btn ghost" data-a="solo">Jouer une enquête seul, sans salle</button>
+    <button class="btn ghost" data-a="voicetest">Tester le son (écouteurs ou haut-parleur)</button>
   </main>`;
 }
 const readName = () => { const n = $("#pname"); if (n) { LS.name = n.value.trim().slice(0, 20); saveLS(); } };
@@ -4859,6 +5063,7 @@ function vLobby() {
     <section class="stack"><h2 class="h-sec">Choisis ton rôle</h2><p class="help">Les 4 rôles doivent être pris. À 3, l'un de vous en prend deux. Les rôles tournent à chaque chapitre : tout le monde en essaiera plusieurs.</p><div class="roles" id="lro"></div></section>
     <section class="stack" id="lsto"></section>
     <details class="settings"><summary>Réglages : niveau, épreuves, enveloppes</summary><section class="stack" id="llv"></section></details>
+    ${G.host === LS.id ? `<details class="settings" id="ltest" ${wantTest ? "open" : ""}><summary>Tester un jeu, sans lancer d'enquête</summary><section class="stack" id="ltestin"></section></details>` : ""}
     <div id="lst" class="launchbar"></div>
     <button class="mini leave" data-a="leave">Quitter la salle</button>
   </main>`;
@@ -4888,6 +5093,10 @@ function updateLobby() {
     <button class="lvl wide${G.minisOn !== false ? " on" : ""}" data-a="minison" ${dis} aria-pressed="${G.minisOn !== false}"><b>🎲 Épreuves entre les chapitres : ${G.minisOn !== false ? "oui" : "non"}</b><small>Sans épreuves, la partie est plus courte (environ 20 minutes).</small></button>
     <button class="lvl wide${G.caches ? " on" : ""}" data-a="caches" ${dis} aria-pressed="${!!G.caches}"><b>📦 Enveloppes cachées dans la maison : ${G.caches ? "oui" : "non"}</b><small>À activer si les 3 enveloppes de la feuille à imprimer sont cachées.</small></button>
     ${isHost ? "" : `<p class="help">C'est l'hôte qui choisit l'enquête et le niveau.</p>`}`);
+  if ($("#ltestin")) { const np = G.order.filter(id => G.players[id] && G.players[id].on !== false).length || 1;
+    setHTML($("#ltestin"), `<p class="help">Pour essayer tout de suite, sans enquête : rien n'est compté, et le menu en haut à droite permet d'arrêter. ${G.code === "SOLO" ? "" : "Tous les téléphones de la salle jouent ensemble."}</p>
+      <h3 class="h-sec">Un rôle</h3><div class="testgrid">${ROLE_IDS.map(r => `<button class="lvl" data-a="testrole" data-role="${r}"><b>${roleIco(r)}${ROLES[r].short}</b></button>`).join("")}</div>
+      <h3 class="h-sec">Une épreuve</h3><div class="testgrid two">${MINI_IDS.map(k2 => `<button class="lvl" data-a="testmini" data-kind="${k2}"><b>${MINI_INFO[k2].title}</b><small>${MINI_INFO[k2].need > np ? `Prévue pour ${MINI_INFO[k2].need} téléphones ou plus : ici, un seul joue tous les rôles.` : MINI_INFO[k2].need > 1 ? `À ${MINI_INFO[k2].need} téléphones ou plus.` : "Se joue aussi seul."}</small></button>`).join("")}</div>`); }
   const miss = missingRoles();
   setHTML($("#lst"), isHost
     ? `${miss.length ? `<p class="help">Il manque : ${miss.map(r => ROLES[r].short).join(", ")}</p>` : ""}<button class="btn gold" data-a="start" ${miss.length ? "disabled" : ""}>Lancer l'enquête</button>`
@@ -4947,8 +5156,10 @@ function vWallPlay() {
 function vChapter() {
   const C = scn().ch[G.ch], roles = myRoles(), sc = scn();
   if (!roles.includes(activeRole)) activeRole = roles[0] || null;
+  if (G.test && G.test.role && roles.includes(G.test.role) && vChapter._t !== G.gid) { vChapter._t = G.gid; activeRole = G.test.role; }
   const day = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
   $app.innerHTML = `${hudHTML()}<main class="wrap">
+    ${G.test ? `<p class="testnote">Essai du rôle <b>${ROLES[G.test.role] ? ROLES[G.test.role].short : ""}</b> : rien n'est compté. Pour arrêter, ouvre le menu en haut à droite.</p>` : ""}
     ${titleHTML(C.title)}
     ${G.ch > 0 && roles.length ? `<p class="rotnote">Les rôles ont tourné ! Tu es maintenant <b>${roles.map(r => ROLES[r].name).join(" et ")}</b>.</p>` : ""}
     <details class="gazette" ${LC(G.ch).gzSeen ? "" : "open"}><summary class="mast"><span>N° ${G.ch + 1}</span><b>La Gazette du Réveillon</b><span>${day}</span><em class="g-toggle">Relire le journal</em></summary>
@@ -5200,7 +5411,7 @@ document.addEventListener("click", e => {
     case "voicetest": if (!speak("Bonjour détective. Si tu m'entends, le son fonctionne.", "voisine")) toast("Ce navigateur n'a pas de voix. Les textes s'afficheront quand même.", "info"); else toast("Tu devrais entendre une voix. Sinon, monte le son.", "info"); break;
     case "leave":
       if (b.dataset.armed !== "1") { b.dataset.armed = "1"; const t0 = b.textContent; b.textContent = "Toucher encore pour quitter"; setTimeout(() => { if (b.isConnected) { b.dataset.armed = ""; b.textContent = t0; } }, 3000); break; }
-      leaveRoom(); vHome(); break;
+      gameMenu(false); leaveRoom(); vHome(); break;
     case "claim": sfx(TICK); intent("claim", { role: b.dataset.role }); break;
     case "who": sfx(TICK); intent("who", { who: b.dataset.who }); break;
     case "story": sfx(TICK); intent("story", { story: b.dataset.story }); break;
@@ -5247,7 +5458,15 @@ document.addEventListener("click", e => {
       $("#call").hidden = true; callOpen = false; updateDynamic(); break;
     }
     case "replay": intent("replay"); break;
-    case "mute": audio(); Music.unlock(); Music.toggle(); muteBtn(); break;
+    case "mute": audio(); Music.unlock(); Music.toggle(); muteBtn(); if (document.getElementById("gmenu")) gameMenu(true); break;
+    case "menu": sfx(TICK); gameMenu(true); break;
+    case "menuclose": gameMenu(false); break;
+    case "stopgame":
+      if (b.dataset.armed !== "1") { b.dataset.armed = "1"; const t0 = b.textContent; b.textContent = "Toucher encore pour arrêter"; setTimeout(() => { if (b.isConnected) { b.dataset.armed = ""; b.textContent = t0; } }, 3000); break; }
+      gameMenu(false); intent("replay"); break;
+    case "testmini": readName(); intent("testmini", { kind: b.dataset.kind }); break;
+    case "testrole": readName(); intent("testrole", { role: b.dataset.role }); break;
+    case "tryone": readName(); soloRoom(); wantTest = true; setTimeout(() => { const t = $("#ltest"); if (t) { t.open = true; t.scrollIntoView({ block: "start" }); } }, 60); break;
     case "minicont": b.disabled = true; intent("minicont"); break;
     case "takeover": takeOver(); break;
   }
