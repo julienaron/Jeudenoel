@@ -1466,8 +1466,8 @@ body.pm-open{overflow:hidden}
 .uvnap{padding:8px}
 .uvfl{border-radius:12px;overflow:hidden}
 .uvfloor{display:block;width:100%;height:auto;max-height:62vh}
-.uvsp .glint{animation:breathe 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes breathe{0%,100%{opacity:1}50%{opacity:.22}}
+.uvsp .glint{animation:uvglint 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes uvglint{0%,100%{opacity:1}50%{opacity:.22}}
 .uvsp .mark{opacity:0;transition:opacity .4s}
 .uvsp.on .mark{opacity:1;filter:drop-shadow(0 0 4px #9af3ff)}
 .uvsp.on .glint{opacity:.5;animation-duration:.9s}
@@ -2031,6 +2031,91 @@ button.hh::after{content:"";position:absolute;inset:-6px}
 #mz.topie-nav .plan .gardenwrap svg.garden{height:min(calc(100vh - 446px),118vw)}
 @media (max-height:760px){.pawtrack{display:none}.dpad.n1 .arrowbtn{min-height:108px}.tswap{min-height:0}.tswap:not(.on){display:none}.tev{margin:2px 0}.simonst{margin-top:0}}
 .dpad::before{line-height:1.5!important}
+/* ===== v29 : deuxième tour ===== */
+.helpc .ri,.helpc img{width:34px;height:34px;flex:0 0 34px;border-radius:50%;object-fit:cover}.helpc li p{flex:1;min-width:0}
+body:has(.hud) .globe{top:auto;right:auto;left:10px;bottom:calc(10px + env(safe-area-inset-bottom))}
+.wskip{right:66px}
+.gzr-role.many{display:grid;gap:6px}.gzr-role.many .gzr-r{padding:6px 10px;gap:8px}.gzr-role.many small{display:none}
+.gzr-in:has(.many) .g-photo img{max-height:120px;object-fit:cover}
+.gzr-in .btn{box-shadow:0 0 0 10px rgba(11,18,40,.92),0 -18px 22px 6px rgba(11,18,40,.92)}
+.hh{background:none;color:inherit;padding:0;font-size:inherit}
+button.hh{background:var(--gold);color:var(--ink);font-weight:800;padding:0 12px}
+.settings>summary::after,.recall>summary::after,.zlineup>summary::after,.decoys>summary::after{content:"⌄";margin-left:auto;font-size:1.3em;line-height:1}
+.giant p{white-space:normal;width:86%}
+.whop .bonnet{top:-34%}.wholist{padding-top:14px;row-gap:20px}
+.p-k+h2,.poster-in h2{font-family:var(--display)}
+.votebar .vq b{color:var(--gold)}
+.mini:disabled{opacity:.4;text-decoration:none}
+/* consigne : deux boutons côte à côte, toujours visibles */
+.gatebtns{position:sticky;bottom:8px;z-index:12;display:grid;gap:8px;background:rgba(15,26,53,.94);padding:8px;border-radius:16px;margin:0 -8px}
+.gatebtns.two{grid-template-columns:1fr 1fr}.gatebtns.two .btn{padding:8px 6px;font-size:1.02rem}
+.btn.alt{background:#fffdf6;color:var(--ink);border:3px solid var(--ink)}
+/* bandeau : la consigne reste sous la main, le message ne cache plus le chrono */
+.mhelp.in{display:grid;place-items:center;position:static;transform:none;width:40px;height:40px;font-size:1.15rem;flex:none}
+.mini-head.live:has(~ #mz .bombtop .mhelp.in) .mhelp:not(.in){display:none}
+.uvhelp .mhelp.in{float:right;margin:0 0 4px 8px}
+body:has(.bombtop):not(:has(.dpad)) .toast,body:has(.pads) .toast,body:has(.phchips) .toast{top:auto;bottom:calc(16px + env(safe-area-inset-bottom))}
+body:has(.bombtop):not(:has(.dpad)) .toast:not(.show),body:has(.pads) .toast:not(.show),body:has(.phchips) .toast:not(.show){transform:translate(-50%,240%)}
+body:has(.phchips) .toast{bottom:84px}
+/* portrait */
+.lineup.s4,.lineup.s5,.lineup.s6{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-height:760px){.compare .sketch{width:84px;margin:0 auto}.compare figcaption{font-size:.85rem}.wallhint{margin:3px 0}}
+.relay td,.relay th{overflow-wrap:normal;hyphens:auto}
+@media (max-width:380px){.relay{font-size:.78rem}.relay th:first-child{width:18%}}
+[data-p=send]{margin-top:14px}
+/* simon */
+.spinrow.sl2{margin-top:-2px}.srepbox{min-height:44px;display:grid;place-items:center}
+.pads.armed .pad::after{content:none}
+.pads.armed .pad:not(.lit):not(.bad) img{animation:padglow 1.6s ease-in-out infinite}
+@keyframes padglow{0%,100%{filter:saturate(1.15) drop-shadow(0 0 4px var(--pc))}50%{filter:saturate(1.2) drop-shadow(0 0 18px var(--pc))}}
+.pad.lit img{transform:scale(1.03)}
+.pad span{left:50%;right:auto;transform:translateX(-50%);bottom:13%;background:var(--ink);padding:2px 12px 3px;border-radius:99px;text-shadow:none}
+.pads{padding-top:34px}
+@media (max-height:720px){.pads.n1 .pad{width:min(66vw,31vh)}}
+/* photos */
+.bigpola.fitv{width:min(100%,calc((100vh - 332px)*var(--vh)))}
+.phzoom{position:absolute;inset:0;overflow:hidden;z-index:6;background:#fff;pointer-events:none}.phzoom svg{width:100%;height:100%;transform:scale(2.4);animation:none!important}
+.stage.photo{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.phd summary{color:var(--ink);font-weight:800;justify-content:center}
+.rolecard .btn.ghost.dark{margin-top:14px;color:var(--ink)}
+.fin~#rdybox{position:sticky;bottom:8px;z-index:12}
+/* silence */
+.sleep .nk{width:100%}
+.stickl:disabled{background:#1b2a52!important;color:#ffd97a!important;opacity:1!important;border:2px dashed var(--gold)}
+/* colis */
+.symcols ol.zoom{transform:none;outline:3px solid var(--red)}
+.symzoom{list-style:decimal;margin:10px 0 0;padding:10px 10px 10px 34px;background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:8px;display:grid;gap:4px;font:700 1.1rem var(--body)}.symzoom b{font:700 1.6rem Georgia,serif;display:inline-block;min-width:1.4em}
+@media (max-height:760px){.gift3d{height:min(42dvh,300px)}}
+.giftfin .sock{bottom:88px}.giftfin.lose .gbox{opacity:.4;filter:sepia(.8) brightness(.6)}
+/* topie */
+.pn-gauche svg,.pn-droite svg{transform:none!important}
+.plan .tev,.plan .tswap{color:var(--ink);min-height:0;margin:0;font:700 1.1rem/1.2 var(--hand)}.plan .tswap{color:#b3241b}.plan .tswap:not(.on){display:none}
+.tev:has(+ .tswap.on){display:none}
+.bigword{padding:0 12px;text-align:center}.bigword b{max-width:92vw}.bigword b.long{font-size:clamp(2rem,11vw,3.4rem)}
+.tkeep{min-height:40px;border-radius:99px;border:2px solid var(--ink);background:#fffdf6;font:800 .92rem var(--body);color:var(--ink);padding:0 12px}
+.plan .gardenwrap{padding:20px}
+#mz.topie-nav .plan .gardenwrap svg.garden{height:min(calc(100vh - 416px),118vw)}
+.topiefin .gardenwrap.replay{max-width:250px}
+/* uv */
+.uvcam [data-u=pick]{position:absolute;left:8px;right:8px;bottom:8px;width:auto;z-index:5}
+.uvfound .uvdot{margin-right:8px}
+.uvbtns{grid-template-columns:repeat(4,1fr)!important;gap:6px}.uvbtn{padding:6px 2px!important;font-size:.9rem;min-height:52px}
+.uvbtn.on{outline:4px solid #2a0f55!important;outline-offset:1px}
+@media (max-height:760px){.uvfound .stain{width:110px;height:110px}}
+/* v29 : rôles */
+.nw{white-space:nowrap}
+.pano .pland{bottom:auto;top:calc(64px + env(safe-area-inset-top))}
+.radio>.mini.dark{color:#ffe9b8;align-self:center}
+.r-keys[hidden]{display:grid;visibility:hidden}
+.zdet>.qlabel{color:var(--gold)}
+@media (max-width:374px){.zp{font-size:.7rem;padding-inline:0}.zp span{letter-spacing:-.02em}.zstep .zs-h{white-space:nowrap}.zstep .zs-h .tnum{font-size:.95rem}}
+.poly.big{margin-top:32px;position:relative}.poly.big .pstat{top:auto;bottom:calc(100% + 4px)}
+.pm-so{display:block;margin-top:6px;background:#fff3c9;color:var(--ink);border-radius:8px;padding:8px 12px;font-weight:800}
+.pm-ask{position:absolute;inset:0;z-index:20;background:rgba(5,9,22,.8);display:grid;place-items:end center}
+.tkend{display:block;font-weight:800;color:var(--gold);margin-top:4px}
+.pifmeter:has(#psens[hidden]) .poly.big canvas{height:min(46vh,300px)}
+@media (max-height:720px){.pads.n1 .pad{width:min(60vw,27vh)}}
+.bigstampx{top:22%!important}
 
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js" onload="window.__sbok=1" onerror="window.__sbko=1"></script>
@@ -2341,10 +2426,10 @@ const CALLERS = [
   { name: "Une chanteuse de Katseye", sub: "enfin, c'est ce qu'elle dit", emoji: "🎤", voice: { p: 1.5, r: 1.05 },
     tx: (e, fw, d) => `Allô ? Ici une chanteuse de Katseye. Si, si, je te jure ! Entre deux concerts, j'ai regardé par votre fenêtre : ${e} porte des ${fw} ce soir. Dis à ${d} que son pull mérite une chorégraphie. Je retourne répéter. Bye !` }
 ];
-const FW_QUIPS = ["Je les adore, je dors avec.", "C'est la tradition, on ne discute pas.", "Elles grattent un peu, mais quel style !"];
+const FW_QUIPS = ["Je les adore, je dors avec.", "C'est la tradition, on ne discute pas.", "Ça gratte un peu, mais quel style !"];
 
 /* ---------- Outils ---------- */
-const nb = s => String(s).replace(/« /g, "«\u00a0").replace(/ »/g, "\u00a0»");
+const nb = s => String(s).replace(/« /g, "«\u00a0").replace(/ »/g, "\u00a0»").replace(/ ([:;?!])/g, "\u00a0$1").replace(/(\d\d) h (\d\d)/g, "$1\u00a0h\u00a0$2");
 /* ---------- Voix enregistrées ----------
    Chaque phrase dite à la radio ou au téléphone a son enregistrement (dossier voix/), nommé d'après son texte.
    Pour que toutes les phrases existent, une partie tire son scénario parmi VN variantes par enquête. */
@@ -2359,7 +2444,7 @@ const dogText = tx => { const m = /\(Traduction : «\s*(.*?)\s*»\)\s*$/.exec(nb
 const CALL_WHO = ["mary", "lealara", "katseye"];
 const callWho = seed => CALL_WHO[seed % CALLERS.length];
 const pad2 = n => String(n).padStart(2, "0");
-const hm = m => `20 h ${pad2(m)}`;
+const hm = m => `20\u00a0h\u00a0${pad2(m)}`;
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const nm = id => CHARS[id].name;
 const fe = id => (CHARS[id].f ? "e" : "");
@@ -2553,7 +2638,7 @@ function scn() {
 }
 
 /* Les phrases qui ont un enregistrement dans voix/ (fichier écrit par voix/enum3.js + gen.py) : 640 phrases, 8 caractères chacune */
-const VOIX = new Set("000f5c8f006ad74400b4b55000e89f3b014d422002033ed8021e46b1025c40df025e99ef02cf713f0309d5c903d14e9e040d27970413d1010438c5140444aec40461c4ec04c0881f052fbbf3054012ba05b9cc9005fcf84c06db0d7106edb2d30708567c081f7aff084e290008836cfa08f78d0b098182a409a7ad5909aa7a1f09e34b2309f347a00a656c710b8200ec0b91fc2b0bb1a8140cbc705b0dcf9fb90e39fc990e74c19a0f2f7acb0f3b4ec90f43d35b0f64a4430f893676100e0776109de30210c26f0d10e418081119395311a5c33c11bdf4bf126a894912bd217e144f81fa151cdb1a154cbe1b15684c6c15a758cc15ba90e01642f626165b078716b970b0173dedc5176cf77118c3971e190e2966191264901939b5551a2386031a9737331b02e6d81ba73e741bb4ef591c6e89c51c9e89891d56567d1d7d0c941dac347a1f4d537f1f7a62a41f86318d1fa3f55c1fa6d6fd1fd323ac201ffc47203c9c7620c61ade211dc997212b153d21bf636322799c2923e412b824507dce24a3ade024ae3e8524ccf81a258622a1263ccbf826b82e1726faba26274fc2e72889c11c29af5bfb2a9fd63d2b1210532bb38e4c2bed40d82cbfd4cc2d79dd0b2dd477f12e046f7a2e04f6012e4dafe42e7b64b72ede36062f3688732fb31e91307cc379313ce96732842348328d112e3319e18e335da29a337f109533ac47a2342e8393347d58ed34a5ce873533f4cb35412fb33543b762357bc01b35d69ab235f79b3936a42e5736bd54ed36c9dd2137198f8538044b43380e3314396e0db83a3d52413a6b91c23a714f253b7f6f923c12967b3c1be3a63cdb2a533cf257713d5d1fca3d786d263d810cc63e37bc343f618d814053fb97408bcfe040ca6aa84180df7d41cdc27341f6fd7d4261d85942ec145942fc2a47435e502c4360bd834377a145445b8ccc4469971a44d31e2b44e246dc452789c345693b8c458617c346136758467134c04691283a46b985ae47046cfe470f76ef4729a5bd4815c04a48876e3b48ee8efc493c99d9493e5da5494e328f49d1887f4ae5adf54b2791624c5a61c14c7649924c99098b4cbb91554ce206864d112b134da9a9624e37e1c54e663a6a4e9cf2be5104c85551e28e1251e6bfd2520db0085279082852a4338e5457ce0c55fb4c8b5650494c568d556d56a5684056d4dbd9574b0843574ccffd5789e14c582cef4658420b1f58c3ebd358dbb3585923ed6e5935f58759638a7259e4fca45a2dd0565a77d8ef5aa1ddc55ab186a95af7b9c85ba0546a5bbe93495be462f25c038d515d245c8f5d94b95e5da016dd5dcbee005ea662515f1302575f4a6b7e5f512ba35f93935f5fb7dc2c5fee8be75ff788286016d23360e5bb13615a0d5661864a2861a4364961c92a5461cedde3622a4e14625011b862db934d6413036f656fd38d662bc265668bf0f9673db5ae680e6c1068ba295569178ffb6936483d697c552969f2fa4869ff887b6a759c366b7f475d6c1456c46c7f10166cd62bad6ce7132a6cf878876d7be34f6ddd7d896ea9e4ac6f07089c6f411d7f6f60e3326fb509fd7052dff27107fe8a71faf5b9721d3041726d32ed72a6f94272cbe2cc7373bef673a5ee6173c5a04473eec43c741f053675835eb276d92ea176f4437b7719afd777d380ab78764564788eec41789e7bd178b30bbe7912cf7a795409b779557e4f79c87ac879ca59407a6dd3537c1f43d47d739c697dd4847f7dff32557e6c311a7eb0dcce7f3e57c47f7622f77f81097b801a4c378028f5fb812ff3bc8219a6fa82d9f84f833439ac8493544c84991ce085788e63858bb9c485f44add86261a72862f0f348664f55786975f08873c189e8790713187950dac87d0712d87ee697b88108e5588266689884adf0a8868595589011c2a8907c1ca890d38d88964d64189cbffb18ad754728ba275fb8bc025318bd9cb5b8c41a5ad8cab43b78d2abe488d659aa08e3e9b758e9d50c98ec58a728ed0927a8ee6b8f48f482a2a8fce474a8fd5cc968feb08ee908d17cb914edbe591be224f92b47f1592f33e1a93200bbd9411d5a49420cd9894b120c695bf1e1c964883d8966513c896b2c87c96b85d7e96c25c3f96e4c0fc96ea3680977d8b8d979802bb9801236e987a269598a37cbe98c0d38a9994da5b99cb094e99f120e59ad2eb039b15321f9c4d7bc69d25fa759d8329209dc7b9719e0ae4da9e1d18e39e65e3139e6f0b3e9e7237eea0171492a09b9820a0f0dceba161e8d8a1b0bc86a1ba411da2c69bdba38c0de2a3e7cd34a4254b90a43c36a4a4c3dc35a593f8aba5a1ef72a5e3a501a75471cda77252d7a7fabe89a830a2b3a83304f2a89a7d87a98ac470aa37cb44aa7868c8aa82c98eabb3c23dabd7c070abe5e67fabe96421acc22ac3ad2bb3e4ad89372aade6b2fdae381d30aeab3051af0509d9af2addc5b0288557b063be4bb0d60adfb0d75cc3b15ce8aeb1760e48b189b458b1fac741b27d1b9cb2a878bab322cdacb38611e2b417fe25b4345954b510f140b6433252b67464b8b68c1228b73a8413b8c4c673b8d0a675b988e1c0b9d99d90ba3234f2ba9e7e9dbc0fcb07bc17f124bc1c88c9bc26a325bc5aea1abca07e86bca142dcbce5df4dbd36abc2bd4cdbe2bd5c22e0bd9c3e4fbe40ac98be74237dbed51e48bf55b41fbf663ab0bfe2202bbfebc9d8c07a6abac0cd066ec0f0033fc1711402c1bc51c7c259bc62c33238d6c376bedbc3ca86efc442b0d2c45bbe4ac47868a5c47fd521c4cf86b6c662553cc72230d6c7291984c7e377f4c7e72514c872cf3dc881fee3c9027ae5c90b802bc962ed56c9dc7bb2ca3cb700cb26e04ecb892ec5cbead218cbfd7932cca8d3bdccf448ebcd206687cd29db21ce36e90fceba5b2bced49c9bced9b072cef0c71acf116080cf5e3e52cff837d8cfff5473d016fd25d01a1a6ad072700ad14c303ed1ed7b0dd2260b04d356e8f2d383e2f6d445228ed47ddcaed4d456a0d5ea75e7d6038e91d62a8352d64e59a1d6df01b4d6f2ab59d700b215d753de22d7ed1196d830e8abd852b223d884af7cd8bbff34d934eb6cd9bc6ccadaf11620db51ed3ddbac6d97de77d417de92cae4debf8891deeeb89ae0231516e0394e9fe0fa5901e12b3950e1525437e22d0b14e2ba2584e2f55e11e31477fde3715ee6e418e0c7e4ae36d7e4c23be7e5abc64ee646011be649479ce6511e1ae7608957e7d545e7e86db4aae8e18a43e9b4322fe9bf3f80ea1e3d56ea52cfa0ea7e5d02eac88890eac9e7e1ebca72b1ed52d0eceda1b7a4ee00566bee1d8672eef1dfd8eef6edd2eefa8105ef0ed39fef9d5ee6f076118cf08e477ff17dd60cf1a6a865f2154b27f27d7be8f2c63311f2f251ecf2ff7218f31af5fff3741479f3a79e4ff3b147a1f3defdf2f592bdb7f634b965f662b04df6da9eccf72d7e3cf7ac5430f7b3d577f7cba2aaf8132845f8207d15f87b0c5df8c8730ef9211e56f9c7e857f9d5ac6bf9ee2670fa61f409fb7296b9fc549253fc6881edfc6a7c06fcb5a28efd5a74e1fd8ab5e7fd95b0fcfdefd84aff3f512fff6137feffd8af1effebd350".match(/.{8}/g) || []);
+const VOIX = new Set("000f5c8f006ad74400b4b55000e89f3b014d422002033ed8021e46b1025c40df025e99ef02cf713f0309d5c903d14e9e040d27970413d1010438c5140444aec40461c4ec04c0881f052fbbf3054012ba05b9cc9005fcf84c06db0d7106edb2d30708567c081f7aff084e290008836cfa08f78d0b098182a409a7ad5909aa7a1f09e34b2309f347a00a656c710b8200ec0b91fc2b0bb1a8140cbc705b0dcf9fb90e39fc990e74c19a0f2f7acb0f3b4ec90f43d35b0f64a4430f893676100e0776109de30210c26f0d10e418081119395311a5c33c11bdf4bf126a894912bd217e144f81fa151cdb1a154cbe1b15684c6c15a758cc15ba90e01642f626165b078716b970b0173dedc5176cf77118c3971e190e2966191264901939b5551a2386031a9737331b02e6d81ba73e741bb4ef591c6e89c51c9e89891d56567d1d7d0c941dac347a1f4d537f1f7a62a41f86318d1fa3f55c1fa6d6fd1fd323ac201ffc47203c9c7620c61ade211dc997212b153d21bf636322799c2923e412b824507dce24a3ade024ae3e8524ccf81a258622a1263ccbf826b82e1726faba26274fc2e72889c11c29af5bfb2a9fd63d2b1210532bb38e4c2bed40d82cbfd4cc2d79dd0b2dd477f12e046f7a2e04f6012e4dafe42e7b64b72ede36062f3688732fb31e91307cc379313ce96732842348328d112e3319e18e335da29a337f109533ac47a2342e8393347d58ed34a5ce873533f4cb35412fb33543b762357bc01b35d69ab235f79b3936a42e5736bd54ed36c9dd2137198f8538044b43380e3314396e0db83a3d52413a6b91c23a714f253b7f6f923c12967b3c1be3a63cdb2a533cf257713d5d1fca3d786d263d810cc63e37bc343f618d814053fb97408bcfe040ca6aa84180df7d41cdc27341f6fd7d4261d85942ec145942fc2a47435e502c4360bd834377a145445b8ccc4469971a44d31e2b44e246dc452789c345693b8c458617c346136758467134c04691283a46b985ae47046cfe470f76ef4729a5bd4815c04a48876e3b48b7437548ee8efc493c99d9493e5da5494e328f49d1887f4ae5adf54b2791624c5a61c14c7649924c99098b4cbb91554ce206864d112b134da9a9624e37e1c54e663a6a4e9cf2be5104c85551e28e1251e6bfd2520db0085279082852a4338e5457ce0c55fb4c8b5650494c568d556d56a5684056d4dbd9574b0843574ccffd5789e14c582cef4658420b1f58c3ebd358dbb3585923ed6e5935f58759638a7259e4fca45a2dd0565a77d8ef5aa1ddc55ab186a95af7b9c85ba0546a5bbe93495be462f25c038d515d245c8f5d94b95e5da016dd5dcbee005ea662515f1302575f4a6b7e5f512ba35f93935f5fb7dc2c5fee8be75ff788286016d23360e5bb13615a0d5661864a2861a4364961c92a5461cedde3622a4e14625011b862db934d6413036f656fd38d662bc265668bf0f966cd982a673db5ae680e6c1068ba295569178ffb6936483d697c552969f2fa4869ff887b6a759c366b7f475d6b9a71e46c1456c46c7f10166cd62bad6ce7132a6cf878876d7be34f6ddd7d896ea9e4ac6f07089c6f411d7f6f60e3326fb509fd7052dff27107fe8a71faf5b9721d3041726d32ed72a6f94272cbe2cc7373bef673a5ee6173c5a04473eec43c741f053675835eb276d92ea176f4437b7719afd777d380ab78764564788eec41789e7bd178b30bbe7912cf7a795409b779557e4f79c87ac879ca59407a6dd3537c1f43d47d739c697dd4847f7dff32557e6c311a7eb0dcce7f3e57c47f7622f77f81097b801a4c378028f5fb812ff3bc8219a6fa82d9f84f833439ac8493544c84991ce085788e63858bb9c485f44add86261a72862f0f348664f55786975f08873c189e8790713187950dac87d0712d87ee697b88108e5588266689884adf0a8868595589011c2a8907c1ca890d38d88964d64189cbffb18ad754728ba275fb8bc025318bd9cb5b8c41a5ad8cab43b78d2abe488d659aa08e3e9b758e9d50c98ec58a728ec8b6498ed0927a8ee6b8f48f482a2a8fce474a8fd5cc968feb08ee908d17cb914edbe591be224f92b47f1592f33e1a93200bbd9411d5a49420cd9894b120c695bf1e1c964883d8966513c896b2c87c96b85d7e96c25c3f96e4c0fc96ea3680977d8b8d979802bb9801236e987a269598a37cbe98c0d38a9994da5b99cb094e99f120e59ad2eb039b15321f9c4d7bc69d25fa759d8329209dc7b9719e0ae4da9e1d18e39e65e3139e6f0b3e9e7237eea0171492a09b9820a0f0dceba161e8d8a1b0bc86a1ba411da2c69bdba38c0de2a3e7cd34a4254b90a43c36a4a4c3dc35a593f8aba5a1ef72a5e3a501a75471cda77252d7a7fabe89a830a2b3a83304f2a89a7d87a98ac470aa37cb44aa7868c8aa82c98eabb3c23dabd7c070abe5e67fabe96421acc22ac3ad2bb3e4ad89372aade6b2fdae381d30aeab3051af0509d9af2addc5b0288557b063be4bb0d60adfb0d75cc3b15ce8aeb1760e48b189b458b1fac741b27d1b9cb2a878bab322cdacb38611e2b417fe25b4345954b510f140b6433252b67464b8b68c1228b73a8413b8c4c673b8d0a675b988e1c0b9d99d90ba3234f2ba9e7e9dbc0fcb07bc17f124bc1c88c9bc26a325bc5aea1abca07e86bca142dcbce5df4dbd36abc2bd4cdbe2bd5c22e0bd9c3e4fbe40ac98be74237dbed51e48bf55b41fbf663ab0bfe2202bbfebc9d8c07a6abac0cd066ec0f0033fc1711402c1bc51c7c259bc62c33238d6c376bedbc3ca86efc42fb75dc442b0d2c45bbe4ac47868a5c47fd521c4cf86b6c662553cc72230d6c7291984c7e377f4c7e72514c872cf3dc881fee3c9027ae5c90b802bc962ed56c9dc7bb2ca3cb700cb26e04ecb892ec5cbead218cbfd7932cca8d3bdccf448ebcd206687cd29db21ce36e90fceba5b2bced49c9bced9b072cef0c71acf116080cf5e3e52cff837d8cfff5473d016fd25d01a1a6ad072700ad14c303ed1ed7b0dd2260b04d356e8f2d383e2f6d445228ed47ddcaed4d456a0d5ea75e7d6038e91d62a8352d64e59a1d6df01b4d6f2ab59d700b215d753de22d7ed1196d830e8abd852b223d884af7cd8bbff34d934eb6cd9bc6ccadaf11620db51ed3ddbac6d97de77d417de92cae4debf8891deeeb89ae0231516e0394e9fe0fa5901e12b3950e1525437e22d0b14e2ba2584e2f55e11e31477fde3715ee6e418e0c7e4ae36d7e4c23be7e5abc64ee646011be649479ce6511e1ae7608957e7d545e7e86db4aae8e18a43e9b4322fe9bf3f80ea1e3d56ea52cfa0ea7e5d02eac88890eac9e7e1ebca72b1ed52d0eceda1b7a4ee00566bee1d8672eef1dfd8eef6edd2eefa8105ef0ed39fef9d5ee6f076118cf08e477ff17dd60cf1a6a865f2154b27f27d7be8f2c63311f2f251ecf2ff7218f31af5fff3741479f3a79e4ff3b147a1f3defdf2f592bdb7f634b965f662b04df6da9eccf72d7e3cf7ac5430f7b3d577f7cba2aaf8132845f8207d15f87b0c5df8c8730ef9211e56f9c7e857f9d5ac6bf9ee2670fa61f409fb7296b9fc549253fc6881edfc6a7c06fcb5a28efd420fa3fd5a74e1fd8ab5e7fd95b0fcfdefd84afe33133bff3f512fff6137feffd8af1effebd350".match(/.{8}/g) || []);
 
 /* ============================================================
    LOUPE À 360° : calculs d'angle et position des zones dans le panorama
@@ -2592,7 +2677,7 @@ function pickAt(room, zones, yaw, pitchH, tolDeg = 9, tolH = .09) {
    MINI-JEUX : données et générateurs (même graine = même mini-jeu sur tous les téléphones)
    ============================================================ */
 const MINI_INFO = {
-  portrait: { title: "Le portrait-robot", need: 3, pitch: "Un témoin a aperçu les complices. Retrouvez-les à partir de ce qu'il chuchote." },
+  portrait: { title: "Le portrait-robot", need: 3, pitch: "Un témoin a aperçu un complice. Retrouvez-le à partir de ce qu'il chuchote." },
   simon:    { title: "Le Simon des enquêteurs", need: 1, pitch: "Le coffre à preuves s'ouvre avec une séquence de lumières, répartie sur vos téléphones." },
   photos:   { title: "Les photos truquées", need: 2, pitch: "Quelqu'un a trafiqué les photos de la scène. Chaque téléphone cache un détail que les autres n'ont pas." },
   silence:  { title: "Silence, Nickie dort !", need: 1, pitch: "Nickie dort sur les preuves. Faites les gages de votre écran sans le moindre bruit." }
@@ -2737,7 +2822,7 @@ function pickMinis(seed, n) {
 
 /* ---------- Le cadeau piégé : un démineur voit le colis, les autres ont le manuel ---------- */
 MINI_INFO.bombe = { title: "Le cadeau piégé", need: 2, pitch: "Un colis suspect fait tic-tac sous le sapin. Un seul détective le voit, les autres ont le manuel de désamorçage. Parlez-vous !" };
-MINI_INFO.topie = { title: "La télécommande de Topie", need: 2, pitch: "Topie s'est échappé dans le jardin, en pleine nuit. Il doit rapporter son os et une chaussette avant de rentrer à la niche. Un seul détective voit le jardin, les autres ont chacun un morceau de la télécommande… et le plan change de main !" };
+MINI_INFO.topie = { title: "La télécommande de Topie", need: 2, pitch: "Topie s'est échappé dans le jardin, en pleine nuit ! Ramenez-le à la niche." };
 MINI_IDS.push("bombe", "topie");
 const WIRE_COLS = [{ n: "rouge", c: "#d42a20" }, { n: "vert", c: "#0f9a5a" }, { n: "bleu", c: "#2f6fe0" }, { n: "jaune", c: "#f5c400" }, { n: "blanc", c: "#f4f7fc" }];
 const RIBBONS = [{ n: "rouge", c: "#d42a20" }, { n: "vert", c: "#0f9a5a" }, { n: "or", c: "#e0a800" }, { n: "bleu", c: "#2f6fe0" }];
@@ -3399,8 +3484,10 @@ function startHostLoops() {
 function becomeHost(g) {
   IAM_HOST = true; LS.host = true; saveLS();
   G = g; G.host = LS.id; ensurePlayer(LS.id, LS.name);
-  startHostLoops(); pushState();
+  startHostLoops(); pushState(); rearmWall();
 }
+/* L'intro ou le final continue même si l'hôte a changé ou rechargé sa page */
+function rearmWall() { if (G && G.phase === "wallPlay") timers.push(setTimeout(endWall, Math.max(500, G.wall.startAt + G.wall.dur * 1000 + 600 - Date.now()))); }
 
 /* ---------- La photo de famille : prise une fois dans la soirée, gardée seulement sur les téléphones de la salle ----------
    Elle voyage en petits morceaux par la connexion du jeu ; chaque téléphone la range dans sa mémoire locale. */
@@ -3607,7 +3694,7 @@ async function resume() {
       Net.solo();
       const raw = localStorage.getItem(KEYP + "-G-SOLO");
       if (!raw) return false;
-      IAM_HOST = true; G = JSON.parse(raw); startHostLoops(); pushState(); return true;
+      IAM_HOST = true; G = JSON.parse(raw); startHostLoops(); pushState(); rearmWall(); return true;
     }
     await Net.connect(LS.code);
     if (LS.host) {
@@ -3712,7 +3799,7 @@ function topieFall(m, h, from, n) {
   m.falls++; if (h === "chat") m.catn++; else { m.mud++; m.mudLeft = 6; }
   m.pos = [...m.start]; m.path.push(null, [...m.start]); m.last = { n, kind: "peur", h, by: from };
   m.trail.push({ d: null, fall: h }); if (m.trail.length > 14) m.trail.shift();
-  if (Date.now() - m.navAt > 6000) topieDeal(m, phoneIds()[(phoneIds().indexOf(m.nav) + 1) % phoneIds().length]);
+  if (!m.easy && Date.now() - m.navAt > 6000) topieDeal(m, phoneIds()[(phoneIds().indexOf(m.nav) + 1) % phoneIds().length]);
   m.dist = topieDist(m); return true;
 }
 function miniGo(m) {
@@ -3749,12 +3836,12 @@ function miniIntent(from, k, d) {
   if (k === "minipace") { if (from !== G.host || m.go) return false; m.easy = !!d.on; return true; }
   if (k === "miniready") {
     if (m.go) return false;
-    m.ready[from] = true;
+    m.ready[from] = true; if (m.kind === "uv" && from === m.lamp) m.cam = d.cam !== false;
     if (phoneIds().every(id => m.ready[id]) || (d.force && from === G.host)) miniGo(m);
     return true;
   }
   if (!m.go) return false;
-  if (m.kind === "simon" && k === "simonrep") { if (m.state !== "input" || m.pos !== 0 || m.rep === m.len) return false; m.rep = m.len; m.state = "show"; m.showAt = now + 900; m.flash = null; return true; }
+  if (m.kind === "simon" && k === "simonrep") { if (m.state !== "input" || m.pos !== 0 || (m.rep === m.len && !d.free)) return false; if (!d.free) m.rep = m.len; m.state = "show"; m.showAt = now + 900; m.flash = null; return true; }
   if (m.kind === "simon" && k === "simon") {
     if (m.state !== "input" || m.pads[d.k] !== from) return false;
     const fn = m.fn = (m.fn || 0) + 1;
@@ -3773,7 +3860,7 @@ function miniIntent(from, k, d) {
     }
     return true;
   }
-  if (m.kind === "photos" && k === "photohint") { if (m.found[from] || m.wrong >= m.maxWrong - 1) return false; m.wrong++; m.lastWrong = null; return true; }
+  if (m.kind === "photos" && k === "photohint") { if (m.found[from] || m.wrong >= m.maxWrong - 1) return false; m.wrong++; m.lastWrong = null; fxSend("info", `${G.players[from].name} a demandé un indice. Ampoules restantes : ${m.maxWrong - m.wrong}.`); return true; }
   if (m.kind === "photos" && k === "phototap") {
     const md = m.mods[from]; if (!md || m.found[from] || !(d.x >= -5 && d.x < 105)) return false;
     if (Math.hypot(md.x - d.x, md.y - d.y) < Math.max(10, md.w * .6)) {
@@ -3787,18 +3874,19 @@ function miniIntent(from, k, d) {
       m.wrong++; m.lastWrong = { by: from, n: m.wrong };
       const who = near && dm < 22 ? PHOTO_FR[near.e].replace(/^(un|une|des) /, m => ({ "un ": "Le ", "une ": "La ", "des ": "Les " })[m]) : "La photo";
       const line = /^Les /.test(who) ? "« Nous ? On est d'origine ! »" : "« Moi ? Je suis d'origine ! »";
-      fxSend("info", `${who} : ${line} Fausse piste pour ${G.players[from].name}. Ampoules restantes : ${Math.max(0, m.maxWrong - m.wrong)}.`);
+      fxSend("info", `${who} : ${line} Fausse piste pour ${G.players[from].name} : redemande aux autres ce qu'ils voient là. Ampoules restantes : ${Math.max(0, m.maxWrong - m.wrong)}.`);
       if (m.wrong >= m.maxWrong) return miniEnd(false);
     }
     return true;
   }
   if (m.kind === "silence") {
-    if (k === "silundo") { if (!m.wake || m.wake.why !== "report" || m.wake.who !== from) return false; m.tries++; m.wake = null; fxSend("info", "Fausse alerte ! La chance est rendue."); return true; }
-    if (k === "silgo") { if (m.runAt) return false; m.runAt = now + 3500; m.wake = null; return true; }
+    if (k === "silundo") { if (!m.wake || m.wake.why !== "report" || m.wake.who !== from) return false; m.tries++; m.wake = null; m.endAt = 0; fxSend("info", "Fausse alerte ! La chance est rendue."); return true; }
+    if (k === "silgo") { if (m.runAt || m.tries <= 0) return false; m.runAt = now + 3500; m.wake = null; return true; }
     if (k === "noise") {
       if (!m.runAt || now < m.runAt) return false;
       m.tries--; m.wake = { at: now, who: from, why: d.why === "report" ? "report" : "bruit", lv: +d.lv || 0 }; m.runAt = null;
-      if (m.tries <= 0) return miniEnd(false);
+      /* Dernière chance dénoncée au doigt : quatre secondes pour dire « fausse alerte » */
+      if (m.tries <= 0) { if (m.wake.why === "report") { m.endAt = now + 4000; return true; } return miniEnd(false); }
       return true;
     }
   }
@@ -3822,7 +3910,7 @@ function miniIntent(from, k, d) {
     const n = (m.last ? m.last.n : 0) + 1, strike = what => {
       m.strikes++; m.last = { n, ok: false, what };
       if (m.strikes >= m.maxStrikes) return miniEnd(false);
-      fxSend("info", `${{ fils: "Mauvais fil ! Relisez à deux la règle du ruban.", bouton: "Mauvais nombre d'appuis ! Relisez la page du bouton.", symboles: "Mauvais symbole ! On reprend au premier de la colonne." }[what]} Erreurs : ${m.strikes} sur ${m.maxStrikes}.`); return true;
+      fxSend("info", `${{ fils: "Mauvais fil ! Relisez à deux la règle du ruban.", bouton: "Mauvais nombre d'appuis ! Relisez la page du bouton.", symboles: "Mauvais symbole ! On reprend au premier de la colonne." }[what]} Erreurs : ${m.strikes} sur ${m.maxStrikes}.${Object.values(m.done).some(Boolean) ? " Ce qui est désamorcé le reste." : ""}`); return true;
     };
     const good = what => { m.done[what] = true; m.last = { n, ok: true, what }; if (Object.values(m.done).every(Boolean)) return miniEnd(true); fxSend("right", { fils: "Les fils : désamorcés !", bouton: "Le bouton : désamorcé !", symboles: "Les symboles : désamorcés !" }[what]); return true; };
     if (k === "cut" && !m.done.fils && d.i >= 0 && d.i < m.B.wires.length && !m.cut.includes(d.i)) { m.cut.push(d.i | 0); return d.i === m.B.wire ? good("fils") : strike("fils"); }
@@ -3833,7 +3921,7 @@ function miniIntent(from, k, d) {
     }
     return false;
   }
-  if (m.kind === "topie" && k === "navkeep") { m.kept = m.kept || {}; if (from !== m.nav || m.kept[from]) return false; m.kept[from] = 1; m.navAt += 15000; return true; }
+  if (m.kind === "topie" && k === "navkeep") { m.kept = m.kept || {}; if (from !== m.nav || m.kept[from]) return false; m.kept[from] = 1; m.navAt += 15000; fxSend("info", "Le plan reste 15 secondes de plus."); return true; }
   if (m.kind === "topie" && k === "move") {
     if (m.navN > 1 && now - m.navAt < 600 && now >= m.navAt) return false;   /* les flèches viennent de changer de main */
     if (!DIRS[d.d] || m.owner[d.d] !== from) return false;
@@ -3864,7 +3952,7 @@ function miniIntent(from, k, d) {
     if (k === "resketch") { if (ch.builder !== from || !ch.sketch || ch.pick != null || ch.sel != null) return false; ch.draft = ch.sketch; ch.sketch = null; return true; }
     if (k === "psel" || k === "pout") {
       if (!phoneIds().includes(from) || !ch.sketch || ch.pick != null || !(d.i >= 0 && d.i < ch.lineup.length)) return false;
-      if (k === "psel") ch.sel = d.i | 0; else { ch.out = ch.out || {}; if (ch.out[d.i]) delete ch.out[d.i]; else ch.out[d.i] = 1; if (ch.out[d.i] && ch.sel === d.i) ch.sel = null; }
+      if (k === "psel") ch.sel = d.i | 0; else { ch.out = ch.out || {}; if (ch.out[d.i]) delete ch.out[d.i]; else ch.out[d.i] = 1; }
       return true;
     }
     if (k === "pick") {
@@ -3882,6 +3970,7 @@ function miniTick() {
   const m = G && G.mini; if (!m || m.result || G.phase !== "mini" || !m.go) return false;
   const now = Date.now();
   if (m.kind === "simon" && m.state === "show" && now >= m.showAt + m.len * SIMON_STEP() * 1000 + 250) { m.state = "input"; m.pos = 0; return true; }
+  if (m.kind === "silence" && m.endAt && now >= m.endAt) { m.endAt = 0; return miniEnd(false); }
   if (m.kind === "silence" && m.runAt && now - m.runAt >= silenceDur() * 1000) return miniEnd(true);
   if ((m.kind === "bombe" || m.kind === "topie" || m.kind === "uv") && now >= m.end) { m.timeout = true; return miniEnd(false); }
   if (m.kind === "topie") {
@@ -4211,7 +4300,7 @@ function drawFinale(ctx, t, W, H) {
     const alpha = isX ? 1 : 1 - dark, grow = isX ? 1 + easeIO(clamp01((t - 8.2) / 1.1)) * (Math.min(s * .62, H * .62) / d - 1) : 1;
     const fx = Math.max(s * .32, Math.min(W - s * .32, xs[i])), cx = isX ? lerp(xs[i], fx, reveal) : xs[i], cy = isX ? lerp(ys[i], H * .52, reveal) : ys[i];
     if (alpha <= .01) return;
-    ctx.save(); ctx.globalAlpha = alpha; ctx.filter = `brightness(${(.14 + glow * .86 + (isX ? reveal * .9 : 0)).toFixed(2)})`;
+    ctx.save(); ctx.globalAlpha = alpha; ctx.filter = `brightness(${Math.min(1.05, .14 + glow * .86 + (isX ? reveal * .9 : 0)).toFixed(2)})`;
     discImg(ctx, AVIMG[id], cx, cy, d * grow, glow > .6 || (isX && reveal > 0) ? "#ffc633" : "#2a3350"); ctx.restore();
   });
   FINALE_LIT = t > 1.2 && t < 8 && best < d * .5 ? lit : -1;
@@ -4226,7 +4315,7 @@ function drawFinale(ctx, t, W, H) {
   if (t < 2.2) bigText(ctx, "Les preuves parlent…", W / 2, H * .16, s * .1 * clamp01(t / .5), "#9ad8ff", "#0b1228", 0, W * .9);
   else if (t < 8) bigText(ctx, t < 5.6 ? "Qui est le coupable ?" : "Ce serait… ?", W / 2, H * .16, s * .085, "#fff", "#0b1228", 0, W * .9);
   if (t >= 8.6) {
-    const lt = t - 8.6, tx = Math.max(s * .45, Math.min(W - s * .45, xX));
+    const lt = t - 8.6, ttl = `C'EST ${nm(sc.X).toUpperCase()} !`; ctx.font = `400 ${s * .13}px ${FONT}`; const half = Math.min(Math.min(W, s * 1.4) * .92, ctx.measureText(ttl).width) / 2 + s * .05, tx = Math.max(half, Math.min(W - half, xX));
     bigText(ctx, `C'EST ${nm(sc.X).toUpperCase()} !`, tx + Math.sin(t * 28) * s * .005, H * .15, s * .13 * easeIO(clamp01(lt / .35)), "#ffc633", "#d42a20", -.03, Math.min(W, s * 1.4) * .92);
     const bk = clamp01((lt - .6) / .4), dd = Math.min(s * .62, H * .62);
     if (bk > 0) discImg(ctx, STIMG[sc.story], Math.max(s * .32, Math.min(W - s * .32, xX)) + dd * .4, H * .52 + dd * .38, dd * .38 * (.5 + .5 * easeIO(bk)), "#fff7ea");
@@ -4548,7 +4637,7 @@ function mountPano(host, ch, onPick, opts = {}) {
   cv.addEventListener("pointerdown", e => { ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, moved: 0, first: !ptrs.size, dy0: dragYaw, dp0: dragPitch }); try { cv.setPointerCapture(e.pointerId); } catch (x) {} });
   cv.addEventListener("pointermove", e => { const q = ptrs.get(e.pointerId); if (!q) return; const dx = e.clientX - q.x, dy = e.clientY - q.y; q.moved = Math.max(q.moved, Math.hypot(dx, dy));
     if (!q.first || q.moved < 8) return; forced = null; dragYaw = q.dy0 - dx * .25; dragPitch = Math.max(-35, Math.min(35, q.dp0 - dy * .12)); });
-  cv.addEventListener("pointerup", e => { const q = ptrs.get(e.pointerId); ptrs.delete(e.pointerId); if (q && q.moved < 8 && hot) { const z = hot; close(); onPick(z); } });
+  cv.addEventListener("pointerup", e => { const q = ptrs.get(e.pointerId); ptrs.delete(e.pointerId); if (q && q.moved < 8) { if (hot) { const z = hot; close(); onPick(z); } else { msg.textContent = "Rien ici. Mets le rond sur un objet, puis touche."; sfx(TICK); } } });
   cv.addEventListener("pointercancel", e => { ptrs.delete(e.pointerId); });
   /* Sans ça, Android envoie un « clic » au panneau sous le doigt juste après la fermeture de la pièce. */
   cv.addEventListener("touchend", e => e.preventDefault(), { passive: false });
@@ -4644,7 +4733,8 @@ function mountLoupe(el, ch) {
     gclean.forEach(f => { try { f(); } catch (e) {} }); gclean = [];
     const found = Object.keys(st.loupe).reverse().map(id => C.loupe.find(s => s.id === id)).filter(Boolean);
     const real = C.loupe.filter(s => !s.decoy), got = real.filter(s => st.loupe[s.id] === "d").length;
-    el.querySelector("#lcount").textContent = `Fouille : ${found.length} sur ${C.loupe.length} · preuves nettoyées : ${got} sur ${real.length}`;
+    el.querySelector("#lcount").innerHTML = `<span class="nw">Fouille : ${found.length} sur ${C.loupe.length}</span> · <span class="nw">preuves nettoyées : ${got} sur ${real.length}</span>`;
+    { const le = el.querySelector("#lenter"), fini = found.length === C.loupe.length; le.classList.toggle("gold", !fini); le.classList.toggle("ghost", fini); if (fini) le.innerHTML = `${MI.find}Revoir la pièce`; }
     if (fresh) lastGot = fresh; else if (!lastGot) lastGot = (found.find(z => st.loupe[z.id] === "d" && !z.decoy) || {}).id;
     const reals = found.filter(s => !s.decoy).sort((a, b) => (st.loupe[a.id] === "d") - (st.loupe[b.id] === "d")), fakes = found.filter(s => s.decoy);
     const fakeHTML = fakes.length ? `<details class="decoys" ${fresh && fakes.some(f => f.id === fresh) || lastDecoy ? "open" : ""}><summary><span class="fp-stamp">Fausses pistes</span> ${fakes.length} objet${fakes.length > 1 ? "s" : ""} sans rapport</summary>${fakes.map(s => `<p class="decoy-line" data-clue="${s.id}"><img src="${clueImg(s)}" alt=""><span><b>${s.t}</b> ${s.tx}</span></p>`).join("")}</details>` : "";
@@ -4747,7 +4837,7 @@ function mountZoom(el, ch) {
   const r = mkRng((G.seed || 1) * 3 + ch * 101 + 17), T = { l: 15 + r() * 70, c: 15 + r() * 70 };
   st.zoom.l = st.zoom.l ?? (T.l > 50 ? 6 : 94); st.zoom.c = st.zoom.c ?? (T.c > 50 ? 8 : 92);
   const tools = scn().ch[ch].zoomTools, S = scn().S;
-  el.innerHTML = `<p class="help">La caméra du couloir filme dans le noir, depuis le plafond. <b>Note chaque passage</b> : qui, et dans quel sens.</p>
+  el.innerHTML = `<p class="help">${ch ? `<b>${ROLE_JOB.zoom[ch]}</b> Retrouve le bon passage dans la vidéo.` : "La caméra du couloir filme dans le noir, depuis le plafond. <b>Note chaque passage</b> : qui, et dans quel sens."}</p>
     <div class="cam" id="zcam"><canvas id="zc" aria-label="Vidéo de nuit de la caméra du couloir"></canvas><span class="camalert" id="zalert" hidden>Mouvement</span><span class="camff" id="zff" hidden>Avance rapide</span>
       <button class="camzoom" id="zzoom" hidden aria-label="Changer le zoom de la caméra">Zoom ×1</button></div>
     <div class="zstep" id="zs1"><p class="zs-h"><b>1</b>Règle l'image</p>
@@ -4763,7 +4853,7 @@ function mountZoom(el, ch) {
       <p class="zhint" id="zhint" aria-live="polite"></p>
       <div class="zpass" id="zpass" hidden><p class="zs-h"><b>3</b>Quelqu'un passe !</p>
         <button class="btn" id="znote"><i class="ic ic-note" aria-hidden="true"></i>Noter ce passage</button>
-        <button class="btn ghost" id="zenh"><i class="ic ic-contrast" aria-hidden="true"></i>Rendre l'image plus nette <b id="zenhn"></b></button>
+        <button class="btn ghost" id="zenh"><i class="ic ic-contrast" aria-hidden="true"></i>Agrandir les détails <b id="zenhn"></b></button>
         <div class="zoomtools">${tools.map(k => `<button class="tool" data-tool="${k}">Photo de près : ${k === "feet" ? "les pieds" : "le pull"}</button>`).join("")}</div>
         ${tools.length ? `<p class="help small" id="zbatt"></p>` : ""}</div>
       <button class="mini" id="zretune">Image brouillée ? La régler à nouveau</button></div>
@@ -4806,7 +4896,8 @@ function mountZoom(el, ch) {
   const camBox = el.querySelector("#zcam"), alertEl = el.querySelector("#zalert"), ffEl = el.querySelector("#zff"), marks = rng.marks, zs1 = el.querySelector("#zs1"), zs2 = el.querySelector("#zs2"), zpass = el.querySelector("#zpass"), zhint = el.querySelector("#zhint"), zzoom = el.querySelector("#zzoom"), view = { pan: 0, zoom: 1 };
   const PLAY = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 4.5v15l12-7.5Z" fill="currentColor"/></svg>`, PAUSE = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 5v14M17 5v14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>`;
   const closeForm = () => { form.innerHTML = ""; pick = null; camBox.classList.remove("pin"); el.classList.remove("zpicking"); };
-  const setPlay = p => { playing = p; pb.innerHTML = p ? PAUSE : PLAY; pb.setAttribute("aria-label", p ? "Pause" : "Lecture"); if (p) { closeForm(); if (!st.zoom.shot) det.innerHTML = ""; } };
+  const toCam = () => requestAnimationFrame(() => { const d = camBox.getBoundingClientRect().top - 64; if (Math.abs(d) > 6) scrollBy({ top: d, behavior: calm() ? "auto" : "smooth" }); });
+  const setPlay = p => { if (playing && !p && footageVisible(t).length && el.isConnected) toCam(); playing = p; pb.innerHTML = p ? PAUSE : PLAY; pb.setAttribute("aria-label", p ? "Pause" : "Lecture"); if (p) { closeForm(); if (!st.zoom.shot) det.innerHTML = ""; } };
   /* Le couloir en 3D : la scène est dessinée dans un cadre caché, puis recopiée ici en petits pixels (la « vieille caméra »). Sans elle, le dessin vu du plafond reste. */
   const C3 = { ok: false, api: null, n: 0, slow: 0 };
   if (typeof obj3dCheck === "function") obj3dCheck().then(ok => {
@@ -4832,7 +4923,7 @@ function mountZoom(el, ch) {
     const done = ev.filter(e => k[camKey(e.id, e.ph)]);
     const inN = ev.filter(e => e.ph === "in"), inD = inN.filter(e => k[camKey(e.id, "in")]).length;
     if (ch === 0) cnt.textContent = inD < inN.length ? `· entrées trouvées : ${inD} sur ${inN.length}` : "· toutes les entrées sont trouvées !"; else cnt.textContent = `· ${done.length} passage${done.length > 1 ? "s" : ""} noté${done.length > 1 ? "s" : ""}`; marksSig = "";
-    log.innerHTML = done.length ? done.map(e => `<li><span class="tnum">20:${pad2(Math.floor(e.m))}</span> ${nm(e.id)} ${e.ph === "in" ? "entre " + S.in : "sort " + S.from}.</li>`).join("")
+    log.innerHTML = done.length ? done.map(e => `<li><span class="tnum">${hm(Math.floor(e.m))}</span> ${nm(e.id)} ${e.ph === "in" ? "entre " + S.in : "sort " + S.from}.</li>`).join("")
       + (done.length === ev.length ? `<li class="done">Fin de l'enregistrement : personne d'autre n'est passé. ${listNames(scn().away)} n'apparaissent sur aucune image.</li>` : "")
       : `<li class="empty">Le journal est vide. Fige l'image quand quelqu'un passe, puis note-le.</li>`;
   }
@@ -4860,15 +4951,15 @@ function mountZoom(el, ch) {
     zenhn.textContent = `(encore ${left})`;
     const q01 = quality(); zq.style.width = Math.round(q01 * 100) + "%";
     /* Étape 1 : tant que l'image n'a jamais été nette, on ne montre que les deux réglages. Dès qu'elle l'est, ils se rangent et le lecteur apparaît. */
-    if (!st.zoom.tuned) { if (q01 >= .6) { if (!sharpT) sharpT = ts; if (ts - sharpT > 700) { st.zoom.tuned = true; saveLS(); play("ok", { vol: .5 }); buzz([20, 30, 20]); } } else sharpT = 0; }
+    if (!st.zoom.tuned) { if (q01 >= .6) { if (!sharpT) sharpT = ts; if (ts - sharpT > 700) { st.zoom.tuned = true; saveLS(); toCam(); play("ok", { vol: .5 }); buzz([20, 30, 20]); } } else sharpT = 0; }
     if (zs1.hidden !== !!st.zoom.tuned) { zs1.hidden = !!st.zoom.tuned; zs2.hidden = !st.zoom.tuned; }
     const mm = Math.floor(t), ss = Math.floor((t - mm) * 60);
     tt.textContent = `20:${pad2(mm)}:${pad2(ss)}`;
     /* « Noter » n'est proposé que quand il y a quelqu'un à l'image et que l'image est assez nette : le bouton dit ce qui manque */
     const blurry = q01 < .6, hot = ts < hotUntil, onPass = !playing && visNow.length > 0 && !pick;
     if (zpass.hidden === onPass) zpass.hidden = !onPass;
-    const lab = blurry ? "Image trop brouillée : règle-la d'abord" : hot ? `La caméra chauffe… ${Math.ceil((hotUntil - ts) / 1000)} s` : "Noter ce passage";
-    nb2.disabled = blurry || hot; if (nb2._l !== lab) { nb2._l = lab; nb2.innerHTML = `<i class="ic ic-note" aria-hidden="true"></i>${lab}`; }
+    const kn = onPass && k0[passKey(t)], lab = kn ? "Déjà dans le journal" : blurry ? "Image trop brouillée : règle-la d'abord" : hot ? `La caméra chauffe… ${Math.ceil((hotUntil - ts) / 1000)} s` : "Noter ce passage";
+    nb2.disabled = blurry || hot || !!kn; if (nb2._l !== lab) { nb2._l = lab; nb2.innerHTML = `<i class="ic ic-note" aria-hidden="true"></i>${lab}`; }
     const hint = onPass || pick ? "" : playing ? (ff ? "Couloir vide : la vidéo avance vite." : "Quelqu'un passe : mets en pause !") : t >= FOOTAGE_LEN ? "Fin de la vidéo. Fais glisser la barre pour revenir en arrière." : "Lance la vidéo. Quand quelqu'un passe, mets-la en pause.";
     if (zhint.textContent !== hint) { zhint.textContent = hint; zhint.hidden = !hint; }
     const qh = el.querySelector("#zqh"); if (qh) qh.textContent = q01 >= .6 ? "Image nette !" : "Fais glisser les deux curseurs, jusqu'à ce que la netteté dépasse le trait.";
@@ -4893,11 +4984,11 @@ function mountZoom(el, ch) {
     camBox.classList.add("pin"); el.classList.add("zpicking");
     /* On a déjà noté l'entrée de cette personne : sa sortie se note d'un toucher */
     if (v0 && v0.ph === "out" && known()[camKey(v0.id, "in")] && !known()[camKey(v0.id, "out")] && !nb2._full) {
-      form.innerHTML = `<section class="card zform quick"><div class="zq1">${av(v0.id)}<p><b>${CHARS[v0.id].name}</b> ressort ? Tu l'as déjà vu${fe(v0.id)} entrer.</p></div><button class="btn gold" id="zqok">Oui, ${CHARS[v0.id].name} sort à 20:${pad2(mm)}</button><button class="mini dark" id="zqno">Non, c'est quelqu'un d'autre</button></section>`;
+      form.innerHTML = `<section class="card zform quick"><div class="zq1">${av(v0.id)}<p><b>${CHARS[v0.id].name}</b> ressort ? Tu l'as déjà vu${fe(v0.id)} entrer.</p></div><button class="btn gold" id="zqok">Oui, ${CHARS[v0.id].name} sort vers ${hm(mm)}</button><button class="mini dark" id="zqno">Non, c'est quelqu'un d'autre</button></section>`;
       pick = { who: v0.id, ph: "out", quick: true };
       requestAnimationFrame(() => { const d = form.getBoundingClientRect().top - (56 + camBox.offsetHeight + 8); scrollBy({ top: d, behavior: calm() ? "auto" : "smooth" }); }); return; }
     nb2._full = false;
-    form.innerHTML = `<section class="card zform"><p class="qlabel">Qui passe à 20:${pad2(mm)} ?</p>
+    form.innerHTML = `<section class="card zform"><p class="qlabel">Qui passe vers ${hm(mm)} ?</p>
       <div class="zwho">${sus.map((id, i) => `<button class="zp" data-who="${id}" aria-pressed="false"><canvas class="ztop" data-top="${id}" aria-hidden="true"></canvas><span>${av(id)}${CHARS[id].name}</span></button>`).join("")}</div>
       <p class="qlabel">Dans quel sens ?</p><div class="dt-btns"><button class="zdir" data-ph="out" aria-pressed="false">Vers la salle à manger</button><button class="zdir" data-ph="in" aria-pressed="false">Vers ${dirTo}</button></div>
       <p class="oops" id="zmsg" aria-live="polite" hidden></p><button class="btn gold" id="zok" disabled>Noter dans le journal</button><button class="mini dark" id="zcancel">Annuler</button></section>`;
@@ -4905,6 +4996,7 @@ function mountZoom(el, ch) {
     requestAnimationFrame(() => { const d = form.getBoundingClientRect().top - (56 + camBox.offsetHeight + 8); scrollBy({ top: d, behavior: calm() ? "auto" : "smooth" }); });
   });
   form.addEventListener("click", e => {
+    if (e.target.closest("#zgo")) { closeForm(); toCam(); return setPlay(true); }
     if (!pick) return;
     const w = e.target.closest("[data-who]"), p = e.target.closest("[data-ph]"), ok = e.target.closest("#zok,#zqok"); if (e.target.closest("#zqno")) { nb2._full = true; closeForm(); nb2.click(); return; }
     if (w) { pick.who = w.dataset.who; form.querySelectorAll("[data-who]").forEach(b => b.setAttribute("aria-pressed", b === w)); play("tick", { vol: .4 }); }
@@ -4920,11 +5012,11 @@ function mountZoom(el, ch) {
       /* Le passage noté devient une photo qui tombe dans le journal */
       let shot = ""; try { shot = cv.toDataURL("image/jpeg", .7); } catch (x) {}
       camBox.classList.remove("pin"); el.classList.remove("zpicking"); camBox.classList.remove("flashing"); void camBox.offsetWidth; camBox.classList.add("flashing"); setTimeout(() => form.scrollIntoView({ block: "center", behavior: calm() ? "auto" : "smooth" }), 60);
-      form.innerHTML = `<figure class="zpola">${shot ? `<img src="${shot}" alt="">` : ""}<figcaption>20:${pad2(Math.floor((camEvents().find(e => e.id === hit.id && e.ph === hit.ph) || { m: t }).m))} · ${nm(hit.id)} ${hit.ph === "in" ? "entre " + S.in : "sort " + S.from}</figcaption></figure>`; pick = null; return;
+      form.innerHTML = `<figure class="zpola">${shot ? `<img src="${shot}" alt="">` : ""}<figcaption>${hm(Math.floor((camEvents().find(e => e.id === hit.id && e.ph === hit.ph) || { m: t }).m))} · ${nm(hit.id)} ${hit.ph === "in" ? "entre " + S.in : "sort " + S.from}</figcaption></figure><button class="btn gold" id="zgo">Continuer la vidéo</button>`; pick = null; return;
     }
     play("error", { vol: .6 }); buzz(120); msg.hidden = false;
     /* Deux erreurs sur le même passage : la caméra chauffe un quart de minute (on ne devine pas au hasard) */
-    const pk = passKey(t) || "x"; miss[pk] = (miss[pk] || 0) + 1; if (miss[pk] >= 2) { miss[pk] = 0; hotUntil = performance.now() + 15000; closeForm(); toast("Trop d'essais au hasard : la caméra chauffe. Regarde bien l'image, puis réessaie dans 15 secondes.", "info"); return; }
+    const pk = passKey(t) || "x"; miss[pk] = (miss[pk] || 0) + 1; if (miss[pk] >= 2) { miss[pk] = 0; hotUntil = performance.now() + 15000; closeForm(); toCam(); toast("Trop d'essais au hasard : la caméra chauffe. Regarde bien l'image, puis réessaie dans 15 secondes.", "info"); return; }
     const sameWho = vis.find(v => v.id === pick.who), v0 = vis[0];
     if (sameWho) msg.textContent = "C'est la bonne personne, mais regarde dans quel sens elle marche.";
     else if (!!CHARS[v0.id].dog !== !!CHARS[pick.who].dog) msg.textContent = CHARS[v0.id].dog ? "Regarde mieux : ça marche à quatre pattes !" : "Regarde mieux : ça marche sur deux jambes !";
@@ -4949,7 +5041,7 @@ function mountZoom(el, ch) {
     if (!footageVisible(t).length) return;
     if (quality() < .6) { det.innerHTML = `<p class="oops">L'image est trop brouillée pour zoomer. Règle d'abord la vision de nuit.</p>`; play("error", { vol: .5 }); return; }
     if (b.dataset.sure !== passKey(t)) { b.dataset.sure = passKey(t); const t0 = b.textContent; b.textContent = "Sûr ? C'est la seule ! Touche encore"; sfx(TICK); setTimeout(() => { if (b.isConnected) { b.dataset.sure = ""; b.textContent = t0; } }, 4000); return; }
-    play("select", { vol: .6 }); st.zoom.shot = { kind: b.dataset.tool, t }; saveLS(); footageVisible(t).forEach(v => intent("know", { k: `${ch}:zoom:${b.dataset.tool}:${v.id}:${v.ph}` })); showShot(st.zoom.shot); drawBatt();
+    play("select", { vol: .6 }); st.zoom.shot = { kind: b.dataset.tool, t }; saveLS(); footageVisible(t).forEach(v => intent("know", { k: `${ch}:zoom:${b.dataset.tool}:${v.id}:${v.ph}` })); showShot(st.zoom.shot); drawBatt(); requestAnimationFrame(() => det.scrollIntoView({ block: "center", behavior: calm() ? "auto" : "smooth" }));
   }));
   if (st.zoom.shot) showShot(st.zoom.shot);
   drawBatt();
@@ -5078,7 +5170,7 @@ function mountOreille(el, ch) {
   }
   function drawCar() {
     car.innerHTML = st.oreille.carnet.length
-      ? st.oreille.carnet.map((n, k) => `<li class="${fresh.includes(k) ? "fresh" : ""}">${av(n.who)}<span><b>${CHARS[n.who].name}</b> : ${n.s && n.s.includes(n.tx) ? esc(n.s).replace(esc(n.tx), `<mark>${esc(n.tx)}</mark>`) : `<mark>${esc(n.tx)}</mark>`}</span></li>`).join("")
+      ? st.oreille.carnet.map((n, k) => `<li class="${fresh.includes(k) ? "fresh" : ""}">${av(n.who)}<span><b>${CHARS[n.who].name}</b> : ${[].concat(n.tx).reduce((h, w) => h.replace(esc(nb(w)), `<mark>${esc(nb(w))}</mark>`), esc(nb(n.s || [].concat(n.tx).join(", "))))}</span></li>`).join("")
       : `<li class="empty">Les mots importants s'inscrivent ici quand tu as bien entendu une cassette jusqu'au bout.</li>`;
   }
   let fresh = [];
@@ -5086,7 +5178,11 @@ function mountOreille(el, ch) {
   const plain = t => t.replace(/\[\[|\]\]/g, "");
   function note(who, raw) {
     const short = plain(raw).replace(/\u00a0/g, " ").trim(); fresh = [];
-    parseMarks(raw).filter(g => g.mark).forEach(g => { if (!st.oreille.carnet.some(c => c.who === who && c.tx === g.s)) { st.oreille.carnet.push({ who, tx: g.s, s: short.length <= 110 ? short : "" }); fresh.push(st.oreille.carnet.length - 1); } });
+/* Une phrase complète, notée une seule fois, avec tous ses mots importants surlignés */
+    const body = plain(raw.replace(/^.*Traduction : « (.*) »\)$/, "$1")).replace(/\u00a0/g, " ").trim(), sents = body.match(/[^.!?…]+[.!?…]*/g) || [body];
+    parseMarks(raw).filter(g => g.mark).forEach(g => { const w = g.s.replace(/\u00a0/g, " "), sen = (sents.find(x => x.includes(w)) || short).trim();
+      const old = st.oreille.carnet.find(c => c.who === who && c.s === sen); if (old) { old.tx = [].concat(old.tx); if (!old.tx.includes(w)) old.tx.push(w); return; }
+      st.oreille.carnet.push({ who, tx: [w], s: sen }); fresh.push(st.oreille.carnet.length - 1); });
     if (fresh.length) { saveLS(); drawCar(); play("feutre1", { vol: .5 }); buzz(12); }
   }
   function done(i) {
@@ -5117,7 +5213,7 @@ function mountOreille(el, ch) {
       <p class="khelp" ${st.oreille.taught ? "hidden" : ""}>Pose le doigt sur un bouton et glisse <b>vers la droite</b> pour le tourner.</p>
       <p class="r-state" id="rst" aria-live="polite">Cherche d'abord la station, puis enlève le grésillement.</p>
       ${canSpeak ? "" : `<p class="quote fuzzy" id="rtxt">«\u00a0${esc(nb(text))}\u00a0»</p>`}
-      <button class="mini dark" id="rmut" hidden>Le son est coupé : le rallumer</button><button class="mini dark" id="rread" hidden>Je n'entends pas bien : lire le texte</button><p class="quote" id="rfull" hidden></p>
+      <button class="mini dark" id="rmut" hidden>Le son est coupé : le rallumer</button><button class="mini dark" id="rread">Je n'entends pas bien : lire le texte</button><p class="quote" id="rfull" hidden></p><button class="btn gold" id="rnext" hidden></button>
       ${dog ? `<div class="dogtr" id="dtr" hidden><p class="dt-h">Traducteur canin</p><p class="help dark">Écoute les 4 aboiements, puis recopie-les dans l'ordre.</p>
         <div class="dt-slots" id="dts"></div><div class="dt-btns"><button class="btn small" data-d="ouaf">Ouaf !</button><button class="btn small" data-d="grrr">Grrr…</button></div>
         <div class="dt-btns"><button class="mini dark" data-d="redo">Réécouter les aboiements</button><button class="mini dark" data-d="clr">Effacer</button></div><p class="dt-ticket" id="dtk" hidden></p></div>` : ""}
@@ -5207,7 +5303,8 @@ function mountOreille(el, ch) {
         wg.gain.setTargetAtTime(Music.muted || df > 14 ? 0 : .05 * (1 - cur.a / 100) * (1 - df / 14), t, .05);
       }
     }
-    function setState(s, msg) { state = s; $q("#rst").textContent = msg; }
+    function setState(s, msg) { state = s; $q("#rst").textContent = nb(msg);
+      if (s === "done") setTimeout(() => { const nx = $q("#rnext"); if (!nx) return; const more = C.oreille.some((_, j) => !st.oreille.played[j]); nx.hidden = false; nx.textContent = more ? "Cassette suivante" : "Lire mon carnet"; const an = $q("#rant"); if (an) an.hidden = true; }, 60); }
     function startTalk() {
       if (dog) { setState("dog", "Signal capté ! Le traducteur canin s'allume."); $q("#dtr").hidden = false; drawSlots(); setTimeout(playBarks, 400); return; }
       setState("play", `Signal capté ! ${CHARS[o.who].name} parle…`); play("select", { vol: .5 }); buzz([15, 30, 15]); saveLS();
@@ -5245,11 +5342,12 @@ function mountOreille(el, ch) {
       }
     });
     const t0 = performance.now(); let lastTurn = t0;
+    $q("#rnext").addEventListener("click", () => { const n = C.oreille.findIndex((_, j) => !st.oreille.played[j]); if (n >= 0) { play("open", { vol: .5 }); open(n); } else { stop(); drawCas(); car.scrollIntoView({ block: "center", behavior: calm() ? "auto" : "smooth" }); } });
     $q("#rmut").addEventListener("click", () => { audio(); Music.unlock(); Music.toggle(); muteBtn(); });
     /* Pour une oreille fatiguée : le texte s'affiche, et la cassette compte comme écoutée */
     $q("#rread").addEventListener("click", () => { const f = $q("#rfull"); f.hidden = false; f.textContent = "« " + text + " »"; $q("#rread").hidden = true; run++; stopCs(); stopGhost(); if (dog) $q("#dtr").hidden = true; keys.hidden = true; Music.ducking(false); setState("done", "Voici le texte de la cassette."); done(i); });
     function loop(ts) {
-      { const mu = $q("#rmut"), rd = $q("#rread"); if (mu.hidden === !!Music.muted) mu.hidden = !Music.muted; const want = state !== "done" && ts - t0 > 20000 && $q("#rfull").hidden; if (rd.hidden === want) rd.hidden = !want;
+      { const mu = $q("#rmut"), rd = $q("#rread"); if (mu.hidden === !!Music.muted) mu.hidden = !Music.muted; const want = state !== "done" && $q("#rfull").hidden; if (rd.hidden === want) rd.hidden = !want;
         if (cur.f + cur.a !== loop.k) { loop.k = cur.f + cur.a; lastTurn = ts; } if (state === "tune" && ts - lastTurn > 10000 && !ant) { lastTurn = ts; knobs.forEach(q => { q.classList.add("teach"); setTimeout(() => q.classList.remove("teach"), 3500); }); const kh = $q(".khelp"); if (kh) kh.hidden = false; } }
       /* L'antenne : la direction du téléphone remplace le bouton Station (un tour complet = tout le cadran) */
       if (ant) {
@@ -5410,8 +5508,8 @@ function mountPif(el, ch) {
   function scratchOff() { if (scratch) { try { scratch.src.stop(); } catch (e) {} scratch = null; } }
   function drawList() {
     const [fo, fn] = flair(); el.querySelector("#pfst").hidden = fn > 0;
-    el.querySelector("#ptok").innerHTML = `Tests restants : ${Array.from({ length: P.tokens }, (_, i) => `<span class="tok${i < left() ? "" : " used"}" aria-hidden="true"></span>`).join("")}<span class="sr">${left()} sur ${P.tokens}</span>`;
-    const fl = el.querySelector("#pflair"); fl.hidden = !fn; if (fn) fl.textContent = `${FLAIR[Math.min(4, Math.round(fo / fn * 3) + (fo === fn && fn >= 2 ? 1 : 0))]} : ${fo} bonne${fo > 1 ? "s" : ""} lecture${fo > 1 ? "s" : ""} sur ${fn}`;
+    el.querySelector("#ptok").innerHTML = `Tests restants : ${Array.from({ length: P.tokens }, (_, i) => `<span class="tok${i < left() ? "" : " used"}" aria-hidden="true"></span>`).join("")}<span class="sr">${left()} sur ${P.tokens}</span>${left() <= 0 ? `<span class="tkend">Plus de test : dis au groupe ce que tu as trouvé !</span>` : ""}`;
+    const fl = el.querySelector("#pflair"); fl.hidden = fn < 2; if (fn) fl.textContent = `${FLAIR[Math.min(4, Math.round(fo / fn * 3) + (fo === fn && fn >= 2 ? 1 : 0))]} : ${fo} bonne${fo > 1 ? "s" : ""} lecture${fo > 1 ? "s" : ""} sur ${fn}`;
     el.querySelector("#pst").innerHTML = P.items.map((it, i) => {
       const done = st.pif.res[i], g = st.pif.guess[i];
       return `<button class="stmt${done ? " done" : ""}" data-i="${i}" ${!done && left() <= 0 ? "disabled" : ""}>
@@ -5423,7 +5521,7 @@ function mountPif(el, ch) {
   function drawMeter() {
     const it = P.items[sel], done = st.pif.res[sel], g = st.pif.guess[sel];
     ov.querySelector("#pmwho").innerHTML = `${av(it.who)} ${nameOf(it.who)}`; ov.querySelector("#pmq").innerHTML = quoteHTML(it);
-    ov.querySelector("#psl").textContent = cam ? "Touche pour lancer la mesure" : `Le pouce de ${nameOf(it.who)}, sans le lever`;
+    ov.querySelector("#psl").textContent = cam ? "Touche pour lancer la mesure" : `Le pouce ${/^[AEIOUYÉÈH]/i.test(nameOf(it.who)) ? "d'" : "de "}${nameOf(it.who)}, sans le lever`;
     sens.querySelector("b").textContent = cam ? "Doigt sur la caméra" : "Pouce ici";
     sens.hidden = !!done; judge.hidden = !(done && !g) || suspense > 0; doneBtn.hidden = !g || suspense > 0; camBtn.hidden = !!done || !!test;
     camBtn.textContent = cam ? "Revenir au pouce sur l'écran" : "Mesurer avec la caméra : doigt sur l'objectif";
@@ -5434,7 +5532,8 @@ function mountPif(el, ch) {
       : cam ? `Tends le téléphone à <b>${nameOf(it.who)}</b>. Le bout de son index va sur l'objectif arrière, puis touche le capteur.`
       : `Tends le téléphone à <b>${nameOf(it.who)}</b>. ${pron(it.who) === "elle" ? "Si elle" : "S'il"} n'est pas là, quelqu'un joue son rôle.`;
   }
-  function verdictMsg(i) { const ok = (st.pif.guess[i] === "v") === P.items[i].ok; return ok ? "<b>Bien lu !</b> Tu as l'œil d'un vrai détective." : `<b>Raté, flair de poisson rouge !</b> ${P.items[i].ok ? "La courbe restait dans la zone verte : c'était la vérité." : "Regarde les pics : ils sortent de la zone verte."}`; }
+  function verdictMsg(i) { const it = P.items[i], so = it.v ? `<span class="pm-so">${esc(nb(cap1(it.v.replace(/^(PETIT MENSONGE|MENSONGE|VRAI)\s*[.!]\s*/i, ""))))}</span>` : ""; return verdict0(i) + so; }
+  function verdict0(i) { const ok = (st.pif.guess[i] === "v") === P.items[i].ok; return ok ? "<b>Bien lu !</b> Tu as l'œil d'un vrai détective." : `<b>Raté, flair de poisson rouge !</b> ${P.items[i].ok ? "La courbe restait dans la zone verte : c'était la vérité." : "Regarde les pics : ils sortent de la zone verte."}`; }
   const cx = j => j / PN * 340, cy = v => 75 - v * 62;
   function paper() {
     ctx.fillStyle = "#f6f1e3"; ctx.fillRect(0, 0, 340, 150);
@@ -5482,7 +5581,7 @@ function mountPif(el, ch) {
       const shown = bpm + (it.ok || test.el < PT1 ? 0 : Math.round(18 * Math.min(1, (test.el - PT1) / 2)));
       /* Le cœur se sent dans la main : une petite vibration à chaque battement */
       if (test.holding && ts - beatAt > 60000 / shown) { beatAt = ts; buzz(8); sens.classList.remove("beat"); void sens.offsetWidth; sens.classList.add("beat"); }
-      if (!test.holding) { msg.innerHTML = cam ? `<b>Le doigt a glissé !</b> Remets le bout de l'index bien à plat sur l'objectif arrière.` : `<b>Le pouce a glissé !</b> Remets-le sur le capteur pour continuer.`; stat.textContent = "En pause"; }
+      if (!test.holding) { msg.innerHTML = cam ? `<b>Le doigt a glissé !</b> Remets le bout de l'index bien à plat sur l'objectif arrière.` : `<b>Garde le pouce posé !</b> Remets-le sur le capteur pour continuer.`; stat.textContent = "En pause"; }
       else if (ph === 1) { msg.innerHTML = CHARS[it.who].dog ? `<b>Question de contrôle.</b> Pif demande : « ${nameOf(it.who)}, tu es bien un gentil chien ? »` : `<b>Question de contrôle.</b> Pif demande : « Tu t'appelles bien ${nameOf(it.who)} ? » Réponds « Oui ».`; stat.textContent = "Calibrage…"; }
       else { msg.innerHTML = `<b>Maintenant, la phrase !</b> ${nameOf(it.who)} la répète à voix haute en regardant Pif dans les yeux.`; stat.textContent = "Mesure…"; }
       if (test.holding) stat.textContent += ` · ${shown} battements`;
@@ -5495,7 +5594,7 @@ function mountPif(el, ch) {
   function finish() {
     const i = test.i; share(true); st.pif.res[i] = true; st.pif.tr[i] = test.rec.map(v => Math.round(v * 1000) / 1000); test = null; saveLS(); scratchOff();
     sens.classList.remove("holding"); play("drop", { vol: .6 }); buzz([40, 40, 40]);
-    drawList(); drawMeter(); msg.innerHTML = `<b>Mesure terminée. Rends le téléphone à Pif !</b> ` + msg.innerHTML;
+    drawList(); drawMeter(); msg.innerHTML = `<b>Mesure terminée. Rends le téléphone à Pif !</b> ` + msg.innerHTML;
   }
   function begin() {
     if (sel == null || st.pif.res[sel]) return false;
@@ -5526,7 +5625,7 @@ function mountPif(el, ch) {
       play("tampon", { vol: .9 }); setTimeout(() => play(good ? "ok" : "ko", { vol: .5 }), 450); buzz(it.ok ? [60, 40, 30] : [120, 50, 120, 50, 160]); drawList(); drawMeter(); }, calm() ? 200 : 1100);
   });
   function openMeter(i) { sel = i; test = null; suspense = 0; lostAt = 0; ov.hidden = false; document.body.classList.add("pm-open"); stamp.classList.remove("slam"); drawMeter(); ov.querySelector("#pmback").focus({ preventScroll: true }); }
-  function closeMeter() { if (test && test.rec.length && !confirm("La mesure est en cours. L'arrêter ? Le test n'est pas compté.")) return; test = null; scratchOff(); sens.classList.remove("holding"); ov.hidden = true; document.body.classList.remove("pm-open"); sel = null; drawList(); }
+  function closeMeter() { if (test && test.rec.length && !closeMeter.sure) { test.holding = false; const c = document.createElement("div"); c.className = "pm-ask"; c.innerHTML = `<div class="gm-in paper"><p class="gm-h">Arrêter la mesure ?</p><p class="mtext">Le test ne sera pas compté.</p><button class="btn gold" data-q="0">Continuer la mesure</button><button class="btn ghost dark" data-q="1">Arrêter</button></div>`; c.addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (!b) return; c.remove(); if (b.dataset.q === "1") { closeMeter.sure = true; closeMeter(); closeMeter.sure = false; } }); ov.appendChild(c); return; } test = null; scratchOff(); sens.classList.remove("holding"); ov.hidden = true; document.body.classList.remove("pm-open"); sel = null; drawList(); }
   ov.querySelector("#pmback").addEventListener("click", closeMeter); doneBtn.addEventListener("click", closeMeter);
   el.querySelector("#pst").addEventListener("click", e => { const b = e.target.closest(".stmt"); if (!b || b.disabled) return; play("tick", { vol: .4 }); openMeter(+b.dataset.i); });
   drawList(); raf = requestAnimationFrame(frame);
@@ -5697,10 +5796,10 @@ function vMini() {
   </main>`;
   miniPrev = null; miniMounted = false; miniFin = null; miniClean.forEach(f => f()); miniClean = [];
   mounted.clean.push(() => { miniClean.forEach(f => { try { f(); } catch (e) {} }); miniClean = []; });
-  document.querySelector("[data-mh]").addEventListener("click", () => { sfx(TICK); missionSheet(); });
+  $app.querySelector(".mini-wrap").addEventListener("click", e => { if (e.target.closest("[data-mh]")) { sfx(TICK); missionSheet(); } });
   $("#mgate").addEventListener("click", async e => {
     const b = e.target.closest("[data-g]"); if (!b) return;
-    if (b.dataset.g === "ready") { b.disabled = true; audio(); const U = MINI_UI[G.mini.kind]; if (G.mini.kind === "uv") MINI_UI.uv._manual = b.dataset.prep === "0"; if (U.prep && b.dataset.prep !== "0") await U.prep(); sfx(TICK); buzz(20); intent("miniready"); }
+    if (b.dataset.g === "ready") { b.disabled = true; audio(); const U = MINI_UI[G.mini.kind]; if (G.mini.kind === "uv") MINI_UI.uv._manual = b.dataset.prep === "0"; if (U.prep && b.dataset.prep !== "0") await U.prep(); sfx(TICK); buzz(20); intent("miniready", { cam: b.dataset.prep !== "0" }); }
     if (b.dataset.g === "pace") { sfx(TICK); intent("minipace", { on: b.dataset.v === "1" }); }
     if (b.dataset.g === "force") intent("miniready", { force: true });
   });
@@ -5710,8 +5809,8 @@ function missionSheet() {
   const m = G.mini, U = MINI_UI[m.kind], B = U.brief ? U.brief(m) : null; if (!B) return;
   document.querySelectorAll(".msheet").forEach(x => x.remove());
   const o = document.createElement("div"); o.className = "gmenu msheet"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Ma mission");
-  o.innerHTML = `<div class="gm-in paper"><p class="gm-h">Ma mission</p><p class="qlabel">${B.ic}${B.t}</p><div class="mtext">${B.x.replace(/<br><button[\s\S]*?<\/button>/, "")}</div>${m.end || m.kind === "simon" || m.kind === "silence" ? `<p class="help dark">Rythme : <b>${m.easy ? "tranquille" : "normal"}</b>.</p>` : ""}<button class="btn gold">C'est clair !</button></div>`;
-  o.addEventListener("click", e => { if (e.target === o || e.target.closest(".btn")) o.remove(); }); document.body.appendChild(o); miniClean.push(() => o.remove());
+  o.innerHTML = `<div class="gm-in paper"><p class="gm-h">Ma mission</p><p class="qlabel">${B.ic}${B.t}</p><div class="mtext">${B.x.replace(/<br><button[\s\S]*?<\/button>/, "")}</div><p class="help dark">Rythme <b>${m.easy ? "tranquille" : "normal"}</b> : ${PACE_TX[m.kind][m.easy ? 1 : 0]}.</p><button class="btn gold">C'est clair !</button></div>`;
+  const sh0 = m.showAt; o.addEventListener("click", e => { if (e.target === o || e.target.closest(".btn")) { o.remove(); if (m.kind === "simon" && G.mini && G.mini.state === "input" && G.mini.pos === 0 && G.mini.showAt === sh0 && hostNow() - sh0 < 60000 && o._show) intent("simonrep", { free: 1 }); } }); o._show = m.kind === "simon" && m.state === "show"; document.body.appendChild(o); miniClean.push(() => o.remove());
 }
 const PACE_TX = { portrait: ["photo 2 secondes", "photo 4 secondes"], simon: ["de 3 à 6 boules", "de 2 à 5 boules"], photos: ["3 erreurs permises", "5 erreurs permises, indice plus tôt"], silence: ["25 secondes", "15 secondes"], bombe: ["3 minutes", "4 minutes 30"], topie: ["2 minutes 30", "3 minutes 45, plan plus long"], uv: ["2 minutes, 2 piles", "3 minutes, 3 piles"] };
 /* Avant le départ : chacun lit son rôle, puis dit « prêt ». Le chrono ne part que quand tout le monde l'a dit. */
@@ -5719,7 +5818,7 @@ function gateHTML(m) {
   const U = MINI_UI[m.kind], B = U.brief ? U.brief(m) : null, ids = phoneIds(), mine = !!m.ready[LS.id], left = ids.filter(id => !m.ready[id]);
   return `${B ? `<section class="card rolecard"><p class="doc-h">Ordre de mission</p><p class="qlabel">${B.ic}${B.t}</p><p>${B.x}</p></section>` : ""}
     ${ids.length > 1 ? `<p class="doc-h light">Feuille de présence</p><ul class="readylist">${ids.map(id => `<li class="${m.ready[id] ? "ok" : ""}">${m.ready[id] ? `<i class="ic ic-check" aria-hidden="true"></i>` : ""}${pname(id)}</li>`).join("")}</ul>` : ""}
-    ${mine ? `<p class="help center" aria-live="polite">On attend ${left.map(pname).join(", ")}…</p>` : `<button class="btn gold stickb" data-g="ready">${B && B.go || "Je suis prêt !"}</button>${B && B.alt ? `<button class="mini" data-g="ready" data-prep="0">${B.alt}</button>` : ""}`}
+    ${mine ? `<p class="help center" aria-live="polite">On attend ${left.map(pname).join(", ")}…</p>` : `<div class="gatebtns${B && B.alt ? " two" : ""}"><button class="btn gold" data-g="ready">${B && B.go || "Je suis prêt !"}</button>${B && B.alt ? `<button class="btn alt" data-g="ready" data-prep="0">${B.alt}</button>` : ""}</div>`}
     ${IAM_HOST ? `<div class="pace" role="group" aria-label="Rythme de l'épreuve"><button data-g="pace" data-v="0" class="${m.easy ? "" : "on"}" aria-pressed="${!m.easy}"><b>Normal</b><small>${PACE_TX[m.kind][0]}</small></button><button data-g="pace" data-v="1" class="${m.easy ? "on" : ""}" aria-pressed="${!!m.easy}"><b>Tranquille</b><small>${PACE_TX[m.kind][1]}</small></button></div>` : m.easy ? `<p class="help center">Rythme tranquille : ${PACE_TX[m.kind][1]}.</p>` : ""}
     ${IAM_HOST && mine && left.length ? `<button class="mini" data-g="force">Commencer sans attendre</button>` : ""}
     ${m.end ? `<p class="help center">Le chrono (${mmss(Math.round((m.end - m.at) * (m.easy ? 1.5 : 1) / 1000) * 1000)}) démarre quand tout le monde est prêt.</p>` : ""}`;
@@ -5732,7 +5831,7 @@ function updateMini() {
   document.querySelector(".mini-head").classList.add("live");
   if (!miniMounted) { miniMounted = true; U.mount($("#mz"), m); if (miniPrev && !miniPrev.go) { play("select", { vol: .5 }); scrollTo({ top: 0 }); } }
   U.update($("#mz"), m, miniPrev);
-  if (m.result && miniFin !== m.at + m.result) { miniFin = m.at + m.result; document.querySelectorAll(".msheet").forEach(x => x.remove()); if (U.seance && !m.skipped) U.seance(m, q => miniFinale(m, q !== false)); else miniFinale(m); }
+  if (m.result && miniFin !== m.at + m.result) { miniFin = m.at + m.result; updateMini.end = Date.now(); document.querySelectorAll(".msheet").forEach(x => x.remove()); if (U.seance && !m.skipped) U.seance(m, q => miniFinale(m, q !== false)); else miniFinale(m); }
   if (!m.result) setHTML($("#mres"), ""); else updateReady();
   miniPrev = JSON.parse(JSON.stringify(m));
 }
@@ -5804,6 +5903,7 @@ MINI_UI.portrait = {
   brief(m) {
     const me = LS.id, R = [];
     m.chains.forEach((ch, c) => { const tag = m.chains.length > 1 ? ` (complice ${c ? "B" : "A"})` : "";
+      if (ch.sketch) { if (ch.finder === me) R.push(`<b>Enquêteur${tag}.</b> Compare le croquis aux ${ch.lineup.length} visages. Barre ceux qui ne collent pas, puis désigne le complice.`); else R.push(`<b>Silence${tag} !</b> Pose ton téléphone à côté des autres et laisse ${pname(ch.finder)} chercher.`); return; }
       if (ch.viewer === me) R.push(`<b>Témoin${tag}.</b> Assieds-toi tout contre ${pname(ch.builder)} : tu verras la photo ${m.easy ? 4 : 2} secondes, puis tu lui chuchoteras tout.`);
       if (ch.builder === me) R.push(`<b>Dessinateur${tag}.</b> Colle ton oreille à ${pname(ch.viewer)} et compose le portrait-robot au crayon.`);
       if (ch.finder === me && ch.finder !== ch.builder) R.push(`<b>Enquêteur${tag}.</b> Éloigne-toi de ${pname(ch.viewer)} et ${pname(ch.builder)} : ton téléphone va grésiller pour couvrir les chuchotements. Ensuite, tous les téléphones formeront le mur des suspects.`); });
@@ -5837,17 +5937,15 @@ MINI_UI.portrait = {
       if (b.dataset.p === "pick" && ch && ch.sel != null) { intent("pick", { c, i: ch.sel }); }
     };
     el.addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (!b || b.classList.contains("lu")) return; act(b, +b.dataset.c); });
-    /* Les visages du mur : toucher = choisir, toucher deux fois = barrer, appui long = loupe */
-    let press = null, lastTap = { i: -1, t: 0 };
+    /* Les visages du mur : toucher = choisir, appui long = loupe */
+    let press = null;
     const loupe = f => { const o = document.createElement("div"); o.className = "loupe"; o.setAttribute("aria-hidden", "true"); o.innerHTML = `<div class="loupe-in">${faceSVG(f)}</div>`; document.body.appendChild(o); return o; };
     el.addEventListener("pointerdown", e => { const b = e.target.closest(".lu"); if (!b) return; const c = +b.dataset.c, i = +b.dataset.i;
       press = { c, i, x: e.clientX, y: e.clientY, long: false, t: setTimeout(() => { press.long = true; press.ov = loupe(G.mini.chains[c].lineup[i]); buzz(10); }, 450) }; });
     el.addEventListener("pointermove", e => { if (press && !press.long && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 12) { clearTimeout(press.t); press = null; } });
     const up = e => { if (!press) return; const P = press; press = null; clearTimeout(P.t); if (P.ov) { P.ov.remove(); return; } if (e.type !== "pointerup") return;
       const ch = G.mini.chains[P.c]; if (!ch) return;
-      const now = Date.now();
-      if (lastTap.i === P.i && now - lastTap.t < 380) { intent("pout", { c: P.c, i: P.i }); sfx(TICK); buzz([8, 30, 8]); lastTap = { i: -1, t: 0 }; }
-      else { lastTap = { i: P.i, t: now }; intent("psel", { c: P.c, i: P.i }); sfx(TICK); } };
+      intent("psel", { c: P.c, i: P.i }); sfx(TICK); };
     el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
     el.addEventListener("contextmenu", e => { if (e.target.closest(".lu")) e.preventDefault(); });
     el.addEventListener("keydown", e => { const b = e.target.closest(".lu"); if (!b) return; const c = +b.dataset.c, i = +b.dataset.i;
@@ -5887,16 +5985,17 @@ MINI_UI.portrait = {
       const ch = m.chains[wc], c = wc, fd = ch.finder === me, W = wallSlice(m, ch), tag = multi ? ` · complice ${c ? "B" : "A"}` : "", out = ch.out || {};
       const sel = ch.sel, selF = sel == null ? null : ch.lineup[sel];
       cards.push([fd ? 0 : 1, `<section class="card wallcard"><p class="doc-h">Mur des suspects${W.n > 1 ? ` · partie ${W.part + 1} sur ${W.n}` : ""}${tag}</p>
-        ${W.n > 1 ? `<p class="wallhint">Posez les téléphones côte à côte, dans l'ordre 1, 2, 3${W.n > 3 ? ", 4" : ""}. ${fd ? "Fais le tour de la table : c'est toi qui touches les visages, sur tous les téléphones." : `C'est <b>${pname(ch.finder)}</b> qui touche les visages, même sur ton téléphone. Bouche cousue !`}</p>` : ""}
+        ${W.n > 1 && sel == null ? `<p class="wallhint">Posez les téléphones côte à côte, dans l'ordre 1, 2, 3${W.n > 3 ? ", 4" : ""}. ${fd ? "Fais le tour de la table : c'est toi qui touches les visages, sur tous les téléphones." : `C'est <b>${pname(ch.finder)}</b> qui touche les visages, même sur ton téléphone. Bouche cousue !`}</p>` : ""}
         ${fd ? `<div class="compare"><figure><div class="sketch small">${sketchSVG(ch.sketch)}</div><figcaption>Le croquis</figcaption></figure>
           <figure><div class="sketch small${sel == null ? " empty" : ""}">${sel == null ? "" : faceSVG(selF)}</div><figcaption>${sel == null ? "Ton choix" : `n° ${sel + 1}, « ${nick(selF)} »`}</figcaption></figure></div>
-          <p class="wallhint">Touche un visage pour le choisir.</p><div class="selrow"><button class="mini dark" data-p="out" data-c="${c}" ${sel == null ? "disabled" : ""}>Barrer ce visage</button><button class="mini dark" data-p="zoom" data-c="${c}" ${sel == null ? "disabled" : ""}>Voir en grand</button></div>` : sel != null ? `<p class="wallhint">${pname(ch.finder)} regarde le n° ${sel + 1}…</p>` : ""}
+          <p class="wallhint">Touche un visage pour le choisir.</p><div class="selrow"><button class="mini dark" data-p="out" data-c="${c}" ${sel == null ? "disabled" : ""}>${sel != null && out[sel] ? "Remettre ce visage" : "Barrer ce visage"}</button><button class="mini dark" data-p="zoom" data-c="${c}" ${sel == null ? "disabled" : ""}>Voir en grand</button></div>` : sel != null ? `<p class="wallhint">${pname(ch.finder)} regarde le n° ${sel + 1}… Laisse ton téléphone sur la table.</p>` : ""}
+        ${fd && W.n > 1 || (fd && L.full) ? `<button class="mini dark" data-p="full" data-c="${c}">${L.full ? "Revenir au mur partagé" : "Voir les 16 sur mon téléphone"}</button>` : ""}
         <div class="lineup s${W.idx.length}">${W.idx.map(i => `<div role="button" tabindex="0" class="lu${sel === i ? " on" : ""}${out[i] ? " out" : ""}" data-c="${c}" data-i="${i}" aria-label="Suspect ${i + 1}, ${nick(ch.lineup[i])} : ${faceLabel(ch.lineup[i])}${out[i] ? ", barré" : ""}" aria-pressed="${sel === i}">${faceSVG(ch.lineup[i])}${pfaceTag(ch.lineup[i], i)}</div>`).join("")}</div>
-        ${fd && W.n > 1 ? `<button class="mini" data-p="full" data-c="${c}">${L.full ? "Revenir au mur partagé" : "Voir les 16 sur mon téléphone"}</button>` : ""}
-        ${fd ? `<button class="btn gold stickb" data-p="pick" data-c="${c}" ${sel == null ? "disabled" : ""}>${sel == null ? "Choisis un suspect" : `C'est le n° ${sel + 1} !`}</button>` : ""}</section>`]);
+        ${fd && sel != null ? `<button class="btn gold stickb" data-p="pick" data-c="${c}" ${out[sel] ? "disabled" : ""}>${out[sel] ? "Ce visage est barré" : `C'est le n° ${sel + 1} !`}</button>` : ""}</section>`]);
     }
     if (!cards.length) cards.push([1, `<section class="card"><p class="qlabel">${MI.eye}Tu regardes</p><p>Sans souffler la réponse ! Voici le portrait-robot en train de naître :</p>${m.chains.map(ch => `<div class="sketch small wait">${sketchSVG(ch.sketch || ch.draft || [-1, -1, -1, -1, -1, -1])}</div>`).join("")}</section>`]);
     if (jam) PJam.on(); else PJam.off();
+    if (wc >= 0 && el._wc !== wc) { el._wc = wc; setTimeout(() => scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" }), 60); } if (wc < 0) el._wc = -1;
     const waiting = m.chains.filter(ch => ch.pick == null);
     let h = cards.map((x, k) => [x[0], k, x[1]]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]).join("");
     h += `<p class="help center">${waiting.length ? waiting.map(ch => { const id = !ch.sketch ? ch.builder : ch.finder; return id === me ? "À toi de jouer !" : !ch.sketch ? `${pname(id)} dessine…` : `${pname(id)} cherche…`; }).join(" · ") : ""}</p>`;
@@ -5930,7 +6029,7 @@ MINI_UI.portrait = {
         return `<tr class="${lost ? "ko" : "ok"}"><th>${cat.k}</th><td>${cat.o[a]}</td><td class="${b !== a ? "bad" : ""}">${b >= 0 ? cat.o[b] : "?"}</td><td class="${b === a && g !== a ? "bad" : ""}">${cat.o[g]}</td><td aria-label="${lost ? "perdu " + lost : "transmis"}">${lost ? "✘" : "✔"}</td></tr>`; }).join("");
       const lostL = FACE_CATS.map((cat, i) => sk[i] !== ch.target[i] ? cat.k.toLowerCase() : null).filter(Boolean);
       const line = ok ? (good === 6 ? "Croquis parfait, 6 détails sur 6 : quelle mémoire !" : `Le croquis avait ${good} bons détails sur 6, et pourtant ${pname(ch.finder)} l'a retrouvé !`)
-        : lostL.length ? `${cap1(listFr(lostL))} ${lostL.length > 1 ? "se sont perdus" : "s'est perdu"} en chemin. Le chuchotement, c'est traître !` : `Le croquis était juste ! C'est au moment du choix que ça s'est joué : regarde bien ${listFr(FACE_CATS.filter((_, i) => got[i] !== ch.target[i]).map(k => k.k.toLowerCase()))}.`;
+        : lostL.length ? `${lostL.length > 1 ? "Détails perdus" : "Détail perdu"} en chemin : ${listFr(lostL)}. Le chuchotement, c'est traître !` : `Le croquis était juste ! C'est au moment du choix que ça s'est joué : regarde bien ${listFr(FACE_CATS.filter((_, i) => got[i] !== ch.target[i]).map(k => k.k.toLowerCase()))}.`;
       return `<div class="rvwrap">${m.chains.length > 1 ? `<p class="qlabel">Complice ${c ? "B" : "A"}</p>` : ""}
       <div class="rv3"><figure>${faceSVG(ch.target)}<figcaption>La vraie photo<br><small>vue par ${pname(ch.viewer)}</small></figcaption></figure>
       <figure>${sketchSVG(sk)}<figcaption>Le croquis<br><small>de ${pname(ch.builder)}</small></figcaption></figure>
@@ -5970,22 +6069,23 @@ const simonDone = m => Math.max(0, m.len - (m.len0 || 3)) + (m.result === "win" 
 MINI_UI.simon = {
   brief(m) { const mine = [0, 1, 2, 3].filter(k => m.pads[k] === LS.id);
     return { ic: MI.ball, t: mine.length ? `Tu as ${mine.length > 1 ? "les boules" : "la boule"} ${listFr(mine.map(k => SIMON_PADS[k].nf))}` : "Pas de boule pour toi",
-      x: phoneIds().length > 1 ? "Baissez la lumière : la séquence passe d'un téléphone à l'autre, l'écran entier s'allume et la boule tinte. Ensuite, chacun touche ses boules, dans le même ordre. Quatre goupilles à lever pour ouvrir le coffre. La toute première erreur ne compte pas." : "L'écran s'allume de la couleur de chaque boule. Regarde la séquence, puis refais-la dans le même ordre." }; },
+      x: phoneIds().length > 1 ? "Baissez la lumière : la séquence passe d'un téléphone à l'autre, l'écran entier s'allume et la boule tinte. Ensuite, chacun touche ses boules, dans le même ordre. Quatre goupilles à lever pour ouvrir le coffre. Trois erreurs permises, et la toute première ne compte pas." : "L'écran s'allume de la couleur de chaque boule. Regarde la séquence, puis refais-la dans le même ordre." }; },
   mount(el, m) {
     const mine = [0, 1, 2, 3].filter(k => m.pads[k] === LS.id), nPins = 4;
     /* Le téléphone entier devient la boule : un voile de sa couleur recouvre l'écran quand elle s'allume */
     const glow = document.createElement("div"); glow.className = "simonglow"; glow.setAttribute("aria-hidden", "true"); document.body.appendChild(glow);
     miniClean.push(() => glow.remove());
     el.innerHTML = `<div class="simonst" id="sst" aria-live="polite"><p class="sbig" id="ssb"></p><p class="ssub" id="ssu"></p></div>
-      <div class="spinrow"><span id="spinl">Goupilles</span><div class="spins" id="spins" aria-label="Goupilles de la serrure">${Array.from({ length: nPins }, () => `<i></i>`).join("")}</div><span id="slv" class="slives"></span></div>
-      <div class="sdots" id="sdots" aria-hidden="true"></div>
+      <div class="spinrow"><span id="spinl">Goupilles</span><div class="spins" id="spins" aria-label="Goupilles de la serrure">${Array.from({ length: nPins }, () => `<i></i>`).join("")}</div></div><div class="spinrow sl2"><span>Chances</span><span id="slv" class="slives"></span></div>
+      <div class="sdots" id="sdots" aria-hidden="true"></div><div class="srepbox"><button class="mini" id="srep" hidden>Revoir la séquence une fois</button></div>
       <div class="pads n${mine.length}" data-t="Coffre à preuves">${mine.map(k => `<button class="pad" data-k="${k}" style="--pc:${SIMON_PADS[k].c}" aria-label="Boule ${SIMON_PADS[k].nf}"><img src="${ITEMS[SIMON_BALLS[k]]}" alt=""><i class="crack" aria-hidden="true"></i><span>${SIMON_PADS[k].n}</span></button>`).join("") || `<p class="help">Pas de boule sur ce téléphone : regarde et aide les autres.</p>`}</div>
-      <p class="swait" id="swait"></p><button class="mini" id="srep" hidden>Revoir la séquence une fois</button>`;
+      <p class="swait" id="swait"></p>`;
     el.querySelector("#srep").addEventListener("click", () => { sfx(TICK); intent("simonrep"); });
     const light = (k, ok, long) => { const b = el.querySelector(`.pad[data-k="${k}"]`); if (!b) return; b.classList.remove("lit", "bad", "want"); void b.offsetWidth; b.classList.add(ok === false ? "bad" : ok === "want" ? "want" : "lit"); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove("lit", "bad", "want"), ok === false ? 1400 : ok === "want" ? 1300 : Math.max(380, long || 0));
       if (ok !== false) { glow.style.setProperty("--pc", SIMON_PADS[k].c); glow.classList.toggle("soft", ok === "want"); glow.classList.add("on"); clearTimeout(glow._t); glow._t = setTimeout(() => glow.classList.remove("on"), long || 300); } };
     const dots = el.querySelector("#sdots"); let dotsKey = "";
     const drawDots = (len, at, mode) => { const k = len + ":" + at + ":" + mode; if (k === dotsKey) return; dotsKey = k; dots.innerHTML = Array.from({ length: len }, (_, i) => `<i class="${i < at ? "done" : i === at ? "now" : ""}"></i>`).join(""); dots.dataset.mode = mode; };
+    let lp = 0, lpAt = 0;   /* où l'on en est sur ce téléphone, en attendant que l'hôte confirme */
     const sb = el.querySelector("#ssb"), su = el.querySelector("#ssu"), pz = el.querySelector(".pads"), wait = el.querySelector("#swait");
     let stKey = "";
     const setSt = (a, b) => { if (a + "|" + b === stKey) return; stKey = a + "|" + b; sb.textContent = a; su.textContent = b; };
@@ -5994,8 +6094,9 @@ MINI_UI.simon = {
       e.preventDefault(); const k = +b.dataset.k, M = G.mini;
       if (!M || M.result) return;
       if (M.state !== "input") { buzz(40); b.classList.remove("nope"); void b.offsetWidth; b.classList.add("nope"); wait.textContent = "Attends, on regarde d'abord !"; clearTimeout(wait._t); wait._t = setTimeout(() => { wait.textContent = ""; }, 1300); return; }
-      if (k === M.seq[M.pos]) { light(k, true, 320); bell(SIMON_PADS[k].f); buzz(SIMON_PADS[k].hap); }
-      else { light(k, false); crackSnd(); buzz([90, 40, 160]); }
+      if (Date.now() - lpAt > 900 || lp < M.pos) lp = M.pos;
+      if (k === M.seq[lp]) { lp++; lpAt = Date.now(); light(k, true, 320); bell(SIMON_PADS[k].f); buzz(SIMON_PADS[k].hap); }
+      else { b.classList.remove("nope"); void b.offsetWidth; b.classList.add("nope"); buzz(15); }   /* c'est l'hôte qui dit si c'était faux */
       intent("simon", { k });
     }));
     let raf = 0, lastI = -1, lastShow = 0, carolT = [];
@@ -6009,9 +6110,9 @@ MINI_UI.simon = {
           const step = SIMON_STEP() * 1000, i = Math.floor(t / step);
           if (t >= 0 && i < M.len && i !== lastI && (t % step) < step * .6) { lastI = i; const k = M.seq[i]; if (M.pads[k] === LS.id) { light(k, true, step * .6); bell(SIMON_PADS[k].f); buzz(SIMON_PADS[k].hap); } }
           drawDots(M.len, t < 0 ? -1 : Math.min(i, M.len), "show");
-          if (recent) { const w = M.flash.want; setSt(M.flash.free ? "Essai pour rien !" : "La serrure résiste…", `c'était ${SIMON_PADS[w].art} de ${simonWho(M, w)}`); }
+          if (recent) { const w = M.flash.want; setSt(M.flash.free ? "Celle-là ne compte pas !" : "La serrure résiste…", `c'était ${SIMON_PADS[w].art} de ${simonWho(M, w)}`); }
           else setSt(t < 0 ? "Regardez bien…" : "Regardez et écoutez…", M.lives < 2 ? `${M.len} boules : dites les couleurs à voix haute !` : `${M.len} boules à retenir`);
-        } else { drawDots(M.len, M.pos, "input"); setSt(mine.length || phoneIds().length < 2 ? "À vous !" : "À eux !", mine.length ? `${M.pos} sur ${M.len} : touche tes boules au bon moment` : `${M.pos} sur ${M.len} : aide-les à se souvenir`); }
+        } else { drawDots(M.len, M.pos, "input"); setSt(mine.length || phoneIds().length < 2 ? "À vous !" : "À eux !", mine.length ? `${M.pos} sur ${M.len} : touche ${mine.length > 1 ? "tes boules" : "ta boule"} au bon moment` : `${M.pos} sur ${M.len} : aide-les à se souvenir`); }
         if (pz) pz.classList.toggle("armed", M.state === "input");
       }
       raf = requestAnimationFrame(frame);
@@ -6049,7 +6150,7 @@ MINI_UI.simon = {
   finale(m) {
     const seq = m.seq.slice(0, m.len), win = m.result === "win", L = ((scn().ch[G.ch] || {}).loupe || []), z = win && L.length ? L[(G.seed + m.slot) % L.length] : null;
     return `<div class="sfin"><div class="chest${win ? " open" : ""}" aria-hidden="true"><i class="lid"></i><i class="box"></i><i class="lock"></i><i class="shine"></i>${z ? `<img class="sclue" src="${clueImg(z)}" alt="">` : ""}</div>
-      ${z ? `<p class="sclue-t">Dans le coffre : <b>${esc(z.t)}</b></p>` : ""}
+      ${z ? `<p class="sclue-t">Dans le coffre : <b>${esc(z.t.charAt(0).toLowerCase() + z.t.slice(1))}</b></p>` : ""}
       <div class="sseq" aria-label="${win ? "La séquence réussie" : "La séquence qu'il fallait faire"}">${seq.map((k, i) => `<img src="${ITEMS[SIMON_BALLS[k]]}" alt="${SIMON_PADS[k].n}" style="--d:${(i * .22).toFixed(2)}s">`).join("")}</div></div>`;
   },
   finaleFx(m) { if (m.result !== "win") m.seq.slice(0, m.len).forEach((k, i) => setTimeout(() => tone(SIMON_PADS[k].f / 2, .16), 600 + i * 160)); },
@@ -6101,24 +6202,30 @@ MINI_UI.photos = {
     const fam = m.fam, have = !fam || FPhoto.load(fam.id);
     if (fam && !have) FPhoto.ask(fam.id);
     return { ic: MI.eye, t: fam ? "La photo de famille a été trafiquée !" : "Quelqu'un a trafiqué la photo",
-      x: `Chaque téléphone reçoit la même photo… avec <b>1 différence</b> : un objet en plus, en moins, ou différent. Décrivez vos photos à voix haute, <b>sans les montrer</b>, et trouvez chacun le vôtre. ${m.easy ? "Cinq" : "Trois"} erreurs pour tout le groupe.${fam && !have ? "<br><b>La photo arrive sur ce téléphone…</b>" : ""}${!fam ? `<br><button class="btn ghost dark" data-a="fptake">Prendre une vraie photo de famille à la place</button>` : ""}` };
+      x: `Chaque téléphone reçoit la même photo… avec <b>1 différence</b> : un objet en plus, en moins, échangé, repeint, ou d'une autre taille. Décrivez vos photos à voix haute, <b>sans les montrer</b>. Si les autres voient pareil et pas toi, c'est ton trucage ! ${m.easy ? "Cinq" : "Trois"} erreurs pour tout le groupe.${fam && !have ? "<br><b>La photo arrive sur ce téléphone…</b>" : ""}${!fam ? `<br><button class="btn ghost dark" data-a="fptake">Prendre une vraie photo de famille à la place</button>` : ""}` };
   },
   mount(el, m) {
     const fam = m.fam;
     if (fam && !FPhoto.load(fam.id)) { el.innerHTML = `<p class="help center">La photo de famille arrive sur ce téléphone…</p>`; FPhoto.ask(fam.id); miniMounted = false; return; }
     const i = myIdx(), P = { base: m.base, mods: phoneIds().map(id => m.mods[id]) }, items = photoItems(P, i), VH = fam ? fam.H : 134;
     el.innerHTML = `<ul class="phchips" id="phchips"></ul>
-      <p class="help phhelp">Ta photo a <b>1 différence</b> avec celles des autres : <b>objet en plus</b>, <b>en moins</b>, <b>différent</b>, <b>repeint</b> ou <b>d'une autre taille</b>. S'il en manque un, touche l'endroit vide.</p>
+      <p class="help phhelp"><b>Qu'est-ce qui diffère sur ta photo ?</b> S'il manque un objet, touche l'endroit vide.</p><div class="phhint" id="phhint"></div>
       <figure class="bigpola dev fitv" style="--vh:${(100 / VH).toFixed(3)}"><span class="phbulbs" id="phbulbs"></span><div class="stage photo" id="phst">${photoSVG(m, items, `<g id="phmark"></g>`)}<p class="phflat">Relève ton téléphone vers toi pour voir ta photo</p></div>
-        <figcaption>Pièce n° ${i + 1} · ${pdate()}</figcaption></figure>
-      <div class="phhint" id="phhint"></div>
+        <figcaption>Photo de ${pname(LS.id)} · appui long : agrandir</figcaption></figure>
       <button class="btn gold stickb" id="phok" disabled>Vise un détail sur la photo</button><i class="whiteout" aria-hidden="true"></i>`;
     if (!calm()) hitSnd("click");
     const svg = el.querySelector("svg"), ok = el.querySelector("#phok"), st = el.querySelector("#phst");
-    let pick = null;
+    let pick = null, zt = 0, zov = null, zd = null;
+    /* Appui long : une loupe agrandit la photo sous le doigt */
+    const zmove = e => { if (!zov) return; const r = svg.getBoundingClientRect(), px = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * 100, py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)) * 100, z = zov.firstChild; z.style.transformOrigin = `${px}% ${py}%`; };
+    const zoff = () => { clearTimeout(zt); if (zov) { zov.remove(); zov = null; svg._z = Date.now(); } };
+    svg.addEventListener("pointerdown", e => { zd = { x: e.clientX, y: e.clientY }; clearTimeout(zt); zt = setTimeout(() => { if (st.classList.contains("flat")) return; zov = document.createElement("div"); zov.className = "phzoom"; zov.appendChild(svg.cloneNode(true)); st.appendChild(zov); zmove(e); buzz(10); }, 420); });
+    svg.addEventListener("pointermove", e => { if (zov) zmove(e); else if (zd && Math.hypot(e.clientX - zd.x, e.clientY - zd.y) > 10) clearTimeout(zt); });
+    ["pointerup", "pointercancel"].forEach(t => { addEventListener(t, zoff); miniClean.push(() => removeEventListener(t, zoff)); });
+    st.addEventListener("touchmove", e => { if (zov) e.preventDefault(); }, { passive: false }); st.addEventListener("contextmenu", e => e.preventDefault());
     MINI_UI.photos._reset = () => { pick = null; setHTML(el.querySelector("#phmark"), ""); ok.disabled = true; ok.textContent = "Vise un détail sur la photo"; };
     svg.addEventListener("click", e => {
-      const M = G.mini; if (!M || M.result || M.found[LS.id] || st.classList.contains("flat")) return;
+      const M = G.mini; if (!M || M.result || M.found[LS.id] || st.classList.contains("flat") || Date.now() - (svg._z || 0) < 350) return;
       const r = svg.getBoundingClientRect(); let x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * VH;
       /* Le cercle se pose sur l'objet le plus proche du doigt : on voit tout de suite ce qu'on vise */
       const near = items.map(it => [Math.hypot(it.x - x, it.y - y), it]).sort((a, b) => a[0] - b[0])[0]; if (near && near[0] < Math.max(6, near[1].w * .55)) { x = near[1].x; y = near[1].y; }
@@ -6134,9 +6241,9 @@ MINI_UI.photos = {
     const iv = setInterval(() => { const M = G.mini; if (!M || M.result) return; const h = el.querySelector("#phhint"), md = M.mods[LS.id];
       const el0 = hostNow() - (M.prog || M.at), free = el0 > (M.easy ? 45000 : 90000), pay = !free && el0 > 25000 && M.wrong < M.maxWrong - 1;
       if (M.found[LS.id]) { if (h.innerHTML) h.innerHTML = ""; return; } if (h.querySelector(".phhinttxt")) return;
-      const w = free ? "free" : pay ? "pay" : ""; if (h.dataset.w !== w) { h.dataset.w = w; h.innerHTML = w ? `<button class="mini" data-p="hint">${free ? "Un indice gratuit ?" : "Un indice ? (coûte une ampoule)"}</button>` : ""; } }, 1000);
+      const w = free ? "free" : pay ? "pay" : ""; if (h.dataset.w !== w) { h.dataset.w = w; if (w === "free") buzz(20); h.innerHTML = w ? `<button class="mini" data-p="hint">${free ? "Un indice gratuit ?" : "Un indice ? (coûte une ampoule)"}</button>` : ""; } }, 1000);
     miniClean.push(() => clearInterval(iv));
-    el.addEventListener("click", e => { const b = e.target.closest("[data-p=hint]"); if (!b) return; if (el.querySelector("#phhint").dataset.w === "pay") intent("photohint"); const md = G.mini.mods[LS.id], VHh = VH;
+    el.addEventListener("click", e => { const b = e.target.closest("[data-p=hint]"); if (!b) return; if (el.querySelector("#phhint").dataset.w === "pay") { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Sûr ? Une ampoule en moins pour tous"; sfx(TICK); return; } intent("photohint"); } const md = G.mini.mods[LS.id], VHh = VH;
       const v = md.y < VHh / 3 ? "en haut" : md.y > VHh * 2 / 3 ? "en bas" : "au milieu", h = md.x < 34 ? " à gauche" : md.x > 66 ? " à droite" : "";
       el.querySelector("#phhint").innerHTML = `<p class="phhinttxt">Ton détail est ${v}${h} de la photo${md.type === "remove" ? " : c'est un objet qui manque" : ""}.</p>`; sfx(TICK); });
   },
@@ -6158,8 +6265,8 @@ MINI_UI.photos = {
     setHTML(el.querySelector("#phbulbs"), Array.from({ length: m.maxWrong }, (_, k) => `<i class="pb${k < m.maxWrong - m.wrong ? "" : " off"}"></i>`).join(""));
   },
   reveal(m) {
-    return `<ul class="revlist">${phoneIds().map(id => `<li><b>${pname(id)}</b> : ${pmodTxt(m.mods[id])}${m.found[id] ? " ✓" : " (pas trouvé)"}</li>`).join("")}</ul>${(m.fam && !FPhoto.load(m.fam.id)) ? "" : phoneIds().map((id, i) => { const md = m.mods[id]; if (m.found[id] || !md) return ""; const P = { base: m.base, mods: phoneIds().map(q => m.mods[q]) };
-      return `<figure class="bigpola phlost"><div class="stage photo">${photoSVG(m, photoItems(P, i), `<circle cx="${md.x}" cy="${md.y}" r="${Math.max(9, md.w * .65)}" fill="none" stroke="#d42a20" stroke-width="2"/>`)}</div><figcaption>C'était là, sur la photo de ${pname(id)}</figcaption></figure>`; }).join("")}`;
+    return `<ul class="revlist">${phoneIds().map(id => `<li><b>${pname(id)}</b> : ${pmodTxt(m.mods[id])}${m.found[id] ? " ✓" : " (pas trouvé)"}</li>`).join("")}</ul>${(m.fam && !FPhoto.load(m.fam.id)) ? "" : phoneIds().map((id, i) => { const md = m.mods[id]; if (m.found[id] || !md) return ""; const mine = id === LS.id; const P = { base: m.base, mods: phoneIds().map(q => m.mods[q]) };
+      return `${mine ? "" : `<details class="phd"><summary>Et sur la photo de ${pname(id)} ?</summary>`}<figure class="bigpola phlost"><div class="stage photo">${photoSVG(m, photoItems(P, i), `<circle cx="${md.x}" cy="${md.y}" r="${Math.max(9, md.w * .65)}" fill="none" stroke="#d42a20" stroke-width="2"/>`)}</div><figcaption>C'était là, sur ${mine ? "ta photo" : `la photo de ${pname(id)}`}</figcaption></figure>${mine ? "" : "</details>"}`; }).join("")}`;
   },
   /* Fin : les trucages décollés avec le nom de chacun ; avec la photo de famille, tous les trucages réunis en photo souvenir */
   finale(m) {
@@ -6185,7 +6292,7 @@ async function savePhotoSouvenir() {
 /* Le micro se demande au moment de dire « prêt », sur chaque téléphone */
 const SILMIC = { stream: null, actx: null, an: null, buf: null };
 MINI_UI.silence = {
-  brief() { return { ic: MI.zzz, t: "Chut, Nickie dort sur les preuves", x: `Pendant <b>${silenceDur()} secondes</b>, ton téléphone te donne des gages muets. Fais-les sans un bruit ni un rire ! <b>Avec le micro</b>, le téléphone entend les bruits tout seul. <b>Sans le micro</b>, c'est à vous de dénoncer les rires.`, go: "Prêt, j'allume le micro", alt: "Jouer sans micro" }; },
+  brief() { return { ic: MI.zzz, t: "Chut, Nickie dort sur les preuves", x: `Pendant <b>${silenceDur()} secondes</b>, ton téléphone te donne des gages muets. Fais-les sans un bruit ni un rire ! ${G.mini && G.mini.go ? (SILMIC.an ? "Le micro entend les bruits tout seul." : "Tu joues sans micro : dénonce les rires en gardant le doigt sur le bouton.") : "Le micro peut entendre les bruits tout seul. Sans lui, vous dénoncez les rires."} <b>Trois chances</b> pour tout le groupe.`, go: "Avec le micro", alt: "Sans micro" }; },
   async prep() {
     Music.hush(true);
     try {
@@ -6195,7 +6302,8 @@ MINI_UI.silence = {
     } catch (x) { SILMIC.an = null; }
   },
   mount(el, m) {
-    el.innerHTML = `<div class="sleep" id="slp" data-lvl="0"><img class="nk" id="nkimg" src="${ITEMS.nickie_dort}" alt="Nickie dort dans son panier"><span class="zz" aria-hidden="true"><i>Z</i><i>z</i><i>z</i></span></div>
+    Music.hush(true);
+    el.innerHTML = `<div class="sleep" id="slp" data-lvl="0"><img class="nk" id="nkimg" src="${ITEMS.nickie_dort}" alt="Nickie dort dans son panier"></div>
       <p class="help center" id="smicst" aria-live="polite">${SILMIC.an ? "Micro allumé : Nickie entend tout." : "Sans micro : dénoncez les rires."}</p>
       <div id="silst" class="stack"></div>`;
     const an = SILMIC.an, buf = SILMIC.buf; let raf = 0, base = 0, loud = 0, lastSent = 0, holdT = 0;
@@ -6205,7 +6313,7 @@ MINI_UI.silence = {
     el.addEventListener("click", async e => {
       const b = e.target.closest("[data-s]"); if (!b) return;
       if (b.dataset.s === "go") { const w = G.mini.wake; if (b.disabled || (w && hostNow() - w.at < 1200)) return; sfx(TICK); intent("silgo"); }
-      if (b.dataset.s === "undo") { sfx(TICK); intent("silundo"); }
+      if (b.dataset.s === "undo") { if (G.mini.wake && hostNow() - G.mini.wake.at < 900) return; sfx(TICK); intent("silundo"); }
     });
     /* Dénoncer un rire coûte une chance : il faut garder le doigt appuyé une seconde */
     const hold = on => e => { const b = e.target.closest("[data-s=report]"); clearTimeout(holdT); el.querySelectorAll("[data-s=report]").forEach(x => x.classList.remove("holding")); if (!on || !b) return; e.preventDefault(); b.classList.add("holding"); holdT = setTimeout(() => { b.classList.remove("holding"); buzz(40); intent("noise", { why: "report" }); }, 1000); };
@@ -6215,8 +6323,8 @@ MINI_UI.silence = {
       const M = G.mini, now = hostNow();
       if (an && M && M.kind === "silence" && !M.result) {
         const v = level();
-        if (M.runAt && now < M.runAt) base = base ? base * .9 + v * .1 : v;
-        const thr = Math.max(base * 4, .045), q = Math.min(1, v / thr), lvl = !M.runAt || now < M.runAt ? 0 : q > .85 ? 3 : q > .6 ? 2 : q > .35 ? 1 : 0, sl = el.querySelector("#slp"), st = el.querySelector("#nkst");
+        if (M.runAt && now < M.runAt) base = base ? Math.min(base * 1.02 + .0002, base * .9 + v * .1) : v;
+        const thr = Math.min(.16, Math.max(base * 4, .045)), q = Math.min(1, v / thr), lvl = !M.runAt || now < M.runAt ? 0 : q > .85 ? 3 : q > .6 ? 2 : q > .35 ? 1 : 0, sl = el.querySelector("#slp"), st = el.querySelector("#nkst");
         /* C'est Nickie qui montre le bruit : il remue, puis ouvre un œil */
         if (sl && sl.dataset.lvl !== String(lvl)) { sl.dataset.lvl = lvl; if (st) st.textContent = NK[lvl]; if (lvl >= 2) buzz(12); }
         if (M.runAt && now >= M.runAt) { loud = v > thr ? loud + 1 : 0; if (loud > 8 && Date.now() - lastSent > 1500) { lastSent = Date.now(); intent("noise", { why: "bruit", lv: q0(v / thr) }); } }
@@ -6227,7 +6335,7 @@ MINI_UI.silence = {
         if (g.textContent !== txt) { g.textContent = txt; g.classList.remove("pop"); void g.offsetWidth; g.classList.add("pop"); buzz(20); }
         const pr = el.querySelector(".sprog i"); if (pr) pr.style.width = Math.min(100, t / silenceDur() * 100).toFixed(1) + "%";
       }
-      const cd = el.querySelector("#scd"); if (cd && M && M.runAt) { cd.parentElement.hidden = now >= M.runAt; if (now < M.runAt) cd.textContent = Math.ceil((M.runAt - now) / 1000); }
+      const cd = el.querySelector("#scd"); if (cd && M && M.runAt) { if (now < M.runAt) cd.textContent = Math.ceil((M.runAt - now) / 1000); }
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
@@ -6238,9 +6346,8 @@ MINI_UI.silence = {
     let h = "";
     if (m.result) h = "";
     else if (!m.runAt) h = `${m.wake ? `<p class="oops">Nickie s'est réveillé ! ${m.wake.why === "report" ? `${pname(m.wake.who)} a dénoncé un rire.` : `Le téléphone de ${pname(m.wake.who)} a entendu un bruit ${m.wake.lv > 2 ? "très fort" : "juste un peu trop fort"}.`} Il se rendort… Chances : ${chancesHTML(3 - m.tries, 3)}</p>` : ""}
-      <button class="btn gold" data-s="go" ${m.wake ? "disabled" : ""}>Chut… on recommence</button>${m.wake && m.wake.why === "report" && m.wake.who === LS.id ? `<button class="mini" data-s="undo">Fausse alerte : rendre la chance</button>` : ""}`;
-    else h = `<p class="cd" ${now >= m.runAt ? "hidden" : ""}>Chut… <b id="scd">3</b></p>
-      <div class="gagebox"><p class="kicker">Ton gage, en silence</p><p id="gage" class="gage">…</p></div>
+      ${m.tries > 0 ? `<button class="btn gold stickl" data-s="go" ${m.wake ? "disabled" : ""}>Chut… on recommence</button>` : `<p class="help center"><b>Plus de chance…</b> à moins que ce soit une fausse alerte ?</p>`}${m.wake && m.wake.why === "report" && m.wake.who === LS.id ? `<button class="mini" data-s="undo">Fausse alerte : rendre la chance</button>` : ""}`;
+    else h = `<div class="gagebox"><p class="kicker">Ton gage, en silence</p><p id="gage" class="gage">Chut… <b id="scd">3</b></p></div>
       <div class="sprogrow"><span>Temps</span><div class="sprog"><i></i></div>${chancesHTML(3 - m.tries, 3)}</div>
       <p class="nkst" id="nkst" aria-live="polite">Nickie dort profondément.</p>
       <button class="btn ghost holdbtn" data-s="report"><i class="holdfill" aria-hidden="true"></i><span>Un rire ? Garde le doigt appuyé ici</span></button>`;
@@ -6277,7 +6384,7 @@ const mmss = ms => { const t = Math.max(0, Math.ceil(ms / 1000)); return `${Math
 /* Les chances du groupe dans toutes les épreuves : les ampoules d'une guirlande */
 const chancesHTML = (used, total) => `<span class="chances strikes" role="img" aria-label="Chances restantes : ${total - used} sur ${total}">${Array.from({ length: total }, (_, i) => `<i class="bulb${i < total - used ? "" : " off"}"></i>`).join("")}</span>`;
 function bombTop(m) {
-  return `<div class="bombtop"><span class="btimer" data-end="${m.end}"></span>${chancesHTML(m.strikes, m.maxStrikes)}</div>`;
+  return `<div class="bombtop"><span class="btimer" data-end="${m.end}"></span><button class="mhelp in" data-mh aria-label="Revoir ma mission">?</button>${chancesHTML(m.strikes, m.maxStrikes)}</div>`;
 }
 function giftSVG(m) {
   const rb = RIBBONS.find(x => x.n === m.B.ribbon).c;
@@ -6296,8 +6403,8 @@ MINI_UI.bombe = {
     el.innerHTML = `<div id="btop"></div><div id="b3d" class="gift3d" hidden></div><div id="bz"></div>`;
     /* Le démineur reçoit le colis en 3D quand le téléphone le permet : il le tourne au doigt pour décrire chaque face */
     const T3 = MINI_UI.bombe._3d = { ok: false, fr: null, dead: false, sent: "" };
-    /* Après une première erreur, on demande confirmation avant de couper */
-    const tryCut = i => { if (G.mini.strikes && L.arm !== i) { L.arm = i; toast(`Le fil n° ${i + 1}, c'est sûr ? Glisse encore dessus pour le couper.`, "info"); buzz(15); return; } L.arm = null; play("glitch", { vol: .8 }); buzz(25); intent("cut", { i }); };
+    /* Un fil se coupe en deux gestes : le premier le désigne, le second le coupe (un simple défilement ne coûte rien) */
+    const tryCut = i => { if (L.arm !== i) { L.arm = i; toast(`Le fil n° ${i + 1}, c'est sûr ? Glisse encore dessus pour le couper.`, "info"); buzz(15); return; } L.arm = null; play("glitch", { vol: .8 }); buzz(25); intent("cut", { i }); };
     const stateOf = M => ({ ribbon: RIBBONS.find(x => x.n === M.B.ribbon).c, wires: M.B.wires.map(w => WIRE_COLS.find(x => x.n === w).c), wire: M.B.wire, label: M.B.label, bcol: BTN_COLS[M.B.bcol], keys: M.B.keys,
       cut: M.cut, lit: M.done.symboles ? M.B.keys : M.B.order.slice(0, M.keyPos), done: M.done, taps: L.taps });
     T3.push = M => { if (!T3.ok || !T3.fr) return; const s = stateOf(M), k = JSON.stringify(s); if (k === T3.sent) return; T3.sent = k; T3.fr.contentWindow.postMessage({ t: "colis-state", s }, location.origin); };
@@ -6351,10 +6458,10 @@ MINI_UI.bombe = {
       const names = { fils: "Les fils", bouton: "Le bouton", symboles: "Les symboles" };
       h += `<ul class="modlist" aria-label="Les trois modules">${Object.keys(names).map(k => `<li class="${m.done[k] ? "ok" : ""}"><i class="led${m.done[k] ? " ok" : ""}" aria-hidden="true"></i>${names[k]}${m.done[k] ? " : désamorcé" : ""}</li>`).join("")}</ul>
         <p class="cuthint help">Tourne le colis avec ton doigt ou les flèches, et décris chaque face. Pour couper un fil, glisse le doigt en travers.</p>
-        ${m.done.bouton ? "" : `<div class="tapsrow"><p class="tapcount">Appuis sur le bouton : <b>${L.taps}</b></p><button class="btn small ghost" data-b="reset" ${L.taps ? "" : "disabled"}>Recommencer</button><button class="btn small gold" data-b="press" ${L.taps ? "" : "disabled"}>Valider</button></div>`}`;
+        ${m.done.bouton ? "" : `<div class="tapsrow"><p class="tapcount">Appuis : <b>${L.taps}</b></p><button class="btn small ghost" data-b="reset" ${L.taps ? "" : "disabled"}>Recommencer</button><button class="btn small gold" data-b="press" ${L.taps ? "" : "disabled"}>Valider</button></div>`}`;
     } else if (me === m.dem) {
       const B = m.B, led = k => `<i class="led${m.done[k] ? " ok" : ""}" aria-label="${m.done[k] ? "désamorcé" : "actif"}"></i>`;
-      h += `<section class="card bombcard"><p class="doc-h">Colis suspect · scellé n° ${100 + (G.seed % 900)}</p><p class="qlabel"><i class="ic ic-boom" aria-hidden="true"></i>Tu es le démineur</p><p>Tu n'as pas le manuel ! Décris le colis aux autres : couleur du ruban, fils, bouton, symboles. Ils te diront quoi faire.</p>${giftSVG(m)}
+      h += `<section class="card bombcard"><p class="doc-h">Colis suspect · scellé n° ${100 + (G.seed % 900)}</p>${giftSVG(m)}
         <div class="module"><p class="mod-h">${led("fils")} Les fils</p><p class="cuthint help dark">${m.done.fils ? "Désamorcé." : "Pour couper un fil, glisse ton doigt en travers, de haut en bas."}</p>
           <svg viewBox="0 0 100 ${B.wires.length * 14 + 4}" class="wires-m${m.done.fils ? " folded" : ""}">${B.wires.map((w, i) => { const y = 9 + i * 14, c = WIRE_COLS.find(x => x.n === w).c, cut = m.cut.includes(i);
             const bad = cut && i !== B.wire;
@@ -6365,13 +6472,13 @@ MINI_UI.bombe = {
         <div class="module"><p class="mod-h">${led("symboles")} Les symboles <small>(appuie dans le bon ordre)</small></p><div class="keys">${B.keys.map(s => { const lit = !m.done.symboles && B.order.indexOf(s) < m.keyPos || m.done.symboles;
           return `<button class="key${lit ? " lit" : ""}" data-b="key" data-s="${s}" aria-label="Symbole : ${SYM_FR[s] || s}" ${lit ? "disabled" : ""}>${s}</button>`; }).join("")}</div></div></section>`;
     } else {
-      const pages = m.pages[me] || [], over = k => m.done[k] ? `<p class="pgdone">Page terminée ! Aide les autres à lire la leur.</p>` : "";
+      const pages = m.pages[me] || [], over = k => m.done[k] ? `<p class="pgdone">Page terminée ! Aide les autres : ${["fils", "bouton", "symboles"].filter(k2 => !m.done[k2]).map(k2 => ({ fils: "les fils", bouton: "le bouton", symboles: "les symboles" })[k2]).join(" et ") || "tout"} à finir.</p>` : "";
       h += `<p class="help">Seul <b>${pname(m.dem)}</b> voit le colis. Ne montre pas ton écran !</p>`;
       if (pages.includes("fils")) h += `<section class="card manual${m.done.fils ? " over" : ""}"><p class="doc-h">Manuel de déminage · page 1</p>${over("fils")}<p class="mod-h">${m.done.fils ? `<i class="ic ic-check" aria-hidden="true"></i>` : `<i class="ic ic-warn" aria-hidden="true"></i>`} Les fils</p><p class="help dark">Demande d'abord la couleur du <b>ruban</b> du colis, puis combien il y a de fils et de quelles couleurs (de haut en bas). Un fil déjà coupé compte toujours.</p>
         <ul class="rules">${WIRE_RULES.map(([rb, t]) => `<li><span class="chip" style="--cc:${RIBBONS.find(x => x.n === rb).c}">Ruban ${rb}</span>${wireWords(t)}</li>`).join("")}</ul></section>`;
       if (pages.includes("bouton")) h += `<section class="card manual${m.done.bouton ? " over" : ""}"><p class="doc-h">Manuel de déminage · page 2</p>${over("bouton")}<p class="mod-h">${m.done.bouton ? `<i class="ic ic-check" aria-hidden="true"></i>` : `<i class="ic ic-warn" aria-hidden="true"></i>`} Le bouton</p><p class="help dark">Demande la couleur du bouton et le mot écrit dessus. Lis les règles dans l'ordre : la première qui marche gagne.</p><ol class="rules">${BTN_RULES.map(t => `<li>${t}</li>`).join("")}</ol></section>`;
       if (pages.includes("symboles")) h += `<section class="card manual${m.done.symboles ? " over" : ""}"><p class="doc-h">Manuel de déminage · page 3</p>${over("symboles")}<p class="mod-h">${m.done.symboles ? `<i class="ic ic-check" aria-hidden="true"></i>` : `<i class="ic ic-warn" aria-hidden="true"></i>`} Les symboles</p><p class="help dark">Le démineur voit 4 symboles. Trouvez la seule colonne qui les contient tous les 4 : il appuie dans l'ordre de cette colonne, de haut en bas. Touche une colonne pour la voir en grand.</p>
-        <div class="symcols">${KEY_COLS.map((c, ci) => `<ol class="${L.col === ci ? "zoom" : ""}" aria-label="Colonne ${ci + 1}">${c.map(x => `<li>${x}${L.col === ci ? `<small>${SYM_FR[x] || ""}</small>` : ""}</li>`).join("")}</ol>`).join("")}</div></section>`;
+        <div class="symcols">${KEY_COLS.map((c, ci) => `<ol class="${L.col === ci ? "zoom" : ""}" aria-label="Colonne ${ci + 1}">${c.map(x => `<li>${x}</li>`).join("")}</ol>`).join("")}</div>${L.col != null ? `<ol class="symzoom">${KEY_COLS[L.col].map(x => `<li><b>${x}</b> ${SYM_FR[x] || ""}</li>`).join("")}</ol>` : ""}</section>`;
     }
     setHTML(box, h); tickTimer(el);
   },
@@ -6389,7 +6496,7 @@ MINI_UI.bombe = {
 /* Un grand mot qui traverse l'écran de tous les téléphones (MIAOU !, SPLASH !) */
 function bigWord(w, sub) {
   document.querySelectorAll(".bigword").forEach(x => x.remove());
-  const o = document.createElement("div"); o.className = "bigword"; o.setAttribute("role", "status"); o.innerHTML = `<b>${w}</b>${sub ? `<span>${sub}</span>` : ""}`;
+  const o = document.createElement("div"); o.className = "bigword"; o.setAttribute("role", "status"); o.innerHTML = `<b${w.length > 9 ? ` class="long"` : ""}>${nb(w)}</b>${sub ? `<span>${sub}</span>` : ""}`;
   document.body.appendChild(o); setTimeout(() => o.remove(), calm() ? 1400 : 1700);
 }
 /* ---------- La télécommande de Topie ----------
@@ -6416,7 +6523,7 @@ function gardenSVG(m, opts) {
     if (c.h) h += `<circle cx="${x + 5}" cy="${y + 5}" r="4.7" fill="none" stroke="#ff5a4f" stroke-width=".7" stroke-dasharray="1.4 1"/><g transform="translate(${x + 8.4} ${y + 1.6})"><circle r="1.7" fill="#ff5a4f"/><text y=".75" text-anchor="middle" font-size="2.4" font-weight="900" fill="#fff">!</text></g>`; });
   (m.items || []).forEach(it => { if (m.got && m.got[it.k] && !opts.replay) return; h += `<image class="item" href="${ITEMS[it.k]}" x="${it.at[0] * 10 + 1.2}" y="${it.at[1] * 10 + 1.2}" width="7.6" height="7.6"/>`; });
   h += `<image href="${ITEMS.niche}" x="${m.goal[0] * 10 + .4}" y="${m.goal[1] * 10 + .4}" width="9.2" height="9.2"/>`;
-  h += `<rect width="${W}" height="${H}" fill="#081226" opacity=".28"/>`;
+  h += `<rect width="${W}" height="${H}" fill="#081226" opacity=".1"/>`;
   if (opts.replay) {
     let k = 0; const segs = []; let cur = []; (m.path || []).forEach(p => { if (!p) { if (cur.length) segs.push(cur); cur = []; } else cur.push(p); }); if (cur.length) segs.push(cur);
     segs.forEach(sg => sg.forEach((p, i) => { if (!i) return; const q = sg[i - 1], a = Math.atan2(p[1] - q[1], p[0] - q[0]) * 180 / Math.PI + 90, x = (p[0] + q[0]) * 5 + 5, y = (p[1] + q[1]) * 5 + 5;
@@ -6437,8 +6544,8 @@ function gardenSVG(m, opts) {
 MINI_UI.topie = {
   brief(m) { const mine = Object.keys(m.owner).filter(d => m.owner[d] === LS.id).map(d => DIR_FR[d]);
     const rules = `<ul class="brul"><li>Topie ramasse son <b>os</b> et la <b>chaussette</b>, puis rentre à la <b>niche</b>.</li><li>Un <b>chat</b> ou de la <b>boue</b> : retour au départ.</li><li>Toutes les ${m.easy ? 45 : 30} secondes, le plan et les flèches changent de mains.</li></ul>`;
-    return LS.id === m.nav ? { ic: MI.map, t: "Tu commences avec le plan", x: `Toi seul vois le jardin : guide Topie en criant les directions.${mine.length ? ` Tu as aussi ${mine.length > 1 ? "les flèches" : "la flèche"} ${listFr(mine)}.` : ""}${rules}` }
-      : { ic: MI.remote, t: `Tu commences avec ${mine.length > 1 ? "les flèches" : "la flèche"} ${listFr(mine)}`, x: `Appuie sur ta flèche quand <b>${pname(m.nav)}</b> la crie : un appui, un pas. ${rules}` }; },
+    return LS.id === m.nav ? { ic: MI.map, t: m.navN > 1 ? "Tu as le plan" : "Tu commences avec le plan", x: `Toi seul vois le jardin : guide Topie en criant les directions.${mine.length ? ` Tu as aussi ${mine.length > 1 ? "les flèches" : "la flèche"} ${listFr(mine)}.` : ""}${rules}` }
+      : { ic: MI.remote, t: `${m.navN > 1 ? "Tu as" : "Tu commences avec"} ${mine.length > 1 ? "les flèches" : "la flèche"} ${listFr(mine)}`, x: `Appuie sur ta flèche quand <b>${pname(m.nav)}</b> la crie : un appui, un pas. ${rules}` }; },
   mount(el, m) {
     el.innerHTML = `<div id="tz" class="stack"></div><div id="tarrows" class="dpad"></div>`;
     el.querySelector("#tarrows").addEventListener("pointerdown", e => { const b = e.target.closest(".arrowbtn"); if (!b) return; e.preventDefault(); if (G.mini.result || hostNow() - (G.mini.navAt || 0) < 700 && G.mini.navN > 1) return; play("toggle", { vol: .5 }); b.classList.remove("hit"); void b.offsetWidth; b.classList.add("hit"); intent("move", { d: b.dataset.d }); });
@@ -6461,7 +6568,9 @@ MINI_UI.topie = {
       else if (K === "ok" || K === "niche") { play(m.last.got ? "found" : "tick", { vol: .5 }); if (m.last.by === me) buzz([12, 50, 12]); if (btn) { btn.classList.remove("step"); void btn.offsetWidth; btn.classList.add("step"); } if (m.last.got) buzz([20, 40, 20, 40, 60]); }
       if (m.dist != null && m.dist <= 3 && m.dist > 0 && me !== m.nav && K === "ok") play("select", { vol: .35, rate: 1.6 });   /* Topie gémit d'impatience */
     }
-    if (prev && prev.navN && prev.navN !== m.navN && !m.result) { play("open", { vol: .6 }); buzz(me === m.nav ? [40, 60, 40] : 20); if (me === m.nav) bigWord("LE PLAN !", "C'est toi qui vois le jardin, maintenant."); else bigWord("NOUVELLES FLÈCHES !", `Le plan est chez ${G.players[m.nav] ? esc(G.players[m.nav].name) : ""}`); }
+    const fell = m.last && m.last.kind === "peur" && prev && (!prev.last || prev.last.n !== m.last.n);
+    if (prev && prev.navN && prev.navN !== m.navN && !m.result && fell) { const nn = G.players[m.nav] ? esc(G.players[m.nav].name) : ""; bigWord(m.last.h === "chat" ? "MIAOU !" : "SPLASH !", `${m.last.h === "chat" ? "Le chat" : "La boue"} ! Retour au départ. ${me === m.nav ? "Et c'est toi qui as le plan, maintenant." : `Le plan passe à ${nn}.`}`); }
+    else if (prev && prev.navN && prev.navN !== m.navN && !m.result) { play("open", { vol: .6 }); buzz(me === m.nav ? [40, 60, 40] : 20); if (me === m.nav) bigWord("LE PLAN !", "C'est toi qui vois le jardin, maintenant."); else bigWord("NOUVELLES FLÈCHES !", `Le plan est chez ${G.players[m.nav] ? esc(G.players[m.nav].name) : ""}`); }
     if (m.result) { setHTML(box, ""); pad.hidden = true; return; }
     const mine = Object.keys(DIRS).filter(d => m.owner[d] === me), isNav = me === m.nav;
     /* La télécommande ne se redessine que si les flèches changent de main */
@@ -6470,20 +6579,21 @@ MINI_UI.topie = {
       pad.innerHTML = mine.map(d => `<button class="arrowbtn d-${d}" data-d="${d}" aria-label="Flèche ${DIR_FR[d]}">${arrowSVG(d)}<b>${DIR_FR[d]}</b><i class="paw" aria-hidden="true">${PAW}</i></button>`).join("");
       el.classList.toggle("topie-nav", isNav && mine.length > 0); el.classList.toggle("topie-navonly", isNav); }
     const who = m.last && m.last.by ? ` (${pname(m.last.by)})` : "";
-    const L = m.last, ev = !L ? "Criez les directions !" : L.kind === "bump" ? `Bonk contre ${OBST_FR[L.o] || "un obstacle"} !${who}` : L.kind === "mur" ? `Bonk contre la clôture !${who}` : L.kind === "peur" ? (L.h === "chat" ? "Le chat ! Retour au départ." : "Splash ! Retour au départ.") : L.got ? `Topie a trouvé ${ITEM_FR[L.got]} !` : L.kind === "niche" ? "La niche ! Mais il manque encore quelque chose…" : "Topie avance.";
+    const near = isNav && (m.cats || []).some(ct => { const [x, y] = ct.path[ct.i]; return Math.abs(x - m.pos[0]) + Math.abs(y - m.pos[1]) <= 2; });
+    const L = m.last, ev = near && L && L.kind !== "peur" ? "Attention, un chat tout près !" : !L ? "Criez les directions !" : L.kind === "bump" ? `Bonk contre ${OBST_FR[L.o] || "un obstacle"} !${who}` : L.kind === "mur" ? `Bonk contre la clôture !${who}` : L.kind === "peur" ? (L.h === "chat" ? "Le chat ! Retour au départ." : "Splash ! Retour au départ.") : L.got ? `Topie a trouvé ${ITEM_FR[L.got]} !` : L.kind === "niche" ? "La niche ! Mais il manque encore quelque chose…" : "Topie avance.";
     const bag = (m.items || []).map(it => `<span class="bag${m.got[it.k] ? " got" : ""}"><img src="${ITEMS[it.k]}" alt="${ITEM_FR[it.k]}"></span>`).join("");
-    let h = `<div class="bombtop"><span class="btimer" data-end="${m.end}"></span><span class="tbag">${bag}</span></div>`;
+    let h = `<div class="bombtop"><span class="btimer" data-end="${m.end}"></span>${isNav && phoneIds().length > 1 && !(m.kept || {})[me] ? `<button class="tkeep" data-t="keep" aria-label="Garder le plan 15 secondes de plus">Plan +15 s</button>` : ""}<span class="tbag">${bag}</span></div>`;
     if (isNav) {
       const nm = d => `<span class="pn pn-${d}">${arrowSVG(d)}${pname(m.owner[d])}</span>`;
-      h += `<figure class="plan"><div class="gardenwrap">${nm("haut")}${nm("gauche")}${gardenSVG(m)}${nm("droite")}${nm("bas")}</div><figcaption>Chat et boue : retour au départ · le reste : bonk</figcaption></figure>`;
-      if (phoneIds().length > 1 && !(m.kept || {})[me]) h += `<button class="mini" data-t="keep">Garder le plan 15 s de plus</button>`;
+      h += `<figure class="plan"><div class="gardenwrap">${nm("haut")}${nm("gauche")}${gardenSVG(m)}${nm("droite")}${nm("bas")}</div><figcaption><span class="tev" aria-live="polite">${esc(nb(ev))}</span><span class="tswap" id="tswap"></span></figcaption></figure>`;
+
     } else {
       /* Le flair : plus Topie est près du but, plus sa queue remue */
       const d = m.dist == null ? 12 : m.dist, k = Math.max(0, Math.min(1, 1 - d / 14));
       h += `<div class="flair" style="--wag:${(1.4 - k * 1.15).toFixed(2)}s"><span class="tp"><img src="${ART.p.topie}" alt=""><i class="tail"></i></span><p><b>${d <= 1 ? "Il y est presque !" : d <= 3 ? "Ça sent très fort !" : d <= 7 ? "Il flaire quelque chose…" : "Topie cherche la piste."}</b><span>Le plan est chez <b>${pname(m.nav)}</b></span></p></div>`;
       h += `<div class="pawtrack" aria-hidden="true">${(m.trail || []).map((t, i) => t.fall ? `<i class="fall">${t.fall === "chat" ? "!" : "~"}</i>` : `<i class="${t.mud ? "mud" : ""}" style="--r:${ARROW[t.d]}deg">${PAW}</i>`).join("")}</div>`;
     }
-    h += `<p class="tev" aria-live="polite">${esc(ev)}</p><p class="tswap" id="tswap" aria-live="polite"></p>`;
+    if (!isNav) h += `<p class="tev" aria-live="polite">${esc(nb(ev))}</p><p class="tswap" id="tswap" aria-live="polite"></p>`;
     if (!isNav && phoneIds().length > 1) h += `<div class="dmap" role="img" aria-label="Qui a quelle flèche">${Object.keys(DIR_FR).map(d => `<span class="dm-${d}${m.owner[d] === me ? " me" : ""}">${arrowSVG(d)}${pname(m.owner[d])}</span>`).join("")}</div>`;
     setHTML(box, h); tickTimer(el);
   },
@@ -6544,7 +6654,8 @@ const UVHum = { o: null, g: null,
 MINI_UI.uv = {
   brief(m) {
     const naps = uvNaps(m), k = naps.indexOf(LS.id);
-    return LS.id === m.lamp ? { ic: MI.lamp, t: "Tu tiens la lampe UV", x: "Ton téléphone va te demander la caméra : réponds <b>Autoriser</b>. Vise les téléphones posés à 10 ou 20 cm : là où tu éclaires, les traces s'allument. Décris-les à voix haute. Les autres savent quelle trace a laissé le coupable. " + (m.easy ? "Trois piles : trois erreurs et la lampe s'éteint." : "Deux piles seulement : deux erreurs et la lampe s'éteint."), go: "Je suis prêt, j'allume la lampe", alt: "Jouer sans caméra" }
+    const man = m.go && MINI_UI.uv._L && !MINI_UI.uv._L.cam && MINI_UI.uv._L.manual;
+    return LS.id === m.lamp ? { ic: MI.lamp, t: "Tu tiens la lampe UV", x: (man ? "Touche une couleur : la trace s'allume sur le téléphone posé. Décris-la à voix haute, les autres savent quelle trace a laissé le coupable. " : `${m.go ? "" : "Ton téléphone demandera la caméra : <b>Autoriser</b>. "}Vise les téléphones posés, à 10 ou 20 cm : les traces s'allument. Décris-les, les autres savent laquelle a laissé le coupable. `) + (m.easy ? "Trois piles : trois erreurs et la lampe s'éteint." : "Deux piles seulement : deux erreurs et la lampe s'éteint."), go: "Avec la caméra", alt: "Sans caméra" }
       : { ic: MI.phone, t: `Tu es le morceau de sol n° ${k + 1}`, x: `Pose ton téléphone à plat, écran vers le haut, à côté des autres, dans l'ordre de gauche à droite (1, 2${naps.length > 2 ? ", 3" : ""}). Pour lire le <b>secret du coupable</b>, relève ton téléphone vers toi, puis repose-le.` };
   },
   /* La caméra se demande au moment du « prêt », pour que le chrono ne tourne pas pendant la question */
@@ -6560,11 +6671,11 @@ MINI_UI.uv = {
     let iv = 0, raf = 0, geT = 0;
     const stop = () => { clearInterval(iv); cancelAnimationFrame(raf); UVHum.off(); try { L.stream && L.stream.getTracks().forEach(t => t.stop()); } catch (e) {} L.stream = null; };
     miniClean.push(stop);
-    const ivT = setInterval(() => { const t = el.querySelector(".btimer"); if (t && G.mini && !G.mini.result) { const left = +t.dataset.end - hostNow(); t.textContent = mmss(Math.min(left, UV_S() * 1000)); t.classList.toggle("urgent", left < 30000); } }, 250);
+    const ivT = setInterval(() => { const t = el.querySelector(".btimer"); if (t && G.mini && !G.mini.result) { const left = +t.dataset.end - hostNow(); t.textContent = mmss(Math.min(left, G.mini.end - G.mini.at - 3400)); t.classList.toggle("urgent", left < 30000); if (left < 30000 && left > 0 && Math.floor(left / 1000) !== t._s) { t._s = Math.floor(left / 1000); sfx([[1200, .03]]); } } }, 250);
     miniClean.push(() => clearInterval(ivT));
     /* Le rituel : « Éteignez la lumière ! », sur tous les téléphones en même temps */
     if (m.ritual && hostNow() < m.ritual + 3400) {
-      const ov = document.createElement("div"); ov.className = "uvritual"; ov.innerHTML = `<p class="se-t">Éteignez la lumière !</p><p class="cdn" id="uvcd">3</p>`; document.body.appendChild(ov);
+      const ov = document.createElement("div"); ov.className = "uvritual"; ov.innerHTML = `<p class="se-t">${m.cam === false ? "À vos places !" : "Éteignez la lumière !"}</p><p class="cdn" id="uvcd">3</p>`; document.body.appendChild(ov);
       const tick = () => { const left = m.ritual + 3400 - hostNow(); if (left <= 0) { ov.classList.add("bye"); setTimeout(() => ov.remove(), 400); return; }
         const n = Math.ceil(left / 1100), e = ov.querySelector("#uvcd"); if (e && e.textContent !== String(n)) { e.textContent = n; e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop"); sfx(TICK); } setTimeout(tick, 120); };
       tick(); miniClean.push(() => ov.remove());
@@ -6613,7 +6724,7 @@ MINI_UI.uv = {
       if (a === "on") { S.manual = false; saveLS(); try { startCam(await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 640 } }, audio: false })); } catch (err) { L.manual = true; L.denied = true; MINI_UI.uv.update(el, G.mini, null, true); } }
       if (a === "manual") { stop(); L.cam = false; L.manual = true; S.manual = true; saveLS(); MINI_UI.uv.lock(el, -1); MINI_UI.uv.update(el, G.mini, null, true); }
       if (a === "spot") MINI_UI.uv.lock(el, +b.dataset.c);
-      if (a === "pick") { const c = LS.id === G.mini.lamp ? L.det : +b.dataset.c; if (c >= 0) { play("select", { vol: .6 }); intent("uvpick", { c }); } }
+      if (a === "pick") { const c = LS.id === G.mini.lamp ? L.det : +b.dataset.c; if (c >= 0) { if (G.mini.maxStrikes - G.mini.strikes <= 1 && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Dernière pile : sûr ? Touche encore"; sfx(TICK); return; } play("select", { vol: .6 }); intent("uvpick", { c }); } }
     });
   },
   /* Ce que voit la caméra, 7 fois par seconde. Une couleur ne compte que si elle « respire » : elle doit pâlir et se rallumer. */
@@ -6630,7 +6741,7 @@ MINI_UI.uv = {
     /* La trace reste affichée 3 secondes quand on bouge ; une autre couleur doit tenir une seconde pour la remplacer */
     if (best >= 0 && best === L.det) { L.hold = now; L.live = true; }
     else if (best >= 0 && (L.det < 0 || L.streak[best] >= 8)) { MINI_UI.uv.lock(el, best); L.live = true; }
-    else { L.live = false; if (L.det >= 0 && now - L.hold > 3000) MINI_UI.uv.lock(el, -1); }
+    else { L.live = false; if (L.det >= 0 && now - L.hold > 6000) MINI_UI.uv.lock(el, -1); }
   },
   lock(el, c) {
     const L = MINI_UI.uv._L; if (c === L.det) { L.hold = Date.now(); return; }
@@ -6643,11 +6754,12 @@ MINI_UI.uv = {
   secret(el) { const L = MINI_UI.uv._L, s = el.querySelector(".uvsecret"); if (s) s.classList.toggle("open", L.lifted || L.held); },
   show(el) {
     const m = G.mini, L = MINI_UI.uv._L, box = el.querySelector("#uvshow"); if (!box || !m) return;
+    const cp = el.querySelector("#uvcp"); if (cp) { cp.hidden = L.det < 0 || !!(m.out || {})[L.det]; if (cp._c !== L.det) { cp._c = L.det; cp.dataset.sure = ""; cp.textContent = "C'est la trace du coupable !"; } }
     const strip = `<div class="uvstrip" aria-label="Traces déjà photographiées">${m.stains.map((k, c) => `<figure class="${L.seen[c] ? "seen" : ""}${(m.out || {})[c] ? " out" : ""}${L.det === c ? " cur" : ""}" style="--uc:${UV_COLS[c].c}">${L.seen[c] ? stainSVG(k) : `<span>?</span>`}<figcaption>${UV_COLS[c].n}<small>${(m.out || {})[c] ? "éliminée" : L.seen[c] ? "vue" : "pas vue"}</small></figcaption></figure>`).join("")}</div>`;
     if (L.det < 0) { const n = Object.keys(L.seen).length; box.innerHTML = `<p class="uvwait">${L.cam ? (Date.now() - (L.since || 0) > 10000 && !n ? "Rien ? Recule un peu, et baisse la lumière de la pièce." : "Vise une tache sur un téléphone posé, à 10 ou 20 cm…") : L.manual ? "Choisis une couleur ci-dessus : la trace s'allume." : "Allume la lampe pour commencer."}</p>${strip}`; if (L.cam && !n && !L.tipT) L.tipT = setTimeout(() => { if (G.mini && !G.mini.result && L.det < 0) MINI_UI.uv.show(el); }, 10500); return; }
     const col = UV_COLS[L.det], out = (m.out || {})[L.det];
-    box.innerHTML = `<div class="uvfound"><p><span class="uvdot" style="--uc:${col.c}"></span><b>Tache ${col.n}</b></p>${stainSVG(m.stains[L.det])}
-      ${out ? `<p class="uvout">Déjà essayée : ce n'est pas celle-là.</p>` : `<button class="btn gold" data-u="pick">C'est la trace du coupable !</button>`}</div>${strip}`;
+    box.innerHTML = `<div class="uvfound"><p><span class="uvdot" style="--uc:${col.c}"></span><b>Tache ${col.n}</b>${L.cam ? " : décris-la à voix haute !" : ""}</p>${L.cam ? "" : stainSVG(m.stains[L.det])}
+      ${L.cam && !out ? "" : out ? `<p class="uvout">Déjà essayée : ce n'est pas celle-là.</p>` : `<button class="btn gold" data-u="pick">C'est la trace du coupable !</button>`}</div>${strip}`;
   },
   update(el, m, prev, local) {
     const me = LS.id, box = el.querySelector("#uvz"), L = MINI_UI.uv._L;
@@ -6663,9 +6775,9 @@ MINI_UI.uv = {
       if (local || box._sig !== sig) {
         box._sig = sig;
         box.innerHTML = top + `<section class="card uvlamp"><p class="doc-h">Police scientifique · lampe UV</p><p class="qlabel">${MI.lamp}Éclaire le sol, décris les traces</p>
-          ${L.cam ? `<div class="uvcam"><video id="uvv" playsinline muted autoplay></video><canvas id="uvov" width="360" height="270" aria-hidden="true"></canvas><i class="uvcross" aria-hidden="true"></i><i class="uvflash" aria-hidden="true"></i></div>
+          ${L.cam ? `<div class="uvcam"><video id="uvv" playsinline muted autoplay></video><canvas id="uvov" width="360" height="270" aria-hidden="true"></canvas><i class="uvcross" aria-hidden="true"></i><i class="uvflash" aria-hidden="true"></i><button class="btn gold" data-u="pick" id="uvcp" hidden>C'est la trace du coupable !</button></div>
             <button class="mini dark" data-u="manual">La lampe se trompe ? Passer aux boutons</button>`
-            : L.manual ? `<p class="help">${L.denied ? "La caméra n'est pas autorisée : on joue avec les boutons. " : ""}Touche la couleur de la tache que tu éclaires.</p><div class="uvbtns">${UV_COLS.map((c, i) => `<button class="uvbtn${L.det === i ? " on" : ""}" data-u="spot" data-c="${i}" style="--uc:${c.c}" aria-pressed="${L.det === i}">Tache ${c.n}</button>`).join("")}</div><button class="mini dark" data-u="on">Allumer la caméra</button>`
+            : L.manual ? `<p class="help">${L.denied ? "La caméra n'est pas autorisée : on joue avec les boutons. " : ""}Touche une couleur pour éclairer sa tache.</p><div class="uvbtns">${UV_COLS.map((c, i) => `<button class="uvbtn${L.det === i ? " on" : ""}" data-u="spot" data-c="${i}" style="--uc:${c.c}" aria-pressed="${L.det === i}">${cap1(c.n)}</button>`).join("")}</div><button class="mini dark" data-u="on">Allumer la caméra</button>`
             : `<button class="btn" data-u="on">Allumer la lampe (caméra)</button><button class="mini dark" data-u="manual">Jouer sans caméra</button>`}
           <div id="uvshow"></div></section>`;
         const v = box.querySelector("#uvv"); if (v && L.stream) { v.srcObject = L.stream; v.play().catch(() => {}); }
@@ -6673,7 +6785,7 @@ MINI_UI.uv = {
       MINI_UI.uv.show(el);
     } else {
       const naps = uvNaps(m), k = naps.indexOf(me), sp = m.spots[me] || [], litHere = sp.includes(m.lit) && !(m.out || {})[m.lit];
-      const html = top + `<section class="uvnap"><p class="uvhelp">Sol n° ${k + 1} sur ${naps.length} · pose-le à plat, relève-le pour lire le secret</p>
+      const html = top + `<section class="uvnap"><p class="uvhelp"><button class="mhelp in" data-mh aria-label="Revoir ma mission">?</button>Sol n° ${k + 1} sur ${naps.length} · pose-le à plat, relève-le pour lire le secret</p>
         <div class="uvfl">${uvFloorSVG(m, me)}</div>
         ${litHere ? `<button class="btn gold uvacc" data-u="pick" data-c="${m.lit}">On est d'accord : c'est elle !</button>` : ""}
         <div class="uvsecret${L.lifted || L.held ? " open" : ""}"><button class="mini dark" data-u="peek">Garde le doigt ici pour lire le secret</button>
@@ -6759,7 +6871,7 @@ function setHTML(el, html) { if (el && el._h !== html) { el._h = html; el.innerH
 function unmount() { document.querySelectorAll(".polylive,.bigword,.burst,.flyslice,#gmenu,.msheet,.giant,.lifelost").forEach(x => x.remove()); if (panelClean) { try { panelClean(); } catch (e) {} panelClean = null; } mounted.clean.forEach(f => { try { f(); } catch (e) {} }); mounted.clean = []; }
 function toast(msg, kind) {
   const t = $("#toast"); if (!t) return;
-  t.className = "toast show " + (kind || ""); t.textContent = msg;
+  t.className = "toast show " + (kind || ""); t.textContent = nb(msg);
   clearTimeout(t._t); t._t = setTimeout(() => { t.className = "toast"; }, 3600);
 }
 let wake = null;
@@ -6872,7 +6984,7 @@ function updateHud() {
   if (nbn) {
     const stale = G && !IAM_HOST && Net.mode !== "solo" && Date.now() - lastStateAt > 15000;
     nbn.hidden = !(stale || (netDown && G));
-    setHTML(nbn, stale ? `L'hôte ne répond plus. <button data-a="takeover">Prendre le relais</button>` : "Connexion perdue, on réessaie…");
+    setHTML(nbn, stale ? `${pname(G.host)} ne répond plus. <button data-a="takeover">Prendre le relais</button>` : "Connexion perdue, on réessaie…");
   }
   if (!G || !$("#hud")) return;
   const mx = maxSlices(G), left = mx - G.errors;
@@ -6910,7 +7022,7 @@ let homeOpened = Q.get("net") === "local" && !Q.get("cover");
 /* Grelots du traîneau + coup de tampon : c'est aussi le toucher qui débloque le son */
 function jingle() { audio(); [1319, 1568, 2093, 1760, 2637].forEach((f, i) => bell(f, .05 + i * .09, .07)); setTimeout(() => play("tampon", { vol: .8 }), 380); }
 function vHome(msg) {
-  unmount(); mounted.key = "home"; G = null; setTimeout(turnPage, 0);
+  unmount(); mounted.key = "home"; G = null; scrollTo(0, 0); setTimeout(turnPage, 0);
   const cover = !homeOpened && !msg;
   $app.innerHTML = `<main class="wrap home">
     <h1 class="h-title">Les enquêtes du réveillon</h1>
@@ -6965,11 +7077,11 @@ function vLobby() {
     <section class="cork lboard">
       <h2 class="h-cork">Qui es-tu ?</h2><p class="cork-help">Tout le monde est suspect, même les détectives. Tu pourras être interrogé pour de vrai !</p>
       <div class="wholist" id="lwho"></div><div id="lself"></div>
-      <h2 class="h-cork">Ton rôle</h2><p class="cork-help">Glisse ta carte sur un rôle, ou touche-le. Les 4 rôles doivent être pris ; ils tournent à chaque chapitre.</p>
+${solo ? `<div id="lsto"></div><div id="lmine" hidden></div><div id="lro" hidden></div>` : `      <h2 class="h-cork">Ton rôle</h2><p class="cork-help">Glisse ta carte sur un rôle, ou touche-le. Les 4 rôles doivent être pris ; ils tournent à chaque chapitre.</p>
       <div class="mycard-row" id="lmine"></div>
       <div class="roles" id="lro"></div>
       <div id="lsto"></div>
-      <div class="fplobby" id="lfp"></div>
+      <div class="fplobby" id="lfp"></div>`}
     </section>
     ${G.host === LS.id ? `<details class="settings"><summary>Réglages : niveau, épreuves, enveloppes</summary><section class="stack" id="llv"></section></details>
     <details class="settings" id="ltest" ${wantTest ? "open" : ""}><summary>Tester un jeu, sans lancer d'enquête</summary><section class="stack" id="ltestin"></section></details>` : `<div id="llv" hidden></div>`}
@@ -7003,7 +7115,7 @@ function updateLobby() {
   lobbySeen = seen;
   const hb = $(".house-box .house"); if (hb) hb.outerHTML = houseSVG(on.length);
   setHTML($("#lpl"), ids.map(id => { const p = G.players[id];
-    return `<li class="${p.on !== false ? "on" : ""}">${p.who ? av(p.who) : `<span class="av blank">${esc((p.name || "?")[0])}</span>`}<b>${esc(p.name)}</b>${id === G.host ? `<small>hôte</small>` : ""}${id === LS.id ? `<small class="me">toi</small>` : ""}</li>`; }).join(""));
+    return `<li class="${p.on !== false ? "on" : ""}">${p.who ? av(p.who) : `<span class="av blank">${esc((p.name || "?")[0])}</span>`}<b>${esc(p.name)}</b>${id === G.host ? `<small>mène le jeu</small>` : ""}${id === LS.id ? `<small class="me">toi</small>` : ""}</li>`; }).join(""));
   const taken = {}; ids.forEach(id => { const p = G.players[id]; if (p.who) taken[p.who] = id; });
   setHTML($("#lwho"), HUMANS.map((h, i) => { const t = taken[h], mine = t === LS.id;
     return `<button class="whop${mine ? " on" : ""}${t && !mine ? " taken" : ""}" data-a="who" data-who="${h}" aria-pressed="${mine}" style="--r:${[-4, 3, -2, 4, -3, 2][i % 6]}deg">${mine ? bonnetSVG() : ""}<img src="${pic(h)}" alt=""><span>${CHARS[h].name}</span>${t && !mine ? `<small>${esc(G.players[t].name)}</small>` : mine ? `<small>c'est toi</small>` : ""}</button>`; }).join("")
@@ -7038,7 +7150,7 @@ function updateLobby() {
   const miss = missingRoles();
   setHTML($("#lst"), isHost
     ? `${on.length === 3 && miss.length ? `<p class="help">À trois, l'idéal : la même personne prend <b>Oreille et Pif</b>.</p>` : ""}${miss.length ? `<p class="help">Il manque : ${miss.map(r => ROLES[r].short).join(", ")}</p>` : ""}<button class="btn gold" data-a="start" ${miss.length ? "disabled" : ""}>Lancer l'enquête</button>`
-    : `<p class="help center">${miss.length ? "Il manque : " + miss.map(r => ROLES[r].short).join(", ") : "Tout le monde est prêt. L'hôte va lancer l'enquête !"}</p>`);
+    : `<p class="help center">${miss.length ? "Il manque : " + miss.map(r => ROLES[r].short).join(", ") : "Tout le monde est prêt. ${hn} va lancer l'enquête !"}</p>`);
 }
 
 /* Le 24 au soir, la gazette sort son édition spéciale */
@@ -7067,11 +7179,11 @@ function vWallSetup() {
   const byPos = {}; Object.entries(W.pos).forEach(([id, p]) => { byPos[p] = G.players[id] ? G.players[id].name : "?"; });
   const cells = Array.from({ length: W.cols * W.rows }, (_, i) => `<div class="cell${i === pos ? " mine" : ""}"><b>${i + 1}</b><small>${esc(byPos[i] || "")}</small></div>`).join("");
   $app.innerHTML = `<main class="wrap">
-    <h1 class="h-ch">${W.kind === "intro" ? scn().S.title : "Le grand final"} : posez vos téléphones au centre de la table</h1>
+    <h1 class="h-ch">${W.kind === "intro" ? nb(scn().S.title) : "Le grand final"} : posez vos téléphones au centre de la table</h1>
     <div class="grid" style="grid-template-columns:repeat(${W.cols},1fr)">${cells}</div>
     <section class="card">${pos == null ? `<p>Regarde le mur d'écrans des détectives !</p>` :
       `<p><b>Pose ton téléphone ${names[pos]}</b>, en portrait, écran vers le haut.</p><p>Collez les téléphones bien côte à côte, luminosité à fond et son allumé : la scène passe d'un écran à l'autre.</p>`}</section>
-    ${G.host === LS.id ? `<button class="btn gold" data-a="wallgo">Top départ !</button>${W.kind === "intro" ? `<button class="mini" data-a="wallback">Retour au salon</button>` : ""}` : `<p class="help center">Quand tout le monde est en place, l'hôte lance le compte à rebours.</p>`}
+    ${G.host === LS.id ? `<button class="btn gold" data-a="wallgo">Top départ !</button>${W.kind === "intro" ? `<button class="mini" data-a="wallback">Retour au salon</button>` : ""}` : `<p class="help center">Quand tout le monde est en place, ${pname(G.host)} lance le compte à rebours.</p>`}
   </main>`;
 }
 function vWallPlay() {
@@ -7136,9 +7248,8 @@ function vChapter() {
     <div id="hints" class="postits"></div>
     <button class="btn ghost" data-a="hint" id="bhint"><i class="ic ic-hint" aria-hidden="true"></i>Demander un indice au Père Noël</button>
     ${G.caches ? `<button class="btn ghost" data-a="opencaches">📦 Enveloppes cachées dans la maison</button>` : ""}
-  </main><div class="votebar"><div class="vdone" id="vdone" aria-label="Dossiers bouclés"></div><p class="vq">${C.mode === "multi" ? C.question.replace(/ Cochez.*/, "") + " (plusieurs réponses)" : C.question}</p><button class="btn gold" data-a="opensheet" id="bvote">On vote !</button></div><div class="sheet" id="sheet" hidden></div><div class="sheet" id="sheet2" hidden></div>`;
+  </main><div class="votebar"><div class="vdone" id="vdone" aria-label="Dossiers bouclés"></div><p class="vq">${C.mode === "multi" ? nb(C.question.replace(/ Cochez.*/, "")) + "<br><b>Plusieurs réponses</b>" : nb(C.question)}</p>${roles.length || G.code === "SOLO" ? `<button class="btn gold" data-a="opensheet" id="bvote">On vote !</button>` : `<p class="vq">Tu suis l'enquête : le vote est aux détectives.</p>`}</div><div class="sheet" id="sheet" hidden></div><div class="sheet" id="sheet2" hidden></div>`;
   const firstGz = !LC(G.ch).gzSeen;
-  LC(G.ch).gzSeen = true; saveLS();
   if (activeRole) panelClean = MOUNT[activeRole]($("#rp"), G.ch);
   animateTitle($(".mtitle"), sc.S.scene);
   if (G.ch === 0 && firstGz && !G.test && G.code !== "SOLO") deliverGazette(roles);
@@ -7151,7 +7262,7 @@ function readGazette(roles) {
       <h2 class="gzr-t">${C.title}</h2>
       <figure class="g-photo"><img src="${sceneURL(false)}" alt=""><figcaption>${cap(sc.S.label.toLowerCase())} : la scène du drame.</figcaption></figure>
       <p class="g-text">${C.scene}</p></article>
-      ${roles.length ? `<div class="gzr-role">${roles.map(r => `<span class="gzr-r">${roleIco(r)}<span><small>${G.ch ? "Les rôles ont tourné ! Tu es" : "Ton rôle"}</small><b>${ROLES[r].name}</b><em>${ROLE_JOB[r][G.ch]}</em></span></span>`).join("")}</div>` : ""}
+      ${roles.length ? `<div class="gzr-role${roles.length > 1 ? " many" : ""}">${roles.map(r => `<span class="gzr-r">${roleIco(r)}<span><small>${G.ch ? "Les rôles ont tourné ! Tu es" : "Ton rôle"}</small><b>${ROLES[r].name}</b><em>${ROLE_JOB[r][G.ch]}</em></span></span>`).join("")}</div>` : ""}
       <button class="btn gold" data-a="gzok">J'ai lu, au travail !</button></div>`;
   document.body.appendChild(ov); mounted.clean.push(() => ov.remove()); document.body.classList.add("reading"); mounted.clean.push(() => document.body.classList.remove("reading"));
 }
@@ -7240,7 +7351,7 @@ function extrasHTML() {
     h += `<aside class="card"><p class="qlabel">🚨 Interrogatoire</p><p>Suspects : <b>${listNames(sc.two)}</b>. ${live.length ? `${listNames(live)} ${live.length > 1 ? "sont" : "est"} à table : demandez-${live.length > 1 ? "leur leur" : "lui son"} alibi en vrai !` : "Ils ne sont pas à table : l'Oreille a leurs cassettes."} Ensuite, Pif passe leurs phrases au polygraphe.</p></aside>`;
     if (i >= 0) {
       const mine = ALL.filter((_, k) => k % ph.length === i);
-      h += `<aside class="card" id="xadn"><p class="qlabel">🧬 Fichier ADN (ta partie)</p><p class="help dark">Chaque détective a une partie du fichier. Lisez les profils à voix haute pour les comparer avec l'échantillon de Loupe.</p><ul class="dnalist">${mine.map(id => `<li>${av(id)}<b>${nm(id)}</b>${dnaHTML(DNA[id])}</li>`).join("")}</ul></aside>`;
+      h += `<aside class="card" id="xadn"><p class="qlabel">🧬 Fichier ADN${ph.length > 1 ? " (ta partie)" : ""}</p><p class="help dark">${ph.length > 1 ? "Chaque détective a une partie du fichier. Lisez les profils à voix haute pour les comparer avec l'échantillon de Loupe." : "Compare chaque profil avec l'échantillon de la Loupe."}</p><ul class="dnalist">${mine.map(id => `<li>${av(id)}<b>${nm(id)}</b>${dnaHTML(DNA[id])}</li>`).join("")}</ul></aside>`;
     }
   }
   return h;
@@ -7275,7 +7386,7 @@ function updateChapter() {
   requestAnimationFrame(drawStrings);
   const ck = $("#cork"); if (ck && !ck._ro && window.ResizeObserver) { ck._ro = new ResizeObserver(() => drawStrings()); ck._ro.observe(ck); ck.querySelectorAll("img").forEach(im => im.addEventListener("load", drawStrings, { once: true })); }
   const bv = $("#bvote"); if (bv) bv.textContent = voteLine();
-  const b = $("#bhint"); if (b) { const none = left <= 0, done = n >= C.hints.length; b.disabled = none || done; setHTML(b, `<i class="ic ic-hint" aria-hidden="true"></i>` + (done ? "Plus d'indice pour ce chapitre" : none ? "Le Père Noël n'a plus d'indices" : `Demander un indice au Père Noël (${left} restants)`)); }
+  const b = $("#bhint"); if (b) { const none = left <= 0, done = n >= C.hints.length; b.disabled = none || done; setHTML(b, `<i class="ic ic-hint" aria-hidden="true"></i>` + (done ? "Plus d'indice pour ce chapitre" : none ? "Le Père Noël n'a plus d'indices" : `Demander un indice au Père Noël (reste\u00a0${left})`)); }
   renderCaches();
 }
 /* Les quatre rôles : une pastille s'allume quand un dossier est bouclé, avec un tampon chez celui qui a fini et une clochette chez les autres */
@@ -7284,7 +7395,7 @@ function updateDone() {
   if (G.test) return; const ch = G.ch, now = {}; ROLE_IDS.forEach(r => { now[r] = roleDone(r, ch); });
   setHTML($("#vdone"), ROLE_IDS.map(r => `<span class="${now[r] ? "ok" : ""}">${roleIco(r)}</span>`).join(""));
   const key = G.gid + ":" + ch; if (doneSeen && doneSeen.key === key) ROLE_IDS.forEach(r => { if (now[r] && !doneSeen[r]) { const mine = myRoles().includes(r), own = phoneIds().find(p => rolesFor(p, ch).includes(r));
-    if (mine) setTimeout(() => { const pan = $(".rolepanel"); if (!pan) return; const s = document.createElement("div"); s.className = "bigstampx"; s.setAttribute("aria-live", "polite"); s.innerHTML = `<b>Dossier bouclé !</b><small>${ROLES[r].short} : dis à voix haute ce que tu as trouvé</small>`; document.body.appendChild(s); play("tampon", { vol: .9 }); buzz([60, 40, 120]); setTimeout(() => s.classList.add("bye"), 2600); setTimeout(() => s.remove(), 3100); }, 900);
+    if (mine) setTimeout(() => { const pan = $(".rolepanel"); if (!pan) return; const s = document.createElement("div"); s.className = "bigstampx"; s.setAttribute("aria-live", "polite"); s.innerHTML = `<b>Dossier bouclé !</b><small>${ROLES[r].short} : dis à voix haute ce que tu as trouvé</small>`; document.body.appendChild(s); play("tampon", { vol: .9 }); buzz([60, 40, 120]); setTimeout(() => s.classList.add("bye"), 2600); setTimeout(() => s.remove(), 3100); }, r === "zoom" || r === "pif" ? 3500 : 1400);
     else { bell(988, 0, .1); bell(1319, .14, .08); toast(`${ROLES[r].short} (${G.players[own] ? G.players[own].name : "?"}) a bouclé son dossier : demandez-lui ce qu'il y a dedans !`, "good"); } } });
   doneSeen = { key, ...now };
 }
@@ -7320,7 +7431,7 @@ function updateLockShow() {
   if (!ov) { ov = document.createElement("button"); ov.id = "lockshow"; ov.dataset.a = "unvote"; document.body.appendChild(ov); mounted.clean.push(() => ov.remove());
     const tick = () => { if (!ov.isConnected || !G || !G.lock) return ov.remove(); const n = Math.ceil((G.lock.at - hostNow()) / 1000); if (n <= 0) { const b = ov.querySelector("b"); if (b) b.textContent = "!"; setTimeout(() => ov.remove(), 600); return; }
       if (ov.dataset.n !== String(n)) { ov.dataset.n = n; ov.querySelector("b").textContent = n; sfx([[90, .12], [70, .1]], "triangle"); play("tick", { vol: .6, rate: .7 }); buzz(35); ov.classList.remove("beat"); void ov.offsetWidth; ov.classList.add("beat"); } setTimeout(tick, 100); };
-    ov.innerHTML = `<small>Tout le monde est d'accord</small><span class="ls-p">${L.pick.map(id => `<img src="${pic(id)}" alt="${nm(id)}">`).join("")}</span><b></b><em>Toucher pour annuler</em>`; tick(); }
+    ov.innerHTML = `<small>${voters().length > 1 ? "Tout le monde est d'accord" : "Réponse envoyée"}</small><span class="ls-p">${L.pick.map(id => `<img src="${pic(id)}" alt="${nm(id)}">`).join("")}</span><b></b><em>Toucher pour annuler</em>`; tick(); }
 }
 function renderSheet() {
   const s = $("#sheet"); if (!s || !G || G.phase !== "chapter") return;
@@ -7335,11 +7446,11 @@ function renderSheet() {
   const status = split ? `<p class="split" role="status"><b>Pas d'accord !</b> Parlez-en : ${agree.map(nm).join(", ")} ? Puis changez un vote.</p>` : "";
   const nk = ROLE_IDS.reduce((q, r) => q + factsOf(r, G.ch).length, 0);
   setHTML(s, `<div class="sheet-in vote" role="dialog" aria-modal="true" aria-label="Le vote du groupe">
-    <div class="sheet-top"><button class="back" data-a="closesheet">← Retour aux indices</button><p class="sq">${C.question}</p></div>
+    <div class="sheet-top"><button class="back" data-a="closesheet">← Retour à l'enquête</button><p class="sq">${nb(C.question)}</p></div>
     <div class="sheet-mid">
     ${sheet.msg ? `<p class="oops" role="alert"><b>La dernière fois :</b> ${esc(nb(sheet.msg))}</p>` : ""}
     <div class="opts two${C.mode === "multi" ? " multi" : ""}">${C.options.map(id => `<button class="opt${sheet.pick.includes(id) ? " on" : ""}${G.board[id] ? " struck" : ""}${agree.includes(id) ? " debate" : ""}" data-a="pick" data-id="${id}" ${clr[id] ? "disabled" : ""} aria-pressed="${sheet.pick.includes(id)}">${av(id)}<span>${nm(id)}${clr[id] ? `<small>déjà innocenté${fe(id)}</small>` : G.board[id] ? `<small>barré${fe(id)}</small>` : ""}</span></button>`).join("")}</div>
-    <details class="recall" id="sknow"><summary>Ce qu'on sait (${nk})</summary><div class="kn-box">${knownHTML(G.ch)}</div></details>
+    <details class="recall" id="sknow"><summary>Ce qu'on sait (${nk + G.ch})</summary><div class="kn-box">${knownHTML(G.ch)}</div></details>
     <details class="recall"><summary>Rappel du journal</summary><p>${C.scene}</p></details>
     </div>
     <div class="sheet-foot">${status}
@@ -7443,13 +7554,13 @@ function checkSanta() {
 /* ---------- Défaite et victoire ---------- */
 const playTime = () => { if (!G.startedAt || !G.endedAt) return "—"; const s = Math.max(0, Math.round((G.endedAt - G.startedAt) / 1000)); return `${Math.floor(s / 60)} min ${pad2(s % 60)}`; };
 const statsHTML = () => `<div class="stats"><div><b>${G.errors}/${maxSlices(G)}</b><span>parts perdues</span></div><div><b>${G.hintsUsed}</b><span>indice${G.hintsUsed > 1 ? "s" : ""}</span></div><div><b>${playTime()}</b><span>de jeu</span></div></div>`;
-const replayBtn = () => G.host === LS.id ? `<button class="btn gold" data-a="replay">Rejouer : retour au salon, nouveau coupable</button>` : `<p class="help center">C'est l'hôte qui relance une partie : le nouveau coupable sera tiré au sort.</p>`;
+const replayBtn = () => G.host === LS.id ? `<button class="btn gold" data-a="replay">Rejouer : retour au salon, nouveau coupable</button>` : `<p class="help center">C'est ${pname(G.host)} qui relance une partie : le coupable sera retiré au sort.</p>`;
 function vLost() {
   $app.innerHTML = `<main class="wrap">
     <img class="defeat" src="${ITEMS.defaite}" alt="Une silhouette mystérieuse finit la bûche">
     <h1 class="h-title center">Perdu&nbsp;!</h1>
     <section class="card"><p>${G.lost === "time" ? "Le temps est écoulé." : "Trop de mauvaises réponses : il ne reste plus une seule part de bûche."} ${CHARS[scn().X].f ? "La coupable s'est échappée… mais elle" : "Le coupable s'est échappé… mais il"} a tout avoué au Père Noël.</p>
-      <p>Prenez votre revanche : à la prochaine partie, ce ne sera pas le même coupable !</p></section>
+      <p>Prenez votre revanche : à la prochaine partie, le coupable sera retiré au sort !</p></section>
     <section class="card culprit">${av(scn().X)}<div><p class="qlabel">C'était ${nm(scn().X)} !</p><p>${esc(nb(scn().confession))}</p></div></section>
     <section class="card">${statsHTML()}</section>
     ${replayBtn()}
@@ -7511,7 +7622,7 @@ async function diplomaCanvas() {
   y = wrapText(x, `pour avoir résolu l'affaire « ${sc.S.title} » au niveau ${levelOf(G).label}, en ${playTime()}, avec ${G.errors} part${G.errors > 1 ? "s" : ""} de bûche perdue${G.errors > 1 ? "s" : ""}.`, W / 2, y + 10, W - 220, 46);
   x.save(); x.translate(W / 2, y + 50); x.rotate(-.04); x.strokeStyle = "#0f7a4d"; x.lineWidth = 6; x.strokeRect(-300, -52, 600, 92); x.fillStyle = "#0f7a4d"; x.font = "400 52px 'Bagel Fat One', sans-serif"; x.fillText(rank, 0, 12, 560); x.restore();
   /* l'avis de recherche du coupable, en bas à gauche */
-  const py = H - 360; x.save(); x.translate(250, py + 140); x.rotate(-.05); x.fillStyle = "#f3e2b8"; x.fillRect(-150, -150, 300, 300); x.strokeStyle = "#7a5527"; x.lineWidth = 3; x.strokeRect(-150, -150, 300, 300);
+  const py = H - 325; x.save(); x.translate(250, py + 140); x.rotate(-.05); x.fillStyle = "#f3e2b8"; x.fillRect(-150, -150, 300, 300); x.strokeStyle = "#7a5527"; x.lineWidth = 3; x.strokeRect(-150, -150, 300, 300);
   x.fillStyle = "#b3241b"; x.font = "400 42px 'Bagel Fat One', sans-serif"; x.fillText(`Arrêté${fe(sc.X)} !`, 0, -105); if (cul) x.drawImage(cul, -80, -88, 160, 160); if (cuffs) x.drawImage(cuffs, 30, 20, 90, 90);
   x.fillStyle = "#0b1228"; x.font = "800 30px Nunito, sans-serif"; x.fillText(nm(sc.X), 0, 118); x.restore();
   x.fillStyle = "#0b1228"; x.font = "700 30px Nunito, sans-serif"; x.textAlign = "right"; x.fillText("Le " + new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }), W - 110, H - 210);
@@ -7619,7 +7730,7 @@ document.addEventListener("click", e => {
       el.innerHTML = `<div class="callbox santa"><span class="callico" aria-hidden="true">🎅</span><p class="callname">Le Père Noël</p><p class="help">${G.code === "SOLO" ? "Voici ton indice :" : "Lis cet indice à voix haute :"}</p><p class="calltx big">${esc(nb(h))}</p><button class="btn gold" data-a="santano">${G.code === "SOLO" ? "J'ai compris" : "Je l'ai lu aux autres"}</button></div>`;
       audio(); Rec.say(SANTA_TX, "noel", "voisine", null, "tel"); break; }
     case "santano": Rec.stop(); $("#call").hidden = true; callOpen = false; if (G.santa) intent("santaok", { id: G.santa.id }); break;
-    case "gzok": { const g = $(".gzread"); if (g) { g.classList.add("bye"); setTimeout(() => g.remove(), calm() ? 0 : 380); } document.body.classList.remove("reading"); play("close", { vol: .5 }); scrollTo(0, 0); break; }
+    case "gzok": { LC(G.ch).gzSeen = true; saveLS(); const g = $(".gzread"); if (g) { g.classList.add("bye"); setTimeout(() => g.remove(), calm() ? 0 : 380); } document.body.classList.remove("reading"); play("close", { vol: .5 }); scrollTo(0, 0); break; }
     case "jump": { const t = document.getElementById(b.dataset.to); if (t) t.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" }); break; }
     case "briefok": sfx(TICK); intent("briefok"); break;
     case "briefforce": intent("briefok", { force: true }); break;
@@ -7628,7 +7739,7 @@ document.addEventListener("click", e => {
     case "briefnext": sfx(TICK); buzz(20); intent("briefnext", { i: +b.dataset.i }); break;
     case "fptake": takeFamilyPhoto(); break;
     case "fpsave": savePhotoSouvenir(); break;
-    case "next": case "minicont": sfx(TICK); intent(a, b.dataset.force ? { force: true } : {}); break;
+    case "next": case "minicont": if (a === "minicont" && Date.now() - (updateMini.end || 0) < 1000) break; sfx(TICK); intent(a, b.dataset.force ? { force: true } : {}); break;
     case "opencaches": cachesOpen = true; renderCaches(); break;
     case "closecaches": cachesOpen = false; renderCaches(); break;
     case "cachego": { const i = $("#ccode"); if (i && i.value.trim().length === 4) { intent("cache", { code: i.value.trim() }); i.value = ""; } else toast("Le code a 4 chiffres.", "info"); break; }
@@ -7674,7 +7785,7 @@ addEventListener("popstate", () => {
   if (document.getElementById("gmenu")) return gameMenu(false);
   if (cachesOpen) { cachesOpen = false; return renderCaches(); }
   if (sheet.open) { sheet.open = false; return renderSheet(); }
-  if ($("#hud")) gameMenu(true); else toast("Pour partir, utilise le bouton « Quitter ».", "info");
+  if ($("#hud")) gameMenu(true); else if (G.phase !== "wallPlay") gameMenu(true);
 });
 Net.onstatus = s => { netDown = s === "down"; updateHud(); };
 
