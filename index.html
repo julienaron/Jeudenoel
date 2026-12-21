@@ -1057,7 +1057,7 @@ html,body{overflow-x:clip}
 @keyframes home{0%{transform:translateX(0) rotate(0)}60%{transform:translateX(96px) rotate(1080deg)}100%{transform:translateX(112px) translateY(-6px) rotate(1080deg) scale(.78)}}
 .topiefin .os{position:absolute;left:24px;bottom:4px;width:44px;height:auto;animation:popin .4s 1.7s cubic-bezier(.3,1.6,.5,1) backwards}
 .topiefin.lose{background:#0b1228;border-radius:12px}
-.topiefin .st{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;animation:zz 2s infinite}
+.topiefin .st{display:none}
 .topiefin .st.a{left:40px;top:18px}.topiefin .st.b{left:120px;top:34px;animation-delay:.5s}.topiefin .st.c{left:180px;top:14px;animation-delay:1s}
 /* La lampe UV : la trace s'allume dans l'image */
 .uvcam #uvov{position:absolute;inset:0;width:100%;height:100%;z-index:2}
@@ -1498,6 +1498,57 @@ body.pm-open{overflow:hidden}
 .cork-help{display:flex!important;align-items:center;gap:8px;box-sizing:border-box;width:100%;height:4.2em;line-height:1.3;overflow:hidden}
 .cork-help>span{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .cork-help .pin-done{flex:none}
+
+/* ===== v23 : Topie, le plan qui tourne, les chats qui bougent ===== */
+.tev{min-height:2.8em;margin:4px 0;display:flex;align-items:center;justify-content:center;line-height:1.3}
+.tbag{display:flex;gap:6px}
+.tbag .bag{width:34px;height:34px;border-radius:50%;border:2px dashed #8a6a3a;display:grid;place-items:center;opacity:.45}
+.tbag .bag img{width:26px;height:26px;filter:grayscale(1)}
+.tbag .bag.got{opacity:1;border:2px solid var(--pine);background:#fff8e0}
+.tbag .bag.got img{filter:none}
+.topie-navonly .plan{width:100%}
+.topie-navonly .garden,.topie-nav .garden,.topie-nav .plan .garden{width:100%;max-width:100%;max-height:none;min-height:0}
+.plan .gardenwrap{position:relative;padding:22px 26px}
+.plan .gardenwrap{background:#12352b}
+.pn{position:absolute;display:flex;align-items:center;gap:3px;font:700 1.15rem/1 var(--hand);color:#ffe9a8;white-space:nowrap}
+.pn svg{width:14px;height:14px;color:var(--gold)}
+.pn-haut{top:3px;left:50%;transform:translateX(-50%)}.pn-bas{bottom:3px;left:50%;transform:translateX(-50%)}
+.pn-gauche{left:-4px;top:50%;transform:translateY(-50%) rotate(-90deg)}.pn-droite{right:-4px;top:50%;transform:translateY(-50%) rotate(90deg)}
+.plan figcaption{font:700 1.05rem/1.2 var(--hand)}
+.garden .cat{transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.garden .topie.warp{transition:none;animation:warp .6s ease-out}
+@keyframes warp{0%{opacity:0;transform-origin:center}60%{opacity:0}100%{opacity:1}}
+.garden .bulb{animation:bulb 1.8s steps(2) infinite}.garden .bulb.b1{animation-delay:.6s}.garden .bulb.b2{animation-delay:1.2s}
+@keyframes bulb{50%{opacity:.3}}
+.garden .snow circle{animation:snow var(--s) linear var(--d) infinite}
+@keyframes snow{to{transform:translate(4px,96px)}}
+.garden.dim .lant{opacity:.35}.garden.dim{filter:brightness(.8)}
+.garden .item{filter:drop-shadow(0 0 1.5px #ffe9a8)}
+.flair{display:flex;align-items:center;gap:14px;background:#fffdf6;border-radius:4px;padding:10px 12px;box-shadow:0 6px 12px rgba(0,0,0,.35);color:var(--ink)}
+.flair .tp{position:relative;flex:none;width:84px;height:84px}
+.flair .tp img{width:84px;height:84px;border-radius:50%;border:4px solid var(--gold);object-fit:cover;animation:sniff calc(var(--wag) * 1.6) ease-in-out infinite}
+.flair .tail{position:absolute;right:-12px;bottom:10px;width:30px;height:9px;border-radius:9px;background:#c98a4a;transform-origin:2px 50%;animation:wag var(--wag) ease-in-out infinite;z-index:-1}
+@keyframes wag{0%,100%{transform:rotate(-35deg)}50%{transform:rotate(25deg)}}
+@keyframes sniff{50%{transform:translateY(-3px) rotate(-3deg)}}
+.flair p{margin:0;display:flex;flex-direction:column;gap:4px}
+.flair p>b{font:700 1.4rem/1.1 var(--hand)}
+.flair span{font-size:.95rem;color:#46557a}
+.pawtrack i{transform:rotate(var(--r,0deg))}
+.pawtrack i.mud{color:#6b4426!important}
+.pawtrack i.fall{display:grid;place-items:center;font:900 1rem var(--body);color:var(--red);transform:none}
+.pawtrack:empty::before{content:"Les pas de Topie s'impriment ici."}
+.dmap{font-size:1rem;color:#c9d2ea}.dmap svg{width:18px;height:18px}
+.dpad::before{font-size:.72rem}
+.dpad .arrowbtn svg{flex-shrink:0}
+.topiefin{width:100%;height:auto;background:none}
+.topiefin .gardenwrap.replay{border:4px solid #3b2a1a;border-radius:10px;overflow:hidden;max-width:300px;margin:0 auto}
+.topiefin .rp{opacity:0;animation:rpin .25s calc(var(--k) * 110ms) ease-out forwards}
+@keyframes rpin{from{opacity:0;transform-box:fill-box}to{opacity:1}}
+.tlose{margin:6px 0 0;text-align:center;font:700 1.15rem var(--hand)}
+@media (prefers-reduced-motion:reduce){.topiefin .rp{opacity:1;animation:none}}
+.pawtrack{height:80px;min-height:80px;overflow:hidden;align-content:flex-start;box-sizing:border-box}
+.flair{min-height:110px;box-sizing:border-box}
+.flair p>b{white-space:nowrap}
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
@@ -2122,7 +2173,7 @@ function pickMinis(seed, n) {
 
 /* ---------- Le cadeau piégé : un démineur voit le colis, les autres ont le manuel ---------- */
 MINI_INFO.bombe = { title: "Le cadeau piégé", need: 2, pitch: "Un colis suspect fait tic-tac sous le sapin. Un seul détective le voit, les autres ont le manuel de désamorçage. Parlez-vous !" };
-MINI_INFO.topie = { title: "La télécommande de Topie", need: 2, pitch: "Topie s'est échappé dans le jardin, en pleine nuit. Un seul détective voit le jardin, les autres ont chacun un morceau de la télécommande." };
+MINI_INFO.topie = { title: "La télécommande de Topie", need: 2, pitch: "Topie s'est échappé dans le jardin, en pleine nuit. Il doit rapporter son os et une chaussette avant de rentrer à la niche. Un seul détective voit le jardin, les autres ont chacun un morceau de la télécommande… et le plan change de main !" };
 MINI_IDS.push("bombe", "topie");
 const WIRE_COLS = [{ n: "rouge", c: "#d42a20" }, { n: "vert", c: "#0f9a5a" }, { n: "bleu", c: "#2f6fe0" }, { n: "jaune", c: "#f5c400" }, { n: "blanc", c: "#f4f7fc" }];
 const RIBBONS = [{ n: "rouge", c: "#d42a20" }, { n: "vert", c: "#0f9a5a" }, { n: "or", c: "#e0a800" }, { n: "bleu", c: "#2f6fe0" }];
@@ -2136,7 +2187,7 @@ const WIRE_RULES = [
   ["bleu", "S'il y a exactement un fil bleu, coupe-le. Sinon, coupe l'avant-dernier fil."]
 ];
 const BTN_RULES = ["Si le bouton dit BOUM : appuie 1 fois.", "Sinon, si le bouton est bleu et dit NOËL : appuie 3 fois.", "Sinon, si le bouton est rouge : appuie 2 fois.", "Dans tous les autres cas : appuie autant de fois qu'il y a de fils sur le colis."];
-const BOMB_S = () => (FAST ? 25 : 180), TOPIE_S = () => (FAST ? 25 : 120);
+const BOMB_S = () => (FAST ? 25 : 180), TOPIE_S = () => (FAST ? 25 : 150);
 function wireAnswer(rb, w) {
   const idx = c => w.map((x, i) => (x === c ? i : -1)).filter(i => i >= 0);
   if (rb === "rouge") { const r = idx("rouge"); return r.length > 1 ? r[r.length - 1] : 1; }
@@ -2172,17 +2223,50 @@ function gardenPath(cells, s, g) {
   }
   return -1;
 }
-function genGarden(r) {
-  const start = [0, GH - 1], goal = [GW - 1, 0], isEnd = i => (i === start[1] * GW + start[0] || i === goal[1] * GW + goal[0]);
-  for (let t = 0; t < 600; t++) {
-    const cells = Array.from({ length: GW * GH }, () => null);
-    for (let i = 0; i < cells.length; i++) if (!isEnd(i) && r() < .26) cells[i] = { o: OBST[Math.floor(r() * OBST.length)] };
-    let hz = 0, g = 0;
-    while (hz < 5 && g++ < 300) { const i = Math.floor(r() * cells.length); if (!cells[i] && !isEnd(i)) { cells[i] = { h: HAZ[Math.floor(r() * 2)] }; hz++; } }
-    const best = gardenPath(cells, start, goal);
-    if (best >= 14 && best <= 20) return { cells, start, goal, best };
+/* Le chemin le plus court entre deux cases, case par case (les chats qui bougent ne bloquent pas) */
+function gardenRoute(cells, s, g) {
+  const prev = new Map([[s.join(), null]]), q = [s];
+  while (q.length) {
+    const [x, y] = q.shift();
+    if (x === g[0] && y === g[1]) { const out = []; let k = g.join(); while (prev.get(k)) { const [d, pk] = prev.get(k); out.unshift(d); k = pk; } return out; }
+    for (const [d, [dx, dy]] of Object.entries(DIRS)) {
+      const nx = x + dx, ny = y + dy, k = nx + "," + ny;
+      if (nx < 0 || ny < 0 || nx >= GW || ny >= GH || (cells[ny * GW + nx] && (cells[ny * GW + nx].o || cells[ny * GW + nx].h)) || prev.has(k)) continue;
+      prev.set(k, [d, x + "," + y]); q.push([nx, ny]);
+    }
   }
-  return { cells: Array(GW * GH).fill(null), start, goal, best: 14 };
+  return null;
+}
+/* Le jardin : un départ dans un coin, un os et une chaussette à ramasser, puis la niche.
+   On garde les jardins où le meilleur trajet utilise les 4 flèches au moins 3 fois chacune : personne ne s'ennuie. */
+const ITEMS_TOPIE = ["os", "chaussette"];
+function genGarden(r) {
+  const corners = [[0, 0], [GW - 1, 0], [0, GH - 1], [GW - 1, GH - 1]];
+  for (let t = 0; t < 2000; t++) {
+    const start = corners[Math.floor(r() * 4)], cells = Array.from({ length: GW * GH }, () => null), I = (x, y) => y * GW + x;
+    const free = () => { for (let g = 0; g < 200; g++) { const x = Math.floor(r() * GW), y = Math.floor(r() * GH); if (!cells[I(x, y)] && Math.abs(x - start[0]) + Math.abs(y - start[1]) > 2) return [x, y]; } return null; };
+    const goal = free(); if (!goal) continue; cells[I(...goal)] = { goal: 1 };
+    const its = ITEMS_TOPIE.map(k => { const p = free(); if (p) cells[I(...p)] = { it: k }; return p; }); if (its.some(x => !x)) continue;
+    for (let i = 0; i < cells.length; i++) { const x = i % GW, y = Math.floor(i / GW); if (!cells[i] && !(x === start[0] && y === start[1]) && Math.abs(x - start[0]) + Math.abs(y - start[1]) > 1 && r() < .22) cells[i] = { o: OBST[Math.floor(r() * OBST.length)] }; }
+    let hz = 0; for (let g = 0; g < 200 && hz < 3; g++) { const p = free(); if (p) { cells[I(...p)] = { h: "boue" }; hz++; } }
+    const clean = cells.map(c => (c && (c.o || c.h) ? c : null));
+    const leg = (a, b) => gardenRoute(clean, a, b);
+    const tries = [[its[0], its[1]], [its[1], its[0]]].map(([A, B]) => { const r1 = leg(start, A), r2 = r1 && leg(A, B), r3 = r2 && leg(B, goal); return r3 ? [...r1, ...r2, ...r3] : null; }).filter(Boolean);
+    if (!tries.length) continue;
+    const route = tries.sort((x, y) => x.length - y.length)[0], cnt = { haut: 0, bas: 0, gauche: 0, droite: 0 }; route.forEach(d => cnt[d]++);
+    if (route.length < 20 || route.length > 30 || Object.values(cnt).some(v => v < 3)) continue;
+    /* Deux chats font leur ronde sur un bout d'allée libre, en avant et en arrière */
+    const cats = [];
+    for (let g = 0; g < 300 && cats.length < 2; g++) {
+      const p = free(); if (!p) break; const hor = r() < .5, len = 3 + Math.floor(r() * 2), path = [];
+      for (let k = 0; k < len; k++) { const x = p[0] + (hor ? k : 0), y = p[1] + (hor ? 0 : k); if (x >= GW || y >= GH || cells[I(x, y)] || Math.abs(x - start[0]) + Math.abs(y - start[1]) < 3) break; path.push([x, y]); }
+      if (path.length >= 3 && !cats.some(c => c.path.some(q => path.some(w => w[0] === q[0] && w[1] === q[1])))) cats.push({ path, i: 0, dir: 1 });
+    }
+    if (cats.length < 2) continue;
+    return { cells, start, goal, best: route.length, cats, items: ITEMS_TOPIE.map((k, j) => ({ k, at: its[j] })) };
+  }
+  const start = [0, GH - 1];
+  return { cells: Array(GW * GH).fill(null).map((c, i) => (i === GW - 1 ? { goal: 1 } : i === 3 * GW + 1 ? { it: "os" } : i === 5 * GW + 5 ? { it: "chaussette" } : null)), start, goal: [GW - 1, 0], best: 20, cats: [], items: [{ k: "os", at: [1, 3] }, { k: "chaussette", at: [5, 5] }] };
 }
 
 /* ---------- La lampe UV : un téléphone éclaire les écrans des autres ---------- */
@@ -2829,9 +2913,10 @@ function miniStart(slot) {
     ["fils", "bouton", "symboles"].forEach((pg, i) => { const id = readers.length ? readers[i % readers.length] : dem; (pages[id] = pages[id] || []).push(pg); });
     Object.assign(m, { B, dem, pages, done: { fils: false, bouton: false, symboles: false }, cut: [], keyPos: 0, strikes: 0, maxStrikes: 3, end: Date.now() + BOMB_S() * 1000, last: null });
   } else if (kind === "topie") {
-    const Gd = genGarden(r), nav = ph[(G.seed + slot + 1) % n], navI = ph.indexOf(nav), owner = {};
-    mshuf(r, Object.keys(DIRS)).forEach((d, i) => { owner[d] = ph[(navI + 1 + i) % n]; });
-    Object.assign(m, { cells: Gd.cells, start: Gd.start, goal: Gd.goal, best: Gd.best, pos: [...Gd.start], nav, owner, moves: 0, falls: 0, end: Date.now() + TOPIE_S() * 1000, last: null });
+    const Gd = genGarden(r), nav = ph[(G.seed + slot + 1) % n];
+    Object.assign(m, { cells: Gd.cells, start: Gd.start, goal: Gd.goal, best: Gd.best, pos: [...Gd.start], cats: Gd.cats, items: Gd.items, got: {}, nav, owner: {}, navN: 0,
+      moves: 0, falls: 0, bonks: 0, mud: 0, catn: 0, path: [[...Gd.start]], trail: [], end: Date.now() + TOPIE_S() * 1000, last: null });
+    topieDeal(m, nav);
   }
   else if (kind === "uv") {
     const lamp = ph[(G.seed + slot + 2) % n], naps = ph.filter(id => id !== lamp), U = genUV(r, n), spots = {};
@@ -2844,11 +2929,29 @@ function miniStart(slot) {
   G.phase = "mini"; G.mini = m;
 }
 const MINI_GATE = ["portrait", "simon", "silence", "bombe", "topie", "uv"];
+/* Le plan passe au téléphone suivant, et les flèches sont redistribuées entre les autres */
+function topieDeal(m, nav) {
+  const ph = phoneIds(), n = ph.length, navI = Math.max(0, ph.indexOf(nav)), dirs = mshuf(Math.random, Object.keys(DIRS));
+  m.nav = nav; m.navAt = Date.now(); m.navN = (m.navN || 0) + 1; m.owner = {};
+  dirs.forEach((d, i) => { m.owner[d] = ph[(navI + 1 + i) % n]; });
+}
+function topieDist(m) {
+  const left = m.items.filter(it => !m.got[it.k]), tgt = left.length ? left : [{ at: m.goal }], clean = m.cells.map(c => (c && (c.o || c.h) ? c : null));
+  return Math.min(...tgt.map(t => { const rt = gardenRoute(clean, m.pos, t.at); return rt ? rt.length : 99; }));
+}
+function topieFall(m, h, from, n) {
+  m.falls++; if (h === "chat") m.catn++; else { m.mud++; m.mudLeft = 6; }
+  m.pos = [...m.start]; m.path.push(null, [...m.start]); m.last = { n, kind: "peur", h, by: from };
+  m.trail.push({ d: null, fall: h }); if (m.trail.length > 14) m.trail.shift();
+  if (Date.now() - m.navAt > 6000) topieDeal(m, phoneIds()[(phoneIds().indexOf(m.nav) + 1) % phoneIds().length]);
+  m.dist = topieDist(m); return true;
+}
 function miniGo(m) {
   const now = Date.now(); m.go = true;
   if (m.end) m.end = now + (m.end - m.at);
   if (m.kind === "simon") m.showAt = now + 3000;
   if (m.kind === "silence") { m.runAt = now + 3500; m.wake = null; }
+  if (m.kind === "topie") { m.navAt = now; m.catAt = now; m.dist = topieDist(m); }
   if (m.kind === "uv") { m.ritual = now; m.end += 3400; }   /* « Éteignez la lumière ! » sur tous les téléphones avant le chrono */
   m.at = now;
 }
@@ -2946,13 +3049,17 @@ function miniIntent(from, k, d) {
   if (m.kind === "topie" && k === "move") {
     if (!DIRS[d.d] || m.owner[d.d] !== from) return false;
     const [dx, dy] = DIRS[d.d], x = m.pos[0] + dx, y = m.pos[1] + dy, n = (m.last ? m.last.n : 0) + 1;
-    if (x < 0 || y < 0 || x >= GW || y >= GH) { m.last = { n, kind: "mur", d: d.d, by: from }; return true; }
+    if (x < 0 || y < 0 || x >= GW || y >= GH) { m.bonks++; m.last = { n, kind: "mur", d: d.d, by: from }; return true; }
     const c = m.cells[y * GW + x];
-    if (c && c.o) { m.last = { n, kind: "bump", o: c.o, d: d.d, by: from }; return true; }
-    m.moves++;
-    if (c && c.h) { m.falls++; m.pos = [...m.start]; m.last = { n, kind: "peur", h: c.h, by: from }; fxSend("info", c.h === "chat" ? "Topie a vu le chat ! Il file à la case départ." : "Topie a glissé dans la boue ! Retour au départ."); return true; }
-    m.pos = [x, y]; m.last = { n, kind: "ok", d: d.d, by: from };
-    if (x === m.goal[0] && y === m.goal[1]) return miniEnd(true);
+    if (c && c.o) { m.bonks++; m.last = { n, kind: "bump", o: c.o, d: d.d, by: from }; return true; }
+    m.moves++; m.trail.push({ d: d.d, mud: (m.mudLeft || 0) > 0 }); m.mudLeft = Math.max(0, (m.mudLeft || 0) - 1); if (m.trail.length > 14) m.trail.shift();
+    if (c && c.h) return topieFall(m, c.h, from, n);
+    if ((m.cats || []).some(ct => ct.path[ct.i][0] === x && ct.path[ct.i][1] === y)) return topieFall(m, "chat", from, n);
+    m.pos = [x, y]; m.path.push([x, y]); m.last = { n, kind: "ok", d: d.d, by: from };
+    const it = m.items.find(q => q.at[0] === x && q.at[1] === y && !m.got[q.k]);
+    if (it) { m.got[it.k] = 1; m.last.got = it.k; }
+    m.dist = topieDist(m);
+    if (x === m.goal[0] && y === m.goal[1]) { if (m.items.every(q => m.got[q.k])) return miniEnd(true); m.last.kind = "niche"; }
     return true;
   }
   if (m.kind === "portrait") {
@@ -2987,6 +3094,16 @@ function miniTick() {
   if (m.kind === "simon" && m.state === "show" && now >= m.showAt + m.len * SIMON_STEP() * 1000 + 250) { m.state = "input"; m.pos = 0; return true; }
   if (m.kind === "silence" && m.runAt && now - m.runAt >= silenceDur() * 1000) return miniEnd(true);
   if ((m.kind === "bombe" || m.kind === "topie" || m.kind === "uv") && now >= m.end) { m.timeout = true; return miniEnd(false); }
+  if (m.kind === "topie") {
+    let ch = false;
+    /* Les chats font leur ronde : un pas toutes les 1,6 s, en avant puis en arrière */
+    if (now - (m.catAt || 0) >= 1600) { m.catAt = now; ch = true;
+      for (const ct of m.cats || []) { if (ct.i + ct.dir < 0 || ct.i + ct.dir >= ct.path.length) ct.dir *= -1; ct.i += ct.dir;
+        const [x, y] = ct.path[ct.i]; if (x === m.pos[0] && y === m.pos[1]) topieFall(m, "chat", null, (m.last ? m.last.n : 0) + 1); } }
+    /* Le plan change de main toutes les 30 secondes */
+    if (phoneIds().length > 1 && now - m.navAt >= 30000) { const ph = phoneIds(); topieDeal(m, ph[(ph.indexOf(m.nav) + 1) % ph.length]); ch = true; }
+    return ch;
+  }
   return false;
 }
 
@@ -5259,60 +5376,103 @@ function bigWord(w, sub) {
   const o = document.createElement("div"); o.className = "bigword"; o.setAttribute("role", "status"); o.innerHTML = `<b>${w}</b>${sub ? `<span>${sub}</span>` : ""}`;
   document.body.appendChild(o); setTimeout(() => o.remove(), calm() ? 1400 : 1700);
 }
-/* ---------- La télécommande de Topie ---------- */
+/* ---------- La télécommande de Topie ----------
+   Un seul téléphone voit le jardin (et le plan change de main toutes les 30 secondes ou après une chute) ;
+   les flèches sont réparties entre les autres. Topie doit ramasser son os et une chaussette avant de rentrer à la niche.
+   Deux chats font leur ronde. */
 const ARROW = { haut: 0, droite: 90, bas: 180, gauche: 270 }, DIR_FR = { haut: "HAUT", bas: "BAS", gauche: "GAUCHE", droite: "DROITE" };
+const OBST_FR = { buisson: "le buisson", mare: "la mare", sapin: "le sapin", banc: "le banc", fleurs: "les fleurs", cadeaux: "la pile de cadeaux", nain: "le nain de jardin" };
+const OBST_SND = { buisson: .9, mare: .5, sapin: .8, banc: .6, fleurs: 1.1, cadeaux: 1.3, nain: 1.6 };
+const ITEM_FR = { os: "son os", chaussette: "la chaussette" };
 const arrowSVG = d => `<svg viewBox="0 0 40 40" aria-hidden="true" style="transform:rotate(${ARROW[d]}deg)"><path d="M20 4 L36 22 H26 V36 H14 V22 H4 Z" fill="currentColor" stroke="#0b1228" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
-function gardenSVG(m) {
-  let h = `<svg viewBox="0 0 ${GW * 10} ${GH * 10}" class="garden" role="img" aria-label="Le jardin vu du ciel">
+const PAW = `<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="26" rx="9" ry="7.5"/><circle cx="9" cy="16" r="4"/><circle cx="16.5" cy="9.5" r="4"/><circle cx="24.5" cy="9.5" r="4"/><circle cx="31.5" cy="16" r="4"/></g></svg>`;
+const PAWP = `<g><ellipse cx="0" cy="1.2" rx="1.5" ry="1.25"/><circle cx="-1.8" cy="-.6" r=".62"/><circle cx="-.6" cy="-1.7" r=".62"/><circle cx=".6" cy="-1.7" r=".62"/><circle cx="1.8" cy="-.6" r=".62"/></g>`;
+/* Le plan du jardin. opts.replay : le trajet complet en empreintes, Nickie qui attend à la niche */
+function gardenSVG(m, opts) {
+  opts = opts || {}; const W = GW * 10, H = GH * 10, left = Math.max(0, (m.end - hostNow()) / 1000);
+  let h = `<svg viewBox="-1 -3 ${W + 2} ${H + 4}" class="garden${!opts.replay && left < 20 && !m.result ? " dim" : ""}" role="img" aria-label="Le jardin vu du ciel">
     <defs><pattern id="lawn" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#12352b"/><rect width="5" height="5" fill="#153d31"/><rect x="5" y="5" width="5" height="5" fill="#153d31"/></pattern>
       <radialGradient id="lant"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset=".5" stop-color="#ffd76a" stop-opacity=".18"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient></defs>
-    <rect width="${GW * 10}" height="${GH * 10}" fill="url(#lawn)"/>`;
-  m.cells.forEach((c, i) => { if (!c) return; const x = (i % GW) * 10, y = Math.floor(i / GW) * 10; h += `<image href="${ITEMS[c.o || c.h]}" x="${x + .6}" y="${y + .6}" width="8.8" height="8.8"/>`; });
+    <rect width="${W}" height="${H}" fill="url(#lawn)"/>
+    <path d="M0 -1.4 H${W}" stroke="#2a1d10" stroke-width=".6"/>${Array.from({ length: 15 }, (_, i) => `<circle class="bulb b${i % 3}" cx="${2 + i * 4.75}" cy="${-1.4 + (i % 2) * .9}" r=".9" fill="${["#ff6b6b", "#ffd76a", "#7fd4ff"][i % 3]}"/>`).join("")}`;
+  m.cells.forEach((c, i) => { if (!c || !(c.o || c.h)) return; const x = (i % GW) * 10, y = Math.floor(i / GW) * 10;
+    h += `<image href="${ITEMS[c.o || c.h]}" x="${x + .6}" y="${y + .6}" width="8.8" height="8.8"/>`;
+    if (c.h) h += `<circle cx="${x + 5}" cy="${y + 5}" r="4.7" fill="none" stroke="#ff5a4f" stroke-width=".7" stroke-dasharray="1.4 1"/><g transform="translate(${x + 8.4} ${y + 1.6})"><circle r="1.7" fill="#ff5a4f"/><text y=".75" text-anchor="middle" font-size="2.4" font-weight="900" fill="#fff">!</text></g>`; });
+  (m.items || []).forEach(it => { if (m.got && m.got[it.k] && !opts.replay) return; h += `<image class="item" href="${ITEMS[it.k]}" x="${it.at[0] * 10 + 1.2}" y="${it.at[1] * 10 + 1.2}" width="7.6" height="7.6"/>`; });
   h += `<image href="${ITEMS.niche}" x="${m.goal[0] * 10 + .4}" y="${m.goal[1] * 10 + .4}" width="9.2" height="9.2"/>`;
-  h += `<rect width="${GW * 10}" height="${GH * 10}" fill="#081226" opacity=".28"/>`;
-  h += `<g class="topie" style="transform:translate(${m.pos[0] * 10}px,${m.pos[1] * 10}px)"><circle class="lant" cx="5" cy="5" r="17" fill="url(#lant)"/><circle cx="5" cy="5" r="4.6" fill="#ffc633"/><clipPath id="tpc"><circle cx="5" cy="5" r="4.1"/></clipPath><image href="${ART.p.topie}" x=".9" y=".9" width="8.2" height="8.2" clip-path="url(#tpc)"/></g></svg>`;
-  return h;
+  h += `<rect width="${W}" height="${H}" fill="#081226" opacity=".28"/>`;
+  if (opts.replay) {
+    let k = 0; const segs = []; let cur = []; (m.path || []).forEach(p => { if (!p) { if (cur.length) segs.push(cur); cur = []; } else cur.push(p); }); if (cur.length) segs.push(cur);
+    segs.forEach(sg => sg.forEach((p, i) => { if (!i) return; const q = sg[i - 1], a = Math.atan2(p[1] - q[1], p[0] - q[0]) * 180 / Math.PI + 90, x = (p[0] + q[0]) * 5 + 5, y = (p[1] + q[1]) * 5 + 5;
+      h += `<g class="rp" style="--k:${k++}" transform="translate(${x} ${y}) rotate(${a.toFixed(0)}) scale(.9)" fill="#ffd76a">${PAWP}</g>`; }));
+    h += `<image class="rp nickie" style="--k:${k + 2}" href="${ART.p.nickie}" x="${m.goal[0] * 10 + (m.goal[0] > 0 ? -9 : 10)}" y="${m.goal[1] * 10 + 1}" width="8" height="8" clip-path="circle(4px at 4px 4px)"/>`;
+    h += `<g class="rp" style="--k:${k + 1}"><circle cx="${m.goal[0] * 10 + 5}" cy="${m.goal[1] * 10 + 5}" r="4.4" fill="#ffc633"/><image href="${ART.p.topie}" x="${m.goal[0] * 10 + 1}" y="${m.goal[1] * 10 + 1}" width="8" height="8" clip-path="circle(3.9px at 4px 4px)"/></g>`;
+    return h + `</svg>`;
+  }
+  (m.cats || []).forEach(ct => { const [x, y] = ct.path[ct.i]; h += `<g class="cat" style="transform:translate(${x * 10}px,${y * 10}px)"><image href="${ITEMS.chat}" x=".6" y=".6" width="8.8" height="8.8"/><circle cx="5" cy="5" r="4.7" fill="none" stroke="#ff5a4f" stroke-width=".7" stroke-dasharray="1.4 1"/></g>`; });
+  const warp = m.last && m.last.kind === "peur";
+  h += `<g class="topie${warp ? " warp" : ""}" style="transform:translate(${m.pos[0] * 10}px,${m.pos[1] * 10}px)"><circle class="lant" cx="5" cy="5" r="17" fill="url(#lant)"/><circle cx="5" cy="5" r="4.6" fill="#ffc633"/><clipPath id="tpc"><circle cx="5" cy="5" r="4.1"/></clipPath><image href="${ART.p.topie}" x=".9" y=".9" width="8.2" height="8.2" clip-path="url(#tpc)"/></g>`;
+  h += `<g class="snow" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<circle cx="${(i * 37) % W}" cy="-2" r="${.35 + (i % 3) * .2}" fill="#fff" style="--d:${(i * .7) % 6}s;--s:${7 + (i % 4) * 2}s"/>`).join("")}</g>`;
+  return h + `</svg>`;
 }
-const PAW = `<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="26" rx="9" ry="7.5"/><circle cx="9" cy="16" r="4"/><circle cx="16.5" cy="9.5" r="4"/><circle cx="24.5" cy="9.5" r="4"/><circle cx="31.5" cy="16" r="4"/></g></svg>`;
 MINI_UI.topie = {
   brief(m) { const mine = Object.keys(m.owner).filter(d => m.owner[d] === LS.id).map(d => DIR_FR[d]);
-    return LS.id === m.nav ? { ic: MI.map, t: "Toi seul vois le jardin", x: `Guide Topie jusqu'à sa niche en criant les directions : « haut ! », « droite ! ». Évite le chat et la boue.${mine.length ? ` Tu as aussi ${mine.length > 1 ? "les flèches" : "la flèche"} ${listFr(mine)}.` : ""}` }
-      : { ic: MI.remote, t: `Tu as ${mine.length > 1 ? "les flèches" : "la flèche"} ${listFr(mine)}`, x: `Tu ne vois pas le jardin. Appuie sur ta flèche quand <b>${pname(m.nav)}</b> la crie : un appui, un pas.` }; },
+    const rules = "Topie doit ramasser son os et la chaussette, puis rentrer à la niche. Deux chats font leur ronde : s'il les croise, ou s'il marche dans la boue, retour au départ. Toutes les 30 secondes, le plan du jardin passe à quelqu'un d'autre.";
+    return LS.id === m.nav ? { ic: MI.map, t: "Tu commences avec le plan", x: `Toi seul vois le jardin : guide Topie en criant les directions. ${rules}${mine.length ? ` Tu as aussi ${mine.length > 1 ? "les flèches" : "la flèche"} ${listFr(mine)}.` : ""}` }
+      : { ic: MI.remote, t: `Tu commences avec ${mine.length > 1 ? "les flèches" : "la flèche"} ${listFr(mine)}`, x: `Appuie sur ta flèche quand <b>${pname(m.nav)}</b> la crie : un appui, un pas. ${rules}` }; },
   mount(el, m) {
-    const mine = Object.keys(m.owner).filter(d => m.owner[d] === LS.id);
-    el.innerHTML = `<div id="tz" class="stack"></div><div id="tarrows" class="dpad n${mine.length}${LS.id === m.nav ? " nav" : ""}" data-t="Télécommande · morceau de ${pname(LS.id)}"></div>`;
-    el.classList.toggle("topie-nav", LS.id === m.nav && mine.length > 0);
-    el.querySelector("#tarrows").innerHTML = mine.map(d => `<button class="arrowbtn d-${d}" data-d="${d}" aria-label="Flèche ${DIR_FR[d]}">${arrowSVG(d)}<b>${DIR_FR[d]}</b><i class="paw" aria-hidden="true">${PAW}</i></button>`).join("");
-    el.querySelectorAll(".arrowbtn").forEach(b => b.addEventListener("pointerdown", e => { e.preventDefault(); if (G.mini.result) return; play("toggle", { vol: .5 }); buzz(15); b.classList.remove("hit"); void b.offsetWidth; b.classList.add("hit"); intent("move", { d: b.dataset.d }); }));
-    const iv = setInterval(() => { const t = el.querySelector(".btimer"); if (t && G.mini && !G.mini.result) { const left = +t.dataset.end - hostNow(); t.textContent = mmss(left); t.classList.toggle("urgent", left < 20000); } }, 250);
+    el.innerHTML = `<div id="tz" class="stack"></div><div id="tarrows" class="dpad"></div>`;
+    el.querySelector("#tarrows").addEventListener("pointerdown", e => { const b = e.target.closest(".arrowbtn"); if (!b) return; e.preventDefault(); if (G.mini.result) return; play("toggle", { vol: .5 }); b.classList.remove("hit"); void b.offsetWidth; b.classList.add("hit"); intent("move", { d: b.dataset.d }); });
+    let beat = 0;
+    const iv = setInterval(() => { const t = el.querySelector(".btimer"); if (t && G.mini && !G.mini.result) { const left = +t.dataset.end - hostNow(); t.textContent = mmss(left); t.classList.toggle("urgent", left < 20000);
+      /* Les 20 dernières secondes : la lanterne baisse, et un battement de cœur discret */
+      const g = el.querySelector(".garden"); if (g) g.classList.toggle("dim", left < 20000);
+      if (left < 20000 && left > 0 && Date.now() - beat > 1000) { beat = Date.now(); play("tick", { vol: .25, rate: .6 }); } } }, 250);
     miniClean.push(() => clearInterval(iv));
   },
   update(el, m, prev) {
-    const me = LS.id, box = el.querySelector("#tz");
+    const me = LS.id, box = el.querySelector("#tz"), pad = el.querySelector("#tarrows");
     if (m.last && prev && (!prev.last || prev.last.n !== m.last.n)) {
       const K = m.last.kind, btn = m.last.by === me && m.last.d ? el.querySelector(`.arrowbtn.d-${m.last.d}`) : null;
       if (K === "peur") { bark("topie"); buzz([120, 60, 120]); bigWord(m.last.h === "chat" ? "MIAOU !" : "SPLASH !", m.last.h === "chat" ? "Le chat ! Retour au départ." : "La boue ! Retour au départ."); }
-      else if (K === "bump" || K === "mur") { play("drop", { vol: .6, rate: .7 }); buzz(60); if (btn) { btn.classList.remove("bonk"); void btn.offsetWidth; btn.classList.add("bonk"); } }
-      else if (K === "ok") { play("tick", { vol: .5 }); if (btn) { btn.classList.remove("step"); void btn.offsetWidth; btn.classList.add("step"); buzz(18); } }
+      else if (K === "bump" || K === "mur") { play("drop", { vol: .6, rate: K === "mur" ? .7 : OBST_SND[m.last.o] || .8 }); if (m.last.by === me) buzz(260); if (btn) { btn.classList.remove("bonk"); void btn.offsetWidth; btn.classList.add("bonk"); } }
+      else if (K === "ok" || K === "niche") { play(m.last.got ? "found" : "tick", { vol: .5 }); if (m.last.by === me) buzz([12, 50, 12]); if (btn) { btn.classList.remove("step"); void btn.offsetWidth; btn.classList.add("step"); } if (m.last.got) buzz([20, 40, 20, 40, 60]); }
+      if (m.dist != null && m.dist <= 3 && m.dist > 0 && me !== m.nav && K === "ok") play("select", { vol: .35, rate: 1.6 });   /* Topie gémit d'impatience */
     }
-    if (m.result) { setHTML(box, ""); el.querySelector("#tarrows").hidden = true; return; }
-    const mine = Object.keys(m.owner).filter(d => m.owner[d] === me), cross = `<div class="dmap" role="img" aria-label="Qui a quelle flèche : ${Object.keys(DIR_FR).map(d => `${DIR_FR[d]}, ${pname(m.owner[d])}`).join(" ; ")}">${Object.keys(DIR_FR).map(d => `<span class="dm-${d}${m.owner[d] === me ? " me" : ""}">${arrowSVG(d)}${pname(m.owner[d])}</span>`).join("")}</div>`;
-    const ev = m.last ? (m.last.kind === "bump" ? `Bonk ! Topie s'est cogné ${m.last.o === "mare" ? "à la mare" : "contre un obstacle"}.` : m.last.kind === "mur" ? "Topie bute contre la clôture du jardin." : m.last.kind === "peur" ? (m.last.h === "chat" ? "Le chat ! Topie est reparti au départ." : "Splash, la boue ! Topie est reparti au départ.") : `Topie avance ${{ haut: "vers le haut", bas: "vers le bas", gauche: "vers la gauche", droite: "vers la droite" }[m.last.d]}.`) : "";
-    let h = `<div class="bombtop"><span class="btimer" data-end="${m.end}"></span><span class="tmoves">${m.moves} pas · ${m.falls} retour${m.falls > 1 ? "s" : ""} au départ</span></div>`;
-    if (me === m.nav) h += `<figure class="plan"><div class="gardenwrap">${gardenSVG(m)}</div><figcaption>Plan du jardin, vu du ciel</figcaption></figure>`;
-    else h += `<div class="pawtrack" aria-hidden="true">${Array.from({ length: Math.min(m.moves, 14) }, (_, i) => `<i style="--r:${i % 2 ? 14 : -14}deg">${PAW}</i>`).join("")}</div>`;
+    if (prev && prev.navN && prev.navN !== m.navN && !m.result) { play("open", { vol: .6 }); buzz(me === m.nav ? [40, 60, 40] : 20); if (me === m.nav) bigWord("LE PLAN !", "C'est toi qui vois le jardin, maintenant."); }
+    if (m.result) { setHTML(box, ""); pad.hidden = true; return; }
+    const mine = Object.keys(DIRS).filter(d => m.owner[d] === me), isNav = me === m.nav;
+    /* La télécommande ne se redessine que si les flèches changent de main */
+    const psig = `${mine.join()}|${isNav}`;
+    if (pad._sig !== psig) { pad._sig = psig; pad.className = `dpad n${mine.length}${isNav ? " nav" : ""}`; pad.dataset.t = `Télécommande · morceau de ${G.players[me] ? G.players[me].name : ""}`;
+      pad.innerHTML = mine.map(d => `<button class="arrowbtn d-${d}" data-d="${d}" aria-label="Flèche ${DIR_FR[d]}">${arrowSVG(d)}<b>${DIR_FR[d]}</b><i class="paw" aria-hidden="true">${PAW}</i></button>`).join("");
+      el.classList.toggle("topie-nav", isNav && mine.length > 0); el.classList.toggle("topie-navonly", isNav); }
+    const who = m.last && m.last.by ? ` (${pname(m.last.by)})` : "";
+    const L = m.last, ev = !L ? "Criez les directions !" : L.kind === "bump" ? `Bonk contre ${OBST_FR[L.o] || "un obstacle"} !${who}` : L.kind === "mur" ? `Bonk contre la clôture !${who}` : L.kind === "peur" ? (L.h === "chat" ? "Le chat ! Retour au départ." : "Splash ! Retour au départ.") : L.got ? `Topie a trouvé ${ITEM_FR[L.got]} !` : L.kind === "niche" ? "La niche ! Mais il manque encore quelque chose…" : "Topie avance.";
+    const bag = (m.items || []).map(it => `<span class="bag${m.got[it.k] ? " got" : ""}"><img src="${ITEMS[it.k]}" alt="${ITEM_FR[it.k]}"></span>`).join("");
+    let h = `<div class="bombtop"><span class="btimer" data-end="${m.end}"></span><span class="tbag">${bag}</span></div>`;
+    if (isNav) {
+      const nm = d => `<span class="pn pn-${d}">${arrowSVG(d)}${pname(m.owner[d])}</span>`;
+      h += `<figure class="plan"><div class="gardenwrap">${nm("haut")}${nm("gauche")}${gardenSVG(m)}${nm("droite")}${nm("bas")}</div><figcaption>Chat et boue : retour au départ · le reste : bonk</figcaption></figure>`;
+    } else {
+      /* Le flair : plus Topie est près du but, plus sa queue remue */
+      const d = m.dist == null ? 12 : m.dist, k = Math.max(0, Math.min(1, 1 - d / 14));
+      h += `<div class="flair" style="--wag:${(1.4 - k * 1.15).toFixed(2)}s"><span class="tp"><img src="${ART.p.topie}" alt=""><i class="tail"></i></span><p><b>${d <= 1 ? "Il y est presque !" : d <= 3 ? "Ça sent très fort !" : d <= 7 ? "Il flaire quelque chose…" : "Topie cherche la piste."}</b><span>Le plan est chez <b>${pname(m.nav)}</b></span></p></div>`;
+      h += `<div class="pawtrack" aria-hidden="true">${(m.trail || []).map((t, i) => t.fall ? `<i class="fall">${t.fall === "chat" ? "!" : "~"}</i>` : `<i class="${t.mud ? "mud" : ""}" style="--r:${ARROW[t.d]}deg">${PAW}</i>`).join("")}</div>`;
+    }
     h += `<p class="tev" aria-live="polite">${esc(ev)}</p>`;
-    if (phoneIds().length > 1) h += cross;
+    if (!isNav && phoneIds().length > 1) h += `<div class="dmap" role="img" aria-label="Qui a quelle flèche">${Object.keys(DIR_FR).map(d => `<span class="dm-${d}${m.owner[d] === me ? " me" : ""}">${arrowSVG(d)}${pname(m.owner[d])}</span>`).join("")}</div>`;
     setHTML(box, h); tickTimer(el);
   },
   reveal(m) {
-    return m.result === "win" ? `<p>Topie est rentré dans sa niche en ${m.moves} pas. Le plus court chemin en faisait ${m.best}.</p>` : `<p>Le temps est écoulé : Topie dort à la belle étoile ce soir. Il a fait ${m.moves} pas.</p>`;
+    const bits = [m.catn ? `${m.catn} rencontre${m.catn > 1 ? "s" : ""} avec le chat` : "", m.mud ? `${m.mud} bain${m.mud > 1 ? "s" : ""} de boue` : "", m.bonks ? `${m.bonks} bonk${m.bonks > 1 ? "s" : ""}` : ""].filter(Boolean);
+    return `<p>${m.result === "win" ? "Topie est rentré avec son os et la chaussette !" : "Le temps est écoulé : Topie dort à la belle étoile ce soir."} ${bits.length ? `Au compteur : ${listFr(bits)}.` : "Sans une seule bêtise !"}</p>`;
   },
-  /* Fin : gagné, Topie tourne trois fois sur lui-même et se couche dans sa niche ; perdu, il regarde les étoiles */
+  /* Fin : le trajet de Topie se dessine en empreintes sur tous les téléphones, et Nickie l'attend à la niche */
   finale(m) {
-    return `<div class="topiefin ${m.result}"><img class="niche" src="${ITEMS.niche}" alt=""><span class="tp"><img src="${ART.p.topie}" alt="Topie"></span>${m.result === "win" ? `<img class="os" src="${ITEMS.os}" alt="">` : `<i class="st a"></i><i class="st b"></i><i class="st c"></i>`}</div>`;
+    return `<div class="topiefin ${m.result}"><div class="gardenwrap replay">${gardenSVG(m, { replay: true })}</div>${m.result === "win" ? "" : `<p class="tlose">Il manquait ${listFr(m.items.filter(q => !m.got[q.k]).map(q => ITEM_FR[q.k])) || "la niche"}…</p>`}</div>`;
   },
-  finaleFx(m) { if (m.result === "win") setTimeout(() => bark("topie"), calm() ? 0 : 1300); }
+  finaleFx(m) { if (m.result === "win") { setTimeout(() => bark("topie"), calm() ? 0 : 3200); setTimeout(() => bark("nickie"), calm() ? 0 : 3700); } }
 };
 
 /* ---------- La lampe UV : une scène de crime sur la table ----------
