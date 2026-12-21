@@ -1549,6 +1549,59 @@ body.pm-open{overflow:hidden}
 .pawtrack{height:80px;min-height:80px;overflow:hidden;align-content:flex-start;box-sizing:border-box}
 .flair{min-height:110px;box-sizing:border-box}
 .flair p>b{white-space:nowrap}
+/* ---------- v24 : photos truquées (polaroïd qui se développe, photo de famille) ---------- */
+.toast{width:max-content}
+.phchips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 10px;padding:0;min-height:30px}
+.phchips li{font:800 .8rem/1 var(--body);padding:7px 10px;border-radius:99px;background:rgba(255,255,255,.1);color:#dfe6f5;border:2px solid rgba(255,255,255,.18);white-space:nowrap}
+.phchips li.me{border-color:var(--gold)}
+.phchips li.ok{background:#3ddc84;color:#0b1228;border-color:#3ddc84}
+.phhelp{margin:0 0 14px;text-align:center}
+.phk{display:inline-block;white-space:nowrap;font:800 .78rem/1 var(--body);background:rgba(255,198,51,.16);color:var(--gold);border-radius:6px;padding:4px 6px;margin:2px 1px}
+.phmiss{font-size:.85rem;color:#b9c3da;text-align:center;margin:10px 0 8px}
+.bigpola::before{display:none}
+.phbulbs{position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(-2deg);display:flex;gap:8px;align-items:center;justify-content:center;width:110px;height:24px;background:rgba(255,232,160,.85);box-shadow:0 1px 2px rgba(0,0,0,.15);z-index:2}
+.phbulbs .pb{width:12px;height:16px;border-radius:50% 50% 40% 40%;background:radial-gradient(circle at 40% 35%,#fff8c8,#ffc633 60%,#c88a00);box-shadow:0 0 8px #ffd23f;position:relative}
+.phbulbs .pb::after{content:"";position:absolute;left:3px;right:3px;bottom:-4px;height:4px;background:#8a8f99;border-radius:1px}
+.phbulbs .pb.off{background:#6c7280;box-shadow:none;opacity:.6}
+.phbulbs.pop .pb.off:last-of-type,.phbulbs.pop .pb.off{animation:bulbpop .5s ease-out}
+@keyframes bulbpop{0%{transform:scale(1.6);background:#fff;box-shadow:0 0 18px #fff}100%{transform:none}}
+.bigpola figcaption{font-size:1.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bigpola.dev .stage svg{animation:develop 3.2s ease-out both}
+@keyframes develop{0%{filter:grayscale(1) brightness(1.9) contrast(.35) sepia(.4)}55%{filter:grayscale(.5) brightness(1.2) contrast(.8) sepia(.2)}100%{filter:none}}
+.whiteout{position:fixed;inset:0;background:#fff;pointer-events:none;z-index:40;animation:whiteout .55s ease-out forwards}
+@keyframes whiteout{0%{opacity:.95}100%{opacity:0;visibility:hidden}}
+#phst{position:relative}
+#phst .phflat{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:18px;margin:0;font:800 1rem/1.3 var(--body);color:#fff;text-shadow:0 2px 4px #000}
+#phst.flat svg{filter:blur(14px) brightness(.7)}
+#phst.flat .phflat{display:grid}
+#phok{min-height:54px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#phok:disabled{background:transparent;color:var(--gold);border:3px dashed rgba(255,198,51,.55);box-shadow:none;opacity:1}
+#phok.done{background:#3ddc84;color:#0b1228;border:3px solid #0b1228;border-style:solid}
+.phhint{min-height:40px;text-align:center;margin-top:8px}
+.phhinttxt{margin:0;font-weight:800;color:var(--gold)}
+use.ghost,image.ghost,svg .ghost{opacity:.45;filter:grayscale(1)}
+.phfound .ghost{animation:ghostin 1.2s ease-out both}
+@keyframes ghostin{0%{opacity:0}100%{opacity:.45}}
+.stickers svg.stk{width:84px;height:84px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.3));overflow:visible}
+.stickers figcaption small{color:#6b7280;font-size:.65rem}
+.fpsouv{margin:0 auto 12px;max-width:340px}
+.fpsouv svg{display:block;width:100%}
+.fpthumb{width:100%;max-width:300px;border:8px solid #fffdf6;border-bottom-width:26px;box-shadow:0 8px 16px rgba(0,0,0,.4);transform:rotate(-1.5deg);display:block;margin:4px auto 10px}
+.fpcap{position:fixed;inset:0;z-index:60;background:rgba(6,10,24,.96);overflow:auto;display:grid;place-items:start center;padding:16px}
+.fp-in{width:min(100%,440px);display:grid;gap:10px;text-align:center}
+.fp-h{font:400 1.8rem/1.1 var(--display);color:var(--gold);margin:6px 0 0}
+.fp-x{margin:0;color:#dfe6f5}
+.fp-view{position:relative;background:#000;border:8px solid #fffdf6;border-bottom-width:24px;min-height:200px;display:grid;place-items:center}
+.fp-view video{width:100%;display:block}
+.fp-view video.mir{transform:scaleX(-1)}
+.fp-view svg{width:100%;display:block;touch-action:manipulation}
+.fp-cd{position:absolute;inset:0;display:grid;place-items:center;margin:0;font:400 6rem/1 var(--display);color:#fff;text-shadow:0 4px 12px #000}
+.fp-cd.pop{animation:cdpop .8s ease-out}
+@keyframes cdpop{0%{transform:scale(1.8);opacity:0}30%{opacity:1}100%{transform:scale(1)}}
+.fp-btns{display:flex;gap:8px}.fp-btns .btn{flex:1}
+.fp-sz{display:flex;gap:10px;align-items:center;justify-content:center;font-weight:800;color:#dfe6f5}
+.fp-sz input{flex:1;max-width:220px}
+@media (prefers-reduced-motion:reduce){.bigpola.dev .stage svg,.whiteout{animation:none}.whiteout{display:none}}
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
@@ -2125,29 +2178,79 @@ const SIMON_PADS = [
 ];
 function genSimon(r) { const s = []; while (s.length < 8) { const k = Math.floor(r() * 4); if (s.length >= 2 && s[s.length - 1] === k && s[s.length - 2] === k) continue; s.push(k); } return s; }
 
-/* ---------- Photos truquées : une différence unique par téléphone ---------- */
-const PHOTO_FR = { canard: "un canard", chaussette: "une chaussette", cadeau: "un cadeau", champignon: "un champignon", escargot: "un escargot", reveil: "un réveil", nounours: "un nounours", grenouille: "une grenouille", trompette: "une trompette", banane: "une banane", brocoli: "un brocoli", pizza: "une part de pizza", chapeau: "un chapeau haut-de-forme", yoyo: "un yo-yo" };
-const PHOTO_EMOJI = Object.keys(PHOTO_FR);
-const PHOTO_POS = [[18, 30], [50, 22], [82, 26], [16, 62], [50, 56], [84, 66], [22, 98], [52, 94], [80, 102], [36, 120], [66, 122], [32, 44]];
-function genPhotos(r, n) {
-  const pos = mshuf(r, PHOTO_POS), em = mshuf(r, PHOTO_EMOJI);
-  const base = pos.slice(0, 7).map(([x, y], i) => ({ x, y, e: em[i] }));
-  const free = pos.slice(7), spare = em.slice(7), items = mshuf(r, [0, 1, 2, 3, 4, 5, 6]);
-  const types = mshuf(r, ["swap", "remove", "add", "swap"]), mods = [];
+/* ---------- Photos truquées : une différence unique par téléphone ----------
+   Deux sortes de photos : la scène dessinée de l'enquête, avec des objets de Noël posés aux bons endroits,
+   ou la vraie photo de la famille (prise pendant la soirée), avec des accessoires sur les visages. */
+const PHOTO_FR = {
+  chaussette: "une chaussette de Noël", cadeau: "un cadeau", nougat: "un nougat", boule_rouge: "une boule rouge", boule_or: "une boule dorée",
+  clementine: "une clémentine", papillote: "une papillote", sucre: "un sucre d'orge", etoile: "une étoile", bougie: "une bougie", houx: "une branche de houx",
+  pomme_pin: "une pomme de pin", bonhomme: "un bonhomme en pain d'épice", cloche: "une cloche", calisson: "un calisson",
+  bonnet: "un bonnet de Père Noël", couronne: "une couronne", bois: "des bois de renne", aureole: "une auréole", lunettes: "des lunettes rondes",
+  lunettes_noires: "des lunettes de soleil", monocle: "un monocle", nez_rouge: "un nez rouge", moustache: "une moustache", barbe: "une barbe blanche", noeud: "un nœud papillon", echarpe: "une écharpe"
+};
+const PHOTO_XMAS = ["chaussette", "cadeau", "nougat", "boule_rouge", "boule_or", "clementine", "papillote", "sucre", "etoile", "bougie", "houx", "pomme_pin", "bonhomme", "cloche", "calisson"];
+/* Les endroits où un objet peut se poser, scène par scène (repère 100 × 134) : tables, étagères, sol, rebords */
+const PHOTO_ANCHORS = {
+  kitchen: [[30, 69], [70, 69], [52, 66], [12, 57], [26, 57], [15, 43], [45, 35], [35, 100], [70, 110], [15, 95], [90, 86], [55, 124]],
+  salon: [[10, 70], [26, 65], [40, 96], [60, 100], [72, 90], [20, 52], [86, 110], [20, 120], [90, 86], [46, 62], [52, 124], [70, 58]],
+  wc: [[12, 68], [22, 61], [48, 62], [38, 46], [56, 45], [60, 96], [82, 90], [44, 116], [70, 120], [30, 31], [90, 70], [22, 100]],
+  entree: [[25, 66], [38, 64], [40, 34], [30, 100], [55, 98], [72, 94], [12, 76], [20, 32], [60, 112], [85, 110], [57, 70], [30, 122]],
+  piscine: [[12, 82], [75, 70], [40, 90], [65, 96], [8, 68], [12, 47], [86, 58], [42, 76], [30, 112], [70, 116], [55, 128], [90, 90]],
+  chambre: [[40, 68], [56, 72], [88, 78], [20, 100], [45, 106], [70, 110], [30, 122], [46, 46], [90, 96], [12, 80], [62, 124], [72, 90]],
+  potager: [[20, 90], [45, 92], [70, 96], [35, 112], [60, 113], [12, 56], [82, 72], [56, 56], [72, 50], [50, 126], [88, 104], [26, 76]]
+};
+/* Les accessoires de la vraie photo : où ils se posent par rapport au nez (dy) et leur taille (k), en tailles de visage */
+const ACC = {
+  bonnet: { t: "tete", dy: -.78, k: 1.15 }, couronne: { t: "tete", dy: -.8, k: .9 }, bois: { t: "tete", dy: -.86, k: 1.4 }, aureole: { t: "tete", dy: -1.02, k: .95 },
+  lunettes: { t: "yeux", dy: -.17, k: .82 }, lunettes_noires: { t: "yeux", dy: -.17, k: .82 }, monocle: { t: "yeux", dy: -.17, k: .7 },
+  nez_rouge: { t: "nez", dy: .02, k: .26 },
+  moustache: { t: "bouche", dy: .2, k: .6 }, barbe: { t: "bouche", dy: .5, k: 1.05 },
+  noeud: { t: "cou", dy: .86, k: .5 }, echarpe: { t: "cou", dy: .88, k: 1.1 }
+};
+const ACC_BY = t => Object.keys(ACC).filter(e => ACC[e].t === t);
+/* opt : { scene } pour une scène dessinée, ou { faces: [[x, y]…], s, H } pour la photo de famille */
+function genPhotos(r, n, opt) {
+  opt = opt || {};
+  let slots;
+  if (opt.faces && opt.faces.length) slots = opt.faces.flatMap(([x, y], f) => ["tete", "yeux", "nez", "bouche", "cou"].map(t => ({ t, nx: x, ny: y, s: opt.s, f })));
+  else slots = (PHOTO_ANCHORS[opt.scene] || PHOTO_ANCHORS.kitchen).map(([x, y]) => ({ t: "any", x, y }));
+  slots = mshuf(r, slots).map((sl, k) => ({ ...sl, k }));
+  const place = (sl, e) => sl.t === "any" ? { k: sl.k, x: sl.x, y: sl.y, w: 13, e } : { k: sl.k, x: sl.nx, y: +(sl.ny + ACC[e].dy * sl.s).toFixed(2), w: +(ACC[e].k * sl.s).toFixed(2), e };
+  const pool = t => (t === "any" ? PHOTO_XMAS : ACC_BY(t));
+  const used = new Set(), pickE = (t, not) => { const c = mshuf(r, pool(t)).filter(e => e !== not && (t !== "any" || !used.has(e))); const e = c[0]; if (e) used.add(e); return e; };
+  const fam = slots[0] && slots[0].t !== "any", nBase = fam ? Math.max(2, Math.min(slots.length - n - 1, Math.round(opt.faces.length * 1.6))) : 7;
+  const base = [], free = [];
+  slots.forEach(sl => { if (base.length < nBase && !(fam && base.some(b => b.k !== sl.k && slots[b.k] && false))) { const e = pickE(sl.t); if (e) { base.push({ ...place(sl, e), t: sl.t }); return; } } free.push(sl); });
+  /* Couleur ou taille qui change : seulement sur les objets bien colorés */
+  const PALE = ["barbe", "calisson", "lunettes", "lunettes_noires", "moustache", "sucre"];
+  const types = n === 2 ? ["add", mshuf(r, ["color", "size"])[0]] : mshuf(r, ["swap", "remove", "add", "color", "size"]), mods = [], taken = new Set();
   for (let i = 0; i < n; i++) {
-    const t = types[i % 4];
-    if (t === "add") { const [x, y] = free.pop(); mods.push({ type: t, x, y, e: spare.pop() }); }
-    else { const it = base[items.pop()]; mods.push(t === "swap" ? { type: t, x: it.x, y: it.y, e: spare.pop() } : { type: t, x: it.x, y: it.y }); }
+    let t = types[i % types.length], md = null;
+    for (const tt of [t, "add", "size", "remove", "swap"]) {
+      if (tt === "color" || tt === "size") { const b = base.find(q => !taken.has(q.k) && (tt === "size" || !PALE.includes(q.e))); if (!b) continue; taken.add(b.k);
+        if (tt === "color") md = { type: "color", k: b.k, x: b.x, y: b.y, w: b.w, e: b.e, c: PHOTO_HUES[Math.floor(r() * PHOTO_HUES.length)] };
+        else { const f = b.w < 8 ? 1.9 : r() < .5 ? 1.6 : .55; md = { type: "size", k: b.k, x: b.x, y: b.y, w: +(b.w * f).toFixed(2), e: b.e, f }; }
+        break; }
+      if (tt === "add") { const sl = free.find(q => !taken.has(q.k)); if (!sl) continue; const e = pickE(sl.t); if (!e) continue; taken.add(sl.k); md = { type: "add", ...place(sl, e) }; }
+      else { const b = base.find(q => !taken.has(q.k) && (tt === "remove" || pool(q.t).length > 1)); if (!b) continue;
+        if (tt === "remove") { taken.add(b.k); md = { type: "remove", k: b.k, x: b.x, y: b.y, w: b.w, e: b.e }; }
+        else { const e = pickE(b.t, b.e); if (!e) continue; taken.add(b.k); const sl = slots[b.k]; md = { type: "swap", old: b.e, ...place(sl, e) }; } }
+      if (md) break;
+    }
+    mods.push(md);
   }
-  return { base, mods };
+  return { base: base.map(({ t, ...b }) => b), mods };
 }
+const PHOTO_HUES = [100, 160, 220, 280];
 function photoItems(P, i) {
   const m = P.mods[i], out = P.base.map(b => ({ ...b }));
   if (!m) return out;
-  if (m.type === "add") out.push({ x: m.x, y: m.y, e: m.e });
-  else { const it = out.find(b => b.x === m.x && b.y === m.y); if (m.type === "swap") it.e = m.e; else out.splice(out.indexOf(it), 1); }
+  if (m.type === "add") out.push({ k: m.k, x: m.x, y: m.y, w: m.w, e: m.e });
+  else { const j = out.findIndex(b => b.k === m.k); if (j < 0) return out; if (m.type === "swap") out[j] = { k: m.k, x: m.x, y: m.y, w: m.w, e: m.e }; else if (m.type === "color" || m.type === "size") out[j] = { ...out[j], w: m.w, c: m.c }; else out.splice(j, 1); }
   return out;
 }
+/* Tous les trucages à la fois : la photo souvenir de la fin */
+function photoAll(P) { let out = P.base.map(b => ({ ...b })); P.mods.forEach(m => { if (!m) return; if (m.type === "add") out.push({ ...m }); else if (m.type !== "remove") { const j = out.findIndex(b => b.k === m.k); if (j >= 0) out[j] = { ...m }; } }); return out; }
 
 /* ---------- Silence : des gages muets, différents sur chaque téléphone ---------- */
 const GAGES = [
@@ -2624,6 +2727,13 @@ function onIntent(from, k, d) {
   const P = G.players[from]; if (!P) return;
   const lvl = levelOf(G);
   switch (k) {
+    case "fphoto": {
+      if (!d || typeof d.id !== "string" || !Array.isArray(d.faces) || !d.faces.length) return;
+      G.fphoto = { id: d.id.slice(0, 12), faces: d.faces.slice(0, 6).map(f => [+f[0] || 0, +f[1] || 0]), s: Math.min(40, Math.max(8, +d.s || 18)), H: Math.min(200, Math.max(40, +d.H || 75)) };
+      /* Prise pendant l'ordre de mission des photos truquées : on redistribue avec la vraie photo */
+      if (G.phase === "mini" && G.mini && G.mini.kind === "photos" && !G.mini.go) { const slot = G.mini.slot, rd = G.mini.ready; miniStart(slot); G.mini.ready = rd; }
+      break;
+    }
     case "name": P.name = String(d.name || "").trim().slice(0, 20) || P.name; break;
     case "claim": {
       if (G.phase !== "lobby" || !ROLES[d.role]) return;
@@ -2769,12 +2879,72 @@ function becomeHost(g) {
   startHostLoops(); pushState();
 }
 
+/* ---------- La photo de famille : prise une fois dans la soirée, gardée seulement sur les téléphones de la salle ----------
+   Elle voyage en petits morceaux par la connexion du jeu ; chaque téléphone la range dans sa mémoire locale. */
+const FPhoto = {
+  id: null, data: null, parts: {},
+  key: id => "buche-fp-" + id,
+  load(id) { if (this.id === id && this.data) return this.data; try { const d = localStorage.getItem(this.key(id)); if (d) { this.id = id; this.data = d; return d; } } catch (e) {} return null; },
+  set(id, data) { this.id = id; this.data = data; try { Object.keys(localStorage).filter(k => k.startsWith("buche-fp-") && k !== this.key(id)).forEach(k => localStorage.removeItem(k)); localStorage.setItem(this.key(id), data); } catch (e) {} },
+  send(id) { const d = this.load(id); if (!d || !G) return; const N = 24000, n = Math.ceil(d.length / N); for (let i = 0; i < n; i++) Net.send({ t: "fp", code: G.code, id, i, n, c: d.slice(i * N, (i + 1) * N) }); },
+  ask(id) { if (G && !this.load(id) && Date.now() - (this.askedAt || 0) > 3000) { this.askedAt = Date.now(); Net.send({ t: "fpreq", code: G.code, id }); } },
+  onMsg(m) {
+    if (!G || m.code !== G.code) return;
+    if (m.t === "fpreq") { if (this.load(m.id)) setTimeout(() => this.send(m.id), Math.random() * 600); return; }
+    if (this.load(m.id)) return;
+    const P = this.parts[m.id] = this.parts[m.id] || { n: m.n, c: [] }; P.c[m.i] = m.c;
+    if (P.c.filter(Boolean).length === P.n) { this.set(m.id, P.c.join("")); delete this.parts[m.id]; if (typeof updateDynamic === "function") updateDynamic(); if (G.mini && G.mini.kind === "photos") { miniMounted = false; updateMini(); } }
+  },
+  ready() { return !!(G && G.fphoto && this.load(G.fphoto.id)); }
+};
+/* La prise de vue : caméra (avant par défaut, pour un selfie de groupe), 3-2-1, puis on touche le nez de chacun */
+function takeFamilyPhoto() {
+  const ov = document.createElement("div"); ov.className = "fpcap"; document.body.appendChild(ov);
+  let st = null, facing = "user", faces = [], size = 18, shot = null, ar = 4 / 3;
+  const stop = () => { try { st && st.getTracks().forEach(t => t.stop()); } catch (e) {} st = null; };
+  const close = () => { stop(); ov.remove(); };
+  async function cam() {
+    stop(); ov.innerHTML = `<div class="fp-in"><p class="fp-h">Photo de famille</p><p class="fp-x">Tout le monde dans le cadre ! Elle reste sur vos téléphones et sert à l'épreuve des photos truquées.</p>
+      <div class="fp-view"><video playsinline muted autoplay class="${facing === "user" ? "mir" : ""}"></video><p class="fp-cd" hidden></p></div>
+      <div class="fp-btns"><button class="btn ghost" data-f="flip">Changer de caméra</button><button class="btn gold" data-f="snap">Prendre la photo</button></div><button class="mini" data-f="close">Annuler</button></div>`;
+    try { st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1280 } }, audio: false }); const v = ov.querySelector("video"); v.srcObject = st; await v.play().catch(() => {}); }
+    catch (e) { ov.querySelector(".fp-view").innerHTML = `<p class="fp-x">La caméra n'est pas autorisée sur ce téléphone. Essayez sur un autre, ou jouez avec les scènes dessinées.</p>`; }
+  }
+  function snap() {
+    const v = ov.querySelector("video"); if (!v || !v.videoWidth) return; const cd = ov.querySelector(".fp-cd"); cd.hidden = false; let k = 3;
+    const t = () => { if (k > 0) { cd.textContent = k; cd.classList.remove("pop"); void cd.offsetWidth; cd.classList.add("pop"); sfx(TICK); k--; setTimeout(t, 800); return; }
+      const W = Math.min(720, v.videoWidth), H = Math.round(W * v.videoHeight / v.videoWidth), c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+      if (facing === "user") { x.translate(W, 0); x.scale(-1, 1); } x.drawImage(v, 0, 0, W, H); shot = c.toDataURL("image/jpeg", .72); ar = W / H; hitSnd("click"); buzz(40); stop(); tag(); };
+    t();
+  }
+  /* On touche le nez de chacun : les accessoires viendront s'y poser */
+  function tag() {
+    const VH = +(100 / ar).toFixed(2);
+    ov.innerHTML = `<div class="fp-in"><p class="fp-h">Touchez le nez de chacun</p><p class="fp-x">Un toucher par personne (6 au maximum). Touchez un rond pour l'enlever. Réglez la taille des têtes avec le curseur.</p>
+      <div class="fp-view"><svg viewBox="0 0 100 ${VH}" id="fptag"><defs>${stkDefs()}</defs><image href="${shot}" width="100" height="${VH}"/><g id="fpf"></g></svg></div>
+      <label class="fp-sz">Taille des têtes <input type="range" id="fpsz" min="8" max="40" value="${size}"></label>
+      <div class="fp-btns"><button class="btn ghost" data-f="again">Reprendre</button><button class="btn gold" data-f="ok" disabled>C'est bon !</button></div><button class="mini" data-f="close">Annuler</button></div>`;
+    const svg = ov.querySelector("#fptag"), draw = () => {
+      ov.querySelector("#fpf").innerHTML = faces.map(([x, y]) => `${stkItem({ e: "bonnet", x, y: y + ACC.bonnet.dy * size, w: ACC.bonnet.k * size })}${stkItem({ e: "lunettes", x, y: y + ACC.lunettes.dy * size, w: ACC.lunettes.k * size })}<circle cx="${x}" cy="${y}" r="${Math.max(2, size * .12)}" fill="#ffc633" stroke="#0b1228" stroke-width=".6"/>`).join("");
+      ov.querySelector("[data-f=ok]").disabled = !faces.length; };
+    svg.addEventListener("click", e => { const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * VH;
+      const j = faces.findIndex(([fx, fy]) => Math.hypot(fx - x, fy - y) < size * .4); if (j >= 0) faces.splice(j, 1); else if (faces.length < 6) faces.push([+x.toFixed(1), +y.toFixed(1)]); sfx(TICK); draw(); });
+    ov.querySelector("#fpsz").addEventListener("input", e => { size = +e.target.value; draw(); });
+    draw();
+  }
+  ov.addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; const f = b.dataset.f;
+    if (f === "close") close(); if (f === "flip") { facing = facing === "user" ? "environment" : "user"; cam(); } if (f === "snap") snap(); if (f === "again") { faces = []; cam(); }
+    if (f === "ok" && faces.length) { const id = rid(); FPhoto.set(id, shot); FPhoto.send(id); intent("fphoto", { id, faces, s: size, H: +(100 / ar).toFixed(2) }); toast("Photo de famille enregistrée sur tous les téléphones !", "ok"); close(); } });
+  cam();
+}
+
 /* ---------- Réception des messages ---------- */
 let stateWaiters = [];
 Net.onmsg = m => {
   if (!m || (m.to && m.to !== LS.id)) return;
   /* Messages légers d'un téléphone à tous les autres (tracé du polygraphe…) : ils ne passent pas par l'état du jeu */
   if (m.t === "live") { if (G && m.code === G.code && typeof onLive === "function") onLive(m); return; }
+  if (m.t === "fp" || m.t === "fpreq") { FPhoto.onMsg(m); return; }
   if (m.t === "state") {
     stateWaiters.forEach(f => f(m.g)); stateWaiters = [];
     if (!IAM_HOST && G && m.g.code === G.code) { G = m.g; lastStateAt = Date.now(); onG(); }
@@ -2895,7 +3065,7 @@ const silenceDur = () => (FAST ? 3 : SILENCE_S);
 
 function miniStart(slot) {
   const kind = G.minis[slot], r = miniRng(slot), ph = phoneIds(), n = ph.length;
-  const m = { kind, slot, result: null, at: Date.now() };
+  const m = { kind, slot, result: null, at: Date.now(), uid: rid() };
   if (kind === "portrait") {
     const off = (G.seed + slot) % n, p = i => ph[(i + off) % n];
     const chain = (viewer, builder, finder) => ({ viewer, builder, finder, ...genLineup(r, 16), sketch: null, pick: null, sel: null, out: {} });
@@ -2904,8 +3074,10 @@ function miniStart(slot) {
   } else if (kind === "simon") {
     Object.assign(m, { seq: genSimon(r), len: 3, goal: 6, pos: 0, lives: 3, pads: [0, 1, 2, 3].map(k => ph[k % n]), state: "show", showAt: Date.now() + 3000, flash: null });
   } else if (kind === "photos") {
-    const P = genPhotos(r, n); m.base = P.base; m.mods = {}; ph.forEach((id, i) => { m.mods[id] = P.mods[i]; });
-    m.found = {}; m.wrong = 0; m.maxWrong = 3;
+    const F = G.fphoto, P = genPhotos(r, n, F ? { faces: F.faces, s: F.s, H: F.H } : { scene: scn().S.scene });
+    m.base = P.base; m.mods = {}; ph.forEach((id, i) => { m.mods[id] = P.mods[i]; });
+    m.fam = F ? { id: F.id, H: F.H } : null; m.scene = scn().S.scene;
+    m.found = {}; m.wrong = 0; m.maxWrong = 3; m.lastWrong = null; m.prog = 0;
   } else if (kind === "silence") {
     Object.assign(m, { runAt: null, tries: 3, wake: null });
   } else if (kind === "bombe") {
@@ -2928,7 +3100,7 @@ function miniStart(slot) {
   m.go = !MINI_GATE.includes(kind); m.ready = {};
   G.phase = "mini"; G.mini = m;
 }
-const MINI_GATE = ["portrait", "simon", "silence", "bombe", "topie", "uv"];
+const MINI_GATE = ["portrait", "simon", "photos", "silence", "bombe", "topie", "uv"];
 /* Le plan passe au téléphone suivant, et les flèches sont redistribuées entre les autres */
 function topieDeal(m, nav) {
   const ph = phoneIds(), n = ph.length, navI = Math.max(0, ph.indexOf(nav)), dirs = mshuf(Math.random, Object.keys(DIRS));
@@ -2996,12 +3168,19 @@ function miniIntent(from, k, d) {
     return true;
   }
   if (m.kind === "photos" && k === "phototap") {
-    const md = m.mods[from]; if (!md || m.found[from]) return false;
-    if (Math.hypot(md.x - d.x, md.y - d.y) < 12) {
-      m.found[from] = true; fxSend("right", "Trouvé ! Aide maintenant les autres.", from);
+    const md = m.mods[from]; if (!md || m.found[from] || !(d.x >= -5 && d.x < 105)) return false;
+    if (Math.hypot(md.x - d.x, md.y - d.y) < Math.max(10, md.w * .6)) {
+      m.found[from] = true; m.prog = now;
+      fxSend("right", `${G.players[from].name} a trouvé son trucage !`);
       if (phoneIds().every(id => m.found[id])) return miniEnd(true);
     } else {
-      m.wrong++; fxSend("info", `« Moi ? Je suis d'origine ! » Erreurs du groupe : ${m.wrong} sur ${m.maxWrong}.`, from);
+      /* L'objet le plus proche du doigt proteste */
+      const P = { base: m.base, mods: phoneIds().map(id => m.mods[id]) }, its = photoItems(P, phoneIds().indexOf(from));
+      let near = null, dm = 1e9; its.forEach(it => { const dd = Math.hypot(it.x - d.x, it.y - d.y); if (dd < dm) { dm = dd; near = it; } });
+      m.wrong++; m.lastWrong = { by: from, n: m.wrong };
+      const who = near && dm < 22 ? PHOTO_FR[near.e].replace(/^(un|une|des) /, m => ({ "un ": "Le ", "une ": "La ", "des ": "Les " })[m]) : "La photo";
+      const line = /^Les /.test(who) ? "« Nous ? On est d'origine ! »" : "« Moi ? Je suis d'origine ! »";
+      fxSend("info", `${who} : ${line} Fausse piste pour ${G.players[from].name}. Ampoules restantes : ${Math.max(0, m.maxWrong - m.wrong)}.`);
       if (m.wrong >= m.maxWrong) return miniEnd(false);
     }
     return true;
@@ -5130,44 +5309,125 @@ MINI_UI.simon = {
 };
 
 /* ---------- Photos truquées ---------- */
+/* ---------- Les autocollants des photos truquées : objets de Noël et accessoires de déguisement (dessinés, repère 100 × 100) ---------- */
+const STK_OUT = `stroke="#fff" stroke-width="7" paint-order="stroke" stroke-linejoin="round"`;
+const STK = {
+  clementine: `<g ${STK_OUT}><circle cx="50" cy="56" r="34" fill="#f59a1b"/><path d="M50 22 Q62 8 76 14 Q66 26 50 24Z" fill="#3e9a3a"/></g><circle cx="38" cy="46" r="8" fill="#ffc46b" opacity=".7"/><g fill="#d87a0c">${[[60, 64], [44, 70], [66, 48], [36, 58]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6"/>`).join("")}</g>`,
+  papillote: `<g ${STK_OUT}><path d="M8 34 L28 44 L28 56 L8 66 L14 50Z" fill="#e23b3b"/><path d="M92 34 L72 44 L72 56 L92 66 L86 50Z" fill="#e23b3b"/><rect x="26" y="36" width="48" height="28" rx="14" fill="#f2c53d"/></g><path d="M34 40 L44 60 M50 38 L58 62 M64 40 L68 56" stroke="#e23b3b" stroke-width="3"/>`,
+  sucre: `<path d="M38 92 V40 A16 16 0 0 1 70 40 V48" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/><path d="M38 92 V40 A16 16 0 0 1 70 40 V48" fill="none" stroke="#f4f4f4" stroke-width="13" stroke-linecap="round"/><path d="M38 92 V40 A16 16 0 0 1 70 40 V48" fill="none" stroke="#e23b3b" stroke-width="13" stroke-dasharray="7 7" stroke-linecap="butt"/>`,
+  etoile: `<path d="M50 6 L61 37 L94 38 L68 58 L77 90 L50 71 L23 90 L32 58 L6 38 L39 37Z" fill="#ffd23f" ${STK_OUT}/><path d="M50 22 L56 40 L74 41" fill="none" stroke="#fff3b0" stroke-width="4" stroke-linecap="round"/>`,
+  bougie: `<g ${STK_OUT}><rect x="36" y="40" width="28" height="52" rx="4" fill="#e23b3b"/><path d="M50 8 Q64 26 50 36 Q36 26 50 8Z" fill="#ffb020"/></g><path d="M50 18 Q56 27 50 32 Q44 27 50 18Z" fill="#fff3b0"/><rect x="40" y="46" width="6" height="40" fill="#ff7b6e"/>`,
+  houx: `<g ${STK_OUT}><path d="M50 52 C30 40 14 46 8 30 C22 30 28 20 26 12 C40 20 46 34 50 52Z" fill="#2f8a3a"/><path d="M50 52 C70 40 86 46 92 30 C78 30 72 20 74 12 C60 20 54 34 50 52Z" fill="#2f8a3a"/><circle cx="44" cy="62" r="10" fill="#d42a20"/><circle cx="58" cy="64" r="10" fill="#d42a20"/><circle cx="50" cy="76" r="10" fill="#d42a20"/></g>`,
+  pomme_pin: `<g ${STK_OUT}><ellipse cx="50" cy="56" rx="26" ry="36" fill="#8a5a2a"/></g>${[30, 42, 54, 66, 78].map((y, i) => `<path d="M${30 + i % 2 * 4} ${y} Q50 ${y + 10} ${70 - i % 2 * 4} ${y}" fill="none" stroke="#5a3814" stroke-width="3"/>`).join("")}<path d="M50 20 L50 10" stroke="#5a3814" stroke-width="4"/>`,
+  bonhomme: `<g ${STK_OUT}><circle cx="50" cy="22" r="15" fill="#c47a3a"/><path d="M34 38 H66 L84 50 L78 58 L64 52 L66 72 L78 92 L66 96 L50 76 L34 96 L22 92 L34 72 L36 52 L22 58 L16 50Z" fill="#c47a3a"/></g><g fill="#fff"><circle cx="44" cy="19" r="2.4"/><circle cx="56" cy="19" r="2.4"/><circle cx="50" cy="48" r="3"/><circle cx="50" cy="60" r="3"/></g><path d="M43 27 Q50 32 57 27" fill="none" stroke="#fff" stroke-width="2.4"/>`,
+  cloche: `<g ${STK_OUT}><path d="M50 12 C30 12 26 34 26 52 C26 66 16 70 16 76 H84 C84 70 74 66 74 52 C74 34 70 12 50 12Z" fill="#f2c53d"/><circle cx="50" cy="84" r="9" fill="#d9a11a"/><path d="M44 10 Q50 2 56 10" fill="none" stroke="#d42a20" stroke-width="6"/></g><path d="M38 28 Q34 44 36 60" fill="none" stroke="#fff3b0" stroke-width="5" stroke-linecap="round"/>`,
+  calisson: `<g ${STK_OUT}><path d="M8 52 Q50 14 92 52 Q50 86 8 52Z" fill="#fbf4e2"/></g><path d="M16 52 Q50 24 84 52 Q50 78 16 52Z" fill="#f2d48a"/><path d="M8 52 Q50 14 92 52 Q50 86 8 52Z" fill="none" stroke="#d8c9a6" stroke-width="2"/>`,
+  /* Accessoires pour la photo de famille */
+  bonnet: `<g ${STK_OUT}><path d="M10 82 C14 40 40 10 72 16 C86 18 96 30 94 44 L82 50 C80 40 74 34 66 36 C60 52 60 70 62 82Z" fill="#d42a20"/><rect x="4" y="74" width="66" height="20" rx="10" fill="#fffaf3"/><circle cx="90" cy="50" r="10" fill="#fffaf3"/></g><path d="M30 40 C40 26 54 20 66 22" fill="none" stroke="#ff7a6e" stroke-width="4" stroke-linecap="round" opacity=".7"/>`,
+  couronne: `<g ${STK_OUT}><path d="M10 82 L14 30 L32 54 L50 18 L68 54 L86 30 L90 82Z" fill="#ffc633"/></g><rect x="10" y="74" width="80" height="8" fill="#e09a00"/><circle cx="50" cy="60" r="7" fill="#d42a20"/><circle cx="28" cy="66" r="5" fill="#2f6fe0"/><circle cx="72" cy="66" r="5" fill="#2f8a3a"/>`,
+  bois: `<g fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="M34 92 C30 70 24 50 12 30 M22 46 L6 44 M18 36 L26 12"/><path d="M66 92 C70 70 76 50 88 30 M78 46 L94 44 M82 36 L74 12"/></g><g fill="none" stroke="#8a5a2a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M34 92 C30 70 24 50 12 30 M22 46 L6 44 M18 36 L26 12"/><path d="M66 92 C70 70 76 50 88 30 M78 46 L94 44 M82 36 L74 12"/></g>`,
+  aureole: `<ellipse cx="50" cy="56" rx="42" ry="16" fill="none" stroke="#fff" stroke-width="16"/><ellipse cx="50" cy="56" rx="42" ry="16" fill="none" stroke="#ffd23f" stroke-width="8"/>`,
+  lunettes: `<g fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="11"><circle cx="26" cy="50" r="20"/><circle cx="74" cy="50" r="20"/></g><g fill="none" stroke="#2a1a12" stroke-width="5"><circle cx="26" cy="50" r="20"/><circle cx="74" cy="50" r="20"/><path d="M44 48 Q50 42 56 48 M6 46 L0 40 M94 46 L100 40"/></g>`,
+  lunettes_noires: `<g ${STK_OUT}><path d="M4 36 H46 Q48 66 26 68 Q6 66 4 36Z" fill="#14141c"/><path d="M54 36 H96 Q94 66 74 68 Q52 66 54 36Z" fill="#14141c"/></g><path d="M46 40 Q50 34 54 40" fill="none" stroke="#14141c" stroke-width="5"/><path d="M12 44 L26 40 M62 44 L76 40" stroke="#fff" stroke-width="4" opacity=".55"/>`,
+  monocle: `<circle cx="40" cy="46" r="26" fill="rgba(255,255,255,.2)" stroke="#fff" stroke-width="12"/><circle cx="40" cy="46" r="26" fill="none" stroke="#d4a017" stroke-width="6"/><path d="M62 60 Q76 80 70 98" fill="none" stroke="#d4a017" stroke-width="3" stroke-dasharray="4 3"/>`,
+  nez_rouge: `<circle cx="50" cy="50" r="38" fill="#e0241b" ${STK_OUT}/><circle cx="38" cy="38" r="11" fill="#fff" opacity=".75"/>`,
+  moustache: `<path d="M50 40 C40 30 22 30 12 44 C6 52 2 52 0 46 C2 62 18 68 32 62 C40 58 46 54 50 50 C54 54 60 58 68 62 C82 68 98 62 100 46 C98 52 94 52 88 44 C78 30 60 30 50 40Z" fill="#3b2516" ${STK_OUT}/>`,
+  barbe: `<path d="M4 20 C4 62 22 94 50 96 C78 94 96 62 96 20 C84 40 70 46 50 46 C30 46 16 40 4 20Z M36 56 Q50 66 64 56 Q50 60 36 56Z" fill="#fbfbf7" fill-rule="evenodd" stroke="#d8d4cc" stroke-width="3"/><path d="M30 58 Q50 72 70 58" fill="none" stroke="#d8d4cc" stroke-width="3"/>`,
+  noeud: `<g ${STK_OUT}><path d="M50 50 L8 24 Q2 50 8 76Z" fill="#d42a20"/><path d="M50 50 L92 24 Q98 50 92 76Z" fill="#d42a20"/><circle cx="50" cy="50" r="12" fill="#a51b14"/></g><g fill="#fff" opacity=".8"><circle cx="22" cy="44" r="3"/><circle cx="26" cy="60" r="3"/><circle cx="78" cy="44" r="3"/><circle cx="74" cy="60" r="3"/></g>`,
+  echarpe: `<g ${STK_OUT}><path d="M4 30 Q50 56 96 30 L96 52 Q50 78 4 52Z" fill="#2f8a3a"/><path d="M64 56 L70 98 L86 96 L80 52Z" fill="#2f8a3a"/></g><path d="M10 38 Q50 62 90 38 M10 46 Q50 70 90 46" fill="none" stroke="#d42a20" stroke-width="4"/><path d="M70 98 L72 90 M76 97 L77 89 M82 96 L82 88" stroke="#d42a20" stroke-width="3"/>`
+};
+const stkDefs = () => PHOTO_HUES.map(h => `<filter id="hue-${h}" color-interpolation-filters="sRGB"><feColorMatrix type="hueRotate" values="${h}"/><feColorMatrix type="saturate" values="1.25"/></filter>`).join("") + Object.keys(STK).map(k => `<symbol id="stk-${k}" viewBox="0 0 100 100" overflow="visible">${STK[k]}</symbol>`).join("");
+/* Un objet sur la photo : dessin maison, ou image du jeu (chaussette, cadeau, nougat, boules) */
+const stkItem = (it, cls) => it.c ? `<g filter="url(#hue-${it.c})">${stkItem({ ...it, c: 0 }, cls)}</g>` : STK[it.e] ? `<use href="#stk-${it.e}" x="${(it.x - it.w / 2).toFixed(2)}" y="${(it.y - it.w / 2).toFixed(2)}" width="${it.w}" height="${it.w}"${cls ? ` class="${cls}"` : ""}/>` : `<image href="${ITEMS[it.e]}" x="${(it.x - it.w / 2).toFixed(2)}" y="${(it.y - it.w / 2).toFixed(2)}" width="${it.w}" height="${it.w}"${cls ? ` class="${cls}"` : ""}/>`;
+
+const pdate = () => { const d = new Date(), z = v => String(v).padStart(2, "0"); return `${z(d.getDate())} ${z(d.getMonth() + 1)} '${String(d.getFullYear()).slice(2)} ${z(d.getHours())}:${z(d.getMinutes())}`; };
+const deFr = w => /^un /.test(w) ? "d'" + w : /^une /.test(w) ? "d'" + w : /^des /.test(w) ? w : "de " + w;
+const pmodTxt = md => !md ? "" : md.type === "color" ? `${PHOTO_FR[md.e]} d'une autre couleur` : md.type === "size" ? `${PHOTO_FR[md.e]} ${md.f > 1 ? "en plus grand" : "en plus petit"}` : md.type === "add" ? `${PHOTO_FR[md.e]} en plus` : md.type === "remove" ? `${PHOTO_FR[md.e]} en moins` : `${PHOTO_FR[md.e]} à la place ${deFr(PHOTO_FR[md.old])}`;
+function photoSVG(m, items, extra) {
+  const fam = m.fam, VH = fam ? fam.H : 134, src = fam ? FPhoto.load(fam.id) : ART.s[m.scene];
+  return `<svg viewBox="0 0 100 ${VH}" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Photo"><defs>${stkDefs()}</defs>
+    <image href="${src}" width="100" height="${VH}" preserveAspectRatio="${fam ? "xMidYMid slice" : "none"}"/>${items.map(it => stkItem(it)).join("")}${extra || ""}</svg>`;
+}
 MINI_UI.photos = {
+  brief(m) {
+    const fam = m.fam, have = !fam || FPhoto.load(fam.id);
+    if (fam && !have) FPhoto.ask(fam.id);
+    return { ic: MI.eye, t: fam ? "La photo de famille a été trafiquée !" : "Quelqu'un a trafiqué la photo",
+      x: `Chaque téléphone reçoit la même photo… avec <b>un détail que les autres n'ont pas</b> : un objet en plus, en moins, ou différent. Décrivez vos photos à voix haute, <b>sans les montrer</b>, et trouvez chacun le vôtre. Trois erreurs pour tout le groupe.${fam && !have ? "<br><b>La photo arrive sur ce téléphone…</b>" : ""}${!fam ? `<br><button class="btn ghost" data-a="fptake">Prendre une vraie photo de famille à la place</button>` : ""}` };
+  },
   mount(el, m) {
-    const i = myIdx(), P = { base: m.base, mods: phoneIds().map(id => m.mods[id]) }, items = photoItems(P, i);
-    el.innerHTML = `<p class="help">Ta photo cache <b>un détail que les autres n'ont pas</b> : un objet en plus, en moins, ou différent. Décrivez-vous vos photos à voix haute, sans les montrer, puis touche ton détail.</p>
-      <figure class="bigpola"><div class="stage photo" id="phst"><svg viewBox="0 0 100 134" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Photo de la scène">
-        <image href="${ART.s[scn().S.scene]}" width="100" height="134" preserveAspectRatio="none"/>
-        ${items.map(it => `<image href="${ITEMS[it.e]}" x="${it.x - 6.5}" y="${it.y - 6.5}" width="13" height="13"/>`).join("")}<g id="phmark"></g></svg></div><figcaption>La scène, exemplaire de ${pname(LS.id)}</figcaption></figure>
-      <button class="btn gold" id="phok" disabled>Touche d'abord un détail sur la photo</button>
-      <div id="phst2" class="roster"></div>`;
-    const svg = el.querySelector("svg");
+    const fam = m.fam;
+    if (fam && !FPhoto.load(fam.id)) { el.innerHTML = `<p class="help center">La photo de famille arrive sur ce téléphone…</p>`; FPhoto.ask(fam.id); miniMounted = false; return; }
+    const i = myIdx(), P = { base: m.base, mods: phoneIds().map(id => m.mods[id]) }, items = photoItems(P, i), VH = fam ? fam.H : 134;
+    el.innerHTML = `<ul class="phchips" id="phchips"></ul>
+      <p class="help phhelp">Ta photo a <b>1 détail</b> que les autres n'ont pas : <span class="phk">＋ en plus</span> <span class="phk">− en moins</span> <span class="phk">⇄ différent</span> <span class="phk">◐ couleur</span> <span class="phk">↕ taille</span></p>
+      <figure class="bigpola dev"><span class="phbulbs" id="phbulbs"></span><div class="stage photo" id="phst">${photoSVG(m, items, `<text x="96" y="${VH - 3}" text-anchor="end" font-size="4.4" font-family="ui-monospace,monospace" font-weight="700" fill="#ff9a1f" stroke="rgba(0,0,0,.5)" stroke-width=".4" paint-order="stroke">${pdate()}</text><g id="phmark"></g>`)}<p class="phflat">Relève ton téléphone vers toi pour voir ta photo</p></div>
+        <figcaption>Pièce n° ${i + 1} · photo de ${pname(LS.id)}</figcaption></figure>
+      <p class="phmiss">Il te manque un objet ? Touche l'endroit où il devrait être. Une couleur ou une taille bizarre ? Touche l'objet.</p>
+      <button class="btn gold" id="phok" disabled>Vise un détail sur la photo</button>
+      <div class="phhint" id="phhint"></div><i class="whiteout" aria-hidden="true"></i>`;
+    if (!calm()) hitSnd("click");
+    const svg = el.querySelector("svg"), ok = el.querySelector("#phok"), st = el.querySelector("#phst");
+    let pick = null;
+    MINI_UI.photos._reset = () => { pick = null; setHTML(el.querySelector("#phmark"), ""); ok.disabled = true; ok.textContent = "Vise un détail sur la photo"; };
     svg.addEventListener("click", e => {
-      const M = G.mini; if (!M || M.result || M.found[LS.id]) return;
-      const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 134;
-      const mk = el.querySelector("#phmark"); mk.innerHTML = `<circle class="phring" cx="${x}" cy="${y}" r="7" fill="rgba(255,198,51,.18)" stroke="#ffc633" stroke-width="1.6"/>`;
+      const M = G.mini; if (!M || M.result || M.found[LS.id] || st.classList.contains("flat")) return;
+      const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * VH;
+      el.querySelector("#phmark").innerHTML = `<circle class="phring" cx="${x}" cy="${y}" r="7" fill="rgba(255,198,51,.18)" stroke="#ffc633" stroke-width="1.6"/>`;
       sfx(TICK); pick = { x, y }; ok.disabled = false; ok.textContent = "C'est ce détail !";
     });
-    /* Le toucher ne compte pas tout de suite : on vise, puis on confirme (une erreur coûte une chance au groupe) */
-    let pick = null; const ok = el.querySelector("#phok");
-    ok.addEventListener("click", () => { const M = G.mini; if (!pick || !M || M.result || M.found[LS.id]) return; intent("phototap", pick); pick = null; ok.disabled = true; ok.textContent = "Touche un détail sur la photo"; });
+    /* On vise, puis on confirme : une erreur coûte une ampoule à tout le groupe */
+    ok.addEventListener("click", () => { const M = G.mini; if (!pick || !M || M.result || M.found[LS.id]) return; intent("phototap", pick); pick = null; ok.disabled = true; ok.textContent = "Vérification…"; });
+    /* Posé à plat sur la table, l'écran se brouille : on ne compare pas en montrant les téléphones */
+    const ori = e => { if (e.beta == null) return; st.classList.toggle("flat", Math.abs(e.beta) < 22 && Math.abs(e.gamma || 0) < 22); };
+    addEventListener("deviceorientation", ori); miniClean.push(() => removeEventListener("deviceorientation", ori));
+    /* Coup de pouce : après 90 secondes sans trouvaille, un indice sur l'endroit */
+    const iv = setInterval(() => { const M = G.mini; if (!M || M.result) return; const h = el.querySelector("#phhint"), md = M.mods[LS.id];
+      if (!M.found[LS.id] && md && hostNow() - (M.prog || M.at) > 90000 && !h.innerHTML) h.innerHTML = `<button class="mini" data-p="hint">Un indice ?</button>`; }, 1000);
+    miniClean.push(() => clearInterval(iv));
+    el.addEventListener("click", e => { const b = e.target.closest("[data-p=hint]"); if (!b) return; const md = G.mini.mods[LS.id], VHh = VH;
+      const v = md.y < VHh / 3 ? "en haut" : md.y > VHh * 2 / 3 ? "en bas" : "au milieu", h = md.x < 34 ? " à gauche" : md.x > 66 ? " à droite" : "";
+      el.querySelector("#phhint").innerHTML = `<p class="phhinttxt">Ton détail est ${v}${h} de la photo${md.type === "remove" ? " : c'est un objet qui manque" : ""}.</p>`; sfx(TICK); });
   },
-  update(el, m) {
-    const md = m.mods[LS.id];
-    const okb = el.querySelector("#phok");
-    if (m.found[LS.id] && md) { setHTML(el.querySelector("#phmark"), `<g class="phfound"><circle cx="${md.x}" cy="${md.y}" r="9" fill="rgba(61,220,132,.25)" stroke="#3ddc84" stroke-width="1.8"/><g transform="translate(${Math.min(78, Math.max(22, md.x))} ${md.y > 20 ? md.y - 13 : md.y + 17}) rotate(-7)"><rect x="-19" y="-5.5" width="38" height="11" rx="1.5" fill="#fffdf6" stroke="#d42a20" stroke-width="1.2"/><text y="3" text-anchor="middle" font-size="7.5" font-weight="900" fill="#d42a20" font-family="Nunito,system-ui,sans-serif">TRUQUÉ</text></g></g>`); if (okb) okb.hidden = true; }
-    else if (!m.found[LS.id] && okb && m.wrong !== (el._w || 0)) { el._w = m.wrong; const st = el.querySelector("#phst"); st.classList.remove("shake"); void st.offsetWidth; st.classList.add("shake"); setHTML(el.querySelector("#phmark"), ""); }
-    if (m.result) { el.querySelectorAll(".help,.bigpola,#phok,#phst2").forEach(x => { x.hidden = true; }); return; }
-    setHTML(el.querySelector("#phst2"), `<ul class="players">${phoneIds().map(id => `<li><b>${pname(id)}</b><span class="rl">${m.found[id] ? `<i class="ic ic-check" aria-hidden="true"></i>trouvé` : "cherche…"}</span></li>`).join("")}</ul>
-      <p class="help center">Chances du groupe : ${chancesHTML(m.wrong, m.maxWrong)}</p>`);
+  update(el, m, prev) {
+    const me = LS.id, md = m.mods[me], okb = el.querySelector("#phok"); if (!okb) return;
+    if (m.result) { el.querySelectorAll(".phhelp,.bigpola,#phok,.phchips,.phmiss,#phhint").forEach(x => { x.hidden = true; }); const t = $("#toast"); if (t) t.className = "toast"; return; }
+    /* Une erreur : une ampoule éclate sur tous les téléphones ; seul celui qui s'est trompé voit sa photo trembler */
+    if (prev && m.wrong > (prev.wrong || 0)) {
+      play("drop", { vol: .5, rate: 1.7 }); const b = el.querySelector("#phbulbs"); if (b) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
+      if (m.lastWrong && m.lastWrong.by === me) { const st = el.querySelector("#phst"); st.classList.remove("shake"); void st.offsetWidth; st.classList.add("shake"); buzz([90, 50, 90]); MINI_UI.photos._reset && MINI_UI.photos._reset(); }
+    }
+    if (m.found[me] && md && !el._found) { el._found = true;
+      const lab = `<g transform="translate(${Math.min(78, Math.max(22, md.x))} ${md.y > 20 ? md.y - md.w / 2 - 7 : md.y + md.w / 2 + 9}) rotate(-7)"><rect x="-19" y="-5.5" width="38" height="11" rx="1.5" fill="#fffdf6" stroke="#d42a20" stroke-width="1.2"/><text y="3" text-anchor="middle" font-size="7" font-weight="900" fill="#d42a20" font-family="sans-serif">${({ remove: "VOLÉ !", color: "REPEINT", size: md.f > 1 ? "GONFLÉ" : "RÉTRÉCI" })[md.type] || "TRUQUÉ"}</text></g>`;
+      setHTML(el.querySelector("#phmark"), `<g class="phfound">${md.type === "remove" ? stkItem({ ...md }, "ghost") : ""}<circle cx="${md.x}" cy="${md.y}" r="${Math.max(8, md.w * .6)}" fill="rgba(61,220,132,.2)" stroke="#3ddc84" stroke-width="1.8" ${md.type === "remove" ? 'stroke-dasharray="3 2"' : ""}/>${lab}</g>`);
+      okb.disabled = true; okb.textContent = "Trouvé ! Aide les autres"; okb.classList.add("done");
+    }
+    if (!m.found[me] && okb.textContent === "Vérification…" && prev && m.wrong === prev.wrong) MINI_UI.photos._reset && MINI_UI.photos._reset();
+    setHTML(el.querySelector("#phchips"), phoneIds().map(id => `<li class="${m.found[id] ? "ok" : ""}${id === me ? " me" : ""}">${m.found[id] ? "✓ " : ""}${pname(id)}</li>`).join(""));
+    setHTML(el.querySelector("#phbulbs"), Array.from({ length: m.maxWrong }, (_, k) => `<i class="pb${k < m.maxWrong - m.wrong ? "" : " off"}"></i>`).join(""));
   },
   reveal(m) {
-    const words = { swap: "un objet différent", remove: "un objet en moins", add: "un objet en plus" };
-    return `<ul class="revlist">${phoneIds().map(id => `<li><b>${pname(id)}</b> avait ${words[m.mods[id].type]}${m.mods[id].e ? ` : ${PHOTO_FR[m.mods[id].e]}` : ""}.</li>`).join("")}</ul>`;
+    return `<ul class="revlist">${phoneIds().map(id => `<li><b>${pname(id)}</b> : ${pmodTxt(m.mods[id])}${m.found[id] ? " ✓" : " (pas trouvé)"}</li>`).join("")}</ul>`;
   },
-  /* Fin : les objets truqués, décollés comme des autocollants */
+  /* Fin : les trucages décollés avec le nom de chacun ; avec la photo de famille, tous les trucages réunis en photo souvenir */
   finale(m) {
-    return `<div class="stickers">${phoneIds().map((id, i) => { const e = m.mods[id].e; return `<figure style="--d:${(i * .35).toFixed(2)}s;--t:${i % 2 ? 5 : -6}deg">${e && ITEMS[e] ? `<img src="${ITEMS[e]}" alt="">` : `<span class="nothing">?</span>`}<figcaption>${m.found[id] ? "Truqué" : "Pas vu"}</figcaption></figure>`; }).join("")}</div>`;
+    if (m.fam && FPhoto.load(m.fam.id)) {
+      const P = { base: m.base, mods: phoneIds().map(id => m.mods[id]) };
+      return `<figure class="bigpola fpsouv">${photoSVG(m, photoAll(P), `<text x="96" y="${m.fam.H - 3}" text-anchor="end" font-size="4.4" font-family="ui-monospace,monospace" font-weight="700" fill="#ff9a1f">${pdate()}</text>`)}<figcaption>Tous les trucages réunis</figcaption></figure>
+        <button class="btn" data-a="fpsave">Garder la photo souvenir</button>`;
+    }
+    return `<div class="stickers">${phoneIds().map((id, i) => { const md = m.mods[id]; return `<figure style="--d:${(i * .35).toFixed(2)}s;--t:${i % 2 ? 5 : -6}deg"><svg viewBox="0 0 100 100" class="stk"><defs>${i === 0 ? stkDefs() : ""}</defs>${md ? stkItem({ e: md.e, x: 50, y: 50, w: md.type === "size" ? (md.f > 1 ? 96 : 52) : 90, c: md.c }, md.type === "remove" ? "ghost" : "") : ""}</svg><figcaption>${pname(id)}<br><small>${m.found[id] ? ({ remove: "Volé !", color: "Repeint", size: md.f > 1 ? "Gonflé" : "Rétréci" }[md.type] || "Truqué") : "Pas vu"}</small></figcaption></figure>`; }).join("")}</div>`;
   }
 };
+/* La photo souvenir, enregistrée sur le téléphone */
+function savePhotoSouvenir() {
+  const svg = document.querySelector(".fpsouv svg"); if (!svg) return;
+  const vb = svg.viewBox.baseVal, W = 1080, H = Math.round(W * vb.height / vb.width), xml = new XMLSerializer().serializeToString(svg);
+  const im = new Image(); im.onload = () => { const c = document.createElement("canvas"); c.width = W; c.height = H; c.getContext("2d").drawImage(im, 0, 0, W, H);
+    c.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "photo-souvenir-reveillon.png"; document.body.appendChild(a); a.click(); a.remove(); toast("Photo souvenir enregistrée !", "ok"); }, "image/png"); };
+  im.onerror = () => toast("Impossible d'enregistrer la photo sur ce téléphone.", "info");
+  im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml);
+}
 
 /* ---------- Silence, Nickie dort ! ---------- */
 /* Le micro se demande au moment de dire « prêt », sur chaque téléphone */
@@ -5705,7 +5965,7 @@ function screenKey() {
     case "wallSetup": return `wallSetup:${G.wall.kind}:${G.wall.pos[LS.id] ?? "x"}`;
     case "wallPlay": return `wallPlay:${G.wall.kind}:${G.wall.startAt}`;
     case "chapter": return `chapter:${G.ch}:${myRoles().join(",")}:${G.gid}`;
-    case "mini": return `mini:${G.ch}:${G.mini ? G.mini.kind : ""}:${G.gid}`;
+    case "mini": return `mini:${G.ch}:${G.mini ? G.mini.kind + ":" + (G.mini.uid || "") : ""}:${G.gid}`;
     default: return `${G.phase}:${G.ch}:${G.gid}`;
   }
 }
@@ -5841,6 +6101,7 @@ function vLobby() {
     <section class="stack"><h2 class="h-sec">Qui es-tu ?</h2><p class="help">Tout le monde est suspect, même les détectives. Tu pourras être interrogé pour de vrai !</p><div class="chips" id="lwho"></div></section>
     <section class="stack"><h2 class="h-sec">Choisis ton rôle</h2><p class="help">Les 4 rôles doivent être pris. À 3, l'un de vous en prend deux. Les rôles tournent à chaque chapitre : tout le monde en essaiera plusieurs.</p><div class="roles" id="lro"></div></section>
     <section class="stack" id="lsto"></section>
+    <section class="stack fplobby" id="lfp"></section>
     <details class="settings"><summary>Réglages : niveau, épreuves, enveloppes</summary><section class="stack" id="llv"></section></details>
     ${G.host === LS.id ? `<details class="settings" id="ltest" ${wantTest ? "open" : ""}><summary>Tester un jeu, sans lancer d'enquête</summary><section class="stack" id="ltestin"></section></details>` : ""}
     <div id="lst" class="launchbar"></div>
@@ -5872,6 +6133,9 @@ function updateLobby() {
     <button class="lvl wide${G.minisOn !== false ? " on" : ""}" data-a="minison" ${dis} aria-pressed="${G.minisOn !== false}"><b>🎲 Épreuves entre les chapitres : ${G.minisOn !== false ? "oui" : "non"}</b><small>Sans épreuves, la partie est plus courte (environ 20 minutes).</small></button>
     <button class="lvl wide${G.caches ? " on" : ""}" data-a="caches" ${dis} aria-pressed="${!!G.caches}"><b>📦 Enveloppes cachées dans la maison : ${G.caches ? "oui" : "non"}</b><small>À activer si les 3 enveloppes de la feuille à imprimer sont cachées.</small></button>
     ${isHost ? "" : `<p class="help">C'est l'hôte qui choisit l'enquête et le niveau.</p>`}`);
+  if ($("#lfp")) { const F = G.fphoto, have = F && FPhoto.load(F.id); if (F && !have) FPhoto.ask(F.id);
+    setHTML($("#lfp"), `<h2 class="h-sec">La photo de famille</h2><p class="help">${F ? (have ? "Elle est prête : une épreuve va la truquer. Elle reste sur vos téléphones." : "Elle arrive sur ce téléphone…") : "Prenez-vous en photo tous ensemble : une épreuve la truquera (bonnets, nez rouges…). Sans photo, l'épreuve se joue sur une scène dessinée."}</p>
+      ${F && have ? `<img class="fpthumb" src="${FPhoto.load(F.id)}" alt="La photo de famille">` : ""}<button class="btn ghost" data-a="fptake">${F ? "Reprendre la photo de famille" : "Prendre la photo de famille"}</button>`); }
   if ($("#ltestin")) { const np = G.order.filter(id => G.players[id] && G.players[id].on !== false).length || 1;
     setHTML($("#ltestin"), `<p class="help">Pour essayer tout de suite, sans enquête : rien n'est compté, et le menu en haut à droite permet d'arrêter. ${G.code === "SOLO" ? "" : "Tous les téléphones de la salle jouent ensemble."}</p>
       <h3 class="h-sec">Un rôle</h3><div class="testgrid">${ROLE_IDS.map(r => `<button class="lvl" data-a="testrole" data-role="${r}"><b>${roleIco(r)}${ROLES[r].short}</b></button>`).join("")}</div>
@@ -6219,6 +6483,8 @@ document.addEventListener("click", e => {
       sheet.msg = ""; sfx(TICK); renderSheet(); break;
     }
     case "hint": intent("hint"); break;
+    case "fptake": takeFamilyPhoto(); break;
+    case "fpsave": savePhotoSouvenir(); break;
     case "next": b.disabled = true; intent("next"); break;
     case "opencaches": cachesOpen = true; renderCaches(); break;
     case "closecaches": cachesOpen = false; renderCaches(); break;
