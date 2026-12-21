@@ -1365,6 +1365,11 @@ body.pm-open{overflow:hidden}
 .r-led.joke{background:#ffc633;box-shadow:0 0 10px #ffc633}
 @media (prefers-reduced-motion:reduce){.rant.on svg{animation:none}}
 
+/* ===== v20 : le portrait-robot au crayon, la planche de 16 suspects ===== */
+.sketch:has(.sketchy){background:#f6f2e7}
+.sketch.live:has(.sketchy){background:#f6f2e7}
+.rv3 figure:nth-child(2) svg{border-color:#f6f2e7}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 </head>
@@ -1912,15 +1917,21 @@ const FACE_CATS = [
   { k: "Poils", o: ["Aucun", "Moustache", "Grande barbe", "Bouc"] },
   { k: "Pull", o: ["Rouge", "Vert", "Bleu", "Jaune"] }
 ];
-const faceDiff = (a, b) => a.reduce((s, v, i) => s + (v !== b[i]), 0);
-/* La cible et 11 leurres. Chaque leurre diffère de la cible sur 2 ou 3 détails exactement :
-   assez proche pour être difficile, mais jamais identique, donc la cible reste trouvable. */
+const faceDiff = (a, b) => FACE_CATS.reduce((t, _, i) => t + (a[i] !== b[i]), 0);
+/* Poids de chaque détail quand on fabrique un faux suspect : les détails voyants (cheveux, chapeau, pull)
+   changent rarement, pour qu'un bonnet ou une crête ne suffise pas à trouver le bon visage. */
+const LINEUP_W = [.45, .4, 1.25, 1.4, 1.15, .45];
+function pickCats(r, k) { const out = [], w = [...LINEUP_W]; while (out.length < k) { let t = w.reduce((a, b) => a + b, 0) * r(), i = 0; while ((t -= w[i]) > 0) i++; out.push(i); w[i] = 0; } return out; }
+/* Les 4 traits libres (forme, peau, cheveux, âge) : le suspect garde souvent ceux de la cible, pour brouiller les pistes */
+const extras = (r, base) => [3, 4, 4, 3].map((m, i) => (base && r() < .55 ? base[6 + i] : Math.floor(r() * m)));
+/* La cible et 15 faux suspects. Chacun diffère de la cible sur 2 ou 3 détails, surtout les discrets :
+   jamais identique sur les 6 détails, donc la cible reste trouvable. */
 function genLineup(r, size) {
-  const target = FACE_CATS.map(() => Math.floor(r() * 4)), faces = [target];
+  const target = [...FACE_CATS.map(() => Math.floor(r() * 4)), ...extras(r)], faces = [target];
   let guard = 0;
   while (faces.length < size && guard++ < 5000) {
-    const k = faces.length <= 6 ? 2 : 3, cats = mshuf(r, [0, 1, 2, 3, 4, 5]).slice(0, k), f = [...target];
-    cats.forEach(c => { f[c] = (f[c] + 1 + Math.floor(r() * 3)) % 4; });
+    const k = faces.length <= 8 ? 2 : 3, f = [...target.slice(0, 6), ...extras(r, target)];
+    pickCats(r, k).forEach(c => { f[c] = (f[c] + 1 + Math.floor(r() * 3)) % 4; });
     if (!faces.some(g => faceDiff(f, g) === 0)) faces.push(f);
   }
   const lineup = mshuf(r, faces);
@@ -2079,6 +2090,124 @@ function stainSVG(k) {
     bisou: `<path d="M16 50 Q30 30 50 42 Q70 30 84 50 Q70 56 50 54 Q30 56 16 50Z" ${G0}/><path d="M16 50 Q30 74 50 70 Q70 74 84 50 Q70 58 50 58 Q30 58 16 50Z" ${G0}/>`
   }[k];
   return `<svg viewBox="0 0 100 100" class="stain" aria-hidden="true"><defs><filter id="glow"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#glow)" opacity=".95">${body}</g></svg>`;
+}
+
+/* Visages du portrait-robot.
+   faceSVG : la « photo » détaillée (photo du témoin et planche des suspects).
+   sketchSVG : le portrait-robot, croquis au crayon sur papier avec quelques touches de couleur.
+   Un visage = 6 détails à choisir (FACE_CATS), puis 4 traits que le dessinateur ne peut pas choisir :
+   forme du visage, peau, couleur des cheveux, âge. */
+let FACE_N = 0;
+const FACE_SHAPES = ["M50 20 C63 20 71 30 71 43 C71 57 63 68 50 68 C37 68 29 57 29 43 C29 30 37 20 50 20Z",
+  "M50 20 C63 20 71 29 71 42 C71 55 69 63 62 66 C57 68 54 68.5 50 68.5 C46 68.5 43 68 38 66 C31 63 29 55 29 42 C29 29 37 20 50 20Z",
+  "M50 19 C62 19 69 29 69 42 C69 57 61 71 50 71 C39 71 31 57 31 42 C31 29 38 19 50 19Z"];
+const SKINS = [["#fbdcc2", "#f0bf98", "#d99a72"], ["#f2c9a0", "#dba578", "#b97d52"], ["#d9a074", "#b9784c", "#8f5632"], ["#a4704a", "#80522f", "#5a3519"]];
+const HAIRC = [["#5a3620", "#2e1a0e"], ["#3a3a42", "#111116"], ["#c8642a", "#8a3a12"], ["#e2ded6", "#9b958c"]];
+function faceSVG(f) {
+  const [h, c, y, n, p, s] = f, fs = f[6] || 0, sk = SKINS[f[7] || 0], hc = HAIRC[f[8] || 0], age = f[9] || 0, id = "fc" + (++FACE_N), ink = "#2a1a12", line = `stroke="${ink}" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"`, thin = `stroke="${ink}" stroke-width="1.2" stroke-linecap="round" fill="none"`;
+  const PULL = [["#e0342b", "#a81d18", "#ffd9c9"], ["#1f9a4e", "#12683a", "#d9ffe6"], ["#2f6fe0", "#1d48a3", "#d9e8ff"], ["#f4c22b", "#c8930c", "#fff4cc"]][s];
+  const HAIR = hc, g = k => `url(#${id}${k})`;
+  let d = `<defs>
+    <linearGradient id="${id}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe9f7"/><stop offset="1" stop-color="#9fcde8"/></linearGradient>
+    <radialGradient id="${id}sk" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="${sk[0]}"/><stop offset=".65" stop-color="${sk[1]}"/><stop offset="1" stop-color="${sk[2]}"/></radialGradient>
+    <linearGradient id="${id}pu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${PULL[0]}"/><stop offset="1" stop-color="${PULL[1]}"/></linearGradient>
+    <radialGradient id="${id}ha" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="${HAIR[0]}"/><stop offset="1" stop-color="${HAIR[1]}"/></radialGradient>
+    <radialGradient id="${id}rn" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ff8a7a"/><stop offset=".5" stop-color="#e0291f"/><stop offset="1" stop-color="#8f120d"/></radialGradient>
+    <linearGradient id="${id}sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4256"/><stop offset="1" stop-color="#05070c"/></linearGradient>
+    <linearGradient id="${id}gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ff08a"/><stop offset="1" stop-color="#0f9a45"/></linearGradient>
+  </defs>`;
+  /* Fond : photo d'identité devant la toise */
+  let o = `<rect width="100" height="100" fill="${g("bg")}"/>`;
+  [18, 34, 50, 66, 82].forEach((yy, k) => { o += `<path d="M0 ${yy}H100" stroke="#5d8fb0" stroke-width=".5" opacity=".45"/><path d="M0 ${yy}h${k % 2 ? 5 : 9}" stroke="#3d6d8f" stroke-width=".8" opacity=".6"/>`; });
+  /* Afro : la grosse masse de cheveux derrière la tête */
+  if (h === 3) { o += `<path d="M50 9 C64 7 78 16 80 30 C86 36 85 50 78 56 C74 62 66 60 62 58 L38 58 C34 60 26 62 22 56 C15 50 14 36 20 30 C22 16 36 7 50 9Z" fill="${g("ha")}" ${line}/>`;
+    for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2, cx = 50 + Math.cos(a) * 24, cy = 33 + Math.sin(a) * 19; o += `<path d="M${(cx - 2).toFixed(1)} ${cy.toFixed(1)} q2 -3 4 0" ${thin} stroke="${HAIR[0]}" stroke-opacity=".55" opacity=".7"/>`; } }
+  /* Épaules et pull de Noël tricoté */
+  o += `<path d="M6 100 C8 82 22 75 38 73 L62 73 C78 75 92 82 94 100Z" fill="${g("pu")}" ${line}/>`;
+  const flake = (x, yy, r) => [0, 60, 120].map(a => { const t = a * Math.PI / 180, dx = (Math.cos(t) * r).toFixed(1), dy = (Math.sin(t) * r).toFixed(1); return `M${x - dx} ${yy - dy}L${x + +dx} ${yy + +dy}`; }).join("");
+  o += `<path d="${flake(18, 88, 3.2)}${flake(82, 88, 3.2)}${flake(28, 84, 2.2)}${flake(72, 84, 2.2)}" stroke="${PULL[2]}" stroke-width="1.1" stroke-linecap="round" opacity=".9"/>`;
+  o += `<path d="M10 95 H90" stroke="${PULL[2]}" stroke-width="1" stroke-dasharray="2 2.4" opacity=".7"/>`;
+  /* Cou et col roulé côtelé */
+  o += `<path d="M42 62 L42 74 Q50 79 58 74 L58 62Z" fill="${sk[1]}" ${line}/><path d="M42 66 Q50 71 58 66" stroke="${sk[2]}" stroke-width="2" fill="none" opacity=".7"/>`;
+  o += `<path d="M37 73 Q50 82 63 73 L63 78 Q50 87 37 78Z" fill="${PULL[1]}" ${line}/>${[41, 45, 49, 53, 57].map(x => `<path d="M${x} ${x === 49 ? 80.5 : 79.5} v3.5" stroke="${PULL[0]}" stroke-width="1.1"/>`).join("")}`;
+  /* Oreilles */
+  o += `<path d="M30 44 C24 41 23 52 30 55" fill="${g("sk")}" ${line}/><path d="M29 47 q-2.5 2.5 0 5" ${thin}/>`;
+  o += `<path d="M70 44 C76 41 77 52 70 55" fill="${g("sk")}" ${line}/><path d="M71 47 q2.5 2.5 0 5" ${thin}/>`;
+  /* Visage : front large, pommettes, menton */
+  o += `<path d="${FACE_SHAPES[fs]}" fill="${g("sk")}" ${line}/>`;
+  /* L'âge : rides du sourire, puis front et pattes d'oie */
+  if (age >= 1) o += `<path d="M42.5 55 Q40.5 58.5 42 61.5 M57.5 55 Q59.5 58.5 58 61.5" stroke="${sk[2]}" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
+  if (age >= 2) o += `<path d="M41 29.5 Q50 27.5 59 29.5 M43 32.5 Q50 31 57 32.5" stroke="${sk[2]}" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M33 43 l-2.4 -1.4 M33 45 l-2.6 .4 M67 43 l2.4 -1.4 M67 45 l2.6 .4 M37.5 47.5 Q41 49.5 44.5 47.5 M55.5 47.5 Q59 49.5 62.5 47.5" stroke="${sk[2]}" stroke-width=".9" fill="none" stroke-linecap="round"/>`;
+  o += `<ellipse cx="37" cy="52" rx="4.5" ry="2.8" fill="#ff8f86" opacity=".35"/><ellipse cx="63" cy="52" rx="4.5" ry="2.8" fill="#ff8f86" opacity=".35"/>`;
+  /* Cheveux */
+  if (h === 0) o += `<path d="M38 25 Q45 21 52 22" stroke="#fff" stroke-width="2.6" fill="none" opacity=".75" stroke-linecap="round"/><path d="M30 41 Q31 35 34 32 M70 41 Q69 35 66 32" stroke="${HAIR[0]}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  if (h === 1) { o += `<path d="M30 40 C30 26 39 20 50 20 C61 20 70 26 70 40 C66 33 58 30 50 30 C42 30 34 33 30 40Z" fill="${g("ha")}" ${line}/>`;
+    [[33, 31], [41, 24.5], [50, 22.5], [59, 24.5], [67, 31], [30.5, 39], [69.5, 39]].forEach(([x, yy]) => { o += `<g transform="translate(${x} ${yy}) rotate(${(x - 50) * 1.6})"><rect x="-4.2" y="-3.4" width="8.4" height="6.8" rx="3.2" fill="#f7a8cb" ${line}/><path d="M-1.6 -3.2v6.4M1.6 -3.2v6.4" stroke="#c9568a" stroke-width=".9"/></g>`; }); }
+  if (h === 2) o += `<path d="M30 40 C31 31 35 26 40 24 M70 40 C69 31 65 26 60 24" stroke="${HAIR[0]}" stroke-width="1.4" stroke-dasharray="1 1.6" fill="none"/><path d="M42 26 L39 4 L45 17 L46 1 L50 15 L54 1 L55 17 L61 4 L58 26 Q50 22 42 26Z" fill="${g("gr")}" ${line}/><path d="M45 23 L46 11 M50 21 L50 9 M55 23 L54 11" stroke="#b9ffd0" stroke-width=".9" opacity=".8"/><path d="M45 26 L47 31 L50 26.5 L53 31 L55 26" fill="${g("gr")}" ${line}/>`;
+  if (h === 3) o += `<path d="M31 40 C30 27 39 21 50 21 C61 21 70 27 69 40 C65 32 58 29 50 29 C42 29 35 32 31 40Z" fill="${g("ha")}" ${line}/><path d="M37 27 q2 -2 4 0 M46 24 q2 -2 4 0 M55 25 q2 -2 4 0" ${thin} stroke="${HAIR[0]}" stroke-opacity=".55"/>`;
+  /* Sourcils (le monocle fait lever le sourcil) */
+  const bc = HAIR[1];
+  o += `<path d="M36 ${y === 2 ? 37 : 38.5} Q41 35.5 46 38" stroke="${bc}" stroke-width="2.3" fill="none" stroke-linecap="round"/><path d="M54 38 Q59 ${y === 2 ? 32.5 : 35.5} 64 ${y === 2 ? 35 : 38.5}" stroke="${bc}" stroke-width="2.3" fill="none" stroke-linecap="round"/>`;
+  /* Yeux */
+  const eye = (x) => `<path d="M${x - 4.6} 44 Q${x} 40 ${x + 4.6} 44 Q${x} 47.5 ${x - 4.6} 44Z" fill="#fff" ${thin}/><circle cx="${x}" cy="44" r="2.3" fill="#5a3a22"/><circle cx="${x}" cy="44" r="1.1" fill="#111"/><circle cx="${x + .8}" cy="43.2" r=".6" fill="#fff"/>`;
+  if (y !== 3) o += eye(41) + eye(59);
+  /* Nez */
+  if (n === 0) o += `<path d="M50 46 Q48.5 52 47 54 Q50 56 53 54" ${thin}/><circle cx="47.8" cy="54.2" r=".7" fill="${ink}" opacity=".5"/><circle cx="52.2" cy="54.2" r=".7" fill="${ink}" opacity=".5"/>`;
+  if (n === 1) o += `<circle cx="50" cy="53" r="5.2" fill="${g("rn")}" ${line}/><ellipse cx="48.2" cy="51" rx="1.6" ry="1.1" fill="#fff" opacity=".85"/>`;
+  if (n === 2) o += `<path d="M47 45 Q45 50 42.5 53.5 Q41.5 58.5 46.5 58.5 Q50 60.5 53.5 58.5 Q58.5 58.5 57.5 53.5 Q55 50 53 45" fill="${sk[1]}" ${line}/><path d="M45 56.5 q1.5 1 3 0 M52 56.5 q1.5 1 3 0" ${thin}/><ellipse cx="48" cy="52" rx="2" ry="1.3" fill="#fff" opacity=".45"/>`;
+  if (n === 3) o += `<path d="M49 45 L60.5 55.5 Q54 57.5 48.5 55.5" fill="${sk[1]}" ${line}/><path d="M50 47.5 L56.5 53.5" stroke="#fff" stroke-width="1" opacity=".55"/>`;
+  /* Lunettes et monocle, par-dessus le nez */
+  if (y === 1) o += `<g fill="rgba(255,255,255,.22)" stroke="#3a2a1a" stroke-width="1.5"><circle cx="41" cy="44" r="6.6"/><circle cx="59" cy="44" r="6.6"/></g><path d="M47.6 43.5 Q50 42 52.4 43.5 M34.4 43 L30 41.5 M65.6 43 L70 41.5" stroke="#3a2a1a" stroke-width="1.5" fill="none"/><path d="M37 41 l3 -2.4 M55 41 l3 -2.4" stroke="#fff" stroke-width="1" opacity=".8"/>`;
+  if (y === 2) o += `<circle cx="59" cy="44" r="6.8" fill="rgba(255,255,255,.18)" stroke="#d4a017" stroke-width="2"/><circle cx="59" cy="44" r="6.8" fill="none" stroke="#8a6508" stroke-width=".6"/><path d="M55.5 40.5 l2.5 -1.8" stroke="#fff" stroke-width="1" opacity=".85"/><path d="M65.4 46.5 Q70 58 64 68 Q62 74 66 80" stroke="#d4a017" stroke-width="1.1" fill="none" stroke-dasharray="1.6 .8"/>`;
+  if (y === 3) o += `<path d="M33.5 40 H47.5 Q48 47.5 41.5 48.5 Q34 48.5 33.5 40Z" fill="${g("sg")}" ${line}/><path d="M52.5 40 H66.5 Q66 48.5 58.5 48.5 Q52 47.5 52.5 40Z" fill="${g("sg")}" ${line}/><path d="M47.5 41.5 Q50 40 52.5 41.5 M33.5 40.5 L29.5 40 M66.5 40.5 L70.5 40" stroke="${ink}" stroke-width="1.6" fill="none"/><path d="M36 42.5 l4 -1.6 M55 42.5 l4 -1.6" stroke="#fff" stroke-width="1.2" opacity=".55"/>`;
+  /* Bouche (la grande barbe la recouvre en partie) */
+  o += `<path d="M44 60 Q50 64.5 56 60" fill="#fff" stroke="${ink}" stroke-width="1.3" stroke-linecap="round"/><path d="M45.5 61.6 Q50 64 54.5 61.6" fill="#c4473f" opacity=".5"/><path d="M43 59.4 q-1 .4 -1.2 1.4 M57 59.4 q1 .4 1.2 1.4" ${thin}/>`;
+  /* Poils */
+  if (p === 1) o += `<path d="M50 58 C46 55 40 55.5 37 58 C35 59.5 33 59 32.5 57 C33 61 37 62.5 40.5 61.5 C44 60.5 47.5 60 50 59.5 C52.5 60 56 60.5 59.5 61.5 C63 62.5 67 61 67.5 57 C67 59 65 59.5 63 58 C60 55.5 54 55 50 58Z" fill="${g("ha")}" ${line}/><path d="M42 57.5 q2 .5 4 1.5 M54 59 q2 -1 4 -1.5" ${thin} stroke="${HAIR[0]}" stroke-opacity=".55"/>`;
+  if (p === 2) o += `<path d="M29.5 45 C29 58 34 70 42 75 Q50 80 58 75 C66 70 71 58 70.5 45 C68 53 64 57 59 57.5 C56 56 53 56.5 50 57.5 C47 56.5 44 56 41 57.5 C36 57 32 53 29.5 45Z M44 60.5 Q50 65 56 60.5 Q50 62.5 44 60.5Z" fill="${g("ha")}" fill-rule="evenodd" ${line}/>${[[36, 62], [40, 68], [46, 72], [54, 72], [60, 68], [64, 62], [50, 69]].map(([x, yy]) => `<path d="M${x} ${yy} q1.5 2.5 0 4.5" ${thin} stroke="${HAIR[0]}" stroke-opacity=".55"/>`).join("")}`;
+  if (p === 3) o += `<path d="M45 64.5 Q50 66.5 55 64.5 Q54 72 50 76 Q46 72 45 64.5Z" fill="${g("ha")}" ${line}/><path d="M48 67 q1 3 2 6 M52 67 q-.5 2.5 -1 4" ${thin} stroke="${HAIR[0]}" stroke-opacity=".55"/>`;
+  /* Chapeaux */
+  if (c === 1) o += `<path d="M29 31 C32 14 48 6 64 10 C74 12 82 20 84 30 C80 24 74 22 70 24 L71 31Z" fill="#d42a20" ${line}/><path d="M42 18 C50 13 60 12 68 16" stroke="#ff7a6e" stroke-width="2" fill="none" opacity=".6"/><rect x="26" y="27" width="48" height="9" rx="4.5" fill="#fffaf3" ${line}/>${[30, 36, 42, 48, 54, 60, 66, 71].map(x => `<circle cx="${x}" cy="${29.5 + (x % 2)}" r="1.1" fill="#dfe3ea"/>`).join("")}<circle cx="84" cy="31" r="5.5" fill="#fffaf3" ${line}/><circle cx="82.5" cy="29.5" r="1.4" fill="#dfe3ea"/>`;
+  if (c === 2) o += `<path d="M36 4 H64 L62.5 26 H37.5Z" fill="#23232e" ${line}/><path d="M40 6 L39.5 24" stroke="#5a5a70" stroke-width="2.4" opacity=".7"/><path d="M37.2 19 H62.8 L62.5 24 H37.5Z" fill="#b51f1a"/><ellipse cx="50" cy="27" rx="25" ry="4.6" fill="#23232e" ${line}/><path d="M30 26.4 Q50 29.5 70 26.4" stroke="#5a5a70" stroke-width=".9" fill="none"/>`;
+  if (c === 3) o += `<path d="M29 32 C29 17 38 11 50 11 C62 11 71 17 71 32Z" fill="#2f6fe0" ${line}/><path d="M50 11 V32 M39 13.5 Q36 22 35 32 M61 13.5 Q64 22 65 32" stroke="#1d48a3" stroke-width="1" fill="none"/><circle cx="50" cy="11.5" r="1.8" fill="#1d48a3" ${line}/><path d="M60 30 C70 27 84 27 92 32 C86 35.5 72 36 60 34Z" fill="#1d48a3" ${line}/><path d="M33 20 Q38 15 45 14" stroke="#8fb5ff" stroke-width="1.6" fill="none" opacity=".7"/>`;
+  return `<svg viewBox="0 0 100 100" class="face" aria-hidden="true">${d}${o}</svg>`;
+}
+
+/* Le portrait-robot : trait de crayon tremblé, hachures de crayons de couleur pour ce qui compte */
+function sketchSVG(f) {
+  const [h, c, y, n, p, s] = f, id = "sk" + (++FACE_N), gr = "#3d3b38";
+  const L = `stroke="${gr}" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"`, Lf = `stroke="${gr}" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"`;
+  const H = (k, col, a, w) => `<pattern id="${id}${k}" patternUnits="userSpaceOnUse" width="${w || 2.6}" height="${w || 2.6}" patternTransform="rotate(${a})"><path d="M0 0V${w || 2.6}" stroke="${col}" stroke-width="1"/></pattern>`;
+  const PC = ["#d8463d", "#2f9a58", "#3d74d8", "#e0b023"][s], u = k => `url(#${id}${k})`;
+  let o = `<defs><filter id="${id}w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="1" seed="${s + 3 * h}"/><feDisplacementMap in="SourceGraphic" scale="1.3"/></filter>
+    ${H("pu", PC, 40)}${H("da", gr, 35, 1.9)}${H("ha", gr, 60, 2.4)}${H("rd", "#d8463d", -40)}${H("bl", "#3d74d8", -40)}${H("gn", "#2f9a58", 20)}${H("pk", "#e07aa8", 40)}${H("yl", "#c9971c", 40)}</defs>`;
+  o += `<rect width="100" height="100" fill="#f6f2e7"/><path d="M0 92 Q50 88 100 93" stroke="#d9d2bf" stroke-width=".6" fill="none"/><text x="96" y="97" font-size="4" text-anchor="end" fill="#8a8273" font-family="Georgia,serif" font-style="italic">portrait-robot</text>`;
+  let d = "";
+  if (h === 3) d += `<path d="M50 11 C62 9 77 17 78 30 C84 36 83 50 76 55 C72 59 66 58 63 57 M37 57 C34 58 28 59 24 55 C17 50 16 36 22 30 C23 17 38 9 50 11Z" fill="${u("ha")}" ${Lf}/>`;
+  d += `<path d="M8 100 C10 83 23 76 38 74 L62 74 C77 76 90 83 92 100" fill="${u("pu")}" ${Lf}/><path d="M38 74 Q50 81 62 74" ${L}/>`;
+  d += `<path d="M42 63 V74 M58 63 V74" ${L}/><path d="M30.5 44 C25 42 25 52 30.5 54 M69.5 44 C75 42 75 52 69.5 54" ${L}/>`;
+  d += `<path d="M50 21 C62 21 70 30 70 43 C70 56 62 67 50 67 C38 67 30 56 30 43 C30 30 38 21 50 21Z" fill="#fbf8f0" ${Lf}/><path d="M50.6 21.4 C61 22 69.5 31 69.4 42" ${L} stroke-opacity=".45"/>`;
+  if (h === 0) d += `<path d="M31 40 q1 -5 3 -7 M69 40 q-1 -5 -3 -7" ${L} stroke-dasharray="1.2 1.2"/>`;
+  if (h === 1) [[34, 31], [42, 25], [50, 23.5], [58, 25], [66, 31]].forEach(([x, yy]) => { d += `<ellipse cx="${x}" cy="${yy}" rx="4.2" ry="3.4" fill="${u("pk")}" ${Lf}/>`; });
+  if (h === 2) d += `<path d="M42 27 L39 5 L45 18 L47 2 L50 16 L53 2 L55 18 L61 5 L58 27" fill="${u("gn")}" ${Lf}/>`;
+  if (h === 3) d += `<path d="M31 40 C30 28 39 22 50 22 C61 22 70 28 69 40 C65 33 58 30 50 30 C42 30 35 33 31 40Z" fill="${u("ha")}" ${Lf}/>`;
+  d += `<path d="M36 38.5 Q41 36 46 38 M54 38 Q59 ${y === 2 ? 33 : 36} 64 38.5" ${L} stroke-width="1.8"/>`;
+  if (y !== 3) d += `<path d="M37 44 Q41 41 45 44 Q41 46.5 37 44Z M55 44 Q59 41 63 44 Q59 46.5 55 44Z" ${L}/><circle cx="41" cy="44" r="1.4" fill="${gr}"/><circle cx="59" cy="44" r="1.4" fill="${gr}"/>`;
+  if (n === 0) d += `<path d="M50 46 Q48 52 47 54 Q50 55.5 53 54" ${L}/>`;
+  if (n === 1) d += `<circle cx="50" cy="53" r="5" fill="${u("rd")}" ${Lf}/>`;
+  if (n === 2) d += `<path d="M47 45 Q44.5 50 42.5 54 Q42 58.5 46.5 58 Q50 60 53.5 58 Q58 58.5 57.5 54 Q55.5 50 53 45" ${L}/>`;
+  if (n === 3) d += `<path d="M49 45 L60 55.5 Q54 57 48.5 55.5" ${L}/>`;
+  if (y === 1) d += `<circle cx="41" cy="44" r="6.3" ${L}/><circle cx="59" cy="44" r="6.3" ${L}/><path d="M47.3 43.5 Q50 42 52.7 43.5" ${L}/>`;
+  if (y === 2) d += `<circle cx="59" cy="44" r="6.6" fill="none" stroke="#c9971c" stroke-width="1.5"/><path d="M65.3 46.5 Q70 58 64 68" stroke="#c9971c" stroke-width="1" fill="none" stroke-dasharray="1.4 1"/>`;
+  if (y === 3) d += `<path d="M34 40 H47.5 Q48 47.5 41.5 48 Q34.5 48 34 40Z M52.5 40 H66 Q65.5 48 58.5 48 Q52 47.5 52.5 40Z" fill="${u("da")}" ${Lf}/><path d="M47.5 41.5 Q50 40 52.5 41.5" ${L}/>`;
+  d += `<path d="M44.5 60.5 Q50 64 55.5 60.5" ${L}/>`;
+  if (p === 1) d += `<path d="M50 58 C46 55 40 55.5 37 58 C35 59.5 33 59 32.5 57 C33 61 37 62.5 40.5 61.5 C44 60.5 47.5 60 50 59.5 C52.5 60 56 60.5 59.5 61.5 C63 62.5 67 61 67.5 57 C67 59 65 59.5 63 58 C60 55.5 54 55 50 58Z" fill="${u("ha")}" ${Lf}/>`;
+  if (p === 2) d += `<path d="M30.5 46 C30 58 35 69 42 73 Q50 78 58 73 C65 69 70 58 69.5 46 C67 53 63 57 59 57.5 C56 56 53 56.5 50 57.5 C47 56.5 44 56 41 57.5 C37 57 33 53 30.5 46Z" fill="${u("ha")}" ${Lf}/><path d="M44.5 60.5 Q50 64 55.5 60.5" stroke="#fbf8f0" stroke-width="2.4" fill="none"/><path d="M44.5 60.5 Q50 64 55.5 60.5" ${L}/>`;
+  if (p === 3) d += `<path d="M45 64.5 Q50 66.5 55 64.5 Q54 72 50 76 Q46 72 45 64.5Z" fill="${u("ha")}" ${Lf}/>`;
+  if (c === 1) d += `<path d="M29 31 C32 14 48 6 64 10 C74 12 82 20 84 30 L71 31Z" fill="${u("rd")}" ${Lf}/><rect x="26" y="27" width="48" height="8.5" rx="4" fill="#fbf8f0" ${Lf}/><circle cx="84" cy="31" r="5" fill="#fbf8f0" ${Lf}/>`;
+  if (c === 2) d += `<path d="M36 4 H64 L62.5 26 H37.5Z" fill="${u("da")}" ${Lf}/><path d="M37.2 19.5 H62.8" stroke="#d8463d" stroke-width="2.6"/><ellipse cx="50" cy="27" rx="25" ry="4.4" fill="${u("da")}" ${Lf}/>`;
+  if (c === 3) d += `<path d="M29 32 C29 17 38 11 50 11 C62 11 71 17 71 32Z" fill="${u("bl")}" ${Lf}/><path d="M60 30 C70 27 84 27 92 32 C86 35.5 72 36 60 34Z" fill="${u("bl")}" ${Lf}/>`;
+  return `<svg viewBox="0 0 100 100" class="face sketchy" aria-hidden="true">${o}<g filter="url(#${id}w)">${d}</g></svg>`;
 }
 
 /* ============================================================
@@ -2531,7 +2660,7 @@ function miniStart(slot) {
   const m = { kind, slot, result: null, at: Date.now() };
   if (kind === "portrait") {
     const off = (G.seed + slot) % n, p = i => ph[(i + off) % n];
-    const chain = (viewer, builder, finder) => ({ viewer, builder, finder, ...genLineup(r, 12), sketch: null, pick: null });
+    const chain = (viewer, builder, finder) => ({ viewer, builder, finder, ...genLineup(r, 16), sketch: null, pick: null });
     m.chains = n >= 4 ? [chain(p(0), p(1), p(2)), chain(p(3), p(2), p(1))] : [chain(p(0), p(1), p(2))];
   } else if (kind === "simon") {
     Object.assign(m, { seq: genSimon(r), len: 3, goal: 6, pos: 0, lives: 3, pads: [0, 1, 2, 3].map(k => ph[k % n]), state: "show", showAt: Date.now() + 3000, flash: null });
@@ -4396,34 +4525,6 @@ const pname = id => (G.players[id] ? esc(G.players[id].name) : "?");
 const myIdx = () => phoneIds().indexOf(LS.id);
 
 /* ---------- Visage en pièces (portrait-robot) ---------- */
-function faceSVG(f) {
-  const [h, c, y, n, p, s] = f, ink = "#0b1228", skin = "#f1c9a5", sw = SIMON_PADS[s].c, st = `stroke="${ink}" stroke-width="2.2"`;
-  let o = `<rect width="100" height="100" fill="#9ad8ff"/>`;
-  if (h === 3) o += `<circle cx="50" cy="38" r="31" fill="#3b2516" ${st}/>`;
-  o += `<path d="M12 100 Q14 73 50 71 Q86 73 88 100Z" fill="${sw}" ${st}/><path d="M40 73 L50 83 L60 73" fill="none" ${st}/>`;
-  o += `<ellipse cx="29" cy="48" rx="4" ry="6" fill="${skin}" ${st}/><ellipse cx="71" cy="48" rx="4" ry="6" fill="${skin}" ${st}/>`;
-  o += `<ellipse cx="50" cy="46" rx="21" ry="24" fill="${skin}" ${st}/>`;
-  if (h === 0) o += `<path d="M40 28 Q46 24 52 25" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`;
-  if (h === 1) [32, 41, 50, 59, 68].forEach((x, i) => { o += `<circle cx="${x}" cy="${i % 4 ? 24 : 29}" r="5.5" fill="#f2a6c8" ${st}/>`; });
-  if (h === 2) o += `<path d="M38 28 L41 6 L46 25 L50 3 L54 25 L59 6 L62 28Z" fill="#19b55a" ${st}/>`;
-  if (h === 3) o += `<path d="M30 40 Q32 20 50 20 Q68 20 70 40 Q62 28 50 29 Q38 28 30 40Z" fill="#3b2516"/>`;
-  o += `<path d="M43 63 Q50 68 57 63" fill="none" ${st} stroke-linecap="round"/>`;
-  if (y === 0) o += `<circle cx="42" cy="44" r="2.6" fill="${ink}"/><circle cx="58" cy="44" r="2.6" fill="${ink}"/>`;
-  if (y === 1) o += `<circle cx="42" cy="44" r="2.4" fill="${ink}"/><circle cx="58" cy="44" r="2.4" fill="${ink}"/><g fill="rgba(255,255,255,.25)" ${st}><circle cx="42" cy="44" r="6.5"/><circle cx="58" cy="44" r="6.5"/></g><path d="M48.5 44h3" ${st}/>`;
-  if (y === 2) o += `<circle cx="42" cy="44" r="2.6" fill="${ink}"/><circle cx="58" cy="44" r="2.4" fill="${ink}"/><circle cx="58" cy="44" r="7" fill="rgba(255,255,255,.25)" stroke="#c99a00" stroke-width="2.6"/><path d="M63 49 Q66 60 62 70" stroke="#c99a00" stroke-width="1.6" fill="none"/>`;
-  if (y === 3) o += `<rect x="33" y="39" width="14" height="10" rx="3" fill="#111" ${st}/><rect x="53" y="39" width="14" height="10" rx="3" fill="#111" ${st}/><path d="M47 43h6" ${st}/>`;
-  if (n === 0) o += `<path d="M47.5 52 Q50 57 52.5 52" fill="none" ${st} stroke-linecap="round"/>`;
-  if (n === 1) o += `<circle cx="50" cy="54" r="5.5" fill="#d42a20" ${st}/>`;
-  if (n === 2) o += `<ellipse cx="50" cy="54" rx="8" ry="6.5" fill="#e8a37f" ${st}/>`;
-  if (n === 3) o += `<path d="M49 46 L60 57 L49 57Z" fill="${skin}" ${st} stroke-linejoin="round"/>`;
-  if (p === 1) o += `<path d="M50 60 C45 56 38 56 33 62 C37 60 42 61 45 62 C47 63 49 62 50 61 C51 62 53 63 55 62 C58 61 63 60 67 62 C62 56 55 56 50 60Z" fill="#4a2c18" ${st}/>`;
-  if (p === 2) o += `<path d="M29 48 Q28 84 50 88 Q72 84 71 48 Q66 66 50 67 Q34 66 29 48Z" fill="#6b4426" ${st}/><path d="M44 64 Q50 68 56 64" fill="none" ${st}/>`;
-  if (p === 3) o += `<path d="M44 66 Q50 80 56 66 Q50 70 44 66Z" fill="#4a2c18" ${st}/>`;
-  if (c === 1) o += `<path d="M27 31 Q40 0 76 13 L73 31Z" fill="#d42a20" ${st}/><rect x="24" y="27" width="53" height="9" rx="4.5" fill="#fff" ${st}/><circle cx="77" cy="13" r="6" fill="#fff" ${st}/>`;
-  if (c === 2) o += `<rect x="35" y="2" width="30" height="24" fill="#1b1b24" ${st}/><rect x="35" y="19" width="30" height="5" fill="#d42a20"/><ellipse cx="50" cy="27" rx="27" ry="5" fill="#1b1b24" ${st}/>`;
-  if (c === 3) o += `<path d="M28 31 Q29 11 50 11 Q71 11 72 31Z" fill="#2f6fe0" ${st}/><path d="M62 29 Q82 26 90 33 Q76 36 62 33Z" fill="#1f4fb0" ${st}/>`;
-  return `<svg viewBox="0 0 100 100" class="face" aria-hidden="true">${o}</svg>`;
-}
 const faceLabel = f => FACE_CATS.map((c, i) => `${c.k.toLowerCase()} : ${c.o[f[i]].toLowerCase()}`).join(", ");
 
 /* ---------- Écran commun ---------- */
@@ -4546,28 +4647,28 @@ MINI_UI.portrait = {
     m.chains.forEach((ch, c) => {
       const tag = m.chains.length > 1 ? ` <span class="chain">complice ${c ? "B" : "A"}</span>` : "";
       if (ch.viewer === me) h += `<section class="card"><p class="doc-h">Déposition du témoin</p><p class="qlabel">${MI.eye}Tu es le témoin${tag}</p>
-        <p>Une photo du complice va s'afficher <b>2 secondes</b>. Ensuite, chuchote à l'oreille de <b>${pname(ch.builder)}</b> tout ce que tu as vu. Les autres ne doivent rien entendre !</p>
+        <p>Une photo du complice va s'afficher <b>2 secondes</b>. Retiens surtout les petits détails : nez, yeux, poils. Ensuite, chuchote à l'oreille de <b>${pname(ch.builder)}</b> tout ce que tu as vu. Les autres ne doivent rien entendre !</p>
         ${L.peek < 2 ? `<button class="btn gold" data-p="peek" data-c="${c}">${L.peek ? "Revoir la photo (dernière fois)" : "Voir la photo"}</button>` : `<p class="help dark">Tu as vu la photo deux fois. Chuchote ! ${pname(ch.builder)} peut te poser des questions à l'oreille.</p>`}</section>`;
       if (ch.builder === me) {
         if (!ch.sketch) h += `<section class="card"><p class="doc-h">Portrait-robot</p><p class="qlabel">${MI.pen}Tu dessines le portrait-robot${tag}</p>
           <p>Écoute ce que <b>${pname(ch.viewer)}</b> te chuchote et compose le visage. Tu peux lui poser des questions à l'oreille.</p>
-          <div class="sketch live">${faceSVG(L.draft)}</div>
+          <div class="sketch live">${sketchSVG(L.draft)}</div>
           ${FACE_CATS.map((cat, k) => `<div class="cat"><span>${cat.k}</span><div class="opts4">${cat.o.map((o, v) => `<button class="o4${L.draft[k] === v ? " on" : ""}" data-p="opt" data-c="${c}" data-k="${k}" data-v="${v}" aria-pressed="${L.draft[k] === v}">${o}</button>`).join("")}</div></div>`).join("")}
           <button class="btn gold" data-p="send" data-c="${c}">Envoyer le portrait à ${pname(ch.finder)}</button></section>`;
-        else h += `<section class="card"><p class="qlabel">${MI.pen}Portrait envoyé${tag}</p><div class="sketch small">${faceSVG(ch.sketch)}</div><p class="help dark">${pname(ch.finder)} le cherche dans la galerie.</p></section>`;
+        else h += `<section class="card"><p class="qlabel">${MI.pen}Portrait envoyé${tag}</p><div class="sketch small">${sketchSVG(ch.sketch)}</div><p class="help dark">${pname(ch.finder)} le cherche dans la galerie.</p></section>`;
       }
       if (ch.finder === me) {
-        if (!ch.sketch) h += `<section class="card"><p class="qlabel">${MI.find}Tu retrouves le complice${tag}</p><p><b>${pname(ch.builder)}</b> compose le portrait-robot. Regarde-le apparaître :</p><div class="sketch small wait">${faceSVG(ch.draft || [0, 0, 0, 0, 0, 0])}</div></section>`;
+        if (!ch.sketch) h += `<section class="card"><p class="qlabel">${MI.find}Tu retrouves le complice${tag}</p><p><b>${pname(ch.builder)}</b> compose le portrait-robot. Regarde-le apparaître :</p><div class="sketch small wait">${sketchSVG(ch.draft || [0, 0, 0, 0, 0, 0])}</div></section>`;
         else if (ch.pick == null) h += `<section class="card"><p class="doc-h">Planche des suspects</p><p class="qlabel">${MI.find}Retrouve le complice${tag}</p>
-          <p>Lequel de ces 12 visages ressemble au portrait-robot de ${pname(ch.builder)} ? Touche un visage pour le comparer. Un seul essai !</p>
-          <div class="compare"><figure><div class="sketch small">${faceSVG(ch.sketch)}</div><figcaption>Le portrait-robot</figcaption></figure>
+          <p>Lequel de ces ${ch.lineup.length} suspects ressemble au portrait-robot de ${pname(ch.builder)} ? Attention : le croquis ne montre pas tout, et plusieurs suspects se ressemblent. Touche un visage pour le comparer. Un seul essai !</p>
+          <div class="compare"><figure><div class="sketch small">${sketchSVG(ch.sketch)}</div><figcaption>Le portrait-robot</figcaption></figure>
             <figure><div class="sketch small${L.sel == null ? " empty" : ""}">${L.sel == null ? "" : faceSVG(ch.lineup[L.sel])}</div><figcaption>${L.sel == null ? "Ton choix" : `Visage n°${L.sel + 1}`}</figcaption></figure></div>
           <div class="lineup">${ch.lineup.map((f, i) => `<button class="lu${L.sel === i ? " on" : ""}" data-p="sel" data-c="${c}" data-i="${i}" aria-label="Visage ${i + 1} : ${faceLabel(f)}" aria-pressed="${L.sel === i}">${faceSVG(f)}</button>`).join("")}</div>
           <button class="btn gold" data-p="pick" data-c="${c}" ${L.sel == null ? "disabled" : ""}>C'est ce complice !</button></section>`;
         else h += `<section class="card"><p class="qlabel">${MI.find}Choix envoyé${tag}</p><p class="help dark">Réponse au moment de la révélation…</p></section>`;
       }
     });
-    if (!h) h = `<section class="card"><p class="qlabel">${MI.eye}Tu regardes</p><p>Sans souffler la réponse ! Voici le portrait-robot en train de naître :</p>${m.chains.map(ch => `<div class="sketch small wait">${faceSVG(ch.sketch || ch.draft || [0, 0, 0, 0, 0, 0])}</div>`).join("")}</section>`;
+    if (!h) h = `<section class="card"><p class="qlabel">${MI.eye}Tu regardes</p><p>Sans souffler la réponse ! Voici le portrait-robot en train de naître :</p>${m.chains.map(ch => `<div class="sketch small wait">${sketchSVG(ch.sketch || ch.draft || [0, 0, 0, 0, 0, 0])}</div>`).join("")}</section>`;
     const waiting = m.chains.filter(ch => ch.pick == null).length;
     h += `<p class="help center">${waiting ? `En attente : ${m.chains.map((ch, c) => ch.pick != null ? "" : !ch.sketch ? `portrait de ${pname(ch.builder)}` : `choix de ${pname(ch.finder)}`).filter(Boolean).join(" · ")}` : ""}</p>`;
     setHTML(el.querySelector("#prole"), h);
@@ -4577,7 +4678,7 @@ MINI_UI.portrait = {
     return m.chains.map((ch, c) => { const ok = ch.pick === ch.ti, got = ch.lineup[ch.pick] || ch.target, bad = FACE_CATS.map((cat, i) => got[i] !== ch.target[i] ? cat.k.toLowerCase() : null).filter(Boolean);
       return `<div class="rvwrap">${m.chains.length > 1 ? `<p class="qlabel">Complice ${c ? "B" : "A"}</p>` : ""}
       <div class="rv3 flip"><figure style="--d:0s">${faceSVG(ch.target)}<figcaption>La vraie photo<br><small>vue par ${pname(ch.viewer)}</small></figcaption></figure>
-      <figure style="--d:.7s">${faceSVG(ch.sketch || ch.draft || [0, 0, 0, 0, 0, 0])}<figcaption>Le portrait-robot<br><small>de ${pname(ch.builder)}</small></figcaption></figure>
+      <figure style="--d:.7s">${sketchSVG(ch.sketch || ch.draft || [0, 0, 0, 0, 0, 0])}<figcaption>Le portrait-robot<br><small>de ${pname(ch.builder)}</small></figcaption></figure>
       <figure style="--d:1.6s" class="${ok ? "ok" : "ko"}">${faceSVG(got)}<figcaption>${ok ? "Retrouvé" : "Mauvais visage"}<br><small>par ${pname(ch.finder)}</small></figcaption></figure></div>
       <p class="rvstamp ${ok ? "ok" : "ko"}" style="--d:2.4s">${ok ? "Retrouvé !" : `Raté : ${bad.slice(0, 2).join(" et ")}`}</p></div>`; }).join("");
   },
