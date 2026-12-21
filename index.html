@@ -1354,6 +1354,17 @@ body.pm-open{overflow:hidden}
 .testgrid .ri{width:38px;height:38px;flex:none}
 .gmenu .btn.ghost.danger{background:transparent;border-color:#ff9d95;color:#ffd0cb}
 
+/* ===== v19 : la radio a de vraies voix, une antenne et d'autres stations ===== */
+.rant{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;margin:0 0 10px;padding:6px 12px;background:#2b2118;color:#f4e6cc;border:3px solid var(--ink);border-radius:10px;box-shadow:0 4px 0 var(--ink);font:800 1rem/1.25 var(--body);text-align:left;cursor:pointer}
+.rant svg{flex:none;color:#ffc633}
+.rant:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.rant.on{background:#f3e3b8;color:#1b130d}
+.rant.on svg{color:var(--red);animation:antpulse 1.2s ease-in-out infinite}
+@keyframes antpulse{50%{transform:scale(1.18)}}
+.knob.auto{opacity:.4;pointer-events:none}
+.r-led.joke{background:#ffc633;box-shadow:0 0 10px #ffc633}
+@media (prefers-reduced-motion:reduce){.rant.on svg{animation:none}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 </head>
@@ -1663,6 +1674,19 @@ const FW_QUIPS = ["Je les adore, je dors avec.", "C'est la tradition, on ne disc
 
 /* ---------- Outils ---------- */
 const nb = s => String(s).replace(/« /g, "«\u00a0").replace(/ »/g, "\u00a0»");
+/* ---------- Voix enregistrées ----------
+   Chaque phrase dite à la radio ou au téléphone a son enregistrement (dossier voix/), nommé d'après son texte.
+   Pour que toutes les phrases existent, une partie tire son scénario parmi VN variantes par enquête. */
+const VN = 48;
+const scnSeed = g => (g.vn ? 1 + (g.seed - 1) % g.vn : g.seed);
+const vtxt = t => String(t).replace(/\[\[|\]\]/g, "").replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
+const vhash = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(16).padStart(8, "0"); };
+const vkey = (who, text) => who + "|" + vtxt(text);
+const chunksOf = tx => (nb(tx).match(/[^.!?…]+[.!?…]+(?:\s*»)?|[^.!?…]+$/g) || [nb(tx)]).map(c => c.trim()).filter(Boolean);
+const DOG_FAILS = ["Je veux une saucisse.", "Le facteur est un espion.", "Gratte-moi derrière l'oreille.", "J'ai caché un os dans ta chaussure."];
+const dogText = tx => { const m = /\(Traduction : «\s*(.*?)\s*»\)\s*$/.exec(nb(tx).replace(/\u00a0/g, " ")); return m ? m[1] : tx; };
+const CALL_WHO = ["mary", "lealara", "katseye"];
+const callWho = seed => CALL_WHO[seed % CALLERS.length];
 const pad2 = n => String(n).padStart(2, "0");
 const hm = m => `20 h ${pad2(m)}`;
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -1825,10 +1849,13 @@ function buildScenario(storyId, seed) {
 let SCN = null, scnKey = "";
 function scn() {
   if (!G || !G.seed) return null;
-  const k = G.story + ":" + G.seed;
-  if (k !== scnKey) { scnKey = k; SCN = buildScenario(G.story, G.seed); }
+  const sd = scnSeed(G), k = G.story + ":" + sd;
+  if (k !== scnKey) { scnKey = k; SCN = buildScenario(G.story, sd); }
   return SCN;
 }
+
+/* Les phrases qui ont un enregistrement dans voix/ (fichier écrit par voix/enum3.js + gen.py) : 639 phrases, 8 caractères chacune */
+const VOIX = new Set("000f5c8f006ad74400b4b55000e89f3b014d422002033ed8021e46b1025c40df025e99ef02cf713f0309d5c903d14e9e040d27970413d1010438c5140444aec40461c4ec04c0881f052fbbf3054012ba05b9cc9005fcf84c06db0d7106edb2d30708567c081f7aff084e290008836cfa08f78d0b098182a409a7ad5909aa7a1f09e34b2309f347a00a656c710b8200ec0b91fc2b0bb1a8140cbc705b0dcf9fb90e39fc990e74c19a0f2f7acb0f3b4ec90f43d35b0f64a4430f893676100e0776109de30210c26f0d10e418081119395311a5c33c11bdf4bf126a894912bd217e144f81fa151cdb1a154cbe1b15684c6c15a758cc15ba90e01642f626165b078716b970b0173dedc5176cf77118c3971e190e2966191264901939b5551a2386031a9737331b02e6d81ba73e741bb4ef591c6e89c51c9e89891d56567d1d7d0c941dac347a1f4d537f1f7a62a41f86318d1fa3f55c1fa6d6fd1fd323ac201ffc47203c9c7620c61ade211dc997212b153d21bf636322799c2923e412b824507dce24a3ade024ae3e8524ccf81a258622a1263ccbf826b82e1726faba26274fc2e72889c11c29af5bfb2a9fd63d2b1210532bb38e4c2bed40d82cbfd4cc2d79dd0b2dd477f12e046f7a2e04f6012e4dafe42e7b64b72ede36062f3688732fb31e91307cc379313ce96732842348328d112e3319e18e335da29a337f109533ac47a2342e8393347d58ed34a5ce873533f4cb35412fb33543b762357bc01b35d69ab235f79b3936a42e5736bd54ed36c9dd2137198f8538044b43380e3314396e0db83a3d52413a6b91c23a714f253b7f6f923c12967b3c1be3a63cdb2a533cf257713d5d1fca3d786d263d810cc63e37bc343f618d814053fb97408bcfe040ca6aa84180df7d41cdc27341f6fd7d4261d85942ec145942fc2a47435e502c4360bd834377a145445b8ccc4469971a44d31e2b44e246dc452789c345693b8c458617c346136758467134c04691283a46b985ae47046cfe470f76ef4729a5bd4815c04a48876e3b48ee8efc493c99d9493e5da5494e328f49d1887f4ae5adf54b2791624c5a61c14c7649924c99098b4cbb91554ce206864d112b134da9a9624e37e1c54e663a6a4e9cf2be5104c85551e28e1251e6bfd2520db0085279082852a4338e5457ce0c55fb4c8b5650494c568d556d56a5684056d4dbd9574b0843574ccffd5789e14c582cef4658420b1f58c3ebd358dbb3585923ed6e5935f58759638a7259e4fca45a2dd0565a77d8ef5aa1ddc55ab186a95af7b9c85ba0546a5bbe93495be462f25c038d515d245c8f5d94b95e5da016dd5dcbee005ea662515f1302575f4a6b7e5f512ba35f93935f5fb7dc2c5fee8be75ff788286016d23360e5bb13615a0d5661864a2861a4364961c92a5461cedde3622a4e14625011b862db934d6413036f656fd38d662bc265668bf0f9673db5ae680e6c1068ba295569178ffb6936483d697c552969f2fa4869ff887b6a759c366b7f475d6c1456c46c7f10166cd62bad6ce7132a6cf878876d7be34f6ddd7d896ea9e4ac6f07089c6f411d7f6f60e3326fb509fd7052dff27107fe8a71faf5b9721d3041726d32ed72a6f94272cbe2cc7373bef673a5ee6173c5a04473eec43c741f053675835eb276d92ea176f4437b7719afd777d380ab788eec41789e7bd178b30bbe7912cf7a795409b779557e4f79c87ac879ca59407a6dd3537c1f43d47d739c697dd4847f7dff32557e6c311a7eb0dcce7f3e57c47f7622f77f81097b801a4c378028f5fb812ff3bc8219a6fa82d9f84f833439ac8493544c84991ce085788e63858bb9c485f44add86261a72862f0f348664f55786975f08873c189e8790713187950dac87d0712d87ee697b88108e5588266689884adf0a8868595589011c2a8907c1ca890d38d88964d64189cbffb18ad754728ba275fb8bc025318bd9cb5b8c41a5ad8cab43b78d2abe488d659aa08e3e9b758e9d50c98ec58a728ed0927a8ee6b8f48f482a2a8fce474a8fd5cc968feb08ee908d17cb914edbe591be224f92b47f1592f33e1a93200bbd9411d5a49420cd9894b120c695bf1e1c964883d8966513c896b2c87c96b85d7e96c25c3f96e4c0fc96ea3680977d8b8d979802bb9801236e987a269598a37cbe98c0d38a9994da5b99cb094e99f120e59ad2eb039b15321f9c4d7bc69d25fa759d8329209dc7b9719e0ae4da9e1d18e39e65e3139e6f0b3e9e7237eea0171492a09b9820a0f0dceba161e8d8a1b0bc86a1ba411da2c69bdba38c0de2a3e7cd34a4254b90a43c36a4a4c3dc35a593f8aba5a1ef72a5e3a501a75471cda77252d7a7fabe89a830a2b3a83304f2a89a7d87a98ac470aa37cb44aa7868c8aa82c98eabb3c23dabd7c070abe5e67fabe96421acc22ac3ad2bb3e4ad89372aade6b2fdae381d30aeab3051af0509d9af2addc5b0288557b063be4bb0d60adfb0d75cc3b15ce8aeb1760e48b189b458b1fac741b27d1b9cb2a878bab322cdacb38611e2b417fe25b4345954b510f140b6433252b67464b8b68c1228b73a8413b8c4c673b8d0a675b988e1c0b9d99d90ba3234f2ba9e7e9dbc0fcb07bc17f124bc1c88c9bc26a325bc5aea1abca07e86bca142dcbce5df4dbd36abc2bd4cdbe2bd5c22e0bd9c3e4fbe40ac98be74237dbed51e48bf55b41fbf663ab0bfe2202bbfebc9d8c07a6abac0cd066ec0f0033fc1711402c1bc51c7c259bc62c33238d6c376bedbc3ca86efc442b0d2c45bbe4ac47868a5c47fd521c4cf86b6c662553cc72230d6c7291984c7e377f4c7e72514c872cf3dc881fee3c9027ae5c90b802bc962ed56c9dc7bb2ca3cb700cb26e04ecb892ec5cbead218cbfd7932cca8d3bdccf448ebcd206687cd29db21ce36e90fceba5b2bced49c9bced9b072cef0c71acf116080cf5e3e52cff837d8cfff5473d016fd25d01a1a6ad072700ad14c303ed1ed7b0dd2260b04d356e8f2d383e2f6d445228ed47ddcaed4d456a0d5ea75e7d6038e91d62a8352d64e59a1d6df01b4d6f2ab59d700b215d753de22d7ed1196d830e8abd852b223d884af7cd8bbff34d934eb6cd9bc6ccadaf11620db51ed3ddbac6d97de77d417de92cae4debf8891deeeb89ae0231516e0394e9fe0fa5901e12b3950e1525437e22d0b14e2ba2584e2f55e11e31477fde3715ee6e418e0c7e4ae36d7e4c23be7e5abc64ee646011be649479ce6511e1ae7608957e7d545e7e86db4aae8e18a43e9b4322fe9bf3f80ea1e3d56ea52cfa0ea7e5d02eac88890eac9e7e1ebca72b1ed52d0eceda1b7a4ee00566bee1d8672eef1dfd8eef6edd2eefa8105ef0ed39fef9d5ee6f076118cf08e477ff17dd60cf1a6a865f2154b27f27d7be8f2c63311f2f251ecf2ff7218f31af5fff3741479f3a79e4ff3b147a1f3defdf2f592bdb7f634b965f662b04df6da9eccf72d7e3cf7ac5430f7b3d577f7cba2aaf8132845f8207d15f87b0c5df8c8730ef9211e56f9c7e857f9d5ac6bf9ee2670fa61f409fb7296b9fc549253fc6881edfc6a7c06fcb5a28efd5a74e1fd8ab5e7fd95b0fcfdefd84aff3f512fff6137feffd8af1effebd350".match(/.{8}/g) || []);
 
 /* ============================================================
    LOUPE À 360° : calculs d'angle et position des zones dans le panorama
@@ -2243,7 +2270,7 @@ function onIntent(from, k, d) {
       if (from !== G.host || G.phase !== "lobby" || missingRoles().length) return;
       G.order.forEach((id, k) => { const p = G.players[id]; if (p && (!p.name || p.name === "Détective")) p.name = p.who ? CHARS[p.who].name : "Détective n°" + (k + 1); });
       G.story = G.pick === "hasard" ? STORY_IDS[Math.floor(Math.random() * STORY_IDS.length)] : G.pick;
-      G.seed = 1 + Math.floor(Math.random() * 1e9); G.found = []; G.extra = 0; G.extraH = 0; G.lab = null; G.call = null;
+      G.seed = 1 + Math.floor(Math.random() * 1e9); G.vn = VN; G.found = []; G.extra = 0; G.extraH = 0; G.lab = null; G.call = null;
       G.gid = rid(); G.errors = 0; G.hintsUsed = 0; G.hintLvl = [0, 0, 0]; G.ch = 0;
       G.startedAt = null; G.endedAt = null; G.lost = null; G.deadline = null;
       G.minis = G.minisOn ? pickMinis(G.seed, phoneIds().length) : null; G.mini = null; G.board = {}; G.camlog = {}; G.pins = {}; clearVotes();
@@ -2328,7 +2355,7 @@ function onIntent(from, k, d) {
       if (k === "testrole" && ownerOf(d.role) !== G.host) { const o = ownerOf(d.role); if (o) G.players[o].roles = G.players[o].roles.filter(r => r !== d.role); G.players[G.host].roles.push(d.role); }
       missingRoles().forEach(r => { const id = here.slice().sort((a, b) => G.players[a].roles.length - G.players[b].roles.length)[0]; G.players[id].roles.push(r); });
       G.order.forEach((id, i) => { const p = G.players[id]; if (p && (!p.name || p.name === "Détective")) p.name = p.who ? CHARS[p.who].name : "Détective n°" + (i + 1); });
-      G.story = STORIES[G.pick] ? G.pick : "buche"; G.seed = 1 + Math.floor(Math.random() * 1e9); G.gid = rid(); G.ch = 0;
+      G.story = STORIES[G.pick] ? G.pick : "buche"; G.seed = 1 + Math.floor(Math.random() * 1e9); G.vn = VN; G.gid = rid(); G.ch = 0;
       G.found = []; G.extra = 0; G.extraH = 0; G.errors = 0; G.hintsUsed = 0; G.hintLvl = [0, 0, 0]; G.lab = null; G.call = null; G.board = {}; G.camlog = {}; G.pins = {}; clearVotes();
       G.startedAt = Date.now(); G.endedAt = null; G.lost = null; G.deadline = null; G.mini = null;
       if (k === "testmini") { G.minis = [d.kind]; G.test = { mini: d.kind }; miniStart(0); }
@@ -3029,7 +3056,13 @@ const Music = {
     this.cur = k; this.level();
     if (k && !this.muted && this.unlocked) { const e = this.track(k); try { e.currentTime = 0; e.play().catch(() => {}); } catch (x) {} }
   },
-  level() { const e = this.cur && this.el[this.cur]; if (e) e.volume = this.muted ? 0 : (this.duck ? .04 : this.cur === "calme" ? .28 : .2); },
+  level() { const e = this.cur && this.el[this.cur]; if (e) e.volume = this.muted || this.hushed ? 0 : (this.duck ? .04 : this.cur === "calme" ? .28 : .2); },
+  /* Chut : la musique s'arrête en fondu (le micro l'entendrait, et Android coupe le son quand il s'allume), puis repart d'elle-même */
+  hush(on) {
+    const e = this.cur && this.el[this.cur]; this.hushed = !!on; clearInterval(this._hf);
+    if (on) { if (!e) return; this._hf = setInterval(() => { e.volume = Math.max(0, e.volume - .02); if (e.volume <= .001) { clearInterval(this._hf); try { e.pause(); } catch (x) {} } }, 40); }
+    else { this.level(); if (e && !this.muted && this.unlocked) { try { e.play().catch(() => {}); } catch (x) {} } }
+  },
   unlock() { if (this.unlocked) return; this.unlocked = true; const k = this.cur; this.cur = null; this.set(k); },
   toggle() { this.muted = !this.muted; try { localStorage.setItem("buche3-mute", this.muted ? "1" : "0"); } catch (e) {} if (this.muted) Object.values(this.el).forEach(e => e.pause()); else { const k = this.cur; this.cur = null; this.set(k); } return this.muted; },
   ducking(on) { this.duck = on ? 1 : 0; this.level(); }
@@ -3721,10 +3754,56 @@ function speak(text, who, onend) {
 }
 
 /* ============================================================
+   VOIX ENREGISTRÉES : une voix par personnage (dossier voix/), passée dans un effet de radio ou de téléphone.
+   Quand l'enregistrement manque (ancienne partie, pas de réseau, page ouverte dans Claude), la voix du téléphone prend le relais.
+   ============================================================ */
+const Rec = {
+  buf: new Map(), cur: null,
+  file(name) {
+    const a = audio(); if (!a || !window.fetch) return Promise.resolve(null);
+    if (!this.buf.has(name)) this.buf.set(name, fetch(`voix/${name}.mp3`).then(r => (r.ok ? r.arrayBuffer() : Promise.reject(0)))
+      .then(b => new Promise((ok, ko) => { try { a.decodeAudioData(b, ok, ko); } catch (e) { ko(e); } })).catch(() => { this.buf.delete(name); return null; }));
+    return this.buf.get(name);
+  },
+  has(who, text) { return typeof VOIX !== "undefined" && VOIX.has(vhash(vkey(who, text))); },
+  get(who, text) { return this.has(who, text) ? this.file(vhash(vkey(who, text))) : Promise.resolve(null); },
+  /* Le haut-parleur : on coupe les graves et les aigus, et on ajoute un léger grain. tel = combiné de téléphone, radio = poste à transistors */
+  chain(kind) {
+    const a = audio(); if (!a) return null;
+    try {
+      const inp = a.createGain(), hp = a.createBiquadFilter(), lp = a.createBiquadFilter(), ws = a.createWaveShaper(), out = a.createGain(), an = a.createAnalyser();
+      hp.type = "highpass"; hp.frequency.value = kind === "tel" ? 380 : 260; lp.type = "lowpass"; lp.frequency.value = kind === "tel" ? 3000 : 3600; lp.Q.value = .8;
+      const c = new Float32Array(257), k = kind === "tel" ? 2.2 : 1.6; for (let i = 0; i < 257; i++) c[i] = Math.tanh(k * (i / 128 - 1)) / Math.tanh(k); ws.curve = c;
+      an.fftSize = 512; inp.connect(hp); hp.connect(lp); lp.connect(ws); ws.connect(out); out.connect(an); an.connect(a.destination);
+      const d = new Float32Array(512);
+      return { inp, hp, lp, out, an,
+        level() { try { an.getFloatTimeDomainData(d); } catch (e) { return 0; } let q = 0; for (let i = 0; i < 512; i++) q += d[i] * d[i]; return Math.sqrt(q / 512); },
+        close() { try { out.disconnect(); an.disconnect(); } catch (e) {} } };
+    } catch (e) { return null; }
+  },
+  src(buf, ch, loop) { const s = audio().createBufferSource(); s.buffer = buf; s.loop = !!loop; s.connect(ch.inp); return s; },
+  /* Dit un texte entier : l'enregistrement s'il existe, sinon la voix du téléphone. Renvoie de quoi l'arrêter. */
+  say(text, who, tts, onend, kind) {
+    this.stop(); let dead = false, src = null, ch = null;
+    const end = () => { if (dead) return; dead = true; Music.ducking(false); ch && ch.close(); if (this.cur === stop) this.cur = null; onend && onend(); };
+    const stop = () => { if (dead) return; dead = true; try { if (src) { src.onended = null; src.stop(); } } catch (e) {} ch && ch.close(); try { speechSynthesis.cancel(); } catch (e) {} Music.ducking(false); };
+    this.get(who, text).then(b => {
+      if (dead) return;
+      ch = b ? this.chain(kind || "tel") : null;
+      if (!ch) { if (!speak(text, tts, () => { if (!dead) { dead = true; onend && onend(); } })) end(); return; }
+      src = this.src(b, ch); src.onended = end; Music.ducking(true); src.start(audio().currentTime + .05);
+    });
+    this.cur = stop; return stop;
+  },
+  stop() { if (this.cur) { const f = this.cur; this.cur = null; f(); } }
+};
+
+/* ============================================================
    OREILLE : la radio à cassettes et le traducteur canin
    ============================================================ */
-const DOG_FAILS = ["Je veux une saucisse.", "Le facteur est un espion.", "Gratte-moi derrière l'oreille.", "J'ai caché un os dans ta chaussure."];
-const dogText = tx => { const m = /\(Traduction : «\s*(.*?)\s*»\)\s*$/.exec(nb(tx).replace(/\u00a0/g, " ")); return m ? m[1] : tx; };
+/* Les radios pour rire qu'on croise en cherchant la bonne station */
+const STATIONS = [{ id: "meteo", name: "Radio Pôle Nord", sub: "la météo du Père Noël" }, { id: "jingle", name: "Radio Bûche", sub: "la radio qui sent la crème au beurre" }, { id: "ronfle", name: "Radio Panier", sub: "en direct, la sieste de Nickie" }];
+const ANT_SVG = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V10"/><path d="M8 21h8"/><circle cx="12" cy="8" r="1.6" fill="currentColor"/><path d="M7.6 12.2a6 6 0 0 1 0-8.4M16.4 3.8a6 6 0 0 1 0 8.4M4.6 14.6a10 10 0 0 1 0-13.2M19.4 1.4a10 10 0 0 1 0 13.2"/></svg>`;
 function knobSVG() {
   return `<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#2b2118" stroke="#0b1228" stroke-width="3"/>${Array.from({ length: 11 }, (_, i) => { const a = (-135 + i * 27) * Math.PI / 180; return `<line x1="${30 + 22 * Math.sin(a)}" y1="${30 - 22 * Math.cos(a)}" x2="${30 + 26 * Math.sin(a)}" y2="${30 - 26 * Math.cos(a)}" stroke="#d9c3a0" stroke-width="1.5"/>`; }).join("")}
     <g class="kn"><circle cx="30" cy="30" r="17" fill="#c9a56a" stroke="#0b1228" stroke-width="2.5"/><rect x="28" y="14" width="4" height="12" rx="2" fill="#d42a20"/></g></svg>`;
@@ -3739,7 +3818,9 @@ function mountOreille(el, ch) {
     <div id="opl"></div>
     <section class="carnet"><h3 class="h-sec"><i class="ic ic-pad" aria-hidden="true"></i>Mon carnet</h3><ul id="ocar"></ul></section>`;
   const cas = el.querySelector("#ocas"), pl = el.querySelector("#opl"), car = el.querySelector("#ocar");
-  let stop = () => {};
+  let stop = () => {}, ant = false, antOpen = false, antT = 0;
+  /* Les enregistrements du chapitre se chargent dès l'ouverture du panneau : ils sont prêts quand la radio est réglée */
+  C.oreille.forEach(o => { if (CHARS[o.who].dog) Rec.get("labo", dogText(o.tx)); else chunksOf(o.tx).forEach(c => Rec.get(o.who, c)); });
   function drawCas(cur) {
     cas.innerHTML = C.oreille.map((o, i) => `<button class="cassette${cur === i ? " on" : ""}" data-i="${i}">${av(o.who)}<span><b>${CHARS[o.who].name}</b><small>${st.oreille.played[i] ? "Écoutée · réécouter" : CHARS[o.who].dog ? "Cassette n°" + (i + 1) + " · aboiements" : "Cassette n°" + (i + 1)}</small></span><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 4.5v15l12-7.5Z" fill="currentColor"/></svg></span></button>`).join("");
   }
@@ -3751,7 +3832,6 @@ function mountOreille(el, ch) {
   let fresh = [];
   /* Une cassette se découpe en phrases : on peut faire pause, revenir d'une phrase, et chaque mot important file dans le carnet dès qu'il est entendu */
   const plain = t => t.replace(/\[\[|\]\]/g, "");
-  const chunksOf = tx => (nb(tx).match(/[^.!?…]+[.!?…]+(?:\s*»)?|[^.!?…]+$/g) || [nb(tx)]).map(c => c.trim()).filter(Boolean);
   function note(who, raw) {
     const short = plain(raw).replace(/\u00a0/g, " ").trim(); fresh = [];
     parseMarks(raw).filter(g => g.mark).forEach(g => { if (!st.oreille.carnet.some(c => c.who === who && c.tx === g.s)) { st.oreille.carnet.push({ who, tx: g.s, s: short.length <= 110 ? short : "" }); fresh.push(st.oreille.carnet.length - 1); } });
@@ -3766,7 +3846,12 @@ function mountOreille(el, ch) {
     stop();
     const o = C.oreille[i], dog = CHARS[o.who].dog, r = mkRng((G.seed || 1) + ch * 31 + i * 7 + 3);
     const T = { f: 12 + r() * 76, a: 12 + r() * 76 }, pat = Array.from({ length: 4 }, () => (r() < .5 ? "ouaf" : "grrr"));
-    const cur = st.oreille.tune[i] = st.oreille.tune[i] || { f: T.f > 50 ? 8 : 92, a: T.a > 50 ? 6 : 94 };
+    const start = { f: T.f > 50 ? 8 : 92, a: T.a > 50 ? 6 : 94 };
+    const cur = st.oreille.tune[i] = st.oreille.tune[i] || { ...start };
+    /* Trois autres stations sur le cadran, loin de la bonne, dont deux si possible sur le chemin */
+    const lo = Math.min(start.f, T.f), hi = Math.max(start.f, T.f), free = [10, 24, 38, 52, 66, 80, 92].filter(p => Math.abs(p - T.f) >= 16 && Math.abs(p - start.f) >= 9);
+    const mid = free.filter(p => p > lo && p < hi), rest = free.filter(p => !(p > lo && p < hi));
+    const spots = (mid.length >= 3 ? [mid[0], mid[mid.length - 1], rest.length ? rest[0] : mid[1]] : [...mid, ...rest].slice(0, 3)).map((p, k) => ({ p, ...STATIONS[(k + i + ch) % STATIONS.length], g: null, n: null }));
     drawCas(i);
     const text = (dog ? dogText(o.tx) : o.tx).replace(/\[\[|\]\]/g, "");
     pl.innerHTML = `<div class="radio">
@@ -3775,6 +3860,7 @@ function mountOreille(el, ch) {
       <div class="r-row"><div class="r-meter" aria-label="Qualité du signal"><span>Signal</span><b><i id="rsig"></i></b></div><span class="r-led" id="rled"></span></div>
       <div class="r-deck" id="rdeck" aria-hidden="true"><i class="reel"></i><span class="r-tape">${esc(CHARS[o.who].name)} · n°${i + 1}</span><i class="reel"></i><i class="r-vu"><b id="rvu"></b></i></div>
       <div class="r-keys" id="rkeys" hidden><button class="rkey" data-k="back" aria-label="Revenir d'une phrase"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 5v14M19 5.5v13L8.5 12Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Phrase d'avant</button><button class="rkey" data-k="pause" id="rpause"></button></div>
+      ${"DeviceOrientationEvent" in window ? `<button class="rant" id="rant" aria-pressed="false">${ANT_SVG}<span id="rantl">Sortir l'antenne</span></button>` : ""}
       <div class="r-knobs">${[["f", "Station"], ["a", "Grésillement"]].map(([k, n]) => `<div class="knob k-${k}${st.oreille.taught ? "" : " teach"}" data-k="${k}" role="slider" tabindex="0" aria-label="${n}" aria-valuemin="0" aria-valuemax="100">${knobSVG()}<svg class="karc" viewBox="0 0 100 100" aria-hidden="true"><path d="M22 30 A38 38 0 0 1 78 30"/><path d="M70 20 L80 31 L66 34"/></svg><span>${n}</span></div>`).join("")}</div>
       <p class="khelp" ${st.oreille.taught ? "hidden" : ""}>Pose le doigt sur un bouton et glisse <b>vers la droite</b> pour le tourner.</p>
       <p class="r-state" id="rst" aria-live="polite">Cherche d'abord la station, puis enlève le grésillement.</p>
@@ -3795,19 +3881,33 @@ function mountOreille(el, ch) {
     } catch (e) {}
     let state = "tune", lockT = 0, utter = null, raf = 0, barking = false, input = [], ci = 0, paused = false, lost = false, vu = 0, wordT = 0;
     const chunks = dog ? [] : chunksOf(o.tx), deck = $q("#rdeck"), keys = $q("#rkeys"), pbtn = $q("#rpause");
+    /* Les vraies voix : la cassette passe dans le haut-parleur de la radio (RC), les autres stations dans un second (RS) */
+    const RC = a ? Rec.chain("radio") : null, RS = a ? Rec.chain("radio") : null;
+    if (RC) RC.out.gain.value = 0;
+    let alive = true, bufs = null, noRec = false, settled = false, ghost = null, cs = null, lastBark = 0, joke = null;
+    const stopCs = () => { if (cs) { const x = cs; cs = null; x.onended = null; try { x.stop(); } catch (e) {} } };
+    const stopGhost = () => { if (ghost) { try { ghost.stop(); } catch (e) {} ghost = null; } };
+    /* Tant qu'on cherche, la première phrase tourne en boucle, noyée dans le souffle : elle devient nette en approchant */
+    const startGhost = () => { if (!alive || state !== "tune" || ghost || !bufs) return; try { ghost = Rec.src(bufs[0], RC, true); ghost.start(); } catch (e) { ghost = null; } };
+    const loaded = (RC && chunks.length ? Promise.all(chunks.map(c => Rec.get(o.who, c))) : Promise.resolve([])).then(bs => { settled = true; if (alive && !noRec && bs.length && bs.every(Boolean)) { bufs = bs; startGhost(); } });
+    if (RS) spots.forEach(sp => Rec.file("st-" + sp.id).then(b => { if (!b || !alive) return; try { const g = a.createGain(); g.gain.value = 0; const n = a.createBufferSource(); n.buffer = b; n.loop = true; n.connect(g); g.connect(RS.inp); n.start(0, Math.random() * b.duration); sp.g = g; sp.n = n; } catch (e) {} }));
     const drawKeys = () => { pbtn.innerHTML = paused ? `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l12-7.5Z" fill="currentColor"/></svg>Reprendre` : `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5v14M17 5v14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>Pause`; };
     /* Une phrase à la fois : quand elle est finie, ses mots importants partent dans le carnet, puis la suivante démarre */
     /* Toutes les phrases restantes sont confiées d'un coup au téléphone : il les enchaîne sans blanc. Chaque fin de phrase envoie ses mots importants dans le carnet. */
     let run = 0, due = 0;
     const arm = j => { due = performance.now() + 6000 + plain(chunks[j]).length * 130; };
-    const finishTape = () => { run++; Music.ducking(false); setState("done", "Fin de la cassette. Les mots importants sont dans ton carnet."); keys.hidden = true; done(i); };
+    const finishTape = () => { run++; stopCs(); Music.ducking(false); setState("done", "Fin de la cassette. Les mots importants sont dans ton carnet."); keys.hidden = true; done(i); };
     function sayChunk() {
-      if (state !== "play") return; run++; try { speechSynthesis.cancel(); } catch (e) {}
+      if (state !== "play") return; run++; try { speechSynthesis.cancel(); } catch (e) {} stopCs();
       if (ci >= chunks.length) return finishTape();
       if (paused || lost) return;
-      const my = run; Music.ducking(true); arm(ci);
+      const my = run; Music.ducking(true);
       const status = j => { $q("#rst").textContent = `${CHARS[o.who].name} parle… (${j + 1} sur ${chunks.length})`; };
       status(ci);
+      /* Voix enregistrée : chaque phrase est un son déjà chargé, la suivante part un quart de seconde après */
+      if (bufs) { const j = ci;
+        try { cs = Rec.src(bufs[j], RC); cs.onended = () => { if (my !== run || state !== "play") return; cs = null; note(o.who, chunks[j]); ci = j + 1; if (ci >= chunks.length) finishTape(); else sayChunk(); }; cs.start(a.currentTime + .22); return; } catch (e) { bufs = null; } }
+      noRec = true; arm(ci);
       try { for (let j = ci; j < chunks.length; j++) { const u = mkUtter(plain(chunks[j]), o.who);
         u.onstart = () => { if (my !== run) return; ci = j; arm(j); status(j); };
         u.onboundary = () => { if (my === run) vu = 1; };
@@ -3815,9 +3915,9 @@ function mountOreille(el, ch) {
         speechSynthesis.speak(u); } } catch (e) {}
     }
     /* Certains téléphones ne signalent jamais la fin d'une phrase : passé un délai, la cassette avance quand même */
-    const watchdog = () => { if (state === "play" && !paused && !lost && canSpeak && performance.now() > due) { note(o.who, chunks[ci]); ci++; sayChunk(); } };
+    const watchdog = () => { if (state === "play" && !bufs && !paused && !lost && canSpeak && performance.now() > due) { note(o.who, chunks[ci]); ci++; sayChunk(); } };
     keys.addEventListener("click", e => { const b = e.target.closest(".rkey"); if (!b || state !== "play") return; play("select", { vol: .4 }); buzz(12);
-      if (b.dataset.k === "pause") { paused = !paused; drawKeys(); if (paused) { run++; try { speechSynthesis.cancel(); } catch (x) {} Music.ducking(false); $q("#rst").textContent = "Pause. La phrase reprendra au début."; } else sayChunk(); }
+      if (b.dataset.k === "pause") { paused = !paused; drawKeys(); if (paused) { run++; try { speechSynthesis.cancel(); } catch (x) {} stopCs(); Music.ducking(false); $q("#rst").textContent = "Pause. La phrase reprendra au début."; } else sayChunk(); }
       else { ci = Math.max(0, ci - 1); paused = false; drawKeys(); sayChunk(); } });
     const q = () => Math.max(0, 1 - Math.abs(cur.f - T.f) / 28) * (.4 + .6 * Math.max(0, 1 - Math.abs(cur.a - T.a) / 34));
     function render() {
@@ -3827,12 +3927,28 @@ function mountOreille(el, ch) {
       $q("#rsig").style.width = Math.round(Q * 100) + "%";
       $q("#rled").classList.toggle("on", Q >= .8);
       const run = (state === "play" && !paused && !lost) || state === "bark" || state === "translate"; deck.classList.toggle("run", run);
-      if (run && performance.now() - wordT > 170) { wordT = performance.now(); vu = Math.max(vu * .6, .25 + Math.random() * .55); } else if (!run) vu *= .8;
+      /* Les autres stations : chacune s'entend quand l'aiguille passe dessus */
+      let sMax = 0; joke = null;
+      spots.forEach(sp => { const v = sp.g ? Math.pow(Math.max(0, 1 - Math.abs(cur.f - sp.p) / 6.5), 1.4) : 0; if (v > sMax) { sMax = v; joke = sp; }
+        if (sp.g) sp.g.gain.setTargetAtTime(Music.muted ? 0 : v * .85, a.currentTime, .06); });
+      if (sMax < .45) joke = null;
+      $q("#rled").classList.toggle("joke", !!joke);
+      /* L'aiguille du vumètre suit le vrai son (voix ou station) ; avec la voix du téléphone, elle s'agite au rythme des mots */
+      const lv = Math.max(RC ? RC.level() : 0, RS ? RS.level() : 0);
+      if (lv > .003) vu = Math.max(vu * .72, Math.min(1, lv * 5));
+      else if (run && !bufs && performance.now() - wordT > 170) { wordT = performance.now(); vu = Math.max(vu * .6, .25 + Math.random() * .55); } else vu *= .8;
       $q("#rvu").style.transform = `rotate(${(-40 + vu * 80).toFixed(0)}deg)`;
       const fz = $q("#rtxt"); if (fz) fz.style.setProperty("--fz", (Math.max(0, .85 - Q) * 9).toFixed(1) + "px");
       if (a && ng) {
         const t = a.currentTime, speaking = state === "play" || state === "bark";
-        ng.gain.setTargetAtTime(Music.muted ? 0 : (speaking ? .28 : .45) * Math.pow(1 - Q, 1.3) + .012, t, .05);
+        ng.gain.setTargetAtTime(Music.muted ? 0 : (speaking ? .28 : .45) * Math.pow(1 - Math.max(Q, sMax * .85), 1.3) + .012, t, .05);
+        if (RC) {
+          /* La voix sort du grésillement : plus forte, plus claire et plus stable à mesure qu'on approche */
+          const k = Math.min(1, Q / .8);
+          RC.out.gain.setTargetAtTime(state === "tune" ? .9 * Math.pow(Math.max(0, (Q - .06) / .74), 1.7) : Math.min(1, Math.pow(Math.max(0, (Q - .3) / .5), 1.2)), t, .05);
+          RC.lp.frequency.setTargetAtTime(700 + 2900 * k, t, .08);
+          if (ghost) ghost.playbackRate.setTargetAtTime(1 + (1 - k) * .05 * Math.sin(t * 2.1), t, .05);
+        }
         const df = Math.abs(cur.f - T.f);
         whistle.frequency.setTargetAtTime(180 + df * 95, t, .05);
         wg.gain.setTargetAtTime(Music.muted || df > 14 ? 0 : .05 * (1 - cur.a / 100) * (1 - df / 14), t, .05);
@@ -3841,8 +3957,11 @@ function mountOreille(el, ch) {
     function setState(s, msg) { state = s; $q("#rst").textContent = msg; }
     function startTalk() {
       if (dog) { setState("dog", "Signal capté ! Le traducteur canin s'allume."); $q("#dtr").hidden = false; drawSlots(); setTimeout(playBarks, 400); return; }
-      setState("play", `Signal capté ! ${CHARS[o.who].name} parle…`); play("select", { vol: .5 }); buzz([15, 30, 15]);
-      if (!canSpeak) { setTimeout(() => { setState("done", "Cassette lue. Les mots importants sont dans ton carnet."); done(i); }, 2500); return; }
+      setState("play", `Signal capté ! ${CHARS[o.who].name} parle…`); play("select", { vol: .5 }); buzz([15, 30, 15]); saveLS();
+      stopGhost();
+      /* L'enregistrement arrive encore : on l'attend un instant avant de se rabattre sur la voix du téléphone */
+      if (!bufs && !settled && RC) { const my = ++run; keys.hidden = true; Promise.race([loaded, new Promise(res => setTimeout(res, 2500))]).then(() => { if (alive && my === run && state === "play") { ci = 0; paused = false; lost = false; keys.hidden = false; drawKeys(); sayChunk(); } }); return; }
+      if (!bufs && !canSpeak) { setTimeout(() => { setState("done", "Cassette lue. Les mots importants sont dans ton carnet."); done(i); }, 2500); return; }
       ci = 0; paused = false; lost = false; keys.hidden = false; drawKeys(); sayChunk();
     }
     let wrongShown = false;
@@ -3866,20 +3985,30 @@ function mountOreille(el, ch) {
       if (d === "clr") { input = []; return drawSlots(); }
       if (input.length < 4) { input.push(d); play(d === "ouaf" ? "select" : "toggle", { vol: .5 }); drawSlots(); }
       if (input.length === 4) {
-        if (input.join() === pat.join()) { setState("translate", "Traduction réussie !"); play("ok"); setTimeout(() => speak(text, "labo", () => { setState("done", "Traduction terminée. Les mots importants sont dans ton carnet."); done(i); }), 500); }
+        if (input.join() === pat.join()) { setState("translate", "Traduction réussie !"); play("ok"); setTimeout(() => Rec.say(text, "labo", "labo", () => { setState("done", "Traduction terminée. Les mots importants sont dans ton carnet."); done(i); }, "radio"), 500); }
         else { const joke = DOG_FAILS[Math.floor(Math.random() * DOG_FAILS.length)]; setState("dog", "Ce n'est pas le bon message : la machine traduit n'importe quoi ! Réécoute.");
-          play("error"); speak("Traduction : " + joke, "labo"); const tk = $q("#dtk"); tk.hidden = false; tk.textContent = "Traduction : « " + joke + " »"; tk.classList.remove("out"); void tk.offsetWidth; tk.classList.add("out");
+          play("error"); Rec.say("Traduction : " + joke, "labo", "labo", null, "radio"); const tk = $q("#dtk"); tk.hidden = false; tk.textContent = "Traduction : « " + joke + " »"; tk.classList.remove("out"); void tk.offsetWidth; tk.classList.add("out");
           wrongShown = true; drawSlots(); setTimeout(() => { wrongShown = false; input = []; drawSlots(); }, 1500); }
       }
     });
     function loop(ts) {
+      /* L'antenne : la direction du téléphone remplace le bouton Station (un tour complet = tout le cadran) */
+      if (ant) {
+        if (Orient.on) { const nf = Math.max(0, Math.min(100, Orient.yaw / 3.6)); if (Math.floor(nf / 4) !== Math.floor(cur.f / 4)) buzz(4); cur.f = nf; }
+        else if (performance.now() - antT > 1500) setAnt(false, "Ce téléphone ne sent pas les mouvements. Garde les boutons.");
+      }
       const Q = q();
       if (state === "tune") {
         if (Q >= .8) { if (!lockT) lockT = ts; if (ts - lockT > 600) startTalk(); } else lockT = 0;
-        if (state === "tune") $q("#rst").textContent = Q >= .8 ? "Presque… ne bouge plus !" : Q > .45 ? "On entend quelque chose… enlève le grésillement !" : Q > .1 ? "Ça grésille. Tourne doucement." : "Rien que du bruit. Cherche la station.";
-      } else if (state === "play" && canSpeak) {
+        if (state === "tune") {
+          $q("#rst").textContent = joke ? `Tiens ! ${joke.name}, ${joke.sub}. Ce n'est pas ta cassette : continue.` : Q >= .8 ? "Presque… ne bouge plus !" : Q > .45 ? "On entend quelque chose… enlève le grésillement !" : Q > .1 ? "Ça grésille. Tourne doucement." : ant ? "Rien que du bruit. Tourne lentement sur toi-même." : "Rien que du bruit. Cherche la station.";
+          if (joke) { const fs = st.oreille.st = st.oreille.st || {}; if (!fs[joke.id]) { fs[joke.id] = 1; saveLS(); buzz([10, 40, 10]); if (Object.keys(fs).length === STATIONS.length) { toast("Bravo, tu as trouvé les 3 radios cachées !", "ok"); play("found", { vol: .5 }); } } }
+          /* Une cassette de chien : on devine des aboiements dans le souffle */
+          if (dog && Q > .3 && ts - lastBark > 1500) { lastBark = ts; play(Math.random() < .5 ? "ouaf" : "grrr", { vol: Q * .4, rate: o.who === "topie" ? .85 : 1.25 }); }
+        }
+      } else if (state === "play" && (canSpeak || bufs)) {
         /* Le signal se perd : la phrase s'arrête, et reprend à son début quand il revient */
-        if (Q < .5 && !lost) { lost = true; run++; try { speechSynthesis.cancel(); } catch (e) {} $q("#rst").textContent = "Signal perdu ! Réajuste les boutons."; play("glitch", { vol: .4 }); }
+        if (Q < .5 && !lost) { lost = true; run++; try { speechSynthesis.cancel(); } catch (e) {} stopCs(); $q("#rst").textContent = ant ? "Signal perdu ! Retourne-toi vers la station." : "Signal perdu ! Réajuste les boutons."; play("glitch", { vol: .4 }); }
         else if (Q >= .75 && lost) { lost = false; if (!paused) sayChunk(); }
         watchdog();
       }
@@ -3895,13 +4024,28 @@ function mountOreille(el, ch) {
       k.addEventListener("pointerup", up); k.addEventListener("pointercancel", up);
       k.addEventListener("keydown", e => { const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); cur[k.dataset.k] = Math.max(0, Math.min(100, cur[k.dataset.k] + d * 1.5)); } });
     });
+    /* L'antenne : on lève le téléphone et on tourne sur soi-même. Les boutons restent là en secours. */
+    const antB = $q("#rant");
+    function setAnt(on, why) {
+      ant = on; if (antB) { antB.setAttribute("aria-pressed", on ? "true" : "false"); antB.classList.toggle("on", on); $q("#rantl").textContent = on ? "Antenne sortie : lève le téléphone et tourne lentement sur toi-même" : "Sortir l'antenne"; }
+      knobs[0].classList.toggle("auto", on); if (why) toast(why, "info");
+    }
+    if (antB) antB.addEventListener("click", async () => {
+      audio(); play("toggle", { vol: .5 }); buzz(12);
+      if (ant) return setAnt(false);
+      const ok = await Orient.open(); if (!ok) return setAnt(false, "Ce téléphone ne sent pas les mouvements. Garde les boutons.");
+      antOpen = true; antT = performance.now(); Orient.recenter(cur.f * 3.6); setAnt(true);
+    });
+    if (ant) { antT = performance.now(); Orient.recenter(cur.f * 3.6); setAnt(true); }
     raf = requestAnimationFrame(loop);
-    window.__ore = { lock() { cur.f = T.f; cur.a = T.a; }, lose() { cur.f = (T.f + 50) % 100; }, state: () => ({ state, ci, n: chunks.length, paused, lost }) };
-    stop = () => { cancelAnimationFrame(raf); try { noise && noise.stop(); whistle && whistle.stop(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} Music.ducking(false); stop = () => {}; };
+    window.__ore = { lock() { cur.f = T.f; cur.a = T.a; }, lose() { cur.f = (T.f + 50) % 100; }, go(f, a2) { cur.f = f; if (a2 != null) cur.a = a2; }, T, spots,
+      state: () => ({ state, ci, n: chunks.length, paused, lost, rec: !!bufs, ghost: !!ghost, playing: !!cs, ant, f: cur.f, joke: joke && joke.id, st: spots.map(sp => [sp.id, sp.p, !!sp.g]), lv: RC ? RC.level() : 0, lvs: RS ? RS.level() : 0, vg: RC ? RC.out.gain.value : 0 }) };
+    stop = () => { alive = false; cancelAnimationFrame(raf); stopCs(); stopGhost(); spots.forEach(sp => { try { sp.n && sp.n.stop(); } catch (e) {} }); RC && RC.close(); RS && RS.close(); Rec.stop();
+      try { noise && noise.stop(); whistle && whistle.stop(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} Music.ducking(false); stop = () => {}; };
   }
   cas.addEventListener("click", e => { const b = e.target.closest(".cassette"); if (b) { play("open", { vol: .5 }); open(+b.dataset.i); } });
   drawCas(); drawCar();
-  return () => stop();
+  return () => { stop(); if (antOpen) Orient.close(); };
 }
 
 /* ============================================================
@@ -4546,6 +4690,7 @@ const SILMIC = { stream: null, actx: null, an: null, buf: null };
 MINI_UI.silence = {
   brief() { return { ic: MI.zzz, t: "Chut, Nickie dort sur les preuves", x: `Pendant <b>${silenceDur()} secondes</b>, ton téléphone te donne des gages muets. Fais-les sans un bruit ni un rire : le micro écoute, et Nickie aussi.`, go: "Prêt, j'allume le micro", alt: "Jouer sans micro" }; },
   async prep() {
+    Music.hush(true);
     try {
       SILMIC.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } });
       SILMIC.actx = new (window.AudioContext || window.webkitAudioContext)(); SILMIC.an = SILMIC.actx.createAnalyser(); SILMIC.an.fftSize = 1024; SILMIC.buf = new Float32Array(SILMIC.an.fftSize);
@@ -4554,7 +4699,7 @@ MINI_UI.silence = {
   },
   mount(el, m) {
     el.innerHTML = `<div class="sleep" id="slp" data-lvl="0"><img class="nk" id="nkimg" src="${ITEMS.nickie_dort}" alt="Nickie dort dans son panier"><span class="zz" aria-hidden="true"><i>Z</i><i>z</i><i>z</i></span></div>
-      <p class="help center" id="smicst" aria-live="polite">${SILMIC.an ? "Micro allumé : Nickie entend tout." : "Sans micro : c'est à vous de dénoncer les rires."}</p>
+      <p class="help center" id="smicst" aria-live="polite">${SILMIC.an ? "Micro allumé : Nickie entend tout. La musique se tait pour ne pas le réveiller." : "Sans micro : c'est à vous de dénoncer les rires. La musique se tait pour ne pas réveiller Nickie."}</p>
       <div id="silst" class="stack"></div>`;
     const an = SILMIC.an, buf = SILMIC.buf; let raf = 0, base = 0, loud = 0, lastSent = 0, holdT = 0;
     const NK = ["Nickie dort profondément.", "Une oreille a bougé…", "Il ouvre un œil !", "Il va se réveiller !"];
@@ -4587,7 +4732,7 @@ MINI_UI.silence = {
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
-    miniClean.push(() => { cancelAnimationFrame(raf); clearTimeout(holdT); try { SILMIC.stream && SILMIC.stream.getTracks().forEach(t => t.stop()); SILMIC.actx && SILMIC.actx.close(); } catch (x) {} SILMIC.stream = SILMIC.actx = SILMIC.an = SILMIC.buf = null; });
+    miniClean.push(() => { cancelAnimationFrame(raf); clearTimeout(holdT); try { SILMIC.stream && SILMIC.stream.getTracks().forEach(t => t.stop()); SILMIC.actx && SILMIC.actx.close(); } catch (x) {} SILMIC.stream = SILMIC.actx = SILMIC.an = SILMIC.buf = null; setTimeout(() => Music.hush(false), 400); });
   },
   update(el, m, prev) {
     const now = hostNow();
@@ -4945,6 +5090,7 @@ function muteBtn() {
 addEventListener("resize", () => requestAnimationFrame(drawStrings));
 function onG() {
   if (!G) return;
+  if (Music.hushed && !(G && G.mini && G.mini.kind === "silence" && !G.mini.result)) Music.hush(false);   /* filet : la musique revient après l'épreuve de Nickie */
   Music.set(musicFor());
   if (lastFx < 0) lastFx = G.fx ? G.fx.n : 0;
   if (G.gid && LS.gid !== G.gid) { LS.gid = G.gid; LS.ch = {}; LS.callId = null; saveLS(); }
@@ -5371,6 +5517,7 @@ function vEnd() {
     ${replayBtn()}
     <button class="mini" data-a="leave">Quitter la salle</button>
     <p class="credits">Musiques, bruitages et icônes libres : Kenney.nl, Emma_MA et 3xBlast (OpenGameArt), domaine public / CC0.</p>
+    <p class="credits">Voix de synthèse Piper : siwis (CC BY 4.0), UPMC (CC BY-SA 4.0), tom et tjiho (AGPL v3), miro (CC BY-NC-SA 4.0, usage non commercial).</p>
   </main>`;
 }
 const listNames2 = a => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " et " + a[a.length - 1]);
@@ -5408,7 +5555,8 @@ document.addEventListener("click", e => {
     case "create": readName(); withBusy(b, createRoom); break;
     case "join": readName(); withBusy(b, () => joinRoom($("#jcode").value)); break;
     case "solo": readName(); soloRoom(); break;
-    case "voicetest": if (!speak("Bonjour détective. Si tu m'entends, le son fonctionne.", "voisine")) toast("Ce navigateur n'a pas de voix. Les textes s'afficheront quand même.", "info"); else toast("Tu devrais entendre une voix. Sinon, monte le son.", "info"); break;
+    case "voicetest": { const tx = "Bonjour détective. Si tu m'entends, le son fonctionne.";
+      if (!window.speechSynthesis && !Rec.has("voisine", tx)) toast("Ce navigateur n'a pas de voix. Les textes s'afficheront quand même.", "info"); else { audio(); Rec.say(tx, "voisine", "voisine", null, "radio"); toast("Tu devrais entendre une voix. Sinon, monte le son.", "info"); } break; }
     case "leave":
       if (b.dataset.armed !== "1") { b.dataset.armed = "1"; const t0 = b.textContent; b.textContent = "Toucher encore pour quitter"; setTimeout(() => { if (b.isConnected) { b.dataset.armed = ""; b.textContent = t0; } }, 3000); break; }
       gameMenu(false); leaveRoom(); vHome(); break;
@@ -5450,10 +5598,10 @@ document.addEventListener("click", e => {
     case "callyes": {
       clearInterval(ringT); const el = $("#call"), tx = scn().call;
       el.innerHTML = `<div class="callbox"><span class="callico" aria-hidden="true">${scn().caller.emoji}</span><p class="callname">${esc(scn().caller.name)}</p><p class="calltx">${esc(tx)}</p><p class="help">Toi seul as reçu cet appel : répète-le aux autres !</p><button class="btn" data-a="callno">Raccrocher</button></div>`;
-      VOICE.appel = scn().caller.voice; speak(tx, "appel"); break;
+      VOICE.appel = { ...scn().caller.voice, f: 1 }; audio(); Rec.say(tx, callWho(scnSeed(G)), "appel", null, "tel"); break;
     }
     case "callno": {
-      try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (x) {}
+      Rec.stop(); try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (x) {}
       LS.callId = G.call ? G.call.id : LS.callId; LC(1).call = true; saveLS();
       $("#call").hidden = true; callOpen = false; updateDynamic(); break;
     }

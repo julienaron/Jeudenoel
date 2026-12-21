@@ -1,0 +1,7 @@
+Voix des personnages des « Enquêtes du réveillon », générées avec les modèles de synthèse vocale Piper (via sherpa-onnx) :
+- siwis-medium : CC BY 4.0 (corpus SIWIS)
+- upmc-medium : CC BY-SA 4.0
+- tom-medium, tjiho-model1 : AGPL v3
+- miro-high : CC BY-NC-SA 4.0, usage non commercial
+Les fichiers sont nommés d'après une empreinte du texte dit (voir voix.js dans le jeu).
+Stations pour rire (st-*.mp3) : jingles de Kenney.nl (CC0) et sons de synthèse.
