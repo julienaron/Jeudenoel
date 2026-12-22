@@ -2161,12 +2161,12 @@ body:has(#mgate .rolecard) .globe{display:none}
 @media (max-height:760px){.symzoom{grid-template-columns:1fr 1fr;font-size:.95rem}.topiefin .gardenwrap.replay{max-width:170px}.brul{gap:2px;font-size:.95rem}.rolecard{padding-block:10px}}
 
 .selrow.r3{grid-template-columns:repeat(3,1fr)}.selrow .mini{width:100%;margin:0}
-@media (max-height:760px){.wallcard .compare .sketch{width:62px}.wallcard:has(.stickb){padding-bottom:12px}.wallcard .doc-h{margin-bottom:4px}}
+@media (max-height:760px){.wallcard .compare .sketch{width:84px;height:84px}.wallcard:has(.stickb){padding-bottom:12px}.wallcard .doc-h{margin-bottom:4px}}
 .relay tbody th{hyphens:none}@media (max-width:380px){.relay th:first-child{width:23%}}
 .compare .sketch text,.rv3 text{display:none}
 .pad.press{animation:padpress .18s ease}@keyframes padpress{50%{transform:scale(.95)}}
 .spinrow{align-items:flex-end}
-@media (min-height:761px){.pads.n3 .pad{grid-column:span 3}.pads.n3 .pad:nth-child(3):last-child{grid-column:2/span 4}.pads.n3 .pad{width:min(100%,21vh);justify-self:center}}
+@media (min-height:761px){.pads.n3 .pad{grid-column:span 3}.pads.n3 .pad:nth-child(3):last-child{grid-column:2/span 4}.pads.n3 .pad{width:min(100%,17vh);justify-self:center}}
 .phhelp:has(+.phhint:not(:empty)){display:none}
 .sleep.small{width:80px!important}
 .mimopts button.no{text-decoration:line-through;opacity:.4;border-style:dashed}
@@ -2178,6 +2178,15 @@ body:has(#mgate .rolecard) .globe{display:none}
 .radio:has(#rkeys:not([hidden])) .khelp{display:none}.radio>.mini.dark{white-space:nowrap}#rfull{margin-bottom:12px}
 @media (max-height:760px){.r-deck{padding-block:4px!important;margin-block:6px!important}.r-state{min-height:1.4em;margin-top:4px}.khelp{margin-block:4px}}
 .pano .pmsg:not(:empty){background:rgba(11,18,40,.86);border-radius:12px;padding:8px 12px;min-height:0;text-shadow:none}
+
+@media (max-width:380px){.relay thead th{hyphens:none;letter-spacing:0;font-size:.68rem}}
+body:has(#phst) .toast,body:has(.mimask) .toast{top:calc(128px + env(safe-area-inset-top));bottom:auto}body:has(#phst) .toast:not(.show),body:has(.mimask) .toast:not(.show){transform:translate(-50%,-400%)}
+.phrap{display:block;font-size:.8rem;color:#dfe6f5}
+@media (max-height:720px){.bigpola.fitv figcaption{display:none}.sleep.small{width:64px!important}}
+.skzb{all:unset;display:block;cursor:pointer;margin:0 auto;width:max-content}.skzb .sketch{display:block}.skzb:focus-visible{outline:3px solid var(--gold)}
+
+.poly.big .pstamp{top:auto;bottom:6px;transform:translateX(-50%) rotate(-5deg)}
+body:has(.bombtop):not(:has(.dpad)):not(:has(.uvnap)) .toast{top:calc(150px + env(safe-area-inset-top));bottom:auto}body:has(.bombtop):not(:has(.dpad)) .toast:not(.show){transform:translate(-50%,-500%)}
 
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js" onload="window.__sbok=1" onerror="window.__sbko=1"></script>
@@ -2915,7 +2924,7 @@ function pickMinis(seed, n) {
 }
 
 /* ---------- Le cadeau piégé : un démineur voit le colis, les autres ont le manuel ---------- */
-MINI_INFO.bombe = { title: "Le cadeau piégé", need: 2, pitch: "Un colis suspect fait tic-tac sous le sapin. Un seul détective le voit, les autres ont le manuel de désamorçage. Parlez-vous !" };
+MINI_INFO.bombe = { title: "Le colis piégé", need: 2, pitch: "Un colis suspect fait tic-tac sous le sapin. Un seul détective le voit, les autres ont le manuel de désamorçage. Parlez-vous !" };
 MINI_INFO.topie = { title: "La télécommande de Topie", need: 2, pitch: "Topie s'est échappée dans le jardin, en pleine nuit ! Ramenez-la à la niche." };
 MINI_IDS.push("bombe", "topie");
 const WIRE_COLS = [{ n: "rouge", c: "#d42a20" }, { n: "vert", c: "#0f9a5a" }, { n: "bleu", c: "#2f6fe0" }, { n: "jaune", c: "#f5c400" }, { n: "blanc", c: "#f4f7fc" }];
@@ -4060,7 +4069,7 @@ function miniIntent(from, k, d) {
       if (ch.builder !== from || ch.sketch || !Array.isArray(d.f) || d.f.length !== 6 || d.f.some(v => !(v >= 0 && v <= 3))) return false;
       ch.sketch = d.f.map(v => v | 0); return true;
     }
-    if (k === "resketch") { if (ch.builder !== from || !ch.sketch || ch.pick != null) return false; ch.draft = ch.sketch; ch.sketch = null; ch.sel = null; ch.out = {}; return true; }
+    if (k === "resketch") { if (ch.builder !== from || !ch.sketch || ch.pick != null) return false; ch.draft = ch.sketch; ch.sketch = null; ch.sel = null; fxSend("info", `${G.players[from].name} corrige son croquis.`); return true; }
     if (k === "psel" || k === "pout") {
       if (!phoneIds().includes(from) || !ch.sketch || ch.pick != null || !(d.i >= 0 && d.i < ch.lineup.length)) return false;
       if (k === "psel") ch.sel = d.i | 0; else { ch.out = ch.out || {}; if (ch.out[d.i]) delete ch.out[d.i]; else ch.out[d.i] = 1; }
@@ -5075,11 +5084,11 @@ function mountZoom(el, ch) {
     const mm = Math.floor(t), ss = Math.floor((t - mm) * 60);
     tt.textContent = `20:${pad2(mm)}:${pad2(ss)}`;
     /* « Noter » n'est proposé que quand il y a quelqu'un à l'image et que l'image est assez nette : le bouton dit ce qui manque */
-    const blurry = q01 < .6, hot = ts < hotUntil, onPass = !playing && visNow.length > 0 && !pick;
+    const blurry = q01 < .6, hot = ts < hotUntil, onPass = !playing && visNow.length > 0 && !pick && !hot;
     if (zpass.hidden === onPass) zpass.hidden = !onPass;
     const kn = onPass && k0[passKey(t)], lab = kn ? "Déjà dans le journal" : blurry ? "Image trop brouillée : règle-la d'abord" : hot ? `La caméra chauffe… ${Math.ceil((hotUntil - ts) / 1000)}\u00a0s` : "Noter ce passage";
     nb2.disabled = blurry || hot || !!kn; if (nb2._l !== lab) { nb2._l = lab; nb2.innerHTML = `<i class="ic ic-note" aria-hidden="true"></i>${lab}`; }
-    const hint = hot && !pick && !playing ? "Trop d'essais au hasard : la caméra chauffe. Regarde bien l'image en attendant." : onPass || pick ? "" : playing ? (ff ? "Couloir vide : la vidéo avance vite." : "Quelqu'un passe : mets en pause !") : t >= FOOTAGE_LEN ? "Fin de la vidéo. Fais glisser la barre pour revenir en arrière." : "Lance la vidéo. Quand quelqu'un passe, mets-la en pause.";
+    const hint = hot && !pick && !playing ? `La caméra chauffe : encore ${Math.ceil((hotUntil - ts) / 1000)}\u00a0s. Regarde bien l'image.` : onPass || pick ? "" : playing ? (ff ? "Couloir vide : la vidéo avance vite." : "Quelqu'un passe : mets en pause !") : t >= FOOTAGE_LEN ? "Fin de la vidéo. Fais glisser la barre pour revenir en arrière." : "Lance la vidéo. Quand quelqu'un passe, mets-la en pause.";
     if (zhint.textContent !== hint) { zhint.textContent = hint; zhint.hidden = !hint; }
     const qh = el.querySelector("#zqh"); if (qh) qh.textContent = q01 >= .6 ? "Image nette !" : "Fais glisser les deux curseurs, jusqu'à ce que la netteté dépasse le trait.";
     drawLog();
@@ -5276,7 +5285,7 @@ function mountOreille(el, ch) {
   st.oreille.tune = st.oreille.tune || {};
   const canSpeak = !!window.speechSynthesis;
   const heard = () => Object.keys(st.oreille.played).length > 0;
-  el.innerHTML = `<p class="casque${heard() ? " small" : ""}" id="ocq"><span aria-hidden="true">${MI.ear}</span><span><b>Mets un casque ou des écouteurs.</b><span class="more"> Les témoins parlent doucement : sans casque, les autres entendraient tout.</span></span></p><p class="help" id="ohelp">Choisis une cassette, puis tourne les boutons de la radio jusqu'à bien entendre. ${canSpeak ? "" : "<b>Ce téléphone ne sait pas lire à voix haute : le texte s'affichera.</b>"}</p>
+  el.innerHTML = `<p class="casque${heard() ? " small" : ""}" id="ocq"><span aria-hidden="true">${MI.ear}</span><span><b>Mets un casque ou des écouteurs.</b><span class="more"> Les témoins parlent doucement : sans casque, les autres entendraient tout.</span></span></p><p class="help" id="ohelp">Choisis une cassette, puis tourne les boutons de la radio jusqu'à bien entendre. ${canSpeak ? "Tu entends mal ? Le texte est sous la radio." : "<b>Ce téléphone ne sait pas lire à voix haute : le texte s'affichera.</b>"}</p>
     <div class="cassettes" id="ocas"></div>
     <div id="opl"></div>
     <section class="carnet"><h3 class="h-sec"><i class="ic ic-pad" aria-hidden="true"></i>Mon carnet</h3><ul id="ocar"></ul></section>`;
@@ -5466,7 +5475,7 @@ function mountOreille(el, ch) {
     $q("#rnext").addEventListener("click", () => { const n = C.oreille.findIndex((_, j) => !st.oreille.played[j]); if (n >= 0) { play("open", { vol: .5 }); open(n); } else { stop(); drawCas(); car.scrollIntoView({ block: "center", behavior: calm() ? "auto" : "smooth" }); } });
     $q("#rmut").addEventListener("click", () => { audio(); Music.unlock(); Music.toggle(); muteBtn(); });
     /* Pour une oreille fatiguée : le texte s'affiche, et la cassette compte comme écoutée */
-    $q("#rread").addEventListener("click", () => { const f = $q("#rfull"); f.hidden = false; f.textContent = "« " + text + " »"; $q("#rread").hidden = true; run++; stopCs(); stopGhost(); if (dog) $q("#dtr").hidden = true; keys.hidden = true; Music.ducking(false); setState("done", "Voici le texte de la cassette."); done(i); });
+    $q("#rread").addEventListener("click", () => { const f = $q("#rfull"); f.hidden = false; f.textContent = "« " + text + " »"; $q("#rread").hidden = true; run++; stopCs(); stopGhost(); if (dog) $q("#dtr").hidden = true; keys.hidden = true; Music.ducking(false); setState("done", "Voici le texte de la cassette."); done(i); setTimeout(() => { const n = $q("#rnext"); if (n && !n.hidden) n.scrollIntoView({ block: "center", behavior: calm() ? "auto" : "smooth" }); }, 90); });
     function loop(ts) {
       { const mu = $q("#rmut"), rd = $q("#rread"); if (mu.hidden === !!Music.muted) mu.hidden = !Music.muted; const want = state !== "done" && $q("#rfull").hidden; if (rd.hidden === want) rd.hidden = !want;
         if (cur.f + cur.a !== loop.k) { loop.k = cur.f + cur.a; lastTurn = ts; } if (state === "tune" && ts - lastTurn > 10000 && !ant) { lastTurn = ts; knobs.forEach(q => { q.classList.add("teach"); setTimeout(() => q.classList.remove("teach"), 3500); }); const kh = $q(".khelp"); if (kh) kh.hidden = false; } }
@@ -6056,6 +6065,8 @@ MINI_UI.portrait = {
       if (b.dataset.p === "opt") { L.draft[+b.dataset.k] = +b.dataset.v; L.relu = 0; saveLS(); sfx(TICK); intent("draft", { c, f: L.draft }); MINI_UI.portrait.update(el, G.mini, null); }
       if (b.dataset.p === "out" && ch && ch.sel != null) { intent("pout", { c, i: ch.sel }); sfx(TICK); }
       if (b.dataset.p === "zoom" && ch && ch.sel != null) { const o = loupe(ch.lineup[ch.sel]); o.classList.add("tapclose"); o.addEventListener("click", () => o.remove()); setTimeout(() => o.remove(), 4000); }
+      if (b.dataset.p === "skz" && ch && ch.sketch) { const o = loupe(ch.target); o.firstElementChild.innerHTML = sketchSVG(ch.sketch); o.classList.add("tapclose"); o.addEventListener("click", () => o.remove()); setTimeout(() => o.remove(), 4000); }
+      if (b.dataset.p === "back" && ch && (ch.sel != null || Object.keys(ch.out || {}).length) && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = `Sûr ? ${G.players[ch.finder] ? G.players[ch.finder].name : "L'enquêteur"} cherche déjà`; sfx(TICK); return; }
       if (b.dataset.p === "back") { intent("resketch", { c }); L.relu = 0; saveLS(); sfx(TICK); }
       if (b.dataset.p === "send" && L.draft.every(v => v >= 0) && !L.relu) { L.relu = 1; saveLS(); sfx(TICK); MINI_UI.portrait.update(el, G.mini, null); return; }
       if (b.dataset.p === "send" && L.draft.every(v => v >= 0)) { intent("sketch", { c, f: L.draft }); sfx(OKS); }
@@ -6115,9 +6126,9 @@ MINI_UI.portrait = {
       const sel = ch.sel, selF = sel == null ? null : ch.lineup[sel];
       cards.push([fd ? 0 : 1, `<section class="card wallcard"><p class="doc-h">Mur des suspects${W.n > 1 ? ` · partie ${W.part + 1} sur ${W.n}` : ""}${tag}</p>
         ${W.n > 1 && sel == null ? `<p class="wallhint">Posez les téléphones côte à côte, dans l'ordre 1, 2, 3${W.n > 3 ? ", 4" : ""}. ${fd ? "C'est toi qui touches, sur tous les téléphones." : `C'est <b>${pname(ch.finder)}</b> qui touche les visages, même sur ton téléphone. Bouche cousue !`}</p>` : ""}
-        ${fd ? `<div class="compare"><figure><div class="sketch small">${sketchSVG(ch.sketch)}</div><figcaption>Le croquis</figcaption></figure>
+        ${fd ? `<div class="compare"><figure><button class="skzb" data-p="skz" data-c="${c}" aria-label="Agrandir le croquis"><span class="sketch small">${sketchSVG(ch.sketch)}</span></button><figcaption>Le croquis</figcaption></figure>
           <figure><div class="sketch small${sel == null ? " empty" : ""}">${sel == null ? "" : faceSVG(selF)}</div><figcaption>${sel == null ? "Ton choix" : `n° ${sel + 1}, « ${nick(selF)} »`}</figcaption></figure></div>
-          ${sel == null && W.n < 2 ? `<p class="wallhint">Touche un visage pour le choisir.</p>` : ""}<div class="selrow${W.n > 1 || L.full ? " r3" : ""}"><button class="mini dark" data-p="out" data-c="${c}" ${sel == null ? "disabled" : ""}>${sel != null && out[sel] ? "Remettre" : "Barrer"}</button><button class="mini dark" data-p="zoom" data-c="${c}" ${sel == null ? "disabled" : ""}>Agrandir</button>${W.n > 1 || L.full ? `<button class="mini dark" data-p="full" data-c="${c}">${L.full ? "Partager" : "Les 16 ici"}</button>` : ""}</div>` : sel != null ? `<p class="wallhint">${pname(ch.finder)} regarde le n° ${sel + 1}… Laisse ton téléphone sur la table.</p>` : ""}
+          ${sel == null && W.n < 2 ? `<p class="wallhint">Touche un visage pour le choisir.</p>` : ""}<div class="selrow${W.n > 1 || L.full ? " r3" : ""}"><button class="mini dark" data-p="out" data-c="${c}" ${sel == null ? "disabled" : ""}>${sel != null && out[sel] ? "Remettre" : "Barrer"}</button><button class="mini dark" data-p="zoom" data-c="${c}" ${sel == null ? "disabled" : ""}>Agrandir</button>${W.n > 1 || L.full ? `<button class="mini dark" data-p="full" data-c="${c}">${L.full ? `Mur à ${phoneIds().length}` : "Les 16 ici"}</button>` : ""}</div>` : sel != null ? `<p class="wallhint">${pname(ch.finder)} regarde le n° ${sel + 1}… Laisse ton téléphone sur la table.</p>` : ""}
         <div class="lineup s${W.idx.length}">${W.idx.map(i => `<div role="button" tabindex="0" class="lu${sel === i ? " on" : ""}${out[i] ? " out" : ""}" data-c="${c}" data-i="${i}" aria-label="Suspect ${i + 1}, ${nick(ch.lineup[i])} : ${faceLabel(ch.lineup[i])}${out[i] ? ", barré" : ""}" aria-pressed="${sel === i}">${faceSVG(ch.lineup[i])}${pfaceTag(ch.lineup[i], i)}</div>`).join("")}</div>
         ${fd && sel != null ? `<button class="btn gold stickb" data-p="pick" data-c="${c}" ${out[sel] ? "disabled" : ""}>${out[sel] ? "Ce visage est barré" : `C'est le n° ${sel + 1} !`}</button>` : ""}</section>`]);
     }
@@ -6231,7 +6242,7 @@ MINI_UI.simon = {
     const frame = () => {
       const M = G.mini;
       if (M && M.kind === "simon" && !M.result) {
-        const t = hostNow() - M.showAt, recent = M.flash && !M.flash.ok && hostNow() - M.flash.at < 1700;
+        const t = hostNow() - M.showAt, recent = M.flash && !M.flash.ok && hostNow() - M.flash.at < 2500;
         const rb = el.querySelector("#srep"), canRep = M.state === "input" && M.pos === 0 && M.rep !== M.len; if (rb && rb.hidden === canRep) rb.hidden = !canRep;
         if (M.state === "show") {
           if (M.showAt !== lastShow) { lastShow = M.showAt; lastI = -1; }
@@ -6239,7 +6250,7 @@ MINI_UI.simon = {
           if (t >= 0 && i < M.len && i !== lastI && (t % step) < step * .6) { lastI = i; const k = M.seq[i]; if (M.pads[k] === LS.id) { light(k, true, step * .6); bell(SIMON_PADS[k].f); buzz(SIMON_PADS[k].hap); } }
           drawDots(M.len, t < 0 ? -1 : Math.min(i, M.len), "show");
           if (recent) { const w = M.flash.want; setSt(M.flash.free ? "Celle-là ne compte pas !" : "La serrure résiste…", `c'était ${SIMON_PADS[w].art} de ${simonWho(M, w)}`); }
-          else setSt(t < 0 ? "Regardez bien…" : "Regardez et écoutez…", M.lives < 2 || M.hard ? `${M.len} boules : dites les couleurs à voix haute !` : `${M.len} boules à retenir`);
+          else setSt(t < 0 ? "Regardez bien…" : "Regardez et écoutez…", M.lives < 3 || M.hard ? `${M.len} boules : dites les couleurs à voix haute !` : `${M.len} boules à retenir`);
         } else { drawDots(M.len, M.pos, "input"); setSt(mine.length || phoneIds().length < 2 ? "À vous !" : "À eux !", mine.length ? `${M.pos} sur ${M.len} : touche ${mine.length > 1 ? "tes boules" : "ta boule"} au bon moment` : `${M.pos} sur ${M.len} : aide-les à se souvenir`); }
         if (pz) pz.classList.toggle("armed", M.state === "input");
       }
@@ -6371,7 +6382,7 @@ MINI_UI.photos = {
     const iv = setInterval(() => { const M = G.mini; if (!M || M.result) return; const h = el.querySelector("#phhint"), md = M.mods[LS.id];
       const el0 = hostNow() - (M.prog || M.at), free = el0 > (M.easy ? 45000 : 90000), pay = !free && el0 > 25000 && M.wrong < M.maxWrong - 1;
       if (M.found[LS.id]) { if (h.innerHTML) h.innerHTML = ""; return; } if (h.querySelector(".phhinttxt")) return;
-      const w = free ? "free" : pay ? "pay" : ""; if (h.dataset.w !== w) { h.dataset.w = w; if (w === "free") buzz(20); h.innerHTML = w ? `<button class="mini" data-p="hint">${free ? "Un indice gratuit ?" : "Un indice ? (coûte une ampoule)"}</button>` : ""; } }, 1000);
+      const w = free ? "free" : pay ? "pay" : ""; if (h.dataset.w !== w) { h.dataset.w = w; if (w === "free") buzz(20); h.innerHTML = w ? `<button class="mini" data-p="hint">${free ? "Un indice gratuit ?" : "Un indice ? (coûte une ampoule)"}</button><small class="phrap">Objet manquant : touche l'endroit vide. Appui long : agrandir.</small>` : ""; } }, 1000);
     miniClean.push(() => clearInterval(iv));
     el.addEventListener("click", e => { const b = e.target.closest("[data-p=hint]"); if (!b) return; if (el.querySelector("#phhint").dataset.w === "pay") { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Sûr ? Une ampoule en moins pour tous"; sfx(TICK); return; } intent("photohint"); } const md = G.mini.mods[LS.id], VHh = VH;
       const v = md.y < VHh / 3 ? "en haut" : md.y > VHh * 2 / 3 ? "en bas" : "au milieu", h = md.x < 34 ? " à gauche" : md.x > 66 ? " à droite" : "";
@@ -6429,7 +6440,7 @@ function mimHTML(m) {
   const chips = `<ul class="phchips mc">${ids.map(id => `<li class="${m.ok[id] ? "ok" : ""}${id === LS.id ? " me" : ""}">${m.ok[id] ? "✓ " : ""}${pname(id)}</li>`).join("")}</ul>`, w = MIMES[q.g][q.w];
   const bar = `<div class="sprogrow"><span>Mime ${m.mi + 1} sur ${m.mim.length}</span><div class="sprog"><i></i></div>${chancesHTML(3 - m.tries, 3)}</div>`;
   const rep = `<button class="btn ghost holdbtn" data-s="report"><i class="holdfill" aria-hidden="true"></i><span>Un bruit ? Garde le doigt ici</span></button>`;
-  const ear = `<p class="nkst" id="nkst" aria-live="polite">${NK_ST[0]}</p>`, no = (m.no || {})[LS.id] || [];
+  const ear = `<p class="nkst" id="nkst" aria-live="polite">${SILMIC.an ? NK_ST[0] : "Sans micro : signalez les bruits."}</p>`, no = (m.no || {})[LS.id] || [];
   if (mine) return `${bar}<div class="gagebox mim"><p class="kicker">À toi de mimer, sans un bruit !</p>${q.g === "grimace" ? grimSVG(q.w) : ""}<p class="gage">${esc(q.g === "grimace" ? w : w.charAt(0).toUpperCase() + w.slice(1))}</p><p class="mimw" id="mimwait" ${wait ? "" : "hidden"}>Prépare-toi… <b id="scd"></b></p></div>
     ${chips}<p class="help center">Cache ton écran ! Les autres cherchent sur leur téléphone.</p>${m.swaps[m.mi] || Object.keys(m.ok).length ? "" : `<button class="mini" data-ms="1">Trop dur ? Changer (8 s en moins)</button>`}${ear}${rep}`;
   return `${bar}<div class="mimask"><h2>${MIM_K[q.g]}</h2><p>${m.ok[LS.id] ? "Trouvé ! Chut, laisse chercher les autres." : lock ? "Raté ! Regarde encore 4 secondes…" : `Regarde bien <b>${pname(q.by)}</b>, et ne dis rien.`} <span id="mimwait" ${wait ? "" : "hidden"}>Départ dans <b id="scd"></b></span></p></div>
@@ -6550,7 +6561,7 @@ function giftSVG(m) {
     <path d="M50 8 C38 -6 26 4 40 9 Z M50 8 C62 -6 74 4 60 9 Z" fill="${rb}" stroke="#0b1228" stroke-width="2"/></svg>`;
 }
 const SYM_FR = { "Ψ": "trident", "Ω": "fer à cheval", "¶": "P retourné", "Ж": "insecte à six pattes", "★": "étoile", "λ": "lambda", "♣": "trèfle", "§": "double S", "Ø": "O barré", "∞": "huit couché", "♪": "note de musique", "ß": "B allongé", "Ξ": "trois traits", "¿": "point d'interrogation à l'envers", "Ф": "rond barré debout", "Я": "R à l'envers", "©": "C dans un rond", "π": "pi" };
-const wireWords = t => t.replace(/\b(rouge|vert|bleu|jaune|blanc)\b/g, w => `<b class="wc" style="--cc:${WIRE_COLS.find(x => x.n === w).c}">${w}</b>`);
+const wireWords = t => t.replace(/\b(rouge|vert|bleu|jaune|blanc)\b([.,]?)/g, (_, w, p) => `<span class="nw"><b class="wc" style="--cc:${WIRE_COLS.find(x => x.n === w).c}">${w}</b>${p}</span>`);
 MINI_UI.bombe = {
   brief(m) { return LS.id === m.dem ? { ic: `<i class="ic ic-boom" aria-hidden="true"></i>`, t: "Tu es le démineur", x: `Toi seul vois le colis. Tu n'as pas le manuel : décris ce que tu vois, les autres te diront quoi faire. Trois modules à désamorcer : les fils, le bouton, les symboles.` }
     : { ic: `<i class="ic ic-book" aria-hidden="true"></i>`, t: "Tu as le manuel", x: `Seul <b>${pname(m.dem)}</b> voit le colis. Pose-lui des questions, lis ta page, et dis-lui quoi faire. Ne montre pas ton écran !` }; },
@@ -6560,8 +6571,8 @@ MINI_UI.bombe = {
     /* Le démineur reçoit le colis en 3D quand le téléphone le permet : il le tourne au doigt pour décrire chaque face */
     const T3 = MINI_UI.bombe._3d = { ok: false, fr: null, dead: false, sent: "" };
     /* Un fil se coupe en deux gestes : le premier le désigne, le second le coupe (un simple défilement ne coûte rien) */
-    const tryCut = i => { if (L.arm !== i) { L.arm = i; clearTimeout(T3.armT); T3.armT = setTimeout(() => { L.arm = null; if (G.mini && !G.mini.result) MINI_UI.bombe.update(el, G.mini, null, true); }, 4000); MINI_UI.bombe.update(el, G.mini, null, true); toast(`Le fil n° ${i + 1}, c'est sûr ? Glisse encore dessus pour le couper.`, "info"); buzz(15); return; } clearTimeout(T3.armT); L.arm = null; play("glitch", { vol: .8 }); buzz(25); intent("cut", { i }); };
-    const lastOk = k => { if (G.mini.strikes < G.mini.maxStrikes - 1 || L.sure === k) { L.sure = null; return true; } L.sure = k; setTimeout(() => { if (L.sure === k) L.sure = null; }, 4000); toast("Dernière ampoule ! C'est sûr ? Refais le même geste.", "info"); buzz(15); return false; };
+    const tryCut = i => { if (L.arm !== i) { L.arm = i; clearTimeout(T3.armT); T3.armT = setTimeout(() => { L.arm = null; if (G.mini && !G.mini.result) MINI_UI.bombe.update(el, G.mini, null, true); }, 4000); MINI_UI.bombe.update(el, G.mini, null, true); toast(`Le fil n° ${i + 1}, c'est sûr ? Glisse encore dessus pour le couper, ou touche ailleurs pour annuler.`, "info"); buzz(15); return; } clearTimeout(T3.armT); L.arm = null; play("glitch", { vol: .8 }); buzz(25); intent("cut", { i }); };
+    const lastOk = (k, quoi) => { if (G.mini.strikes < G.mini.maxStrikes - 1 || L.sure === k) { L.sure = null; return true; } L.sure = k; setTimeout(() => { if (L.sure === k) L.sure = null; }, 4000); toast(`Dernière ampoule ! ${quoi}, c'est sûr ? Touche encore.`, "info"); buzz(15); return false; };
     const stateOf = M => ({ ribbon: RIBBONS.find(x => x.n === M.B.ribbon).c, wires: M.B.wires.map(w => WIRE_COLS.find(x => x.n === w).c), wire: M.B.wire, label: M.B.label, bcol: BTN_COLS[M.B.bcol], keys: M.B.keys,
       arm: L.arm == null ? -1 : L.arm, cut: M.cut, lit: M.done.symboles ? M.B.keys : M.B.order.slice(0, M.keyPos), done: M.done, taps: L.taps });
     T3.push = M => { if (!T3.ok || !T3.fr) return; const s = stateOf(M), k = JSON.stringify(s); if (k === T3.sent) return; T3.sent = k; T3.fr.contentWindow.postMessage({ t: "colis-state", s }, location.origin); };
@@ -6573,7 +6584,7 @@ MINI_UI.bombe = {
       else if (d.t === "colis-act" && !M.result) {
         if (d.a === "cut") tryCut(d.i | 0);
         else if (d.a === "tap") { L.taps = d.n | 0; sfx(TICK); buzz(12); MINI_UI.bombe.update(el, M, null, true); }
-        else if (d.a === "key") { if (!lastOk("key" + d.s)) return; play("select", { vol: .6 }); buzz(12); intent("key", { s: String(d.s) }); }
+        else if (d.a === "key") { if (!lastOk("key" + d.s, `Le symbole ${d.s}`)) return; play("select", { vol: .6 }); buzz(12); intent("key", { s: String(d.s) }); }
         else if (d.a === "turn") sfx(TICK);
         else if (d.a === "hint") { const h = el.querySelector(".cuthint"); if (h) { h.classList.remove("nudge"); void h.offsetWidth; h.classList.add("nudge"); } buzz(10); } } };
     if (LS.id === m.dem) obj3dCheck().then(ok => { if (!ok || T3.dead || !el.isConnected || !G.mini || G.mini.result) return; addEventListener("message", onMsg);
@@ -6594,7 +6605,7 @@ MINI_UI.bombe = {
       if (a === "tap") { L.taps++; sfx(TICK); buzz(12); MINI_UI.bombe.update(el, G.mini, null, true); }
       if (a === "reset") { L.taps = 0; MINI_UI.bombe.update(el, G.mini, null, true); }
       /* Dernière ampoule : on demande confirmation avant un geste qui peut tout faire exploser */
-      if ((a === "press" && L.taps || a === "key") && !lastOk(a + (a === "key" ? b.dataset.s : L.taps))) return;
+      if ((a === "press" && L.taps || a === "key") && !lastOk(a + (a === "key" ? b.dataset.s : L.taps), a === "key" ? `Le symbole ${b.dataset.s}` : `${L.taps} appui${L.taps > 1 ? "s" : ""}`)) return;
       if (a === "press") { if (L.taps) intent("press", { n: L.taps }); L.taps = 0; MINI_UI.bombe.update(el, G.mini, null, true); }
       if (a === "key") { play("select", { vol: .6 }); buzz(12); intent("key", { s: b.dataset.s }); }
     });
@@ -6617,7 +6628,7 @@ MINI_UI.bombe = {
     let h = "";
     if (me === m.dem && T3.ok) {
       const names = { fils: "Les fils", bouton: "Le bouton", symboles: "Les symboles" };
-      h += `<ul class="modlist" aria-label="Les trois modules">${Object.keys(names).map(k => `<li class="${m.done[k] ? "ok" : ""}"><i class="led${m.done[k] ? " ok" : ""}" aria-hidden="true"></i>${names[k]}${m.done[k] ? " : désamorcé" : k === "fils" && L.arm != null ? ` : n° ${L.arm + 1} désigné` : ""}</li>`).join("")}</ul>
+      h += `<ul class="modlist" aria-label="Les trois modules">${Object.keys(names).map(k => `<li class="${m.done[k] ? "ok" : ""}"><i class="led${m.done[k] ? " ok" : ""}" aria-hidden="true"></i>${names[k]}${m.done[k] ? " : désamorcé" : k === "fils" && L.arm != null ? ` : n° ${L.arm + 1}` : ""}</li>`).join("")}</ul>
         <p class="cuthint help">Tourne le colis avec ton doigt ou les flèches, et décris chaque face. Pour couper un fil, glisse le doigt en travers.</p>
         ${m.done.bouton ? "" : `<div class="tapsrow"><p class="tapcount">Appuis : <b>${L.taps}</b></p><button class="btn small ghost" data-b="reset" ${L.taps ? "" : "disabled"}>Recommencer</button><button class="btn small gold" data-b="press" ${L.taps ? "" : "disabled"}>Valider</button></div>`}`;
     } else if (me === m.dem) {
