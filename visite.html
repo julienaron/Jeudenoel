@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f1a35">
 <title>Les enquêtes du réveillon</title>
-<meta name="claude:search" content="Jeu d'enquête de Noël pour 3 ou 4 joueurs, chacun sur son téléphone, reliés par un code de salle. Huit affaires comiques au choix et un coupable tiré au hasard à chaque partie. Chaque détective a son gameplay : lampe-loupe sur la scène, caméra à remonter le temps, cassettes parlantes, polygraphe. Police scientifique avec empreintes, fil de pull et profils ADN à comparer, centrifugeuse à secouer tous ensemble, appel téléphonique surprise, interrogatoire joué pour de vrai et mur d'écrans animé. Rôles qui tournent à chaque chapitre, vote du groupe, tableau des suspects partagé et mini-jeux à plusieurs téléphones (portrait-robot, colis piégé, télécommande du chien). Escape game asymétrique ou Cluedo coopératif pour enfants.">
+<meta name="claude:search" content="Un jeu d'enquête de Noël à jouer en famille, chacun sur son téléphone. Huit affaires au choix, huit mini-jeux à faire ensemble, et le coupable change à chaque partie.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat:wght@700&family=Nunito:wght@600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
@@ -2209,6 +2209,31 @@ body:has(.bombtop):not(:has(.dpad)):not(:has(.uvnap)) .toast{top:var(--tt,calc(1
 .ngfin{display:flex;justify-content:center;align-items:flex-end;gap:6px;height:130px}.ngfin img{width:76px;height:auto}.ngfin img:first-child{order:1;width:100px}.ngfin img:last-child{order:2}.ngfin.win img{animation:popin .4s cubic-bezier(.3,1.6,.5,1) backwards}
 .ngtab{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}.ngtab li{display:flex;justify-content:space-between;gap:10px;text-align:left}.ngtab span{text-align:right}
 
+/* v36 : corrections de la critique d'ensemble */
+.mimask p{min-height:2.9em}.bigword{gap:26px}.hud .slice{min-width:12px}
+.wires~#rdybox{position:sticky;bottom:0;z-index:12;background:rgba(15,26,53,.97);padding:8px 8px calc(8px + env(safe-area-inset-bottom));margin:0 -8px;border-radius:16px 16px 0 0}
+[data-a=wallgo]{position:sticky;bottom:8px;z-index:12}
+@media (max-height:760px){.gazette.flat .g-photo img{max-height:104px}.gzr-t{margin-block:4px}.tube{width:112px}body:has(.pace) .mini-pitch{display:none}}
+@media (min-height:640px){body:has(.ngstage:not([hidden])){overflow:hidden}}
+.avalanche{position:fixed;inset:0;width:100%;height:100%;z-index:95}
+.carillon{all:unset;position:fixed;inset:0;z-index:200;display:grid;place-content:center;justify-items:center;gap:26px;background:#070c1c;cursor:pointer;overflow:hidden;padding:20px;box-sizing:border-box;text-align:center}
+.carillon img{position:relative;width:min(56vw,250px);height:auto;transform-origin:50% 0;opacity:.45}
+.carillon b{position:relative;min-height:3.2em;font:400 clamp(1.6rem,8vw,2.6rem)/1.1 var(--display);color:var(--gold)}
+.carillon .cr-glow{position:absolute;inset:-20%;background:radial-gradient(circle at 50% 42%,var(--cc),transparent 62%);opacity:0}
+.carillon.on .cr-glow{animation:crglow .8s ease-out}.carillon.on img{animation:crswing .8s ease-out}
+.carillon.fin .cr-glow{animation:none;opacity:.75;transition:opacity .4s}.carillon.fin img{opacity:1}
+@keyframes crglow{0%{opacity:1}100%{opacity:0}}@keyframes crswing{0%{opacity:1;transform:rotate(-9deg) scale(1.06)}45%{opacity:1;transform:rotate(6deg)}100%{opacity:.45;transform:none}}
+@media (prefers-reduced-motion:reduce){.carillon.on img{animation:none;opacity:1}}
+.carillon:focus-visible{outline:4px solid var(--gold);outline-offset:-8px}
+
+/* v36 : corrections du détecteur */
+body:has(#globe):has(#mute) .globe{top:calc(62px + env(safe-area-inset-top))}
+.role.taken{opacity:1;background:#e4ddcd}.role.taken .ico{filter:grayscale(1);opacity:.6}
+#lst.launchbar{background:linear-gradient(transparent,var(--night) 22px)}
+.hplayers small,.chosen small,.gagebox .kicker,.stickers figcaption small{font-size:.76rem}
+.mycard b{white-space:normal;overflow:visible;line-height:1.05;overflow-wrap:anywhere}
+.card>h2.h-sec{color:#a8201a}
+
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js" onload="window.__sbok=1" onerror="window.__sbko=1"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2226%22 cy=%2226%22 r=%2218%22 fill=%22%23ffc633%22 stroke=%22%230b1228%22 stroke-width=%226%22/%3E%3Cpath d=%22M39 39l17 17%22 stroke=%22%230b1228%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
@@ -2361,10 +2386,10 @@ const STORIES = {
     verb: "lâcher ce pet", pp: "lâché le pet du réveillon",
     seen: c => `Je suis sorti${c.e0} du salon à [[${c.h0}]]. Ça sentait bon le sapin et la mandarine. J'ai même respiré un grand coup.`,
     found: c => `À [[${c.h1}]], j'entre dans le salon et là… mes sourcils ont frisé. Une odeur de chou, d'œuf et de vieille chaussette. Le sapin était tout nu !`,
-    obj: { t: "Le sapin", tx: "Plus une seule aiguille. Les boules ont jauni. L'étoile du haut s'est retournée pour ne pas voir ça." },
+    obj: { t: "Le sapin", tx: "Plus une seule aiguille, et les boules ont jauni. L'étoile du haut s'est retournée pour ne pas voir ça." },
     f1: { k: "🛋️", t: "Le canapé", tx: "Un coussin encore tiède, avec un creux bien rond. Le détecteur de fumée s'est évanoui." },
     printWhere: "Dans le tapis d'aiguilles de sapin tombées",
-    flav2: [{ k: "🌡️", t: "Le thermomètre", tx: "La température du salon a monté de 4 degrés d'un coup. Phénomène inconnu de la science." }, { k: "🪴", t: "La plante verte", tx: "Elle s'est penchée vers la fenêtre, toute seule. Elle demande à déménager." }],
+    flav2: [{ k: "🌡️", t: "Le thermomètre", tx: "La température du salon a monté de 4 degrés d'un coup. Phénomène inconnu de la science." }, { k: "🪴", t: "La plante verte", tx: "Elle s'est penchée toute seule vers la fenêtre. On dirait qu'elle veut déménager." }],
     fiberWhere: "Sur l'accoudoir du canapé", sampleK: "🫙", sampleT: "Le bocal de gaz", sampleWhat: "La police scientifique a capturé un échantillon de l'air du salon dans un bocal. Il contient de l'ADN de prout",
     flav3: { k: "🪟", t: "La fenêtre", tx: "Fermée. Quelqu'un a écrit « AU SECOURS » dans la buée, de l'intérieur." },
     excuse: "chercher les mandarines",
@@ -2382,12 +2407,12 @@ const STORIES = {
     verb: "abandonner cette crotte", pp: "abandonné la crotte",
     seen: c => `Je suis sorti${c.e0} des toilettes à [[${c.h0}]]. Cuvette propre, eau limpide : on aurait pu y élever des poissons rouges.`,
     found: c => `À [[${c.h1}]], j'ouvre la porte et je la vois. Énorme. Elle flottait en me regardant. J'ai tiré la chasse trois fois : elle a fait la planche.`,
-    obj: { t: "La cuvette", tx: "Elle est là. Elle flotte. Elle tourne lentement, comme une bouée. Les enquêteurs l'ont baptisée Bernadette." },
+    obj: { t: "La cuvette", tx: "Elle flotte et tourne lentement, comme une bouée. Les enquêteurs l'ont baptisée Bernadette." },
     f1: { k: "🧻", t: "Le rouleau", tx: "Vide. Quelqu'un a fini le papier et a reposé le carton bien droit, comme si de rien n'était." },
     printWhere: "Sur le tapis de bain mouillé",
     flav2: [{ k: "🌲", t: "Le désodorisant", tx: "Vidé d'un seul coup, parfum « Forêt enchantée ». La forêt n'a pas suffi." }, { k: "📖", t: "Le magazine", tx: "Ouvert à la page des mots fléchés. Un seul mot rempli : « OUPS »." }],
     fiberWhere: "Sur le verrou de la porte", sampleK: "🧪", sampleT: "Le prélèvement", sampleWhat: "La police scientifique a fait un prélèvement sur la crotte, avec une très, très longue pince",
-    flav3: { k: "🪟", t: "Le vasistas", tx: "Trop petit pour s'enfuir. Même pour une crotte." },
+    flav3: { k: "🪟", t: "Le vasistas", tx: "Trop petit pour s'enfuir, même pour une crotte." },
     excuse: "me laver les mains",
     exitTell: "Sort sur la pointe des pieds, en sifflotant beaucoup trop fort, sans regarder la caméra.",
     fib: { tx: "Je me suis lavé les mains avec du savon, bien sûr.", v: "MENSONGE ! Mais rien à voir avec l'enquête : le savon est sec comme un caillou." },
@@ -2407,7 +2432,7 @@ const STORIES = {
     printWhere: "Sur le parquet ciré du vestibule",
     flav2: [{ k: "🟫", t: "Le paillasson", tx: "Sous le paillasson, pas de clés. Juste un autre mot : « Trop facile »." }, { k: "☂️", t: "Le parapluie", tx: "Quelqu'un l'a ouvert à l'intérieur. Sept ans de malheur, et toujours pas de clés." }],
     fiberWhere: "Sur un crochet du porte-manteau", sampleK: "🧪", sampleT: "Le porte-clés", sampleWhat: "Le porte-clés rouge de Patrick, retrouvé sans les clés. Il est couvert de traces de doigts au chocolat",
-    flav3: { k: "🧺", t: "Le panier à gants", tx: "Douze gants, tous de la main gauche. Un autre mystère, pour une autre fois." },
+    flav3: { k: "🧺", t: "Le panier à gants", tx: "Douze gants, tous de la main gauche. On ouvrira une enquête en janvier." },
     excuse: "chercher mon écharpe",
     exitTell: "Une poche fait une drôle de bosse, et on entend « cling cling » à chaque pas.",
     fib: { tx: "Je n'ai jamais perdu mes propres clés de ma vie.", v: "MENSONGE ! Mais rien à voir avec l'enquête : trois fois rien que cette semaine." },
@@ -2427,7 +2452,7 @@ const STORIES = {
     printWhere: "Sur la margelle mouillée",
     flav2: [{ k: "🥅", t: "L'épuisette", tx: "Quelqu'un a essayé de repêcher la tache avec. Ça ne marche pas comme ça." }, { k: "🏖️", t: "La serviette", tx: "Encore humide, et roulée en boule derrière la chaise longue. Quelqu'un s'est séché en vitesse." }],
     fiberWhere: "Sur l'échelle de la piscine", sampleK: "🧪", sampleT: "Le prélèvement", sampleWhat: "La police scientifique a rempli une éprouvette d'eau jaune, avec des gants qui montent jusqu'aux épaules",
-    flav3: { k: "🦆", t: "Le canard", tx: "Seul témoin de la scène. Il a tout vu. Il refuse de parler, mais son regard en dit long." },
+    flav3: { k: "🦆", t: "Le canard", tx: "Seul témoin de la scène. Il refuse de parler, mais son regard en dit long." },
     excuse: "vérifier que la bâche tenait bien",
     exitTell: "Repart en sifflotant, l'air beaucoup trop soulagé pour quelqu'un qui vient de « vérifier la bâche ».",
     fib: { tx: "Moi, je ne fais JAMAIS pipi dans la mer.", v: "MENSONGE ! Mais rien à voir avec l'enquête : tout le monde le fait, et le polygraphe le sait." },
@@ -2443,9 +2468,9 @@ const STORIES = {
     verb: "mettre le désordre dans la chambre de Julien", pp: "mis le désordre dans la chambre de Julien",
     found: c => `À [[${c.h1}]], j'ouvre la porte et je reçois une chaussette sur la tête. Elle était coincée en haut. Derrière : le chaos. Même le lit avait l'air fatigué.`,
     obj: { t: "Le lit", tx: "La couette est nouée comme un bretzel. Dessous, on a trouvé une pantoufle, deux BD et un sandwich d'âge inconnu." },
-    f1: { k: "🛏️", t: "L'oreiller", tx: "Il a explosé. Les plumes ont formé une flèche sur le sol. Elle ne montre rien du tout." },
+    f1: { k: "🛏️", t: "L'oreiller", tx: "Il a explosé. Les plumes dessinent par terre une flèche qui ne montre rien du tout." },
     printWhere: "Sur un tas de vêtements écrasés",
-    flav2: [{ k: "🗄️", t: "Le tiroir", tx: "Retourné, vidé, secoué. Toutes les chaussettes sont sorties, aucune n'a retrouvé sa jumelle." }, { k: "🧦", t: "La chaussette", tx: "Elle pend au lustre. Personne ne sait comment elle est arrivée là. Elle non plus." }],
+    flav2: [{ k: "🗄️", t: "Le tiroir", tx: "Retourné, vidé, secoué. Toutes les chaussettes sont sorties, aucune n'a retrouvé sa jumelle." }, { k: "🧦", t: "La chaussette", tx: "Elle pend au lustre. Personne ne sait comment elle est arrivée là, elle non plus." }],
     fiberWhere: "Au coin du lit", sampleK: "🧪", sampleT: "La trace de doigts", sampleWhat: "Sur la porte de l'armoire, une belle trace de doigts collants, parfum pâte à tartiner",
     flav3: { k: "🪟", t: "La fenêtre", tx: "Fermée de l'intérieur. Ce n'est donc ni le vent, ni un cambrioleur, ni un pigeon très énervé." },
     excuse: "emprunter un chargeur",
@@ -2490,18 +2515,18 @@ const SPOTS = {
 };
 /* Fausses pistes : des objets qui n'ont rien à voir, cachés dans le décor */
 const DECOYS = [
-  { k: "🍄", t: "Un champignon", tx: "Il pousse là depuis mardi. Personne ne l'a invité. Rien à voir avec l'affaire." },
+  { k: "🍄", t: "Un champignon", tx: "Il pousse là depuis mardi, et personne ne l'a invité. Rien à voir avec l'affaire." },
   { k: "⏰", t: "Un réveil", tx: "Il sonne tous les jours à 6 h du matin, même le dimanche. Coupable d'autre chose, mais pas de ça." },
-  { k: "🧸", t: "Un nounours", tx: "Interrogé pendant dix minutes. Il n'a rien dit. Il est très fort." },
-  { k: "🐸", t: "Une grenouille", tx: "Elle passait par là. Elle a un alibi : elle était dans la mare. Fausse piste !" },
-  { k: "🎺", t: "Une trompette", tx: "Quelqu'un a soufflé dedans pour voir. Ça a réveillé le voisin. Aucun rapport avec l'enquête." },
+  { k: "🧸", t: "Un nounours", tx: "Interrogé pendant dix minutes, il n'a rien dit. Il est très fort." },
+  { k: "🐸", t: "Une grenouille", tx: "Elle passait par là, mais elle a un alibi : elle était dans la mare." },
+  { k: "🎺", t: "Une trompette", tx: "Quelqu'un a soufflé dedans pour voir, et ça a réveillé le voisin. Aucun rapport avec l'enquête." },
   { k: "🍌", t: "Une peau de banane", tx: "Un grand classique. Personne n'a encore glissé dessus, mais la soirée n'est pas finie." },
-  { k: "🥦", t: "Un brocoli", tx: "Caché là par quelqu'un qui ne voulait pas le manger. Une autre affaire, pour un autre jour." },
+  { k: "🥦", t: "Un brocoli", tx: "Caché là par quelqu'un qui ne voulait pas le manger. On fermera les yeux pour cette fois." },
   { k: "🍕", t: "Une part de pizza", tx: "Froide, et très vieille. La police scientifique refuse de l'analyser." },
-  { k: "🎩", t: "Un chapeau", tx: "Trop grand pour tout le monde dans cette maison. Mystère. Mais pas le nôtre." },
-  { k: "🪀", t: "Un yoyo", tx: "Il monte, il descend, il ne sait rien. Fausse piste !" },
+  { k: "🎩", t: "Un chapeau", tx: "Trop grand pour tout le monde dans cette maison. C'est un mystère, mais pas celui de ce soir." },
+  { k: "🪀", t: "Un yoyo", tx: "Il monte et il descend toute la journée. À part ça, il ne sait rien." },
   { k: "🎁", t: "Un cadeau", tx: "Interdit de l'ouvrir avant minuit ! Repose ça tout de suite, détective." },
-  { k: "🦆", t: "Un canard en plastique", tx: "Coin. C'est tout ce qu'il a déclaré. Fausse piste !" }
+  { k: "🦆", t: "Un canard en plastique", tx: "« Coin. » C'est tout ce qu'il a bien voulu déclarer." }
 ];
 
 const AWAY_ALIBIS = [
@@ -2659,7 +2684,8 @@ function buildScenario(storyId, seed) {
         : `${nm(i)} n'est même pas entré${fe(i)} ${S.in} entre ${h0} et ${h1} !`])),
       wrongDefault: "Pas encore ! Cherchez encore.",
       hints: ["Loupe, de quelle couleur est le fil de laine ? Oreille, qui porte un pull de cette couleur ? Répondez à voix haute !", `Un des deux suspects jure n'être jamais entré ${S.in}. La caméra dit le contraire, et Pif peut le prouver.`],
-      win: `Résolu ! Le fil ${plX.fil} vient du pull de ${nm(X)}, son ADN correspond à l'échantillon, et le polygraphe a hurlé quand ${nm(X)} a juré n'être jamais entré${fe(X)} ${S.in}.`,
+      win: "Vos preuves concordent ! Le verdict part sous enveloppe scellée. On l'ouvrira tous ensemble, au grand final.",
+      proof: `Le fil ${plX.fil} vient du pull de ${nm(X)}, son ADN correspond à l'échantillon, et ${nm(X)} a menti en jurant n'être jamais entré${fe(X)} ${S.in}.`,
       zoomTools: ["feet", "torso"], zoomCharges: 1,
       loupe: [
         { id: "fiber", ...at("fiber"), r: 11, k: "🧵", t: "Le fil de laine", f: `Fil de laine ${plX.fil}`, tx: `${S.fiberWhere}, un fil de laine ${plX.fil} est resté accroché.` },
@@ -3463,7 +3489,7 @@ function onIntent(from, k, d) {
       G.seed = 1 + Math.floor(Math.random() * 1e9); G.vn = VN; G.found = []; G.extra = 0; G.extraH = 0; G.lab = null; G.call = null;
       G.gid = rid(); G.errors = 0; G.hintsUsed = 0; G.hintLvl = [0, 0, 0]; G.ch = 0;
       G.startedAt = null; G.endedAt = null; G.lost = null; G.deadline = null;
-      G.minis = G.minisOn ? pickMinis(G.seed, phoneIds().length) : null; G.mini = null; G.board = {}; G.camlog = {}; G.pins = {}; G.know = {}; G.rdy = {}; G.brief = null; G.briefed = {}; G.santa = null; G.callSoon = 0; G.subs = {}; clearVotes();
+      G.minis = G.minisOn ? pickMinis(G.seed, phoneIds().length) : null; if (G.minis && !G.runs && phoneIds().length > 1 && !G.minis.includes("neige")) G.minis[0] = "neige";   /* la première partie de la soirée a toujours sa bataille de boules de neige */ G.mini = null; G.board = {}; G.camlog = {}; G.pins = {}; G.know = {}; G.rdy = {}; G.brief = null; G.briefed = {}; G.santa = null; G.callSoon = 0; G.subs = {}; clearVotes();
       G.runs = (G.runs || 0) + 1;
       /* En solo, pas de téléphones à poser : le rideau se lève tout de suite */
       startWall("intro"); if (phoneIds().length < 2) launchWall(); break;
@@ -3574,6 +3600,7 @@ function onIntent(from, k, d) {
       else { G.minis = null; G.test = { role: d.role }; G.phase = "chapter"; }
       break;
     }
+    case "carillon": if (G.phase !== "end" || (G.carol && Date.now() - G.carol.at < CARIL_MS() + 1500)) return; G.carol = { at: Date.now() + 3600, by: from }; break;
     case "replay":
       if (from !== G.host) return;
       startHostLoops(); /* arrête les minuteries de la partie, garde les boucles de l'hôte */
@@ -5655,7 +5682,7 @@ function mountPif(el, ch) {
   st.pif.tr = st.pif.tr || {}; st.pif.guess = st.pif.guess || {};
   Object.keys(st.pif.res).forEach(i => { if (!Array.isArray(st.pif.tr[i]) || st.pif.tr[i].length < 20) { delete st.pif.res[i]; delete st.pif.tr[i]; delete st.pif.guess[i]; } });
   el.innerHTML = `<ol class="pifsteps" id="pfst"><li><i class="ic ic-note" aria-hidden="true"></i>Choisis une phrase</li><li><i class="ic ic-hand" aria-hidden="true"></i>Tends le téléphone au suspect</li><li><i class="ic ic-zoom" aria-hidden="true"></i>Lis le graphique</li></ol>
-    <p class="help" id="pask"><b>Quelle phrase tester ?</b> Demande au groupe : ${["qui Zoom a vu passer, et qui dit n'être jamais venu.", "à quoi ressemble l'empreinte, et qui dit porter autre chose.", "ce que la caméra a montré, et qui jure le contraire."][ch]}</p><div class="tokens" id="ptok"></div><p class="flairline" id="pflair" hidden></p>
+    <p class="help" id="pask"><b>Quelle phrase tester ?</b> Demande au groupe\u00a0: ${["qui Zoom a vu passer, et qui dit n'être jamais venu.", "à quoi ressemble l'empreinte de la Loupe, et qui dit porter autre chose.", "ce que la caméra a montré, et qui jure le contraire."][ch]}</p><div class="tokens" id="ptok"></div><p class="flairline" id="pflair" hidden></p>
     <div class="stmts" id="pst"></div>`;
   /* Le mode mesure : la phrase, le papier en pleine largeur, le capteur. Il prend tout l'écran, parce que c'est le téléphone qu'on tend. */
   const ov = document.createElement("div"); ov.className = "pifmeter"; ov.hidden = true; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Le polygraphe");
@@ -5818,6 +5845,7 @@ function onLive(m) {
   if (m.k === "giant") { if (G && G.phase === "end") giantDiploma(); return; }
   if (m.from === LS.id || !G || !G.players[m.from]) return;
   if (m.k === "snow") { blizzard((m.d && m.d.by) || G.players[m.from].name); return; }
+  if (m.k === "cheer") { if (G.phase === "mini" && G.mini && G.mini.kind === "neige" && MINI_UI.neige.cheer) MINI_UI.neige.cheer(G.players[m.from].name); return; }
   if (m.k !== "poly" && m.k !== "polyend") return;
   const d = m.d || {}, L = PolyLive; if (!CHARS[d.who]) return;
   if (!L.el || !L.el.isConnected) { L.el = document.createElement("aside"); L.el.className = "polylive"; L.el.innerHTML = `<p class="pl-h"></p><div class="pl-paper"><canvas width="900" height="420" aria-hidden="true"></canvas><span class="pstamp" hidden></span></div><button class="pl-x" aria-label="Fermer">Fermer</button>`; document.body.appendChild(L.el); L.el.querySelector(".pl-x").addEventListener("click", () => { L.el.remove(); L.el = null; }); L.pts = []; L.who = null; }
@@ -5904,7 +5932,7 @@ function mountWires(svg, cap, ch) {
   svg.setAttribute("viewBox", `0 0 ${W} ${named ? sy + r + 24 : sy + r + 8}`);
   svg.innerHTML = h;
   const out = D.sus.filter(id => !D.keep.includes(id)), keep = D.sus.filter(id => D.keep.includes(id));
-  cap.textContent = `${out.length ? `Innocenté${out.length > 1 ? "s" : ""} : ${listNames(out)}. ` : ""}${keep.length > 1 ? "Toujours suspects" : "Coupable"} : ${listNames(keep)}.`;
+  cap.textContent = ch === 2 ? "Verdict sous scellés jusqu'au grand final." : `${out.length ? `Innocenté${out.length > 1 ? "s" : fe(out[0])} : ${listNames(out)}. ` : ""}${keep.length > 1 ? "Toujours suspects" : "Coupable"} : ${listNames(keep)}.`;
   const lit = [...svg.querySelectorAll(".w-lit")], len = lit.map(p => p.getTotalLength()), sus = [...svg.querySelectorAll(".w-sus")], pg = svg.querySelector("#wpulse");
   lit.forEach((p, k) => { p.style.strokeDasharray = len[k]; p.style.strokeDashoffset = len[k]; });
   const T0 = .35, FL = .9, start = (i, j) => T0 + i * .18 + j * .06, arrive = j => start(E - 1, j) + FL;
@@ -5914,7 +5942,7 @@ function mountWires(svg, cap, ch) {
     const t = calm() ? 99 : (now - t0) / 1000;
     let dots = "";
     paths.forEach((p, k) => {
-      const kk = clamp01((t - start(p.i, p.j)) / FL), e = easeIO(kk), isKeep = D.keep.includes(D.sus[p.j]);
+      const kk = clamp01((t - start(p.i, p.j)) / FL), e = easeIO(kk), isKeep = ch === 2 || D.keep.includes(D.sus[p.j]);
       lit[k].style.strokeDashoffset = len[k] * (1 - e);
       if (t > arrive(p.j)) lit[k].classList.toggle("dead", !isKeep);
       if (kk > 0 && kk < 1) { const pt = lit[k].getPointAtLength(len[k] * e); dots += `<circle cx="${pt.x}" cy="${pt.y}" r="4.5" class="w-dot"/>`; }
@@ -5926,7 +5954,7 @@ function mountWires(svg, cap, ch) {
     pg.innerHTML = dots;
     sus.forEach((g, j) => {
       if (state[j] || t < arrive(j)) return;
-      state[j] = 1; const isKeep = D.keep.includes(D.sus[j]);
+      state[j] = 1; if (ch === 2) return; const isKeep = D.keep.includes(D.sus[j]);
       g.classList.add(isKeep ? "keep" : "out");
       if (isKeep && !calm()) { const ring = g.querySelector(".w-ring"); ring.animate([{ r: r, opacity: .9 }, { r: r + 16, opacity: 0 }], { duration: 700, easing: EXPO }); sfx([[660 + j * 40, .06]]); }
     });
@@ -5969,7 +5997,7 @@ function vMini() {
   const m = G.mini, I = MINI_INFO[m.kind];
   $app.innerHTML = `${hudHTML()}<main class="wrap mini-wrap">
     <header class="mini-head"><button class="mhelp" data-mh aria-label="Revoir ma mission">?</button><h1 class="h-ch">${I.title}</h1><span class="mini-stamp">${G.test ? "Essai<b>pour voir</b>" : `Épreuve<b>${m.slot + 1} sur ${miniTotal()}</b>`}</span>
-      <p class="mini-pitch">${I.pitch}</p><p class="mini-prize">${G.test ? "C'est un essai : rien à gagner, rien à perdre." : `<img src="${ITEMS.part}" alt="">Une part de bûche à gagner`}</p></header>
+      <p class="mini-pitch">${I.pitch}</p><p class="mini-prize">${G.test ? "C'est un essai : rien n'est compté." : `<img src="${ITEMS.part}" alt="">Une part de bûche ${m.slot === 2 ? "pour votre diplôme" : "à gagner"}`}</p></header>
     <div id="mgate" class="stack"></div>
     <div id="mz" class="stack"></div>
     <div id="mres" class="stack"></div>
@@ -5994,7 +6022,7 @@ function missionSheet() {
 }
 const PACE_TX = { portrait: ["photo 2 secondes", "photo 4 secondes", "photo 1 seconde"], simon: ["1 ou 2 boules chacun, suites de 3 à 6", "1 ou 2 boules chacun, suites de 2 à 5", "2 ou 3 boules chacun, suites de 4 à 7"], photos: ["3 erreurs permises", "5 erreurs permises, indice plus tôt", "2 erreurs permises"], silence: ["25 secondes", "15 secondes", "40 secondes"], bombe: ["3 minutes", "4 minutes 30", "2 minutes, 2 erreurs au lieu de 3"], topie: ["2 minutes 30", "3 minutes 45, plan plus long", "1 minute 45, plan plus court"], uv: ["2 minutes, 2 piles", "3 minutes, 3 piles", "1 minute 30, 1 seule pile"] };
 const paceOf = m => (m.easy ? 1 : m.hard ? 2 : 0), PACE_N = ["Normal", "Tranquille", "Corsé"];
-const paceTx = m => (m.kind === "silence" && m.mim ? ["4 mimes, 6 réponses, 1 min 40", "4 mimes, 4 réponses, 2 min 20", "4 mimes, 6 réponses, 1 min 10"] : PACE_TX[m.kind])[paceOf(m)];
+const paceTx = m => m.kind === "neige" ? `${ngGoal(m)} lutins en ${PACE_TX.neige[paceOf(m)]}` : (m.kind === "silence" && m.mim ? ["4 mimes, 6 réponses, 1 min 40", "4 mimes, 4 réponses, 2 min 20", "4 mimes, 6 réponses, 1 min 10"] : PACE_TX[m.kind])[paceOf(m)];
 function paceHTML(m) {
   if (!IAM_HOST) return m.easy || m.hard ? `<p class="help center">Rythme ${PACE_N[paceOf(m)].toLowerCase()} : ${paceTx(m)}.</p>` : "";
   const opts = [1, 0, 2], cur = paceOf(m);
@@ -6023,9 +6051,9 @@ function updateMini() {
 }
 /* La fin d'une épreuve se joue à l'écran : une scène par épreuve, un tampon, et la part de bûche qui vole vers le compteur */
 function miniFinale(m, quiet) {
-  const U = MINI_UI[m.kind], win = m.result === "win", box = $("#mres");
+  const U = MINI_UI[m.kind], win = m.result === "win", box = $("#mres"); if (!box || !document.querySelector(".mini-head")) return;   /* l'écran a changé pendant la séance */
   document.querySelector(".mini-head").classList.add("done");
-  if (m.skipped) { box._h = null; box.innerHTML = `<section class="fin lose skipped" aria-live="polite"><p class="doc-h">Rapport d'épreuve</p><p class="fin-stamp">Épreuve passée</p><p class="fin-line">Pas de part de bûche cette fois, et pas de punition non plus. L'enquête continue !</p></section><div id="rdybox"></div>`; updateReady(); scrollTo({ top: 0 }); return; }
+  if (m.skipped) { box._h = null; box.innerHTML = `<section class="fin lose skipped" aria-live="polite"><p class="doc-h">Rapport d'épreuve</p><p class="fin-stamp">Épreuve passée</p><p class="fin-line">Pas de part de bûche cette fois, mais l'enquête continue.</p></section><div id="rdybox"></div>`; updateReady(); scrollTo({ top: 0 }); return; }
   box._h = null; box.innerHTML = `<section class="fin ${m.result} fin-${m.kind}" aria-live="polite">
       <p class="doc-h">Rapport d'épreuve</p><div class="fin-scene">${U.finale ? U.finale(m) : ""}</div>
       <p class="fin-stamp">${win ? "Épreuve réussie !" : "Épreuve ratée"}</p>
@@ -6492,8 +6520,8 @@ function mimHTML(m) {
   const rep = `<button class="btn ghost holdbtn" data-s="report"><i class="holdfill" aria-hidden="true"></i><span>Un bruit ? Garde le doigt ici</span></button>`;
   const ear = `<p class="nkst" id="nkst" aria-live="polite">${SILMIC.an ? NK_ST[0] : "Sans micro : signalez les bruits."}</p>`, no = (m.no || {})[LS.id] || [];
   if (mine) return `${bar}<div class="gagebox mim"><p class="kicker">À toi de mimer, sans un bruit !</p>${q.g === "grimace" ? grimSVG(q.w) : ""}<p class="gage">${esc(q.g === "grimace" ? w : w.charAt(0).toUpperCase() + w.slice(1))}</p><p class="mimw" id="mimwait" ${wait ? "" : "hidden"}>Prépare-toi… <b id="scd"></b></p></div>
-    ${chips}<p class="help center">Cache ton écran ! Les autres cherchent sur leur téléphone.</p>${m.swaps[m.mi] || Object.keys(m.ok).length ? "" : `<button class="mini" data-ms="1">Trop dur ? Changer (8 s en moins)</button>`}${ear}${rep}`;
-  return `${bar}<div class="mimask"><h2>${MIM_K[q.g]}</h2><p>${m.ok[LS.id] ? "Trouvé ! Chut, laisse chercher les autres." : lock ? "Raté ! Regarde encore 4 secondes…" : `Regarde bien <b>${pname(q.by)}</b>, et ne dis rien.`} <span id="mimwait" ${wait ? "" : "hidden"}>Départ dans <b id="scd"></b></span></p></div>
+    ${chips}<p class="help center">Cache ton écran ! Les autres cherchent sur leur téléphone.</p><button class="mini" data-ms="1" ${m.swaps[m.mi] || Object.keys(m.ok).length ? `disabled style="visibility:hidden"` : ""}>Trop dur ? Changer (8 s en moins)</button>${ear}${rep}`;
+  return `${bar}<div class="mimask"><h2>${MIM_K[q.g]}</h2><p>${m.ok[LS.id] ? "Trouvé ! Chut, laisse chercher les autres." : lock ? "Raté ! Regarde encore 4 secondes…" : wait && m.mi > 0 && m.mim[m.mi - 1].done ? `Bravo <b>${pname(m.mim[m.mi - 1].by)}</b> ! C'était « ${esc(nb(MIMES[m.mim[m.mi - 1].g][m.mim[m.mi - 1].w]))} ». Au tour de <b>${pname(q.by)}</b>.` : `Regarde bien <b>${pname(q.by)}</b>, et ne dis rien.`} <span id="mimwait" ${wait ? "" : "hidden"}>Départ dans <b id="scd"></b></span></p></div>
     <div class="mimopts${q.g === "grimace" ? " faces" : ""}">${mimOpts(q, LS.id, m.easy).map(o => `<button data-mo="${o}" class="${m.ok[LS.id] && o === q.w ? "good" : no.includes(o) ? "no" : ""}" ${wait || lock || m.ok[LS.id] || no.includes(o) ? "disabled" : ""}>${q.g === "grimace" ? grimSVG(o) : ""}<span>${esc(nb(MIMES[q.g][o]))}</span></button>`).join("")}</div>${chips}${ear}${rep}`;
 }
 MINI_UI.silence = {
@@ -6531,7 +6559,7 @@ MINI_UI.silence = {
       const M = G.mini, now = hostNow();
       if (M && M.mim && !M.result && M.runAt) { const pr = el.querySelector(".sprog i"), lf = Math.max(0, M.left - Math.max(0, now - M.runAt)); if (pr) { pr.style.width = (lf / M.tot * 100).toFixed(1) + "%"; pr.classList.toggle("urgent", lf < 20000); }
         const wt = el.querySelector("#mimwait"); if (wt) { const w = now < M.runAt; if (wt.hidden === w) { wt.hidden = !w; el.querySelectorAll("[data-mo]").forEach(b => { b.disabled = w || (M.lock[LS.id] || 0) > now || b.classList.contains("no") || !!M.ok[LS.id]; }); } }
-        const sw = el.querySelector("[data-ms]"); if (sw && !sw.hidden && lf < 15000) sw.hidden = true; }
+        const sw = el.querySelector("[data-ms]"); if (sw && lf < 15000) { sw.disabled = true; sw.style.visibility = "hidden"; } }
       if (an && M && M.kind === "silence" && !M.result) {
         const v = level();
         if (M.runAt && now < M.runAt) base = base ? Math.min(base * 1.02 + .0002, base * .9 + v * .1) : v;
@@ -7045,10 +7073,11 @@ MINI_UI.uv = {
    ============================================================ */
 MINI_INFO.neige = { title: "La bataille de boules de neige", need: 2, pitch: "Des lutins voleurs se cachent dans le chalet d'en face. Formez une chaîne : creuser, rouler, guetter, tirer !" };
 MINI_IDS.push("neige"); MINI_GATE.push("neige");
-PACE_TX.neige = ["10 lutins en 2 minutes", "7 lutins en 3 minutes, moins pressés", "14 lutins en 2 minutes, très agités"];
+PACE_TX.neige = ["2 minutes", "3 minutes, lutins moins pressés", "2 minutes, lutins très agités"];
 const NG_S = () => (FAST ? 30 : 120), NG_SNOW = 4, NG_BALLS = 3, NG_DIG = 3;
 const NG_N = { pelle: "La Pelle", forme: "Le Façonneur", guet: "Le Guetteur", tir: "Le Tireur" };
-const ngGoal = m => (m.easy ? 7 : m.hard ? 14 : 10);
+/* À 2 ou 3, une seule personne fait la neige et les boules : on demande un peu moins de lutins */
+const ngGoal = m => { const few = phoneIds().length < 4; return m.easy ? (few ? 6 : 7) : m.hard ? (few ? 11 : 14) : few ? 8 : 10; };
 const ngOn = () => phoneIds().filter(id => id === G.host || G.players[id].on !== false);
 /* ---------- Côté hôte ---------- */
 function neigeSetup(m) {
@@ -7058,7 +7087,7 @@ function neigeSetup(m) {
 /* On passe de la Pelle au Façonneur, puis au Guetteur, puis au Tireur : chacun finit par tirer. Un téléphone parti est sauté. */
 function ngDeal(m) {
   const on = ngOn(), n = on.length || 1, at = i => on[(((i - m.rot) % n) + n) % n];
-  m.post = n >= 4 ? { pelle: at(0), forme: at(1), guet: at(2), tir: at(3) } : n === 3 ? { pelle: at(0), forme: at(1), guet: at(2), tir: at(2) } : n === 2 ? { pelle: at(0), forme: at(0), guet: at(1), tir: at(1) } : { pelle: at(0), forme: at(0), guet: at(0), tir: at(0) };
+  m.post = n >= 4 ? { pelle: at(0), forme: at(1), guet: at(2), tir: at(3) } : n === 3 ? { pelle: at(0), forme: at(0), guet: at(1), tir: at(2) } : n === 2 ? { pelle: at(0), forme: at(0), guet: at(1), tir: at(1) } : { pelle: at(0), forme: at(0), guet: at(0), tir: at(0) };
   m.sig = on.join(); m.rotAt = Date.now(); m.rotN++;
 }
 function neigeGo(m) { const now = Date.now(), n = ngOn().length; m.rotAt = now; m.rotMs = Math.round((m.end - now) / (n === 3 ? 3 : 4)); m.t0 = now; m.nextAt = now + 600; }
@@ -7110,24 +7139,35 @@ function ngImg(k, h) { if (CHARS[k]) return AVIMG[k]; const key = k + (h ? "x" :
 const ngRR = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
 /* Le chalet : six fenêtres numérotées. Renvoie leurs rectangles. */
 function ngWins(b) { const cw = b.w / 3, top = b.y + b.h * .15, rh = (b.h * .85) / 2, pw = Math.min(cw * .74, rh * .8), ph = Math.min(rh * .7, pw * 1.15); return Array.from({ length: 6 }, (_, i) => ({ x: b.x + cw * (i % 3) + (cw - pw) / 2, y: top + rh * Math.floor(i / 3) + 4, w: pw, h: ph })); }
+/* Le décor ne change pas : dessiné une fois hors écran, puis recopié. Seuls les lutins sont redessinés à chaque image. */
+const NGC = {};
+function ngLayer(key, b, frost, noNum, draw) {
+  const z = Math.min(1.5, devicePixelRatio || 1), k = `${key}:${Math.round(b.w)}x${Math.round(b.h)}:${frost ? 1 : 0}${noNum ? 1 : 0}`; let L = NGC[k]; if (L) return L;
+  Object.keys(NGC).filter(q => q.startsWith(key + ":")).slice(0, -2).forEach(q => { delete NGC[q]; });
+  L = document.createElement("canvas"); L.width = Math.ceil((b.w + 24) * z); L.height = Math.ceil((b.h + 24) * z); const x = L.getContext("2d"); x.scale(z, z); x.translate(12 - b.x, 12 - b.y); draw(x); return NGC[k] = L;
+}
 function ngChalet(c, b, m, t, o) {
-  const W = ngWins(b), roof = b.y + b.h * .13;
-  c.fillStyle = "#7b4a2b"; c.fillRect(b.x, roof, b.w, b.y + b.h - roof);
-  c.strokeStyle = "rgba(30,14,6,.45)"; c.lineWidth = 2; for (let y = roof + 16; y < b.y + b.h; y += 20) { c.beginPath(); c.moveTo(b.x, y); c.lineTo(b.x + b.w, y); c.stroke(); }
-  c.fillStyle = "#f4f7fc"; c.strokeStyle = "#0b1228"; c.lineWidth = 3; c.beginPath(); c.moveTo(b.x - 4, b.y - 4); c.lineTo(b.x + b.w + 4, b.y - 4); c.lineTo(b.x + b.w + 4, roof); for (let i = 8; i >= 0; i--) { const x = b.x + b.w * (i / 8); c.quadraticCurveTo(x + b.w / 16, roof + (i % 2 ? 15 : 7), x, roof); } c.closePath(); c.fill(); c.stroke();
-  W.forEach((r, i) => {
-    const w = m.win[i], gh = o.ghost && o.ghost[i], it = w || gh;
-    c.fillStyle = "#3a2010"; ngRR(c, r.x - 6, r.y - 6, r.w + 12, r.h + 12, 7); c.fill(); c.strokeStyle = "#0b1228"; c.lineWidth = 3; c.stroke();
-    c.save(); ngRR(c, r.x, r.y, r.w, r.h, 3); c.clip();
-    const g = c.createLinearGradient(0, r.y, 0, r.y + r.h); g.addColorStop(0, "#ffdf8e"); g.addColorStop(1, "#f0a23c"); c.fillStyle = o.frost ? "#a9c9e8" : g; c.fillRect(r.x, r.y, r.w, r.h);
-    if (!o.frost && it) { const age = Math.max(0, t - it.at), left = it.until - t, k = gh && !w ? 1 : Math.min(1, age / 260, Math.max(0, left / 220)), im = ngImg(it.k, false), s = r.w * .98, dog = !!CHARS[it.k];
-      if (im && im.naturalWidth) { const ih = dog ? s * .92 : s * 130 / 120, y = r.y + r.h - ih * (dog ? 1 : .96) * k + Math.sin(t / 170 + i * 2) * 2; if (dog) { c.save(); c.beginPath(); c.arc(r.x + r.w / 2, y + s * .46, s * .44, 0, 7); c.clip(); c.drawImage(im, r.x + r.w / 2 - s * .46, y, s * .92, s * .92); c.restore(); c.strokeStyle = "#0b1228"; c.lineWidth = 3; c.beginPath(); c.arc(r.x + r.w / 2, y + s * .46, s * .44, 0, 7); c.stroke(); } else c.drawImage(im, r.x + (r.w - s) / 2 + Math.sin(t / 260 + i) * 3, y, s, ih); } }
-    if (o.frost) { c.strokeStyle = "rgba(255,255,255,.75)"; c.lineWidth = 2; for (let j = 0; j < 4; j++) { const x = r.x + r.w * (.15 + .25 * j), y = r.y + r.h * (.25 + .45 * ((j * 7 + i * 3) % 4) / 4), s = 7; for (let a = 0; a < 3; a++) { const an = a * 1.047 + i; c.beginPath(); c.moveTo(x - Math.cos(an) * s, y - Math.sin(an) * s); c.lineTo(x + Math.cos(an) * s, y + Math.sin(an) * s); c.stroke(); } } }
+  const W = ngWins(b), roof = b.y + b.h * .13, put = L => c.drawImage(L, b.x - 12, b.y - 12, b.w + 24, b.h + 24);
+  put(ngLayer("fond", b, o.frost, o.noNum, c => {
+    c.fillStyle = "#7b4a2b"; c.fillRect(b.x, roof, b.w, b.y + b.h - roof);
+    c.strokeStyle = "rgba(30,14,6,.45)"; c.lineWidth = 2; for (let y = roof + 16; y < b.y + b.h; y += 20) { c.beginPath(); c.moveTo(b.x, y); c.lineTo(b.x + b.w, y); c.stroke(); }
+    c.fillStyle = "#f4f7fc"; c.strokeStyle = "#0b1228"; c.lineWidth = 3; c.beginPath(); c.moveTo(b.x - 4, b.y - 4); c.lineTo(b.x + b.w + 4, b.y - 4); c.lineTo(b.x + b.w + 4, roof); for (let i = 8; i >= 0; i--) { const x = b.x + b.w * (i / 8); c.quadraticCurveTo(x + b.w / 16, roof + (i % 2 ? 15 : 7), x, roof); } c.closePath(); c.fill(); c.stroke();
+    W.forEach((r, i) => {
+      c.fillStyle = "#3a2010"; ngRR(c, r.x - 6, r.y - 6, r.w + 12, r.h + 12, 7); c.fill(); c.strokeStyle = "#0b1228"; c.lineWidth = 3; c.stroke();
+      c.save(); ngRR(c, r.x, r.y, r.w, r.h, 3); c.clip(); const g = c.createLinearGradient(0, r.y, 0, r.y + r.h); g.addColorStop(0, "#ffdf8e"); g.addColorStop(1, "#f0a23c"); c.fillStyle = o.frost ? "#a9c9e8" : g; c.fillRect(r.x, r.y, r.w, r.h);
+      if (o.frost) { c.strokeStyle = "rgba(255,255,255,.75)"; c.lineWidth = 2; for (let j = 0; j < 4; j++) { const x = r.x + r.w * (.15 + .25 * j), y = r.y + r.h * (.25 + .45 * ((j * 7 + i * 3) % 4) / 4), s = 7; for (let a = 0; a < 3; a++) { const an = a * 1.047 + i; c.beginPath(); c.moveTo(x - Math.cos(an) * s, y - Math.sin(an) * s); c.lineTo(x + Math.cos(an) * s, y + Math.sin(an) * s); c.stroke(); } } }
+      c.restore();
+      if (o.frost) { c.strokeStyle = "#3a2010"; c.lineWidth = 4; c.beginPath(); c.moveTo(r.x + r.w / 2, r.y); c.lineTo(r.x + r.w / 2, r.y + r.h); c.moveTo(r.x, r.y + r.h / 2); c.lineTo(r.x + r.w, r.y + r.h / 2); c.stroke(); }
+    });
+  }));
+  if (!o.frost) W.forEach((r, i) => {
+    const w = m.win[i], gh = o.ghost && o.ghost[i], it = w || gh; if (!it) return;
+    const age = Math.max(0, t - it.at), left = it.until - t, k = gh && !w ? 1 : Math.min(1, age / 260, Math.max(0, left / 220)), im = ngImg(it.k, false), s = r.w * .98, dog = !!CHARS[it.k]; if (!im || !im.naturalWidth) return;
+    c.save(); c.beginPath(); c.rect(r.x, r.y, r.w, r.h); c.clip(); const ih = dog ? s * .92 : s * 130 / 120, y = r.y + r.h - ih * (dog ? 1 : .96) * k + Math.sin(t / 170 + i * 2) * 2;
+    if (dog) { c.save(); c.beginPath(); c.arc(r.x + r.w / 2, y + s * .46, s * .44, 0, 7); c.clip(); c.drawImage(im, r.x + r.w / 2 - s * .46, y, s * .92, s * .92); c.restore(); c.strokeStyle = "#0b1228"; c.lineWidth = 3; c.beginPath(); c.arc(r.x + r.w / 2, y + s * .46, s * .44, 0, 7); c.stroke(); } else c.drawImage(im, r.x + (r.w - s) / 2 + Math.sin(t / 260 + i) * 3, y, s, ih);
     c.restore();
-    c.strokeStyle = "#3a2010"; c.lineWidth = o.frost ? 4 : 0; if (o.frost) { c.beginPath(); c.moveTo(r.x + r.w / 2, r.y); c.lineTo(r.x + r.w / 2, r.y + r.h); c.moveTo(r.x, r.y + r.h / 2); c.lineTo(r.x + r.w, r.y + r.h / 2); c.stroke(); }
-    c.fillStyle = "#fff"; c.strokeStyle = "#0b1228"; c.lineWidth = 2.5; ngRR(c, r.x - 8, r.y + r.h - 2, r.w + 16, 9, 4); c.fill(); c.stroke();
-    if (!o.noNum) ngNum(c, r, i);
   });
+  put(ngLayer("bord", b, o.frost, o.noNum, c => W.forEach((r, i) => { c.fillStyle = "#fff"; c.strokeStyle = "#0b1228"; c.lineWidth = 2.5; ngRR(c, r.x - 8, r.y + r.h - 2, r.w + 16, 9, 4); c.fill(); c.stroke(); if (!o.noNum) ngNum(c, r, i); })));
   return W;
 }
 function ngNum(c, r, i) { const x = r.x - 2, y = r.y - 1; c.beginPath(); c.arc(x, y, 14, 0, 7); c.fillStyle = "#ffc633"; c.fill(); c.strokeStyle = "#0b1228"; c.lineWidth = 3; c.stroke(); c.fillStyle = "#0b1228"; c.font = "900 17px system-ui,sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(i + 1, x, y + 1); }
@@ -7152,8 +7192,12 @@ MINI_UI.neige = {
     el.innerHTML = `<div id="ngtop"></div><div class="ngstage"><canvas id="ngc" role="img" aria-label="Ton poste dans la bataille de boules de neige"></canvas><p class="ngswap" id="ngswap" hidden></p></div><p class="nghow" id="nghow" aria-live="polite"></p>`;
     const cv = el.querySelector("#ngc"), c = cv.getContext("2d"), S = this.S = { mode: "", fx: [], ghost: {}, bx: .5, by: .5, tx: .5, ty: .5, dig: 0, digA: 0, toss: [], ang: 0, spun: 0, drag: null, puff: 0, sent: 0, note: "", noteT: 0 };
     let W = 0, H = 0, raf = 0, lastS = "";
-    const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); if (r.width && (Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1)) { W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; } c.setTransform(cv.width / W || 1, 0, 0, cv.height / H || 1, 0, 0); };
+    const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(1.5, devicePixelRatio || 1); if (r.width && (Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1)) { W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; } c.setTransform(cv.width / W || 1, 0, 0, cv.height / H || 1, 0, 0); };
     const say = (t, ms = 1400) => { S.note = t; S.noteT = performance.now() + ms; };
+    /* Poste plein : on encourage, et une moufle à son prénom se lève chez les autres */
+    const yell = () => { const n = performance.now(); if (n - (S.yellT || 0) < 700) return; S.yellT = n; live("cheer"); say(["Allez !", "Plus vite !", "Visez bien !", "Hourra !"][Math.floor(n / 700) % 4], 600); play("select", { vol: .35, rate: 1.3 }); buzz(15); };
+    const full = M => S.mode === "pelle" ? M.snow >= NG_SNOW : S.mode === "forme" && M.balls.length >= NG_BALLS;
+    this.cheer = name => { S.moufles = (S.moufles || []).slice(-3); S.moufles.push({ t: performance.now(), name, x: .16 + .68 * Math.random() }); if (S.mode === "tir") buzz(10); };
     const boxTir = () => ({ x: 12, y: 8, w: W - 24, h: H * .6 }), boxGuet = () => ({ x: 8, y: 8, w: W - 16, h: H - 16 });
     const rest = () => ({ x: W / 2, y: H * .76 });
     const aim = p => { const r = rest(), b = boxTir(), dx = r.x - p.x, dy = Math.max(0, p.y - r.y), sway = Math.min(1, (performance.now() - S.drag.t) / 2500) * (G.mini.easy ? 3 : G.mini.hard ? 14 : 7), t = performance.now() / 1000; return { x: r.x + dx * 2 + Math.sin(t * 3.1) * sway, y: b.y + b.h - (dy - 8) * (b.h / (H * .3)) + Math.cos(t * 2.3) * sway, dy }; };
@@ -7162,6 +7206,7 @@ MINI_UI.neige = {
     cv.addEventListener("contextmenu", e => e.preventDefault());
     cv.addEventListener("pointerdown", e => { const M = ready(); if (!M) return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {} audio(); const p = pos(e);
       if (S.mode === "tir") { const r = rest(); if (!M.balls.length) { say("Plus de boule !"); play("error", { vol: .4 }); return; } if (Date.now() - S.sent < 350) return; if (Math.hypot(p.x - r.x, p.y - r.y) < 90) S.drag = { x: p.x, y: p.y, ox: p.x - r.x, oy: p.y - r.y, t: performance.now(), id: e.pointerId }; return; }
+      if (S.mode === "forme" && full(M)) { yell(); return; }
       S.drag = { x: p.x, y: p.y, sx: p.x, sy: p.y, a: Math.atan2(p.y - H * .5, p.x - W / 2), t: performance.now(), id: e.pointerId };
       if (S.mode === "guet") { S.tx = p.x / W; S.ty = p.y / H; } });
     cv.addEventListener("pointermove", e => { const M = ready(), D = S.drag; if (!M || !D || D.id !== e.pointerId) return; const p = pos(e);
@@ -7176,16 +7221,23 @@ MINI_UI.neige = {
       if (M && S.mode === "tir" && e.type !== "pointercancel" && M.balls.length) { const A = aim(D); if (A.dy > 20) shoot(M, A); else say("Tire plus fort vers le bas !"); }
       S.drag = null; };
     cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
-    function dig(M, x) { if (M.snow + S.toss.length >= NG_SNOW) { say("Le tas est plein !"); play("error", { vol: .3 }); return; } S.digA = performance.now(); S.dig++; play("feutre3", { vol: .55, rate: .8 + S.dig * .12 }); buzz(18); if (S.dig >= NG_DIG) { S.dig = 0; S.toss.push(performance.now()); play("select", { vol: .4 }); intent("ngdig"); } }
+    function dig(M, x) { if (M.snow + S.toss.length >= NG_SNOW) { yell(); return; } S.digA = performance.now(); S.dig++; play("feutre3", { vol: .55, rate: .8 + S.dig * .12 }); buzz(18); if (S.dig >= NG_DIG) { S.dig = 0; S.toss.push(performance.now()); play("select", { vol: .4 }); intent("ngdig"); } }
     function shoot(M, A) { const b = boxTir(), R = ngWins(b), q = M.balls[0], mg = q === 2 ? 16 : 5; let w = -1; R.forEach((r, i) => { if (A.x > r.x - mg && A.x < r.x + r.w + mg && A.y > r.y - mg && A.y < r.y + r.h + mg) w = i; });
       S.sent = Date.now(); play("glitch", { vol: .25, rate: 1.6 }); buzz(35); intent("ngshoot", { w, u: (A.x - b.x) / b.w, v: (A.y - b.y) / b.h }); }
     this.onLast = (M, first) => { const l = M.last; if (!l || first) return; S.fx.push({ t: performance.now(), ...l }); if (l.k) S.ghost[l.w] = { k: l.k, at: 0, until: 9e15, off: performance.now() + NG_FLY };
       const at = calm() ? 0 : NG_FLY; setTimeout(() => { if (l.k && CHARS[l.k]) { bark(l.k); buzz([120, 50, 120]); say(`Oh non, ${CHARS[l.k].name} !`, 1900); } else if (l.k) { play("tampon", { vol: .7 }); setTimeout(() => play("ok", { vol: .45, rate: l.k === "chef" ? .8 : 1.1 }), 120); buzz([30, 30, 60]); say(l.k === "chef" ? "LE CHEF ! +3" : "Touché !"); } else { play("drop", { vol: .35 }); say(l.w >= 0 ? "Fenêtre vide !" : "Raté !"); } }, at); };
     this.turn = () => { S.drag = null; S.spun = 0; S.dig = 0; S.wait = 0; S.toss = []; S.mode = ""; };
-    const night = () => { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#0c1734"); g.addColorStop(1, "#2a4a80"); c.fillStyle = g; c.fillRect(0, 0, W, H); };
+    this.arrive = q => { S.inn = { t: performance.now(), q }; play("feutre1", { vol: .4 }); buzz(12); };
+    const extras = now => {
+      if (S.inn) { const k = (now - S.inn.t) / 380; if (k >= 1) S.inn = null; else { const y1 = S.mode === "tir" ? H * .76 : H * .5; ngBall(c, -20 + (W / 2 + 20) * k, y1 - Math.sin(k * 3.14) * H * .16, 20, S.inn.q); } }
+      S.moufles = (S.moufles || []).filter(f => now - f.t < 1300);
+      S.moufles.forEach(f => { const k = (now - f.t) / 1300, up = Math.min(1, k * 5) * Math.min(1, (1 - k) * 5), x = f.x * W, y = H + 34 - 74 * up; c.save(); c.translate(x, y); c.rotate(Math.sin(now / 70) * .22); c.lineWidth = 3.5; c.strokeStyle = "#0b1228"; c.fillStyle = "#d42a20"; c.beginPath(); c.moveTo(-15, 20); c.lineTo(-15, -6); c.arc(0, -8, 15, 3.1416, 0); c.lineTo(15, 20); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.ellipse(-19, 2, 7, 11, .5, 0, 7); c.fill(); c.stroke(); c.fillStyle = "#fff"; ngRR(c, -18, 16, 36, 12, 5); c.fill(); c.stroke(); c.restore(); text(f.name, x, y - 34, 13); });
+    };
+    let sky = null, skyH = 0; const night = () => { if (skyH !== H) { skyH = H; sky = c.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#0c1734"); sky.addColorStop(1, "#2a4a80"); } c.fillStyle = sky; c.fillRect(0, 0, W, H); };
     const flakes = t => { c.fillStyle = "rgba(255,255,255,.75)"; for (let i = 0; i < 22; i++) { const x = (prand(i) * W + Math.sin(t / 900 + i) * 12 + W) % W, y = (prand(i + 40) * H + t * (.02 + prand(i + 9) * .03)) % H; c.beginPath(); c.arc(x, y, 1.2 + prand(i + 3) * 1.8, 0, 7); c.fill(); } };
-    const text = (s, x, y, px, col = "#fff") => { c.font = `900 ${px}px ${getComputedStyle(document.body).fontFamily}`; c.textAlign = "center"; c.textBaseline = "middle"; c.lineWidth = 6; c.lineJoin = "round"; c.strokeStyle = "#0b1228"; const mw = W - 24; c.strokeText(s, x, y, mw); c.fillStyle = col; c.fillText(s, x, y, mw); };
-    const flying = (b, from) => { const now = performance.now(); S.fx = S.fx.filter(f => now - f.t < NG_FLY + 900); S.fx.forEach(f => { const k = (now - f.t) / NG_FLY, x1 = b.x + b.w * f.u, y1 = b.y + b.h * f.v; if (k < 1) { const x = from.x + (x1 - from.x) * k, y = from.y + (y1 - from.y) * k - Math.sin(k * Math.PI) * H * .12; ngBall(c, x, y, 24 - 12 * k, f.q); } else { const kk = (now - f.t - NG_FLY) / 900; ngSplat(c, x1, y1, kk, f.q === 2 ? 1.25 : 1); if (f.k && !CHARS[f.k]) { const im = ngImg(f.k, true), s = 58; if (im && im.naturalWidth && kk < .8) { c.save(); c.translate(x1, y1 + 190 * kk * kk - 40 * kk); c.rotate(kk * 2.4); c.drawImage(im, -s / 2, -s / 2, s, s * 1.08); c.restore(); } } } }); Object.keys(S.ghost).forEach(i => { if (now > S.ghost[i].off) delete S.ghost[i]; }); };
+    const FONT = getComputedStyle(document.body).fontFamily; const text = (s, x, y, px, col = "#fff") => { c.font = `900 ${px}px ${FONT}`; c.textAlign = "center"; c.textBaseline = "middle"; c.lineWidth = 6; c.lineJoin = "round"; c.strokeStyle = "#0b1228"; const mw = W - 24; c.strokeText(s, x, y, mw); c.fillStyle = col; c.fillText(s, x, y, mw); };
+    const flying = (b, from) => { const now = performance.now(); S.fx = S.fx.filter(f => now - f.t < NG_FLY + 900); S.fx.forEach(f => { const k = (now - f.t) / NG_FLY, x1 = b.x + b.w * f.u, y1 = b.y + b.h * f.v; if (k < 1) { const x = from.x + (x1 - from.x) * k, y = from.y + (y1 - from.y) * k - Math.sin(k * Math.PI) * H * .12; ngBall(c, x, y, 24 - 12 * k, f.q); } else { const kk = (now - f.t - NG_FLY) / 900; ngSplat(c, x1, y1, kk, f.q === 2 ? 1.25 : 1); if (f.k && CHARS[f.k] && kk < 1) { const im = ngImg(f.k), R = 32, sh = kk > .45 ? Math.sin(kk * 60) * .14 : 0; c.save(); c.translate(x1, y1); c.rotate(sh); c.beginPath(); c.arc(0, 0, R, 0, 7); c.fillStyle = "#ffc633"; c.fill(); c.save(); c.clip(); if (im && im.naturalWidth) c.drawImage(im, -R, -R, R * 2, R * 2); c.restore(); c.strokeStyle = "#0b1228"; c.lineWidth = 3; c.stroke(); if (kk < .55) { c.beginPath(); c.moveTo(-R, -8); c.quadraticCurveTo(-R * .9, -R * 1.35, 0, -R * 1.3); c.quadraticCurveTo(R * .9, -R * 1.35, R, -8); c.quadraticCurveTo(R * .5, -16, 0, -9); c.quadraticCurveTo(-R * .5, -16, -R, -8); c.fillStyle = "#fff"; c.fill(); c.stroke(); } else { c.fillStyle = "#fff"; for (let i = 0; i < 12; i++) { const a = i * .52, r = R + 60 * (kk - .55) * 2; c.beginPath(); c.arc(Math.cos(a) * r, Math.sin(a) * r, 4 * (1 - kk) * 2, 0, 7); c.fill(); } } c.restore(); }
+      if (f.k && !CHARS[f.k]) { const im = ngImg(f.k, true), s = 58; if (im && im.naturalWidth && kk < .8) { c.save(); c.translate(x1, y1 + 190 * kk * kk - 40 * kk); c.rotate(kk * 2.4); c.drawImage(im, -s / 2, -s / 2, s, s * 1.08); c.restore(); } } } }); Object.keys(S.ghost).forEach(i => { if (now > S.ghost[i].off) delete S.ghost[i]; }); };
     const frame = () => {
       raf = requestAnimationFrame(frame); const M = G && G.mini; if (!M || M.kind !== "neige" || M.result || !cv.isConnected) return; size(); if (!W) return;
       const now = performance.now(), t = hostNow();
@@ -7201,7 +7253,7 @@ MINI_UI.neige = {
         const sx = S.drag ? Math.max(60, Math.min(W - 60, S.drag.x)) : W / 2, sy = gy + 40 - lift * 74 - (S.drag ? Math.max(0, S.drag.sy - S.drag.y) * .4 : Math.sin(t / 420) * 5); c.save(); c.translate(sx, sy); c.rotate(-.12 + lift * .3); c.lineWidth = 4; c.fillStyle = "#a5652f"; ngRR(c, -6, -8, 12, 128, 5); c.fill(); c.stroke(); c.fillStyle = "#d42a20"; c.beginPath(); c.moveTo(-34, -58); c.lineTo(34, -58); c.lineTo(30, -8); c.quadraticCurveTo(0, 14, -30, -8); c.closePath(); c.fill(); c.stroke(); if (S.dig || lift) { c.fillStyle = "#fff"; c.beginPath(); c.ellipse(0, -52, 34, 10 + 8 * (S.dig || NG_DIG), 0, 0, 7); c.fill(); c.stroke(); } c.restore();
         S.toss.forEach(q => { const z = (now - q) / 600; ngBall(c, W / 2 + (W * .5) * z, gy - 40 - Math.sin(z * 3.14) * H * .3, 30 * (1 - z * .5), 1); });
         for (let i = 0; i < NG_DIG; i++) { c.beginPath(); c.arc(W / 2 + (i - 1) * 34, 34, 11, 0, 7); c.fillStyle = i < S.dig ? "#3ddc84" : "rgba(255,255,255,.18)"; c.fill(); c.strokeStyle = "#0b1228"; c.lineWidth = 3; c.stroke(); }
-        if (M.snow >= NG_SNOW) text("Tas plein ! Encourage les autres", W / 2, H * .3, 18, "#ffc633"); else if (!S.drag && now - S.digA > 2500) { const y = H * .42 - ((t / 9) % 50); text("↑", W / 2, y, 46, "#ffc633"); }
+        if (M.snow >= NG_SNOW) text("Tas plein ! Touche pour encourager", W / 2, H * .3, 18, "#ffc633"); else if (!S.drag && now - S.digA > 2500) { const y = H * .42 - ((t / 9) % 50); text("↑", W / 2, y, 46, "#ffc633"); }
       } else if (S.mode === "forme") {
         flakes(t); const cx = W / 2, cy = H * .5, R = Math.min(W * .36, H * .34), can = M.snow > 0 && M.balls.length < NG_BALLS, p = Math.min(1.32, S.spun);
         const arc = (a, b2, col, w = 20) => { c.beginPath(); c.arc(cx, cy, R, -1.571 + a / 1.32 * 6.283, -1.571 + b2 / 1.32 * 6.283); c.strokeStyle = col; c.lineWidth = w; c.lineCap = "butt"; c.stroke(); };
@@ -7210,12 +7262,13 @@ MINI_UI.neige = {
         else if (now - S.puff < 700) ngSplat(c, cx, cy, (now - S.puff) / 700, 2);
         else if (can && !S.wait) { c.save(); c.translate(cx, cy); c.rotate(S.ang); const r = R * (.4 + .24 * Math.min(1, p)), wob = Math.max(0, 1 - p); c.beginPath(); for (let i = 0; i <= 30; i++) { const a = i / 30 * 6.283, k = r * (1 + wob * .2 * Math.sin(i * 1.9) + wob * .1 * Math.cos(i * 3.1)); c[i ? "lineTo" : "moveTo"](Math.cos(a) * k, Math.sin(a) * k); } c.closePath(); c.fillStyle = "#eef5fd"; c.fill(); c.strokeStyle = "#0b1228"; c.lineWidth = 4; c.stroke(); c.fillStyle = "#b9cfe9"; [[-.3, -.2], [.25, .3], [.35, -.3]].forEach(([x, y]) => { c.beginPath(); c.ellipse(x * r, y * r, r * .14, r * .09, 0, 0, 7); c.fill(); }); c.restore();
           if (!S.drag && !p) { const a = t / 420; c.beginPath(); c.arc(cx + Math.cos(a) * R * .72, cy + Math.sin(a) * R * .72, 12, 0, 7); c.fillStyle = "#ffc633"; c.fill(); c.strokeStyle = "#0b1228"; c.lineWidth = 3; c.stroke(); } if (p >= 1 && p <= 1.2) text("LÂCHE !", cx, cy, 34, "#3ddc84"); }
-        else if (!can && !S.wait) text(M.snow < 1 ? "Plus de neige ! Appelle la Pelle" : "Réserve pleine ! Au Tireur de jouer", cx, cy, 17, "#ffc633");
+        else if (!can && !S.wait) text(M.snow < 1 ? "Plus de neige ! Appelle la Pelle" : "Réserve pleine ! Touche pour encourager", cx, cy, 17, "#ffc633");
       } else if (S.mode === "guet" || S.mode === "voir") {
         const b = boxGuet(); ngChalet(c, b, M, t, { ghost: S.ghost, noNum: 1 }); flying(b, { x: W / 2, y: H + 20 });
         S.bx += (S.tx - S.bx) * .3; S.by += (S.ty - S.by) * .3; const r = Math.min(W * .235, H * .23), x = S.bx * W, y = S.by * H, gap = r * .62;
-        if (!S.dark || S.dark.width !== cv.width || S.dark.height !== cv.height) { S.dark = document.createElement("canvas"); S.dark.width = cv.width; S.dark.height = cv.height; } const d = S.dark.getContext("2d"), z = cv.width / W; d.setTransform(z, 0, 0, z, 0, 0); d.globalCompositeOperation = "source-over"; d.clearRect(0, 0, W, H); d.fillStyle = "rgb(6,10,24)"; d.fillRect(0, 0, W, H); d.globalCompositeOperation = "destination-out"; [-gap, gap].forEach(o => { d.beginPath(); d.arc(x + o, y, r, 0, 7); d.fill(); }); c.drawImage(S.dark, 0, 0, W, H);
-        c.save(); c.beginPath(); c.rect(-9, -9, W + 18, H + 18); [-gap, gap].forEach(o => { c.moveTo(x + o + r + 3, y); c.arc(x + o, y, r + 3, 0, 7, true); }); c.strokeStyle = "#0b1228"; c.restore(); ngWins(b).forEach((q, i) => ngNum(c, q, i));
+        /* tout est noir sauf les deux ronds : le contour de l'écran moins la forme des jumelles */
+        { const an = Math.acos(gap / r); c.beginPath(); c.rect(-9, -9, W + 18, H + 18); c.moveTo(x - gap + r * Math.cos(an), y + r * Math.sin(an)); c.arc(x - gap, y, r, an, 6.283 - an); c.arc(x + gap, y, r, 3.1416 + an, 3.1416 - an + 6.283); c.closePath(); c.fillStyle = "rgb(6,10,24)"; c.fill("evenodd"); }
+        ngWins(b).forEach((q, i) => ngNum(c, q, i));
         const ang = Math.acos(gap / r); c.beginPath(); c.arc(x - gap, y, r, ang, 6.283 - ang); c.arc(x + gap, y, r, 3.1416 + ang, 3.1416 - ang + 6.283); c.closePath(); c.strokeStyle = "#ffc633"; c.lineWidth = 5; c.stroke();
       } else {
         const b = boxTir(), r = rest(), clear = M.post.guet === LS.id; flakes(t); ngChalet(c, b, M, t, { frost: !clear, ghost: S.ghost });
@@ -7230,7 +7283,8 @@ MINI_UI.neige = {
         if (!M.balls.length) text("Plus de boule ! Réclame !", W / 2, H * .93, 18, "#ffc633");
         flying(b, r);
       }
-      if (now < S.noteT) text(S.note, W / 2, S.mode === "forme" ? H * .06 + 12 : S.mode === "pelle" ? H * .2 : H * .5, 26, "#fff");
+      extras(now);
+      if (now < S.noteT) text(S.note, W / 2, S.mode === "forme" ? H * .06 + 12 : S.mode === "pelle" ? H * .2 : S.mode === "tir" ? H * .655 : H * .5, 26, "#fff");
     };
     raf = requestAnimationFrame(frame); this.dbg = () => ({ W, H, rest: rest(), wins: ngWins(boxTir()), mode: S.mode, box: boxTir(), spun: S.spun });
     let beat = 0; const iv = setInterval(() => { const M = ready(), tm = el.querySelector(".btimer"), sw = el.querySelector("#ngswap"); if (!M || !tm) return; const left = M.end - hostNow(); tm.textContent = mmss(left); tm.classList.toggle("urgent", left < 15000); if (left < 15000 && Date.now() - beat > 1000) { beat = Date.now(); play("tick", { vol: .25, rate: .7 }); }
@@ -7239,6 +7293,7 @@ MINI_UI.neige = {
   },
   update(el, m, prev) {
     const first = !prev || !prev.go; if (m.last && (!prev || !prev.last || prev.last.n !== m.last.n)) this.onLast && this.onLast(m, first);
+    if (prev && prev.go && !m.result && prev.rotN === m.rotN) { const P0 = ngMine(m); if (m.snow > prev.snow && P0.includes("forme") && !P0.includes("pelle")) this.arrive && this.arrive(1); if (m.balls.length > prev.balls.length && P0.includes("tir") && !P0.includes("forme")) this.arrive && this.arrive(m.balls[m.balls.length - 1]); }
     if (m.result) { el.querySelectorAll(".ngstage,#nghow,#ngtop").forEach(x => { x.hidden = true; }); return; }
     const P = ngMine(m), sig = P.join();
     if (prev && prev.go && prev.rotN !== m.rotN) { const was = ["pelle", "forme", "guet", "tir"].filter(p => prev.post[p] === LS.id).join(); if (was !== sig) { this.turn && this.turn(); play("open", { vol: .6 }); buzz([40, 60, 40]); const p = P.includes("tir") ? "tir" : P[P.length - 1]; bigWord({ tir: "AU TIR !", guet: "AU GUET !", forme: "AUX BOULES !", pelle: "À LA PELLE !" }[p] || "", P.length > 1 && p === "forme" ? "Tu creuses et tu roules la neige." : NG_HOW[p]); } }
@@ -7246,10 +7301,26 @@ MINI_UI.neige = {
     setHTML(el.querySelector("#ngtop"), `<div class="bombtop"><span class="btimer" data-end="${m.end}"></span><span class="ngscore"><img src="${elfURL("lutin")}" alt="">${m.hits}<small>/${ngGoal(m)}</small></span></div>
       <ul class="ngchain" aria-label="La chaîne">${cell("pelle", "Pelle", m.snow, NG_SNOW)}${cell("forme", "Boules", m.balls.length, NG_BALLS)}${m.post.guet === m.post.tir ? "" : cell("guet", "Guet")}${cell("tir", "Tir")}</ul>`); tickTimer(el);
   },
+  /* Victoire : l'avalanche. La neige remplit l'écran, les lutins déboulent, puis tout glisse et découvre le rapport. Toucher pour passer. */
+  seance(m, done) {
+    if (m.result !== "win" || calm()) return done(true);
+    const cv = document.createElement("canvas"); cv.className = "avalanche"; cv.setAttribute("aria-hidden", "true"); document.body.appendChild(cv); const W = innerWidth, H = innerHeight, d = Math.min(2, devicePixelRatio || 1), c = cv.getContext("2d"); cv.width = W * d; cv.height = H * d; c.scale(d, d);
+    const t0 = performance.now(), wait = NG_FLY + 250, IN = 1150, HOLD = 900, OUT = 650; let raf = 0, over = false, boom = 0, shown = false;
+    const show = () => { if (!shown) { shown = true; done(false); } }, end = () => { if (over) return; over = true; cancelAnimationFrame(raf); cv.remove(); show(); };
+    const elves = Array.from({ length: 6 }, (_, i) => ({ x: W * (.1 + .16 * i), v: .75 + prand(i + 5) * .5, r: prand(i) * 6, k: i === 2 ? "chef" : "lutin" }));
+    const edge = (y, t) => { c.beginPath(); c.moveTo(-5, -20); for (let i = 0; i <= 12; i++) { const x = W * i / 12; c.lineTo(x, y + Math.sin(i * 1.7 + t / 160) * 16 + (i % 2 ? 12 : -8)); } c.lineTo(W + 5, -20); c.closePath(); };
+    const frame = () => { raf = requestAnimationFrame(frame); const t = performance.now() - t0 - wait; if (t < 0) return; c.clearRect(0, 0, W, H); if (!boom) { boom = 1; hitSnd("drum"); buzz([60, 40, 60, 40, 200]); }
+      const a = Math.min(1, t / IN), y = (H + 50) * a * a, off = t > IN + HOLD ? (H + 90) * Math.pow(Math.min(1, (t - IN - HOLD) / OUT), 2) : 0; if (off) show();
+      c.save(); c.translate(0, off); c.fillStyle = "#eef5fd"; c.strokeStyle = "#0b1228"; c.lineWidth = 5; edge(y, t); c.fill(); c.stroke(); c.fillStyle = "#c6daf0"; for (let i = 0; i < 26; i++) { const yy = prand(i + 60) * H; if (yy < y - 30) { c.beginPath(); c.ellipse(prand(i) * W, yy, 14 + prand(i + 9) * 18, 5 + prand(i + 3) * 5, 0, 0, 7); c.fill(); } }
+      elves.forEach((e, i) => { const im = ngImg(e.k, true), s = e.k === "chef" ? 104 : 78, yy = Math.min(H * (.62 + .1 * (i % 3)), -60 + (y + 40) * e.v), sp = Math.min(1, t / (IN * 1.1)); if (im && im.naturalWidth) { c.save(); c.translate(e.x, yy); c.rotate((1 - sp) * 9 + (e.r - 3) * .12); c.drawImage(im, -s / 2, -s / 2, s, s * 1.08); c.restore(); } });
+      if (t > IN * .8) { const z = Math.min(1, (t - IN * .8) / 260), px = Math.min(64, W * .15); c.save(); c.translate(W / 2, H * .3); c.rotate(-.06); c.scale(z, z); c.font = `400 ${px}px ${getComputedStyle(document.documentElement).getPropertyValue("--display") || "system-ui"}`; c.textAlign = "center"; c.lineJoin = "round"; c.lineWidth = 12; c.strokeStyle = "#0b1228"; c.strokeText("AVALANCHE !", 0, 0, W - 20); c.fillStyle = "#ffc633"; c.fillText("AVALANCHE !", 0, 0, W - 20); c.restore(); }
+      c.restore(); if (t > IN + HOLD + OUT) end(); };
+    raf = requestAnimationFrame(frame); cv.addEventListener("click", end); const guard = setTimeout(end, wait + IN + HOLD + OUT + 1500); miniClean.push(() => { clearTimeout(guard); over = true; cancelAnimationFrame(raf); cv.remove(); });
+  },
   finale(m) { const w = m.result === "win"; return `<div class="ngfin ${m.result}"><img src="${elfURL("chef", w)}" alt=""><img src="${elfURL("lutin", w)}" alt=""><img src="${elfURL("lutin", w)}" alt=""></div>`; },
   reveal(m) {
     const ids = phoneIds().filter(id => m.st[id]), s = (n, a, b) => `${n} ${n > 1 ? b : a}`;
-    return `<p>${m.result === "win" ? "Les lutins se rendent, couverts de neige\u00a0!" : `Le temps est écoulé : ${s(m.hits, "lutin touché", "lutins touchés")} sur ${ngGoal(m)}. Les autres filent en ricanant.`}${m.dogs ? ` Et ${s(m.dogs, "boule", "boules")} sur les chiens…` : ""}</p>${ids.length ? `<ul class="ngtab">${ids.map(id => { const q = m.st[id]; return `<li><b>${pname(id)}</b><span>${[q.hit ? s(q.hit, "lutin", "lutins") : "", q.roll ? s(q.roll, "boule roulée", "boules roulées") : "", q.dig ? s(q.dig, "tas creusé", "tas creusés") : ""].filter(Boolean).join(", ") || "a bien crié !"}</span></li>`; }).join("")}</ul>` : ""}`;
+    return `<p>${m.result === "win" ? "Les lutins se rendent, couverts de neige\u00a0!" : `Le temps est écoulé : ${s(m.hits, "lutin touché", "lutins touchés")} sur ${ngGoal(m)}. ${ngGoal(m) - m.hits <= 2 ? `À ${ngGoal(m) - m.hits > 1 ? "deux lutins" : "un lutin"} près !` : "Les autres filent en ricanant."}`}${m.dogs ? ` Et ${s(m.dogs, "boule", "boules")} sur les chiens…` : ""}</p>${ids.length ? `<ul class="ngtab">${ids.map(id => { const q = m.st[id]; return `<li><b>${pname(id)}</b><span>${[q.hit ? s(q.hit, "point", "points") : "", q.roll ? s(q.roll, "boule roulée", "boules roulées") : "", q.dig ? s(q.dig, "tas creusé", "tas creusés") : ""].filter(Boolean).join(", ") || "a bien crié !"}</span></li>`; }).join("")}</ul>` : ""}`;
   }
 };
 
@@ -7428,13 +7499,13 @@ function updateHud() {
   }
   if (!G || !$("#hud")) return;
   const mx = maxSlices(G), left = mx - G.errors;
-  if (mx > 6) setHTML($("#hsl"), `<span class="slice${left ? "" : " eaten"}"></span><b class="xn">× ${left}</b><span class="sr">${left} parts restantes</span>`);
+  if (mx > 8) setHTML($("#hsl"), `<span class="slice${left ? "" : " eaten"}"></span><b class="xn">× ${left}</b><span class="sr">${left} parts restantes</span>`);
   else setHTML($("#hsl"), Array.from({ length: mx }, (_, i) => `<span class="slice${i < left ? "" : " eaten"}">${G.phase === "win" && i < left ? `<i class="flame" style="--d:${(i * .15).toFixed(2)}s"></i>` : ""}</span>`).join("") + `<span class="sr">${left} parts restantes</span>`);
   const vb = $(".votebar"); if (vb) { let c = vb.querySelector(".crumbs"); if (!c) { c = document.createElement("div"); c.className = "crumbs"; c.setAttribute("aria-hidden", "true"); vb.prepend(c); }
     setHTML(c, Array.from({ length: Math.min(40, G.errors * 7) }, (_, i) => `<i style="left:${(4 + prand(i + 31) * 92).toFixed(1)}%;--s:${(3 + prand(i + 2) * 4).toFixed(1)}px;--r:${(prand(i) * 90).toFixed(0)}deg"></i>`).join("")); }
   const parts = [`Chapitre ${Math.min(G.ch + 1, 3)}/3`];
   if (G.deadline) { const r = G.deadline - hostNow(); parts.push(`<span class="clock${r < 120000 ? " urgent" : ""}">⏱ ${fmtT(r)}</span>`); }
-  { const h = maxHints(G) - G.hintsUsed; parts.push(G.phase === "chapter" && h ? `<button class="hh" data-a="hint" aria-label="Appeler le Père Noël, ${h} indice${h > 1 ? "s" : ""}">${h} indice${h > 1 ? "s" : ""}</button>` : `<span class="hh">${h} indice${h > 1 ? "s" : ""}</span>`); }
+  if (G.phase !== "mini") { const h = maxHints(G) - G.hintsUsed; parts.push(G.phase === "chapter" && h ? `<button class="hh" data-a="hint" aria-label="Appeler le Père Noël, ${h} indice${h > 1 ? "s" : ""}">${h} indice${h > 1 ? "s" : ""}</button>` : `<span class="hh">${h} indice${h > 1 ? "s" : ""}</span>`); }
   setHTML($("#hme"), parts.join(" · "));
   muteBtn();
 }
@@ -7577,8 +7648,8 @@ function updateLobby() {
     ${isHost ? `<div class="fan" role="group" aria-label="Choisir l'affaire">${STORY_IDS.map((k, i) => `<button class="fcard${G.pick === k ? " on" : ""}" data-a="story" data-story="${k}" aria-pressed="${G.pick === k}" style="--r:${(i - 3.5) * 2.2}deg"><img src="${ART.st[k]}" alt=""><b>${STORIES[k].title}</b></button>`).join("")}<button class="fcard rnd${G.pick === "hasard" ? " on" : ""}" data-a="story" data-story="hasard" aria-pressed="${G.pick === "hasard"}" style="--r:8deg"><span class="qm">?</span><b>Au hasard</b></button></div><p class="cork-help">Le coupable change à chaque partie.</p>` : ""}`);
   if ($("#llv") && isHost) setHTML($("#llv"), `<p class="help">Actuellement : ${LEVELS[G.level].label}, épreuves ${G.minisOn !== false ? "oui" : "non"}.</p><h2 class="h-sec">Niveau</h2><div class="levels">${Object.entries(LEVELS).map(([k, l]) =>
     `<button class="lvl${G.level === k ? " on" : ""}" data-a="level" data-level="${k}" aria-pressed="${G.level === k}"><b>${l.label}</b><small>${l.desc}</small></button>`).join("")}</div>
-    <button class="lvl wide${G.minisOn !== false ? " on" : ""}" data-a="minison" aria-pressed="${G.minisOn !== false}"><b>🎲 Épreuves entre les chapitres : ${G.minisOn !== false ? "oui" : "non"}</b><small>Sans épreuves, la partie est plus courte (environ 20 minutes).</small></button>
-    <button class="lvl wide${G.caches ? " on" : ""}" data-a="caches" aria-pressed="${!!G.caches}"><b>📦 Enveloppes cachées dans la maison : ${G.caches ? "oui" : "non"}</b><small>À activer si les 3 enveloppes de la feuille à imprimer sont cachées.</small></button>`);
+    <button class="lvl wide${G.minisOn !== false ? " on" : ""}" data-a="minison" aria-pressed="${G.minisOn !== false}"><b><i class="ic ic-target" aria-hidden="true"></i>Épreuves entre les chapitres : ${G.minisOn !== false ? "oui" : "non"}</b><small>Sans épreuves, la partie est plus courte (environ 20 minutes).</small></button>
+    <button class="lvl wide${G.caches ? " on" : ""}" data-a="caches" aria-pressed="${!!G.caches}"><b><i class="ic ic-note" aria-hidden="true"></i>Enveloppes cachées dans la maison : ${G.caches ? "oui" : "non"}</b><small>À activer si les 3 enveloppes de la feuille à imprimer sont cachées.</small></button>`);
   if ($("#lfp")) { const F = G.fphoto, have = F && FPhoto.load(F.id); if (F && !have) FPhoto.ask(F.id);
     setHTML($("#lfp"), `<h2 class="h-cork">La photo de famille</h2>${F && have ? `<figure class="fppin"><img src="${FPhoto.load(F.id)}" alt="La photo de famille"></figure>` : `<p class="cork-help">${F ? "Elle arrive sur ce téléphone…" : "Prenez-vous en photo tous ensemble : une épreuve la truquera (bonnets, nez rouges…). Elle reste sur vos téléphones."}</p>`}
       <button class="btn ghost" data-a="fptake">${F ? "Reprendre la photo de famille" : "Prendre la photo de famille"}</button>`); }
@@ -7687,7 +7758,7 @@ function vChapter() {
     <section class="card known" id="known"></section>
     <div id="hints" class="postits"></div>
     <button class="btn ghost" data-a="hint" id="bhint"><i class="ic ic-hint" aria-hidden="true"></i>Demander un indice au Père Noël</button>
-    ${G.caches ? `<button class="btn ghost" data-a="opencaches">📦 Enveloppes cachées dans la maison</button>` : ""}
+    ${G.caches ? `<button class="btn ghost" data-a="opencaches"><i class="ic ic-note" aria-hidden="true"></i>Enveloppes cachées dans la maison</button>` : ""}
   </main><div class="votebar"><div class="vdone" id="vdone" aria-label="Dossiers bouclés"></div>${roles.length || G.code === "SOLO" ? `<p class="vq">${C.mode === "multi" ? nb(C.question.replace(/ Cochez.*/, "")) + "<br><b>Plusieurs réponses</b>" : nb(C.question)}</p>` : ""}${roles.length || G.code === "SOLO" ? `<button class="btn gold" data-a="opensheet" id="bvote">On vote !</button>` : `<p class="vq">Tu suis l'enquête : le vote est aux détectives.</p>`}</div><div class="sheet" id="sheet" hidden></div><div class="sheet" id="sheet2" hidden></div>`;
   const firstGz = !LC(G.ch).gzSeen;
   if (activeRole) panelClean = MOUNT[activeRole]($("#rp"), G.ch);
@@ -7779,7 +7850,7 @@ function drawStrings() {
 const boardHTML = () => ALL.map((id, i) => `<button class="pin${G.board[id] ? " out" : ""}${G.board[id] && boardSeen && !boardSeen[id] ? " fresh" : ""}" data-a="board" data-id="${id}" aria-pressed="${!!G.board[id]}" aria-label="${nm(id)}${G.board[id] ? ", barré" : ""}" style="--tilt:${[-3, 2, -1, 3, -2, 1, 2, -3][i]}deg"><img src="${pic(id)}" alt=""><span>${nm(id)}</span>${G.board[id] ? `<svg class="strike" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 14 Q48 52 90 84"/><path d="M88 12 Q54 46 12 86"/></svg>` : ""}</button>`).join("");
 function voteLine() {
   const vs = voters(), n = vs.filter(id => G.votes[id]).length;
-  if (voteWait()) return `Preuves : ${proofBy().length} sur 2`;
+  if (voteWait()) return `Détectives : ${proofBy().length} sur 2`;
   return G.lock ? "Tout le monde est d'accord !" : vs.length > 1 && !(G.briefed || {})[G.ch] && !G.test ? "On fait le point !" : n && n === vs.length ? "Pas d'accord : parlez-en !" : n ? `On vote ! (${n} vote${n > 1 ? "s" : ""} sur ${vs.length})` : "On vote !";
 }
 function extrasHTML() {
@@ -7787,12 +7858,12 @@ function extrasHTML() {
   if (G.ch === 1 && LC(1).call) h += `<aside class="card hint"><p class="qlabel dark"><i class="ic ic-phone" aria-hidden="true"></i>Message de ${esc(sc.caller.name)}</p><p>${esc(sc.call)}</p></aside>`;
   if (G.ch === 2) {
     const who = me() && me().who, ph = phoneIds(), i = ph.indexOf(LS.id);
-    if (who && sc.interro[who]) h += `<aside class="card interro" id="xinter"><p class="qlabel">🚨 Tu es interrogé${fe(who)} !</p><p>Les détectives vont te demander ton alibi. Lève-toi, main sur le cœur, et dis cette phrase à voix haute, mot pour mot :</p><p class="quote big">${esc(nb("« " + sc.interro[who] + " »"))}</p><p class="help dark">Tu ne sais pas si c'est vrai ou faux. Le polygraphe de Pif, lui, le saura.</p></aside>`;
+    if (who && sc.interro[who]) h += `<aside class="card interro" id="xinter"><p class="qlabel"><i class="ic ic-warn" aria-hidden="true"></i>Tu es interrogé${fe(who)} !</p><p>Les détectives vont te demander ton alibi. Lève-toi, main sur le cœur, et dis cette phrase à voix haute, mot pour mot :</p><p class="quote big">${esc(nb("« " + sc.interro[who] + " »"))}</p><p class="help dark">Tu ne sais pas si c'est vrai ou faux. Le polygraphe de Pif, lui, le saura.</p></aside>`;
     const live = sc.two.filter(id => G.order.some(p => G.players[p] && G.players[p].who === id));
-    h += `<aside class="card"><p class="qlabel">🚨 Interrogatoire</p><p>Suspects : <b>${listNames(sc.two)}</b>. ${live.length ? `${listNames(live)} ${live.length > 1 ? "sont" : "est"} à table : demandez-${live.length > 1 ? "leur leur" : "lui son"} alibi en vrai !` : `${sc.two.every(x => CHARS[x].f) ? "Elles" : "Ils"} ne sont pas à table : l'Oreille a leurs cassettes.`} Ensuite, Pif passe leurs phrases au polygraphe.</p></aside>`;
+    if (!(who && sc.interro[who])) h += `<aside class="card"><p class="qlabel"><i class="ic ic-warn" aria-hidden="true"></i>Interrogatoire</p><p>Suspects : <b>${listNames(sc.two)}</b>. ${live.length ? `${listNames(live)} ${live.length > 1 ? "sont" : "est"} à table : demandez-${live.length > 1 ? "leur leur" : "lui son"} alibi en vrai !` : `${sc.two.every(x => CHARS[x].f) ? "Elles" : "Ils"} ne sont pas à table : l'Oreille a leurs cassettes.`} Ensuite, Pif passe leurs phrases au polygraphe.</p></aside>`;
     if (i >= 0) {
       const mine = ALL.filter((_, k) => k % ph.length === i);
-      h += `<aside class="card" id="xadn"><p class="qlabel">🧬 Fichier ADN${ph.length > 1 ? " (ta partie)" : ""}</p><p class="help dark">${ph.length > 1 ? "Chaque détective a une partie du fichier. Lisez les profils à voix haute pour les comparer avec l'échantillon de Loupe." : "Compare chaque profil avec l'échantillon de la Loupe."}</p><ul class="dnalist">${mine.map(id => `<li>${av(id)}<b>${nm(id)}</b>${dnaHTML(DNA[id])}</li>`).join("")}</ul></aside>`;
+      h += `<aside class="card" id="xadn"><p class="qlabel"><i class="ic ic-flask" aria-hidden="true"></i>Fichier ADN${ph.length > 1 ? " (ta partie)" : ""}</p><p class="help dark">${ph.length > 1 ? "Chaque détective a une partie du fichier. Lisez les profils à voix haute pour les comparer avec l'échantillon de Loupe." : "Compare chaque profil avec l'échantillon de la Loupe."}</p><ul class="dnalist">${mine.map(id => `<li>${av(id)}<b>${nm(id)}</b>${dnaHTML(DNA[id])}</li>`).join("")}</ul></aside>`;
     }
   }
   return h;
@@ -7826,7 +7897,7 @@ function updateChapter() {
   $("#cork") && $("#cork").classList.toggle("linking", !!selPin); if (selPin && $("#cork")) $("#cork").style.setProperty("--th", threadOf(selPin));
   requestAnimationFrame(drawStrings);
   const ck = $("#cork"); if (ck && !ck._ro && window.ResizeObserver) { ck._ro = new ResizeObserver(() => drawStrings()); ck._ro.observe(ck); ck.querySelectorAll("img").forEach(im => im.addEventListener("load", drawStrings, { once: true })); }
-  const bv = $("#bvote"); if (bv) { const w = voteWait(); bv.textContent = voteLine(); bv.classList.toggle("wait", w); if (updateChapter.w === G.gid && !w && G.ch === 2) { updateChapter.w = 0; toast("Deux détectives ont une preuve : le vote est ouvert !", "good"); play("ok", { vol: .5 }); } else if (w) updateChapter.w = G.gid; }
+  const bv = $("#bvote"); if (bv) { const w = voteWait(), q = bv.parentNode.querySelector(".vq"); if (q && G.ch === 2) { if (!q._q) q._q = q.innerHTML; setHTML(q, w ? "Pour voter, il faut une preuve de <b>2 détectives</b>." : q._q); } bv.textContent = voteLine(); bv.classList.toggle("wait", w); if (updateChapter.w === G.gid && !w && G.ch === 2) { updateChapter.w = 0; toast("Deux détectives ont une preuve : le vote est ouvert !", "good"); play("ok", { vol: .5 }); } else if (w) updateChapter.w = G.gid; }
   const b = $("#bhint"); if (b) { const none = left <= 0, done = n >= C.hints.length; b.disabled = none || done; setHTML(b, `<i class="ic ic-hint" aria-hidden="true"></i>` + (done ? "Plus d'indice pour ce chapitre" : none ? "Le Père Noël n'a plus d'indices" : `Demander un indice au Père Noël (reste\u00a0${left})`)); }
   renderCaches();
 }
@@ -7917,7 +7988,7 @@ function renderCaches() {
   s.hidden = false;
   const html = `<div class="sheet-in" role="dialog" aria-modal="true" aria-label="Enveloppes cachées">
     <button class="back" data-a="closecaches">← Retour à l'enquête</button>
-    <p class="qlabel">📦 Enveloppes cachées dans la maison</p>
+    <p class="qlabel"><i class="ic ic-note" aria-hidden="true"></i>Enveloppes cachées dans la maison</p>
     <p class="help dark">Trois enveloppes sont cachées. Chacune contient un code à 4 chiffres : une part de bûche ou un indice en plus. Un seul détective à la fois quitte la table !</p>
     <ol class="cachelist">${CACHES.map(c => `<li class="${G.found.includes(c.code) ? "done" : ""}">${G.found.includes(c.code) ? `<i class="ic ic-check" aria-hidden="true"></i>Trouvée : ` + (c.gift === "part" ? "une part de bûche" : "un indice") : esc(c.riddle)}</li>`).join("")}</ol>
     <div class="joinrow"><input id="ccode" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" aria-label="Code de l'enveloppe"><button class="btn" data-a="cachego">Ouvrir</button></div>
@@ -7929,9 +8000,9 @@ function renderCaches() {
 function vWin() {
   const C = scn().ch[G.ch];
   $app.innerHTML = `${hudHTML()}<main class="wrap">
-    <div class="stamp pop">Chapitre ${G.ch + 1}<br>résolu !</div>
-    <section class="card wires"><svg id="wsvg" role="img" aria-labelledby="wcap"></svg><p class="w-cap" id="wcap"></p></section>
+    <div class="stamp pop">${G.ch === 2 ? "Verdict<br>scellé !" : `Chapitre ${G.ch + 1}<br>résolu !`}</div>
     <section class="card"><p>${nb(C.win)}</p></section>
+    <section class="card wires"><svg id="wsvg" role="img" aria-labelledby="wcap"></svg><p class="w-cap" id="wcap"></p></section>
     <div id="rdybox"></div>
   </main>`;
   updateReady();
@@ -7942,7 +8013,7 @@ function vWin() {
 /* « Prêt ? » avant la suite : personne ne se fait couper sa lecture */
 function updateReady() {
   const box = $("#rdybox"); if (!box) return; const mini = G.phase === "mini", act = mini ? "minicont" : "next";
-  const lab = mini ? (G.test ? "Revenir à la salle" : "Continuer l'enquête") : G.minis && G.minis[G.ch] ? `Épreuve : ${MINI_INFO[G.minis[G.ch]].title}` : G.ch === 0 ? "Chapitre suivant" : G.ch === 1 ? "Direction le labo" : "Le grand final";
+  const lab = mini ? (G.test ? "Revenir à la salle" : G.mini && G.mini.slot === 2 ? "Le grand final" : "Continuer l'enquête") : G.minis && G.minis[G.ch] ? `Épreuve : ${MINI_INFO[G.minis[G.ch]].title}` : G.ch === 0 ? "Chapitre suivant" : G.ch === 1 ? "Direction le labo" : "Le grand final";
   const vs = voters(), R = G.rdy || {}, mine = R[LS.id], wait = vs.filter(id => !R[id]);
   setHTML(box, vs.length < 2 || G.test ? `<button class="btn gold" data-a="${act}">${lab}</button>` : `${mine ? `<p class="help center" aria-live="polite">On attend ${wait.map(pname).join(", ")}…</p>` : `<button class="btn gold" data-a="${act}">${lab}</button>`}
     <ul class="readylist">${vs.map(id => `<li class="${R[id] ? "ok" : ""}">${R[id] ? `<i class="ic ic-check" aria-hidden="true"></i>` : ""}${pname(id)}</li>`).join("")}</ul>
@@ -8025,6 +8096,7 @@ function vEnd() {
   $app.innerHTML = `<div class="confetti" aria-hidden="true">${conf}</div><main class="wrap">
     <div class="stamp pop">Affaire<br>résolue !</div>
     <section class="card culprit">${av(sc.X)}<div><p class="qlabel">La confession</p><p>${esc(nb(sc.confession))}</p></div></section>
+    <section class="card"><p class="qlabel">Les preuves</p><p>${nb(sc.ch[2].proof)}</p></section>
     ${posterHTML()}
     <section class="card gold"><p class="qlabel dark">Et maintenant ?</p><p>${esc(sc.S.treasure).replace("{lieu}", `<b>${esc(lieu())}</b>`)}</p></section>
     <section class="diploma"><img class="dip-badge" src="${ITEMS.badge}" alt=""><p class="dip-k">Police scientifique du réveillon</p><h2>Diplôme de détectives</h2>
@@ -8033,11 +8105,26 @@ function vEnd() {
       <p class="dip-rank">${rank}</p><div class="dip-foot"><span>Le ${date}</span><span class="dip-sign">Le Père Noël</span></div></section>
     <div class="dipbtns"><button class="btn" data-a="dipsave">Garder le diplôme</button><button class="btn ghost" data-a="dipgiant" ${G.code === "SOLO" ? "hidden" : ""}>Diplôme géant sur tous les téléphones</button></div>
     <p class="help center" ${G.code === "SOLO" ? "hidden" : ""}>Le diplôme géant : posez les téléphones comme au grand final, chacun en montre un morceau. Une photo, et c'est un souvenir !</p>
+    <section class="card carolc"><p class="qlabel">Pour finir en beauté</p><p>${phoneIds().length > 1 ? "Posez les téléphones au milieu de la table : chacun joue une note de « Vive le vent »." : "Ton téléphone joue « Vive le vent »."}</p><button class="btn gold" data-a="carillon">Lancer le carillon</button></section>
     ${replayBtn()}
     <button class="mini" data-a="leave">Quitter la salle</button>
     <details class="credits-d"><summary>Crédits</summary><p class="credits">Musiques, bruitages et icônes libres : Kenney.nl, Emma_MA et 3xBlast (OpenGameArt), domaine public / CC0.</p>
     <p class="credits">Voix de synthèse Piper : siwis (CC BY 4.0), UPMC (CC BY-SA 4.0), tom et tjiho (AGPL v3), miro (CC BY-NC-SA 4.0, usage non commercial).</p></details>
   </main>`;
+}
+/* ---------- Le carillon de la famille : « Vive le vent » passe d'un téléphone à l'autre, une note et une lueur chacun ---------- */
+const CARIL = [[659, 1], [659, 1], [659, 2], [659, 1], [659, 1], [659, 2], [659, 1], [784, 1], [523, 1.5], [587, .5], [659, 4], [698, 1], [698, 1], [698, 1.5], [698, .5], [698, 1], [659, 1], [659, 1], [659, .5], [659, .5], [784, 1], [784, 1], [698, 1], [587, 1], [523, 4]], CARIL_B = 285, CARIL_C = ["#ff5a4e", "#ffc633", "#3ddc84", "#62b0ff"];
+const CARIL_MS = () => CARIL.reduce((s, n) => s + n[1], 0) * CARIL_B;
+function playCarillon() {
+  const K = G.carol; if (!K || playCarillon.at === K.at || hostNow() - K.at > 2000) return; playCarillon.at = K.at;
+  const ids = phoneIds(), me = Math.max(0, ids.indexOf(LS.id)), n = Math.max(1, ids.length), o = document.createElement("button"), T = []; o.className = "carillon"; o.setAttribute("aria-label", "Le carillon de la famille, toucher pour fermer"); o.style.setProperty("--cc", CARIL_C[me % 4]);
+  o.innerHTML = `<i class="cr-glow"></i><img src="${ITEMS[["boule_rouge", "boule_or", "boule_verte", "boule_bleue"][me % 4]]}" alt=""><b>${n > 1 ? "Posez les téléphones au milieu de la table" : "Écoute bien…"}</b>`;
+  document.querySelectorAll(".carillon").forEach(x => x.remove()); document.body.appendChild(o); Music.ducking && Music.ducking(true); keepAwake();
+  const close = () => { T.forEach(clearTimeout); if (o.isConnected) o.remove(); Music.ducking && Music.ducking(false); }; o.addEventListener("click", close); mounted.clean.push(close);
+  const hit = (f, d, v) => { bell(f, 0, v); buzz(Math.min(90, d * 45)); o.classList.remove("on"); void o.offsetWidth; o.classList.add("on"); };
+  let b = 0; CARIL.forEach(([f, d], i) => { const at = K.at + b * CARIL_B - hostNow(); b += d; if (i === 0) T.push(setTimeout(() => { o.querySelector("b").textContent = ""; }, Math.max(0, at - 200))); if (i === CARIL.length - 1) return T.push(setTimeout(() => { hit(f * [1, 1.26, 1.5, 2][me % 4], 4, .24); o.querySelector("b").textContent = "Joyeux Noël !"; o.classList.add("fin"); burst(o.querySelector("img"), 40); }, Math.max(0, at)));
+    if (i % n === me && at > -120) T.push(setTimeout(() => hit(f, d, .26), Math.max(0, at))); });
+  T.push(setTimeout(close, K.at + b * CARIL_B - hostNow() + 3200));
 }
 /* ---------- Le diplôme dessiné : à enregistrer, ou en géant sur tous les téléphones ---------- */
 const loadImg = src => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; });
@@ -8103,6 +8190,7 @@ function updateDynamic() {
   if (G.phase === "win") updateReady();
   if (G.phase === "labo") updateLabo();
   if (G.phase === "mini") updateMini();
+  if (G.phase === "end") playCarillon();
 }
 
 /* ============================================================
@@ -8143,6 +8231,7 @@ document.addEventListener("click", e => {
     case "level": sfx(TICK); intent("level", { level: b.dataset.level }); break;
     case "start": intent("start"); break;
     case "wallgo": intent("wallgo"); break;
+    case "carillon": sfx(TICK); intent("carillon"); break;
     case "tab":
       if (panelClean) { try { panelClean(); } catch (x) {} panelClean = null; }
       activeRole = b.dataset.role; LC(G.ch).role = activeRole; saveLS(); sfx(TICK);
