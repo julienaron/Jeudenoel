@@ -1712,12 +1712,12 @@ main.wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .wholist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}
 .whop{position:relative;border:0;background:#fffdf6;padding:5px 5px 4px;transform:rotate(var(--r));box-shadow:0 3px 6px rgba(0,0,0,.4);cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;min-width:0}
 .whop img,.whop .av.blank{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:0}
-.whop>span:not(.av){font:700 1.05rem/1.1 var(--hand);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.whop>span:not(.av):not(.whpic){font:700 1.05rem/1.1 var(--hand);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .whop small{font-size:.72rem;font-weight:800;color:#7a5527;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .whop.taken{filter:grayscale(.6);opacity:.75}
 .whop.on{outline:4px solid var(--gold);outline-offset:2px}
 .whop::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a7a,#b3241b);box-shadow:0 2px 2px rgba(0,0,0,.4);z-index:2}
-.whop .bonnet{position:absolute;left:8%;top:-26%;width:84%;height:auto;z-index:3;pointer-events:none;animation:hatdrop .5s cubic-bezier(.2,.9,.3,1)}
+.whpic{position:relative;display:block;width:100%}.whop .bonnet{position:absolute;overflow:visible;z-index:3;pointer-events:none;animation:hatdrop .5s cubic-bezier(.2,.9,.3,1)}
 @keyframes hatdrop{from{transform:translateY(-40px) rotate(-20deg);opacity:0}}
 .selfie-b{margin-top:12px}
 #lself .mini{display:block;margin:6px auto 0}
@@ -2042,7 +2042,7 @@ body:has(.hud) .globe{top:auto;right:auto;left:10px;bottom:calc(10px + env(safe-
 button.hh{background:var(--gold);color:var(--ink);font-weight:800;padding:0 12px}
 .settings>summary::after,.recall>summary::after,.zlineup>summary::after,.decoys>summary::after{content:"⌄";margin-left:auto;font-size:1.3em;line-height:1}
 .giant p{white-space:normal;width:86%}
-.whop .bonnet{top:-34%}.wholist{padding-top:14px;row-gap:20px}
+.wholist{padding-top:14px;row-gap:20px}
 .p-k+h2,.poster-in h2{font-family:var(--display)}
 .votebar .vq b{color:var(--gold)}
 .mini:disabled{opacity:.4;text-decoration:none}
@@ -2238,6 +2238,22 @@ body:has(#globe):has(#mute) .globe{top:calc(62px + env(safe-area-inset-top))}
 .hhi{display:none}@media (max-width:380px){.hh .hhw{display:none}.hh .hhi{display:inline-block}.hh{white-space:nowrap}}
 @media (max-height:760px){.gzr-role{order:-1}.cell{aspect-ratio:4/5}}
 .pifidle{margin:0 0 8px;min-height:2.9em;font-weight:700;color:var(--ice)}
+
+/* v39 : se déguiser en glissant les dessins */
+.dress .fp-view.sq{width:min(100%,max(200px,100vh - 424px));width:min(100%,max(200px,100dvh - 424px));justify-self:center;min-height:0;transition:border-color .15s}
+.dress .fp-view.sq.over{border-color:var(--gold)}.dress .fp-view.sq.out{border-color:#ff7a6e}
+.dress .fp-view svg#sfsvg{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.dress #sfhow{min-height:2.9em;display:grid;place-items:center}
+#sfbox{position:absolute;border:2px dashed #fff;outline:2px solid rgba(11,18,40,.55);border-radius:6px;pointer-events:none}
+.sfh{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;display:grid;place-items:center;touch-action:none;cursor:pointer;color:var(--ink);font:900 1rem/1 var(--body)}
+.sfh[hidden],#sfbox[hidden]{display:none}
+.sfh::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--gold);border:3px solid var(--ink);z-index:-1}.sfh{z-index:2;isolation:isolate}.sfh.del::before{background:#fff}
+.dress .fp-view .sfh svg{width:18px;height:18px}
+.acctray{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;justify-items:center}
+.acctray .accb{width:100%;max-width:60px;height:auto;aspect-ratio:1;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.acctray .accb svg{pointer-events:none}
+.accgh{position:fixed;left:0;top:0;z-index:5;pointer-events:none;filter:drop-shadow(0 8px 8px rgba(0,0,0,.5))}.accgh svg{width:100%;height:100%;display:block;overflow:visible}
+body:has(.wholist):has(#globe) .globe{position:absolute}   /* au salon, la boule à neige défile avec la page : elle ne cache plus de texte */
 
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js" onload="window.__sbok=1" onerror="window.__sbko=1"></script>
@@ -2873,11 +2889,11 @@ const PHOTO_ANCHORS = {
 };
 /* Les accessoires de la vraie photo : où ils se posent par rapport au nez (dy) et leur taille (k), en tailles de visage */
 const ACC = {
-  bonnet: { t: "tete", dy: -.78, k: 1.15 }, couronne: { t: "tete", dy: -.8, k: .9 }, bois: { t: "tete", dy: -.86, k: 1.4 }, aureole: { t: "tete", dy: -1.02, k: .95 },
-  lunettes: { t: "yeux", dy: -.17, k: .82 }, lunettes_noires: { t: "yeux", dy: -.17, k: .82 }, monocle: { t: "yeux", dy: -.17, k: .7 },
-  nez_rouge: { t: "nez", dy: .02, k: .26 },
-  moustache: { t: "bouche", dy: .2, k: .6 }, barbe: { t: "bouche", dy: .5, k: 1.05 },
-  noeud: { t: "cou", dy: .86, k: .5 }, echarpe: { t: "cou", dy: .88, k: 1.1 }
+  bonnet: { bb: [4, 15, 96, 79], dx: .13, t: "tete", dy: -.78, k: 1.15 }, couronne: { bb: [10, 18, 80, 64], t: "tete", dy: -.8, k: .9 }, bois: { bb: [6, 12, 88, 80], t: "tete", dy: -.86, k: 1.4 }, aureole: { bb: [8, 40, 84, 32], t: "tete", dy: -1.02, k: .95 },
+  lunettes: { bb: [0, 30, 100, 40], t: "yeux", dy: -.17, k: .82 }, lunettes_noires: { bb: [4, 36, 92, 32], t: "yeux", dy: -.17, k: .82 }, monocle: { bb: [14, 20, 58, 78], t: "yeux", dy: -.17, k: .7 },
+  nez_rouge: { bb: [12, 12, 76, 76], t: "nez", dy: .02, k: .26 },
+  moustache: { bb: [0, 33, 100, 31], t: "bouche", dy: .2, k: .6 }, barbe: { bb: [4, 20, 92, 76], t: "bouche", dy: .5, k: 1.05 },
+  noeud: { bb: [5, 24, 90, 52], t: "cou", dy: .86, k: .5 }, echarpe: { bb: [4, 30, 92, 68], t: "cou", dy: .88, k: 1.1 }
 };
 const ACC_BY = t => Object.keys(ACC).filter(e => ACC[e].t === t);
 /* opt : { scene } pour une scène dessinée, ou { faces: [[x, y]…], s, H } pour la photo de famille */
@@ -2887,7 +2903,7 @@ function genPhotos(r, n, opt) {
   if (opt.faces && opt.faces.length) slots = opt.faces.flatMap(([x, y], f) => ["tete", "yeux", "nez", "bouche", "cou"].map(t => ({ t, nx: x, ny: y, s: opt.s, f })));
   else slots = (PHOTO_ANCHORS[opt.scene] || PHOTO_ANCHORS.kitchen).map(([x, y]) => ({ t: "any", x, y }));
   slots = mshuf(r, slots).map((sl, k) => ({ ...sl, k }));
-  const place = (sl, e) => sl.t === "any" ? { k: sl.k, x: sl.x, y: sl.y, w: 13, e } : { k: sl.k, x: sl.nx, y: +(sl.ny + ACC[e].dy * sl.s).toFixed(2), w: +(ACC[e].k * sl.s).toFixed(2), e };
+  const place = (sl, e) => sl.t === "any" ? { k: sl.k, x: sl.x, y: sl.y, w: 13, e } : { k: sl.k, x: +(sl.nx + (ACC[e].dx || 0) * ACC[e].k * sl.s).toFixed(2), y: +(sl.ny + ACC[e].dy * sl.s).toFixed(2), w: +(ACC[e].k * sl.s).toFixed(2), e };
   const pool = t => (t === "any" ? PHOTO_XMAS : ACC_BY(t));
   const used = new Set(), pickE = (t, not) => { const c = mshuf(r, pool(t)).filter(e => e !== not && (t !== "any" || !used.has(e))); const e = c[0]; if (e) used.add(e); return e; };
   const fam = slots[0] && slots[0].t !== "any", nBase = fam ? Math.max(2, Math.min(slots.length - n - 1, Math.round(opt.faces.length * 1.6))) : 7;
@@ -3697,7 +3713,7 @@ function refreshPics() { if (typeof AVIMG === "undefined") return; ALL.forEach(i
 function takeSelfie(who) {
   if (!who) return toast("Choisis d'abord qui tu es.", "info");
   const ov = document.createElement("div"); ov.className = "fpcap"; document.body.appendChild(ov);
-  let st = null, shot = null, nose = [50, 54], size = 44; const pick = { tete: "bonnet", yeux: "lunettes", nez: "", bouche: "", cou: "" };
+  let st = null, shot = null, items = [], sel = null, seq = 0;
   const stop = () => { try { st && st.getTracks().forEach(t => t.stop()); } catch (e) {} st = null; };
   const close = () => { stop(); ov.remove(); };
   async function cam() {
@@ -3715,25 +3731,72 @@ function takeSelfie(who) {
       shot = c.toDataURL("image/jpeg", .8); hitSnd("click"); buzz(40); stop(); dress(); };
     t();
   }
-  const items = () => Object.values(pick).filter(Boolean).map(e => ({ e, x: nose[0], y: +(nose[1] + ACC[e].dy * size).toFixed(2), w: +(ACC[e].k * size).toFixed(2) }));
-  const portrait = () => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" id="sfsvg"><defs>${stkDefs()}</defs><image href="${shot}" width="100" height="100"/>${items().map(it => stkItem(it)).join("")}</svg>`;
-  /* Les déguisements, par place sur le visage */
+  const tr = it => `translate(${it.x.toFixed(2)} ${it.y.toFixed(2)}) rotate(${it.r.toFixed(1)}) scale(${(it.w / 100).toFixed(4)}) translate(-50 -50)`;
+  const gItem = it => `<g data-i="${it.id}" transform="${tr(it)}"><use href="#stk-${it.e}" width="100" height="100"/></g>`;
+  const portrait = () => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" id="sfsvg"><defs>${stkDefs()}</defs><image href="${shot}" width="100" height="100"/><g id="sfg">${items.map(gItem).join("")}</g></svg>`;
+  /* Les déguisements : on les glisse du tiroir sur la photo, puis on les déplace, on les tourne et on les agrandit au doigt */
   function dress() {
-    const slots = [["tete", "Sur la tête"], ["yeux", "Les yeux"], ["nez", "Le nez"], ["bouche", "La bouche"], ["cou", "Le cou"]];
-    ov.innerHTML = `<div class="fp-in"><p class="fp-h">Déguise-toi !</p><p class="fp-x">Touche ton nez sur la photo pour bien placer les accessoires.</p>
-      <div class="fp-view sq" id="sfv">${portrait()}</div>
-      <label class="fp-sz">Taille <input type="range" id="sfsz" min="26" max="64" value="${size}"></label>
-      ${slots.map(([t, l]) => `<div class="accrow"><span>${l}</span>${["", ...ACC_BY(t)].map(e => `<button class="accb${pick[t] === e ? " on" : ""}" data-t="${t}" data-e="${e}" aria-label="${e ? PHOTO_FR[e] : "rien"}">${e ? `<svg viewBox="0 0 100 100"><use href="#stk-${e}"/></svg>` : "∅"}</button>`).join("")}</div>`).join("")}
+    items = []; sel = null;
+    ov.innerHTML = `<div class="fp-in dress"><p class="fp-h">Déguise-toi !</p><p class="fp-x" id="sfhow"></p>
+      <div class="fp-view sq" id="sfv">${portrait()}<div id="sfbox" hidden></div><button class="sfh del" id="sfdel" aria-label="Enlever ce déguisement" hidden>✕</button><button class="sfh siz" id="sfrot" aria-label="Tourner et agrandir" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 20h5v-5M4 4l6.5 6.5M20 20l-6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <label class="fp-sz">Taille <input type="range" id="sfsz" min="8" max="130" value="50" disabled></label>
+      <div class="acctray" role="group" aria-label="Les déguisements">${Object.keys(ACC).map(e => `<button class="accb" data-e="${e}" aria-label="${PHOTO_FR[e]}"><svg viewBox="0 0 100 100"><use href="#stk-${e}"/></svg></button>`).join("")}</div>
       <div class="fp-btns"><button class="btn ghost" data-f="again">Reprendre</button><button class="btn gold" data-f="ok">C'est moi !</button></div><button class="mini" data-f="close">Annuler</button></div>`;
-    const redraw = () => { ov.querySelector("#sfv").innerHTML = portrait(); bind(); };
-    const bind = () => { const svg = ov.querySelector("#sfsvg"); svg.addEventListener("click", e => { const r = svg.getBoundingClientRect(); nose = [+((e.clientX - r.left) / r.width * 100).toFixed(1), +((e.clientY - r.top) / r.height * 100).toFixed(1)]; sfx(TICK); redraw(); }); };
-    bind();
-    ov.querySelector("#sfsz").addEventListener("input", e => { size = +e.target.value; redraw(); });
-    ov.querySelectorAll(".accb").forEach(b => b.addEventListener("click", () => { pick[b.dataset.t] = b.dataset.e; ov.querySelectorAll(`.accb[data-t="${b.dataset.t}"]`).forEach(x => x.classList.toggle("on", x === b)); play("select", { vol: .4 }); redraw(); }));
+    const $o = q => ov.querySelector(q), view = $o("#sfv"), svg = $o("#sfsvg"), g = $o("#sfg"), how = $o("#sfhow"), box = $o("#sfbox"), del = $o("#sfdel"), rot = $o("#sfrot"), sz = $o("#sfsz");
+    const lim = w => Math.max(8, Math.min(130, w)), rad = d => d * Math.PI / 180;
+    const pt = e => { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * 100, y: (e.clientY - r.top) / r.height * 100, u: 100 / r.width }; };
+    /* Le milieu et la moitié de la taille du dessin visible (il n'est pas toujours au milieu de son image) */
+    const ctr = it => { const [bx, by, bw, bh] = ACC[it.e].bb, k = it.w / 100, a = rad(it.r), dx = (bx + bw / 2 - 50) * k, dy = (by + bh / 2 - 50) * k; return { x: it.x + dx * Math.cos(a) - dy * Math.sin(a), y: it.y + dx * Math.sin(a) + dy * Math.cos(a), hw: bw * k / 2, hh: bh * k / 2, a }; };
+    const hit = p => { const m = 22 * p.u; for (let i = items.length - 1; i >= 0; i--) { const c = ctr(items[i]), dx = p.x - c.x, dy = p.y - c.y, X = dx * Math.cos(-c.a) - dy * Math.sin(-c.a), Y = dx * Math.sin(-c.a) + dy * Math.cos(-c.a); if (Math.abs(X) < Math.max(m, c.hw) && Math.abs(Y) < Math.max(m, c.hh)) return items[i]; } return null; };
+    const sync = () => {
+      how.textContent = sel ? "Glisse pour déplacer. Deux doigts, ou la flèche, pour tourner et agrandir." : "Glisse les dessins sur ta photo.";
+      box.hidden = del.hidden = rot.hidden = !sel; sz.disabled = !sel; if (!sel) return;
+      sz.value = sel.w; const n = g.querySelector(`[data-i="${sel.id}"]`); if (n) n.setAttribute("transform", tr(sel));
+      const c = ctr(sel), R = svg.getBoundingClientRect(), u = R.width / 100, cs = Math.cos(c.a), sn = Math.sin(c.a);
+      box.style.cssText = `left:${c.x}%;top:${c.y}%;width:${c.hw * 2}%;height:${c.hh * 2}%;transform:translate(-50%,-50%) rotate(${sel.r}deg)`;
+      const put = (el, X, Y) => { const px = (c.x + X * cs - Y * sn) * u, py = (c.y + X * sn + Y * cs) * u; el.style.left = Math.max(22, Math.min(R.width - 22, px)) + "px"; el.style.top = Math.max(22, Math.min(R.width - 22, py)) + "px"; };
+      const pad = 12 / u; put(del, -c.hw - pad, -c.hh - pad); put(rot, c.hw + pad, c.hh + pad);
+    };
+    const add = (e, x, y, w) => { if (items.length >= 14) { toast("C'est déjà bien chargé !", "info"); return; } sel = { id: ++seq, e, x, y, w, r: 0 }; items.push(sel); g.insertAdjacentHTML("beforeend", gItem(sel)); play("select", { vol: .5 }); buzz(15); sync(); };
+    const drop = it => { items = items.filter(q => q !== it); const n = g.querySelector(`[data-i="${it.id}"]`); if (n) n.remove(); if (sel === it) sel = null; play("drop", { vol: .4 }); sync(); };
+    /* Sur la photo : un doigt déplace, deux doigts tournent et agrandissent */
+    const P = new Map(); let mv = null, pin = null;
+    const two = () => { const [a, b] = [...P.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, a: Math.atan2(b.y - a.y, b.x - a.x), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+    svg.addEventListener("pointerdown", e => { e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) {} const p = pt(e); P.set(e.pointerId, p);
+      if (P.size === 2 && sel) { pin = { ...two(), w: sel.w, r: sel.r, ix: sel.x, iy: sel.y }; mv = null; return; }
+      if (P.size > 1) return; const h = hit(p); sel = h; if (h) { items = items.filter(q => q !== h).concat(h); const n = g.querySelector(`[data-i="${h.id}"]`); if (n) g.appendChild(n); mv = { dx: h.x - p.x, dy: h.y - p.y }; } sync(); });
+    svg.addEventListener("pointermove", e => { if (!P.has(e.pointerId)) return; const p = pt(e); P.set(e.pointerId, p); if (!sel) return;
+      if (pin && P.size === 2) { const t = two(); sel.w = lim(pin.w * t.d / pin.d); sel.r = pin.r + (t.a - pin.a) * 180 / Math.PI; sel.x = pin.ix + t.x - pin.x; sel.y = pin.iy + t.y - pin.y; sync(); }
+      else if (mv) { sel.x = p.x + mv.dx; sel.y = p.y + mv.dy; view.classList.toggle("out", p.x < 0 || p.y < 0 || p.x > 100 || p.y > 100); sync(); } });
+    const up = e => { if (!P.has(e.pointerId)) return; const p = P.get(e.pointerId); P.delete(e.pointerId); view.classList.remove("out");
+      if (pin) { pin = null; const q = [...P.values()][0]; mv = q && sel ? { dx: sel.x - q.x, dy: sel.y - q.y } : null; return; }
+      if (mv && sel && e.type === "pointerup" && (p.x < 0 || p.y < 0 || p.x > 100 || p.y > 100)) drop(sel); else if (sel) { const c = ctr(sel); sel.x += Math.max(2, Math.min(98, c.x)) - c.x; sel.y += Math.max(2, Math.min(98, c.y)) - c.y; sync(); } mv = null; };
+    svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
+    /* La flèche : tourner et agrandir à un doigt */
+    let rz = null;
+    rot.addEventListener("pointerdown", e => { if (!sel) return; e.preventDefault(); rot.setPointerCapture(e.pointerId); const p = pt(e), c = ctr(sel); rz = { d: Math.max(3, Math.hypot(p.x - c.x, p.y - c.y)), a: Math.atan2(p.y - c.y, p.x - c.x), w: sel.w, r: sel.r, cx: c.x, cy: c.y }; });
+    rot.addEventListener("pointermove", e => { if (!rz || !sel) return; const p = pt(e); sel.w = lim(rz.w * Math.hypot(p.x - rz.cx, p.y - rz.cy) / rz.d); sel.r = rz.r + (Math.atan2(p.y - rz.cy, p.x - rz.cx) - rz.a) * 180 / Math.PI; const c = ctr(sel); sel.x += rz.cx - c.x; sel.y += rz.cy - c.y; sync(); });
+    ["pointerup", "pointercancel"].forEach(k => rot.addEventListener(k, () => { rz = null; }));
+    del.addEventListener("click", () => sel && drop(sel));
+    sz.addEventListener("input", () => { if (!sel) return; const a = ctr(sel); sel.w = +sz.value; const b = ctr(sel); sel.x += a.x - b.x; sel.y += a.y - b.y; sync(); });
+    /* Le tiroir : on tire un dessin vers la photo. Un simple toucher le pose à sa place habituelle. */
+    const face = e => { const A = ACC[e], w = A.k * 44; add(e, 50 + (A.dx || 0) * w, 54 + A.dy * 44, w); };
+    ov.querySelectorAll(".accb").forEach(b => { const e = b.dataset.e; let d = null;
+      const end = () => { if (d && d.gh) d.gh.remove(); d = null; b.classList.remove("on"); view.classList.remove("over"); };
+      b.addEventListener("pointerdown", v => { if (d) return; v.preventDefault(); b.setPointerCapture(v.pointerId); d = { id: v.pointerId, x: v.clientX, y: v.clientY, gh: null }; b.classList.add("on"); });
+      b.addEventListener("pointermove", v => { if (!d || d.id !== v.pointerId) return; if (!d.gh && Math.hypot(v.clientX - d.x, v.clientY - d.y) < 8) return;
+        const R = svg.getBoundingClientRect(), w = ACC[e].k * 44, px = w * R.width / 100, [bx, by, bw, bh] = ACC[e].bb;
+        if (!d.gh) { d.gh = document.createElement("div"); d.gh.className = "accgh"; d.gh.style.width = d.gh.style.height = px + "px"; d.gh.innerHTML = b.innerHTML; ov.appendChild(d.gh); buzz(12); }
+        /* Le dessin flotte un peu au-dessus du doigt, pour qu'on voie où il se pose */
+        d.cx = v.clientX - (bx + bw / 2 - 50) / 100 * px; d.cy = v.clientY - 34 - (by + bh / 2 - 50) / 100 * px; d.gh.style.transform = `translate(${d.cx - px / 2}px,${d.cy - px / 2}px)`;
+        const q = { x: v.clientX, y: v.clientY - 34 }; d.in = q.x > R.left && q.x < R.right && q.y > R.top && q.y < R.bottom; view.classList.toggle("over", d.in); });
+      b.addEventListener("pointerup", v => { if (!d || d.id !== v.pointerId) return; const q = d; end(); if (!q.gh) return face(e); if (q.in) { const R = svg.getBoundingClientRect(); add(e, (q.cx - R.left) / R.width * 100, (q.cy - R.top) / R.height * 100, ACC[e].k * 44); } });
+      b.addEventListener("pointercancel", end); b.addEventListener("click", v => { if (v.detail === 0) face(e); }); });
+    sync();
   }
   /* On aplatit la photo et ses accessoires en une seule image */
   function save() {
-    const svg = ov.querySelector("#sfsvg"), xml = new XMLSerializer().serializeToString(svg), im = new Image();
+    const xml = portrait(), im = new Image();
     im.onload = () => { const c = document.createElement("canvas"); c.width = c.height = 480; c.getContext("2d").drawImage(im, 0, 0, 480, 480);
       const id = rid(), data = c.toDataURL("image/jpeg", .78); FPhoto.set(id, data); FPhoto.send(id); intent("selfie", { who, id }); refreshPics(); toast("Ton portrait de suspect est sur tous les téléphones !", "ok"); close(); };
     im.onerror = () => { toast("Impossible d'enregistrer ce portrait.", "info"); };
@@ -3771,7 +3834,7 @@ function takeFamilyPhoto() {
       <label class="fp-sz">Taille des têtes <input type="range" id="fpsz" min="8" max="40" value="${size}"></label>
       <div class="fp-btns"><button class="btn ghost" data-f="again">Reprendre</button><button class="btn gold" data-f="ok" disabled>C'est bon !</button></div><button class="mini" data-f="close">Annuler</button></div>`;
     const svg = ov.querySelector("#fptag"), draw = () => {
-      ov.querySelector("#fpf").innerHTML = faces.map(([x, y]) => `${stkItem({ e: "bonnet", x, y: y + ACC.bonnet.dy * size, w: ACC.bonnet.k * size })}${stkItem({ e: "lunettes", x, y: y + ACC.lunettes.dy * size, w: ACC.lunettes.k * size })}<circle cx="${x}" cy="${y}" r="${Math.max(2, size * .12)}" fill="#ffc633" stroke="#0b1228" stroke-width=".6"/>`).join("");
+      ov.querySelector("#fpf").innerHTML = faces.map(([x, y]) => `${stkItem({ e: "bonnet", x: x + ACC.bonnet.dx * ACC.bonnet.k * size, y: y + ACC.bonnet.dy * size, w: ACC.bonnet.k * size })}${stkItem({ e: "lunettes", x, y: y + ACC.lunettes.dy * size, w: ACC.lunettes.k * size })}<circle cx="${x}" cy="${y}" r="${Math.max(2, size * .12)}" fill="#ffc633" stroke="#0b1228" stroke-width=".6"/>`).join("");
       ov.querySelector("[data-f=ok]").disabled = !faces.length; };
     svg.addEventListener("click", e => { const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * VH;
       const j = faces.findIndex(([fx, fy]) => Math.hypot(fx - x, fy - y) < size * .4); if (j >= 0) faces.splice(j, 1); else if (faces.length < 6) faces.push([+x.toFixed(1), +y.toFixed(1)]); sfx(TICK); draw(); });
@@ -7653,7 +7716,8 @@ function mountRoleDrag() {
   const app = $app; app.addEventListener("pointerdown", down); addEventListener("pointermove", move); addEventListener("pointerup", up); addEventListener("pointercancel", up);
   mounted.clean.push(() => { app.removeEventListener("pointerdown", down); removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); if (ghost) ghost.remove(); });
 }
-const bonnetSVG = () => `<svg class="bonnet" viewBox="0 0 100 100" aria-hidden="true"><defs>${stkDefs()}</defs><use href="#stk-bonnet" width="100" height="100"/></svg>`;
+const HATS = { elisabeth: [49, 19, 52], patrick: [50, 16, 57], julien: [50, 15, 55], stephanie: [50, 16, 49], virginie: [50, 16, 54], celia: [50, 23, 58] };
+const bonnetSVG = h => { const H = HATS[h]; if (!H || (G.selfies && G.selfies[h])) return ""; const w = H[2] / .68, hh = w * .7; return `<svg class="bonnet" viewBox="0 0 100 100" preserveAspectRatio="none" style="left:${(H[0] - w * .37).toFixed(1)}%;top:${(H[1] - hh * .84).toFixed(1)}%;width:${w.toFixed(1)}%;height:${hh.toFixed(1)}%" aria-hidden="true">${STK.bonnet}</svg>`; };
 function updateLobby() {
   if (!$("#lpl")) return;
   const isHost = G.host === LS.id, dis = isHost ? "" : "disabled", ids = G.order.filter(id => G.players[id]), on = ids.filter(id => G.players[id].on !== false);
@@ -7669,7 +7733,7 @@ function updateLobby() {
     return `<li class="${p.on !== false ? "on" : ""}">${p.who ? av(p.who) : `<span class="av blank">${esc((p.name || "?")[0])}</span>`}<b>${esc(p.name)}</b>${id === G.host ? `<small>mène le jeu</small>` : ""}${id === LS.id ? `<small class="me">toi</small>` : ""}</li>`; }).join(""));
   const taken = {}; ids.forEach(id => { const p = G.players[id]; if (p.who) taken[p.who] = id; });
   setHTML($("#lwho"), HUMANS.map((h, i) => { const t = taken[h], mine = t === LS.id;
-    return `<button class="whop${mine ? " on" : ""}${t && !mine ? " taken" : ""}" data-a="who" data-who="${h}" aria-pressed="${mine}" style="--r:${[-4, 3, -2, 4, -3, 2][i % 6]}deg">${mine ? bonnetSVG() : ""}<img src="${pic(h)}" alt=""><span>${CHARS[h].name}</span>${t && !mine ? `<small>${esc(G.players[t].name)}</small>` : mine ? `<small>c'est toi</small>` : ""}</button>`; }).join("")
+    return `<button class="whop${mine ? " on" : ""}${t && !mine ? " taken" : ""}" data-a="who" data-who="${h}" aria-pressed="${mine}" style="--r:${[-4, 3, -2, 4, -3, 2][i % 6]}deg"><span class="whpic"><img src="${pic(h)}" alt="">${mine ? bonnetSVG(h) : ""}</span><span>${CHARS[h].name}</span>${t && !mine ? `<small>${esc(G.players[t].name)}</small>` : mine ? `<small>c'est toi</small>` : ""}</button>`; }).join("")
     + `<button class="whop guest${me() && !me().who && LS.guest ? " on" : ""}" data-a="who" data-who="" style="--r:3deg"><span class="av blank">?</span><span>Invité</span></button>`);
   const mw = me() && me().who;
   setHTML($("#lself"), mw ? `<button class="btn ghost selfie-b" data-a="selfie">${G.selfies && G.selfies[mw] ? "Refaire mon portrait déguisé" : "Prendre mon vrai portrait déguisé"}</button>${G.selfies && G.selfies[mw] ? `<button class="mini" data-a="selfieoff">Revenir au dessin</button>` : ""}` : "");
