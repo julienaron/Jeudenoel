@@ -2234,6 +2234,11 @@ body:has(#globe):has(#mute) .globe{top:calc(62px + env(safe-area-inset-top))}
 .mycard b{white-space:normal;overflow:visible;line-height:1.05;overflow-wrap:anywhere}
 .card>h2.h-sec{color:#a8201a}
 
+/* v36.1 : deuxième relecture */
+.hhi{display:none}@media (max-width:380px){.hh .hhw{display:none}.hh .hhi{display:inline-block}.hh{white-space:nowrap}}
+@media (max-height:760px){.gzr-role{order:-1}.cell{aspect-ratio:4/5}}
+.pifidle{margin:0 0 8px;min-height:2.9em;font-weight:700;color:var(--ice)}
+
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js" onload="window.__sbok=1" onerror="window.__sbko=1"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2226%22 cy=%2226%22 r=%2218%22 fill=%22%23ffc633%22 stroke=%22%230b1228%22 stroke-width=%226%22/%3E%3Cpath d=%22M39 39l17 17%22 stroke=%22%230b1228%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
@@ -5683,7 +5688,7 @@ function mountPif(el, ch) {
   Object.keys(st.pif.res).forEach(i => { if (!Array.isArray(st.pif.tr[i]) || st.pif.tr[i].length < 20) { delete st.pif.res[i]; delete st.pif.tr[i]; delete st.pif.guess[i]; } });
   el.innerHTML = `<ol class="pifsteps" id="pfst"><li><i class="ic ic-note" aria-hidden="true"></i>Choisis une phrase</li><li><i class="ic ic-hand" aria-hidden="true"></i>Tends le téléphone au suspect</li><li><i class="ic ic-zoom" aria-hidden="true"></i>Lis le graphique</li></ol>
     <p class="help" id="pask"><b>Quelle phrase tester ?</b> Demande au groupe\u00a0: ${["qui Zoom a vu passer, et qui dit n'être jamais venu.", "à quoi ressemble l'empreinte de la Loupe, et qui dit porter autre chose.", "ce que la caméra a montré, et qui jure le contraire."][ch]}</p><div class="tokens" id="ptok"></div><p class="flairline" id="pflair" hidden></p>
-    <div class="stmts" id="pst"></div>`;
+    <p class="pifidle" id="pidle" hidden></p><div class="stmts" id="pst"></div>`;
   /* Le mode mesure : la phrase, le papier en pleine largeur, le capteur. Il prend tout l'écran, parce que c'est le téléphone qu'on tend. */
   const ov = document.createElement("div"); ov.className = "pifmeter"; ov.hidden = true; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Le polygraphe");
   ov.innerHTML = `<div class="pm-top"><button class="btn small ghost" id="pmback">Retour</button><span class="pm-who" id="pmwho"></span></div>
@@ -5708,6 +5713,7 @@ function mountPif(el, ch) {
     const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); src.buffer = buf; src.loop = true; f.type = "bandpass"; f.frequency.value = 3200; f.Q.value = .8; g.gain.value = 0; src.connect(f).connect(g).connect(a.destination); src.start(); scratch = { src, g }; } catch (e) {} }
   function scratchOff() { if (scratch) { try { scratch.src.stop(); } catch (e) {} scratch = null; } }
   function drawList() {
+    { const e = P.items.map(it => pifWait(ch, it.who)), x = el.querySelector("#pidle"), who = e.find(Boolean); if (ch === 1 && who && x.hidden) x.hidden = false; const tx = !who ? "Toutes les cassettes sont écoutées : à toi de jouer !" : who === LS.id ? "Commence par tes cassettes, avec l'Oreille." : `En attendant, va t'asseoir à côté de ${G.players[who].name} : il faut qu'on te raconte.`; if (!x.hidden && x.textContent !== tx) x.textContent = tx; }
     const [fo, fn] = flair(); el.querySelector("#pfst").hidden = fn > 0;
     el.querySelector("#ptok").innerHTML = `Tests restants : ${Array.from({ length: P.tokens }, (_, i) => `<span class="tok${i < left() ? "" : " used"}" aria-hidden="true"></span>`).join("")}<span class="sr">${left()} sur ${P.tokens}</span>${left() <= 0 ? `<span class="tkend">Plus de test : dis au groupe ce que tu as trouvé !</span>` : ""}`;
     const fl = el.querySelector("#pflair"); fl.hidden = fn < 2; if (fn) fl.textContent = `${FLAIR[Math.min(4, Math.round(fo / fn * 3) + (fo === fn && fn >= 2 ? 1 : 0))]} : ${fo} bonne${fo > 1 ? "s" : ""} lecture${fo > 1 ? "s" : ""} sur ${fn}`;
@@ -6519,7 +6525,7 @@ function mimHTML(m) {
   const bar = `<div class="sprogrow"><span>Mime ${m.mi + 1} sur ${m.mim.length}</span><div class="sprog"><i></i></div>${chancesHTML(3 - m.tries, 3)}</div>`;
   const rep = `<button class="btn ghost holdbtn" data-s="report"><i class="holdfill" aria-hidden="true"></i><span>Un bruit ? Garde le doigt ici</span></button>`;
   const ear = `<p class="nkst" id="nkst" aria-live="polite">${SILMIC.an ? NK_ST[0] : "Sans micro : signalez les bruits."}</p>`, no = (m.no || {})[LS.id] || [];
-  if (mine) return `${bar}<div class="gagebox mim"><p class="kicker">À toi de mimer, sans un bruit !</p>${q.g === "grimace" ? grimSVG(q.w) : ""}<p class="gage">${esc(q.g === "grimace" ? w : w.charAt(0).toUpperCase() + w.slice(1))}</p><p class="mimw" id="mimwait" ${wait ? "" : "hidden"}>Prépare-toi… <b id="scd"></b></p></div>
+  if (mine) return `${bar}<div class="gagebox mim"><p class="kicker">À toi de mimer, sans un bruit !</p>${q.g === "grimace" ? grimSVG(q.w) : ""}<p class="gage">${esc(q.g === "grimace" ? w : w.charAt(0).toUpperCase() + w.slice(1))}</p><p class="mimw" id="mimwait" ${wait ? "" : `style="visibility:hidden"`}>Prépare-toi… <b id="scd"></b></p></div>
     ${chips}<p class="help center">Cache ton écran ! Les autres cherchent sur leur téléphone.</p><button class="mini" data-ms="1" ${m.swaps[m.mi] || Object.keys(m.ok).length ? `disabled style="visibility:hidden"` : ""}>Trop dur ? Changer (8 s en moins)</button>${ear}${rep}`;
   return `${bar}<div class="mimask"><h2>${MIM_K[q.g]}</h2><p>${m.ok[LS.id] ? "Trouvé ! Chut, laisse chercher les autres." : lock ? "Raté ! Regarde encore 4 secondes…" : wait && m.mi > 0 && m.mim[m.mi - 1].done ? `Bravo <b>${pname(m.mim[m.mi - 1].by)}</b> ! C'était « ${esc(nb(MIMES[m.mim[m.mi - 1].g][m.mim[m.mi - 1].w]))} ». Au tour de <b>${pname(q.by)}</b>.` : `Regarde bien <b>${pname(q.by)}</b>, et ne dis rien.`} <span id="mimwait" ${wait ? "" : "hidden"}>Départ dans <b id="scd"></b></span></p></div>
     <div class="mimopts${q.g === "grimace" ? " faces" : ""}">${mimOpts(q, LS.id, m.easy).map(o => `<button data-mo="${o}" class="${m.ok[LS.id] && o === q.w ? "good" : no.includes(o) ? "no" : ""}" ${wait || lock || m.ok[LS.id] || no.includes(o) ? "disabled" : ""}>${q.g === "grimace" ? grimSVG(o) : ""}<span>${esc(nb(MIMES[q.g][o]))}</span></button>`).join("")}</div>${chips}${ear}${rep}`;
@@ -6558,7 +6564,7 @@ MINI_UI.silence = {
     const frame = () => {
       const M = G.mini, now = hostNow();
       if (M && M.mim && !M.result && M.runAt) { const pr = el.querySelector(".sprog i"), lf = Math.max(0, M.left - Math.max(0, now - M.runAt)); if (pr) { pr.style.width = (lf / M.tot * 100).toFixed(1) + "%"; pr.classList.toggle("urgent", lf < 20000); }
-        const wt = el.querySelector("#mimwait"); if (wt) { const w = now < M.runAt; if (wt.hidden === w) { wt.hidden = !w; el.querySelectorAll("[data-mo]").forEach(b => { b.disabled = w || (M.lock[LS.id] || 0) > now || b.classList.contains("no") || !!M.ok[LS.id]; }); } }
+        const wt = el.querySelector("#mimwait"); if (wt) { const w = now < M.runAt; const mw = wt.classList.contains("mimw"), off = mw ? wt.style.visibility === "hidden" : wt.hidden; if (off === w) { if (mw) wt.style.visibility = w ? "" : "hidden"; else wt.hidden = !w; el.querySelectorAll("[data-mo]").forEach(b => { b.disabled = w || (M.lock[LS.id] || 0) > now || b.classList.contains("no") || !!M.ok[LS.id]; }); } }
         const sw = el.querySelector("[data-ms]"); if (sw && lf < 15000) { sw.disabled = true; sw.style.visibility = "hidden"; } }
       if (an && M && M.kind === "silence" && !M.result) {
         const v = level();
@@ -7219,6 +7225,7 @@ MINI_UI.neige = {
     const up = e => { const M = ready(), D = S.drag; if (!D || D.id !== e.pointerId) return; 
       if (M && S.mode === "forme" && !S.wait && S.spun >= .82) { const q = S.spun >= 1 && S.spun <= 1.2 ? 2 : 1; S.spun = 0; S.wait = performance.now(); S.gone = { t: performance.now(), q }; say(q === 2 ? "Boule parfaite !" : "Boule un peu cabossée"); play(q === 2 ? "found" : "select", { vol: .5 }); buzz(q === 2 ? [20, 30, 50] : 20); intent("ngroll", { q }); }
       if (M && S.mode === "tir" && e.type !== "pointercancel" && M.balls.length) { const A = aim(D); if (A.dy > 20) shoot(M, A); else say("Tire plus fort vers le bas !"); }
+      if (M && S.mode === "pelle" && full(M) && !D.done && e.type !== "pointercancel") yell();
       S.drag = null; };
     cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
     function dig(M, x) { if (M.snow + S.toss.length >= NG_SNOW) { yell(); return; } S.digA = performance.now(); S.dig++; play("feutre3", { vol: .55, rate: .8 + S.dig * .12 }); buzz(18); if (S.dig >= NG_DIG) { S.dig = 0; S.toss.push(performance.now()); play("select", { vol: .4 }); intent("ngdig"); } }
@@ -7239,11 +7246,12 @@ MINI_UI.neige = {
     const flying = (b, from) => { const now = performance.now(); S.fx = S.fx.filter(f => now - f.t < NG_FLY + 900); S.fx.forEach(f => { const k = (now - f.t) / NG_FLY, x1 = b.x + b.w * f.u, y1 = b.y + b.h * f.v; if (k < 1) { const x = from.x + (x1 - from.x) * k, y = from.y + (y1 - from.y) * k - Math.sin(k * Math.PI) * H * .12; ngBall(c, x, y, 24 - 12 * k, f.q); } else { const kk = (now - f.t - NG_FLY) / 900; ngSplat(c, x1, y1, kk, f.q === 2 ? 1.25 : 1); if (f.k && CHARS[f.k] && kk < 1) { const im = ngImg(f.k), R = 32, sh = kk > .45 ? Math.sin(kk * 60) * .14 : 0; c.save(); c.translate(x1, y1); c.rotate(sh); c.beginPath(); c.arc(0, 0, R, 0, 7); c.fillStyle = "#ffc633"; c.fill(); c.save(); c.clip(); if (im && im.naturalWidth) c.drawImage(im, -R, -R, R * 2, R * 2); c.restore(); c.strokeStyle = "#0b1228"; c.lineWidth = 3; c.stroke(); if (kk < .55) { c.beginPath(); c.moveTo(-R, -8); c.quadraticCurveTo(-R * .9, -R * 1.35, 0, -R * 1.3); c.quadraticCurveTo(R * .9, -R * 1.35, R, -8); c.quadraticCurveTo(R * .5, -16, 0, -9); c.quadraticCurveTo(-R * .5, -16, -R, -8); c.fillStyle = "#fff"; c.fill(); c.stroke(); } else { c.fillStyle = "#fff"; for (let i = 0; i < 12; i++) { const a = i * .52, r = R + 60 * (kk - .55) * 2; c.beginPath(); c.arc(Math.cos(a) * r, Math.sin(a) * r, 4 * (1 - kk) * 2, 0, 7); c.fill(); } } c.restore(); }
       if (f.k && !CHARS[f.k]) { const im = ngImg(f.k, true), s = 58; if (im && im.naturalWidth && kk < .8) { c.save(); c.translate(x1, y1 + 190 * kk * kk - 40 * kk); c.rotate(kk * 2.4); c.drawImage(im, -s / 2, -s / 2, s, s * 1.08); c.restore(); } } } }); Object.keys(S.ghost).forEach(i => { if (now > S.ghost[i].off) delete S.ghost[i]; }); };
     const frame = () => {
-      raf = requestAnimationFrame(frame); const M = G && G.mini; if (!M || M.kind !== "neige" || M.result || !cv.isConnected) return; size(); if (!W) return;
+      raf = requestAnimationFrame(frame); const M = G && G.mini; if (!M || M.kind !== "neige" || (M.result && (M.result !== "win" || calm())) || !cv.isConnected) return; size(); if (!W) return;
       const now = performance.now(), t = hostNow();
       if (S.wait && now - S.wait > 1200) S.wait = 0;
       S.toss = S.toss.filter(x => now - x < 600);
-      const busy = S.drag || S.spun > 0 || S.dig > 0; const md = ngMode(M); if (md !== S.mode && !(busy && ngMine(M).includes(S.mode) && !(S.mode === "tir" && !M.balls.length) && !(S.mode === "forme" && !M.snow))) { S.mode = md; S.drag = null; S.spun = 0; S.dig = 0; el.querySelector("#nghow").textContent = NG_HOW[md] || ""; }
+      const busy = S.drag || S.spun > 0 || S.dig > 0; const md = ngMode(M); if (md !== S.mode && !(busy && ngMine(M).includes(S.mode) && !(S.mode === "tir" && !M.balls.length) && !(S.mode === "forme" && !M.snow))) { S.mode = md; S.drag = null; S.spun = 0; S.dig = 0; }
+      { const hw = full(M) ? "Touche l'écran pour encourager !" : NG_HOW[S.mode] || "", hp = el.querySelector("#nghow"); if (hp && hp.textContent !== hw) hp.textContent = hw; }
       night();
       if (S.mode === "pelle") {
         const gy = H * .62, k = Math.min(1, (now - S.digA) / 260), lift = k < 1 ? Math.sin(k * Math.PI) : 0; flakes(t);
@@ -7294,7 +7302,7 @@ MINI_UI.neige = {
   update(el, m, prev) {
     const first = !prev || !prev.go; if (m.last && (!prev || !prev.last || prev.last.n !== m.last.n)) this.onLast && this.onLast(m, first);
     if (prev && prev.go && !m.result && prev.rotN === m.rotN) { const P0 = ngMine(m); if (m.snow > prev.snow && P0.includes("forme") && !P0.includes("pelle")) this.arrive && this.arrive(1); if (m.balls.length > prev.balls.length && P0.includes("tir") && !P0.includes("forme")) this.arrive && this.arrive(m.balls[m.balls.length - 1]); }
-    if (m.result) { el.querySelectorAll(".ngstage,#nghow,#ngtop").forEach(x => { x.hidden = true; }); return; }
+    if (m.result) { if (m.result !== "win" || calm() || m.skipped) el.querySelectorAll(".ngstage,#nghow,#ngtop").forEach(x => { x.hidden = true; }); return; }   /* victoire : on garde la scène, pour voir la dernière boule toucher */
     const P = ngMine(m), sig = P.join();
     if (prev && prev.go && prev.rotN !== m.rotN) { const was = ["pelle", "forme", "guet", "tir"].filter(p => prev.post[p] === LS.id).join(); if (was !== sig) { this.turn && this.turn(); play("open", { vol: .6 }); buzz([40, 60, 40]); const p = P.includes("tir") ? "tir" : P[P.length - 1]; bigWord({ tir: "AU TIR !", guet: "AU GUET !", forme: "AUX BOULES !", pelle: "À LA PELLE !" }[p] || "", P.length > 1 && p === "forme" ? "Tu creuses et tu roules la neige." : NG_HOW[p]); } }
     const cell = (p, ic, n, max) => `<li class="${m.post[p] === LS.id ? "me" : ""}"><b>${ic}</b><span>${pname(m.post[p])}</span>${max ? `<i class="ngst" aria-label="${n} sur ${max}">${Array.from({ length: max }, (_, i) => `<u class="${i < n ? "on" : ""}"></u>`).join("")}</i>` : ""}</li>`;
@@ -7306,7 +7314,7 @@ MINI_UI.neige = {
     if (m.result !== "win" || calm()) return done(true);
     const cv = document.createElement("canvas"); cv.className = "avalanche"; cv.setAttribute("aria-hidden", "true"); document.body.appendChild(cv); const W = innerWidth, H = innerHeight, d = Math.min(2, devicePixelRatio || 1), c = cv.getContext("2d"); cv.width = W * d; cv.height = H * d; c.scale(d, d);
     const t0 = performance.now(), wait = NG_FLY + 250, IN = 1150, HOLD = 900, OUT = 650; let raf = 0, over = false, boom = 0, shown = false;
-    const show = () => { if (!shown) { shown = true; done(false); } }, end = () => { if (over) return; over = true; cancelAnimationFrame(raf); cv.remove(); show(); };
+    const show = () => { if (!shown) { shown = true; document.querySelectorAll(".ngstage,#nghow,#ngtop").forEach(x => { x.hidden = true; }); done(false); } }, end = () => { if (over) return; over = true; cancelAnimationFrame(raf); cv.remove(); show(); };
     const elves = Array.from({ length: 6 }, (_, i) => ({ x: W * (.1 + .16 * i), v: .75 + prand(i + 5) * .5, r: prand(i) * 6, k: i === 2 ? "chef" : "lutin" }));
     const edge = (y, t) => { c.beginPath(); c.moveTo(-5, -20); for (let i = 0; i <= 12; i++) { const x = W * i / 12; c.lineTo(x, y + Math.sin(i * 1.7 + t / 160) * 16 + (i % 2 ? 12 : -8)); } c.lineTo(W + 5, -20); c.closePath(); };
     const frame = () => { raf = requestAnimationFrame(frame); const t = performance.now() - t0 - wait; if (t < 0) return; c.clearRect(0, 0, W, H); if (!boom) { boom = 1; hitSnd("drum"); buzz([60, 40, 60, 40, 200]); }
@@ -7319,8 +7327,8 @@ MINI_UI.neige = {
   },
   finale(m) { const w = m.result === "win"; return `<div class="ngfin ${m.result}"><img src="${elfURL("chef", w)}" alt=""><img src="${elfURL("lutin", w)}" alt=""><img src="${elfURL("lutin", w)}" alt=""></div>`; },
   reveal(m) {
-    const ids = phoneIds().filter(id => m.st[id]), s = (n, a, b) => `${n} ${n > 1 ? b : a}`;
-    return `<p>${m.result === "win" ? "Les lutins se rendent, couverts de neige\u00a0!" : `Le temps est écoulé : ${s(m.hits, "lutin touché", "lutins touchés")} sur ${ngGoal(m)}. ${ngGoal(m) - m.hits <= 2 ? `À ${ngGoal(m) - m.hits > 1 ? "deux lutins" : "un lutin"} près !` : "Les autres filent en ricanant."}`}${m.dogs ? ` Et ${s(m.dogs, "boule", "boules")} sur les chiens…` : ""}</p>${ids.length ? `<ul class="ngtab">${ids.map(id => { const q = m.st[id]; return `<li><b>${pname(id)}</b><span>${[q.hit ? s(q.hit, "point", "points") : "", q.roll ? s(q.roll, "boule roulée", "boules roulées") : "", q.dig ? s(q.dig, "tas creusé", "tas creusés") : ""].filter(Boolean).join(", ") || "a bien crié !"}</span></li>`; }).join("")}</ul>` : ""}`;
+    const ids = phoneIds(), s = (n, a, b) => `${n} ${n > 1 ? b : a}`;
+    return `<p>${m.result === "win" ? "Les lutins se rendent, couverts de neige\u00a0!" : `Le temps est écoulé : ${s(m.hits, "lutin touché", "lutins touchés")} sur ${ngGoal(m)}. ${ngGoal(m) - m.hits <= 2 ? `À ${ngGoal(m) - m.hits > 1 ? "deux lutins" : "un lutin"} près !` : "Les autres filent en ricanant."}`}${m.dogs ? ` Et ${s(m.dogs, "boule", "boules")} sur les chiens…` : ""}</p>${ids.length ? `<ul class="ngtab">${ids.map(id => { const q = m.st[id] || {}; return `<li><b>${pname(id)}</b><span>${[q.hit ? s(q.hit, "point", "points") : "", q.roll ? s(q.roll, "boule roulée", "boules roulées") : "", q.dig ? s(q.dig, "tas creusé", "tas creusés") : ""].filter(Boolean).join(", ") || "a bien crié !"}</span></li>`; }).join("")}</ul>` : ""}`;
   }
 };
 
@@ -7505,7 +7513,7 @@ function updateHud() {
     setHTML(c, Array.from({ length: Math.min(40, G.errors * 7) }, (_, i) => `<i style="left:${(4 + prand(i + 31) * 92).toFixed(1)}%;--s:${(3 + prand(i + 2) * 4).toFixed(1)}px;--r:${(prand(i) * 90).toFixed(0)}deg"></i>`).join("")); }
   const parts = [`Chapitre ${Math.min(G.ch + 1, 3)}/3`];
   if (G.deadline) { const r = G.deadline - hostNow(); parts.push(`<span class="clock${r < 120000 ? " urgent" : ""}">⏱ ${fmtT(r)}</span>`); }
-  if (G.phase !== "mini") { const h = maxHints(G) - G.hintsUsed; parts.push(G.phase === "chapter" && h ? `<button class="hh" data-a="hint" aria-label="Appeler le Père Noël, ${h} indice${h > 1 ? "s" : ""}">${h} indice${h > 1 ? "s" : ""}</button>` : `<span class="hh">${h} indice${h > 1 ? "s" : ""}</span>`); }
+  if (G.phase !== "mini") { const h = maxHints(G) - G.hintsUsed; parts.push(G.phase === "chapter" && h ? `<button class="hh" data-a="hint" aria-label="Appeler le Père Noël, ${h} indice${h > 1 ? "s" : ""}">${h}<span class="hhw"> indice${h > 1 ? "s" : ""}</span><i class="ic ic-hint hhi" aria-hidden="true"></i></button>` : `<span class="hh">${h}<span class="hhw"> indice${h > 1 ? "s" : ""}</span><i class="ic ic-hint hhi" aria-hidden="true"></i></span>`); }
   setHTML($("#hme"), parts.join(" · "));
   muteBtn();
 }
@@ -8180,7 +8188,7 @@ function posterHTML() {
   return `<section class="poster-in inline"><p class="p-k">Police scientifique du réveillon</p><h2>Arrêté${fe(X)} !</h2>
     <div class="p-photo"><img src="${pic(X)}" alt="${nm(X)}"><img class="p-cuffs" src="${ITEMS.menottes}" alt=""></div>
     <p class="p-name">${nm(X)}</p><p class="p-crime">pour « ${esc(sc.S.title)} »</p>
-    <p class="p-help">Tenez le téléphone à côté du vrai coupable, et tout le monde autour pour la photo de famille !</p></section>`;
+    <p class="p-help">Tenez le téléphone à côté ${CHARS[X].f ? "de la vraie" : "du vrai"} coupable, et tout le monde autour pour la photo de famille !</p></section>`;
 }
 
 function updateDynamic() {
