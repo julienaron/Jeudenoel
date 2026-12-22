@@ -2186,7 +2186,8 @@ body:has(#phst) .toast,body:has(.mimask) .toast{top:calc(128px + env(safe-area-i
 .skzb{all:unset;display:block;cursor:pointer;margin:0 auto;width:max-content}.skzb .sketch{display:block}.skzb:focus-visible{outline:3px solid var(--gold)}
 
 .poly.big .pstamp{top:auto;bottom:6px;transform:translateX(-50%) rotate(-5deg)}
-body:has(.bombtop):not(:has(.dpad)):not(:has(.uvnap)) .toast{top:calc(150px + env(safe-area-inset-top));bottom:auto}body:has(.bombtop):not(:has(.dpad)) .toast:not(.show){transform:translate(-50%,-500%)}
+body:has(.bombtop):not(:has(.dpad)):not(:has(.uvnap)) .toast{top:var(--tt,calc(150px + env(safe-area-inset-top)));bottom:auto}body:has(.bombtop):not(:has(.dpad)) .toast:not(.show){transform:translate(-50%,-500%)}
+@media (max-width:374px){.modlist{gap:6px 8px;font-size:.86rem}}
 
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js" onload="window.__sbok=1" onerror="window.__sbko=1"></script>
@@ -6066,8 +6067,8 @@ MINI_UI.portrait = {
       if (b.dataset.p === "out" && ch && ch.sel != null) { intent("pout", { c, i: ch.sel }); sfx(TICK); }
       if (b.dataset.p === "zoom" && ch && ch.sel != null) { const o = loupe(ch.lineup[ch.sel]); o.classList.add("tapclose"); o.addEventListener("click", () => o.remove()); setTimeout(() => o.remove(), 4000); }
       if (b.dataset.p === "skz" && ch && ch.sketch) { const o = loupe(ch.target); o.firstElementChild.innerHTML = sketchSVG(ch.sketch); o.classList.add("tapclose"); o.addEventListener("click", () => o.remove()); setTimeout(() => o.remove(), 4000); }
-      if (b.dataset.p === "back" && ch && (ch.sel != null || Object.keys(ch.out || {}).length) && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = `Sûr ? ${G.players[ch.finder] ? G.players[ch.finder].name : "L'enquêteur"} cherche déjà`; sfx(TICK); return; }
-      if (b.dataset.p === "back") { intent("resketch", { c }); L.relu = 0; saveLS(); sfx(TICK); }
+      if (b.dataset.p === "back" && ch && (ch.sel != null || Object.keys(ch.out || {}).length) && Date.now() - (el._sure || 0) > 4000) { const re = () => G.mini && G.mini.kind === "portrait" && MINI_UI.portrait.update(el, G.mini, null); el._sure = Date.now(); sfx(TICK); re(); setTimeout(re, 4100); return; }
+      if (b.dataset.p === "back") { el._sure = 0; intent("resketch", { c }); L.relu = 0; saveLS(); sfx(TICK); }
       if (b.dataset.p === "send" && L.draft.every(v => v >= 0) && !L.relu) { L.relu = 1; saveLS(); sfx(TICK); MINI_UI.portrait.update(el, G.mini, null); return; }
       if (b.dataset.p === "send" && L.draft.every(v => v >= 0)) { intent("sketch", { c, f: L.draft }); sfx(OKS); }
       if (b.dataset.p === "full") { L.full = !L.full; saveLS(); MINI_UI.portrait.update(el, G.mini, null); }
@@ -6112,7 +6113,7 @@ MINI_UI.portrait = {
           <div class="skband"><div class="sketch live">${sketchSVG(L.draft)}</div><p>${left ? `Encore <b>${left}</b> détail${left > 1 ? "s" : ""} à choisir` : "Croquis complet !"}</p></div>
           ${FACE_CATS.map((cat, k) => `<div class="cat"><span>${cat.k}${L.draft[k] < 0 ? ` <i class="q">?</i>` : ""}</span><div class="opts4">${cat.o.map((o, v) => `<button class="o4 ico${L.draft[k] === v ? " on" : ""}" data-p="opt" data-c="${c}" data-k="${k}" data-v="${v}" aria-pressed="${L.draft[k] === v}">${optIcon(k, v)}<span>${o}</span></button>`).join("")}</div></div>`).join("")}
           <button class="btn gold" data-p="send" data-c="${c}" ${left ? "disabled" : ""}>${left ? `Choisis encore ${left} détail${left > 1 ? "s" : ""}` : L.relu ? `Sûr ? Envoyer à ${pname(ch.finder)}` : "Mon portrait est fini"}</button>${L.relu && !left ? `<p class="help dark">Vérifie ton croquis en silence, puis touche encore le bouton.</p>` : ""}</section>`]); }
-        else if (ch.pick == null && ch.finder !== me) cards.push([3, `<p class="cardline">${MI.pen}Portrait${tag} envoyé : bouche cousue, laisse ${pname(ch.finder)} chercher !</p><button class="mini" data-p="back" data-c="${c}">Une erreur ? Reprendre mon croquis</button>`]);
+        else if (ch.pick == null && ch.finder !== me) cards.push([3, `<p class="cardline">${MI.pen}Portrait${tag} envoyé : bouche cousue, laisse ${pname(ch.finder)} chercher !</p><button class="mini" data-p="back" data-c="${c}">${Date.now() - (el._sure || 0) < 4000 ? `Sûr ? ${pname(ch.finder)} cherche déjà` : "Une erreur ? Reprendre mon croquis"}</button>`]);
       }
       if (ch.finder === me && !ch.sketch && ch.builder !== me) {
         const j = !busy(me) && !L.nojam; jam = jam || j;
@@ -6126,7 +6127,7 @@ MINI_UI.portrait = {
       const sel = ch.sel, selF = sel == null ? null : ch.lineup[sel];
       cards.push([fd ? 0 : 1, `<section class="card wallcard"><p class="doc-h">Mur des suspects${W.n > 1 ? ` · partie ${W.part + 1} sur ${W.n}` : ""}${tag}</p>
         ${W.n > 1 && sel == null ? `<p class="wallhint">Posez les téléphones côte à côte, dans l'ordre 1, 2, 3${W.n > 3 ? ", 4" : ""}. ${fd ? "C'est toi qui touches, sur tous les téléphones." : `C'est <b>${pname(ch.finder)}</b> qui touche les visages, même sur ton téléphone. Bouche cousue !`}</p>` : ""}
-        ${fd ? `<div class="compare"><figure><button class="skzb" data-p="skz" data-c="${c}" aria-label="Agrandir le croquis"><span class="sketch small">${sketchSVG(ch.sketch)}</span></button><figcaption>Le croquis</figcaption></figure>
+        ${fd ? `<div class="compare"><figure><button class="skzb" data-p="skz" data-c="${c}" aria-label="Agrandir le croquis"><span class="sketch small">${sketchSVG(ch.sketch)}</span></button><figcaption>Le croquis (toucher)</figcaption></figure>
           <figure><div class="sketch small${sel == null ? " empty" : ""}">${sel == null ? "" : faceSVG(selF)}</div><figcaption>${sel == null ? "Ton choix" : `n° ${sel + 1}, « ${nick(selF)} »`}</figcaption></figure></div>
           ${sel == null && W.n < 2 ? `<p class="wallhint">Touche un visage pour le choisir.</p>` : ""}<div class="selrow${W.n > 1 || L.full ? " r3" : ""}"><button class="mini dark" data-p="out" data-c="${c}" ${sel == null ? "disabled" : ""}>${sel != null && out[sel] ? "Remettre" : "Barrer"}</button><button class="mini dark" data-p="zoom" data-c="${c}" ${sel == null ? "disabled" : ""}>Agrandir</button>${W.n > 1 || L.full ? `<button class="mini dark" data-p="full" data-c="${c}">${L.full ? `Mur à ${phoneIds().length}` : "Les 16 ici"}</button>` : ""}</div>` : sel != null ? `<p class="wallhint">${pname(ch.finder)} regarde le n° ${sel + 1}… Laisse ton téléphone sur la table.</p>` : ""}
         <div class="lineup s${W.idx.length}">${W.idx.map(i => `<div role="button" tabindex="0" class="lu${sel === i ? " on" : ""}${out[i] ? " out" : ""}" data-c="${c}" data-i="${i}" aria-label="Suspect ${i + 1}, ${nick(ch.lineup[i])} : ${faceLabel(ch.lineup[i])}${out[i] ? ", barré" : ""}" aria-pressed="${sel === i}">${faceSVG(ch.lineup[i])}${pfaceTag(ch.lineup[i], i)}</div>`).join("")}</div>
@@ -6585,6 +6586,7 @@ MINI_UI.bombe = {
         if (d.a === "cut") tryCut(d.i | 0);
         else if (d.a === "tap") { L.taps = d.n | 0; sfx(TICK); buzz(12); MINI_UI.bombe.update(el, M, null, true); }
         else if (d.a === "key") { if (!lastOk("key" + d.s, `Le symbole ${d.s}`)) return; play("select", { vol: .6 }); buzz(12); intent("key", { s: String(d.s) }); }
+        else if (d.a === "off") { if (L.arm != null) { clearTimeout(T3.armT); L.arm = null; MINI_UI.bombe.update(el, G.mini, null, true); } }
         else if (d.a === "turn") sfx(TICK);
         else if (d.a === "hint") { const h = el.querySelector(".cuthint"); if (h) { h.classList.remove("nudge"); void h.offsetWidth; h.classList.add("nudge"); } buzz(10); } } };
     if (LS.id === m.dem) obj3dCheck().then(ok => { if (!ok || T3.dead || !el.isConnected || !G.mini || G.mini.result) return; addEventListener("message", onMsg);
@@ -7044,7 +7046,7 @@ function setHTML(el, html) { if (el && el._h !== html) { el._h = html; el.innerH
 function unmount() { document.querySelectorAll(".polylive,.bigword,.burst,.flyslice,#gmenu,.msheet,.giant,.lifelost").forEach(x => x.remove()); if (panelClean) { try { panelClean(); } catch (e) {} panelClean = null; } mounted.clean.forEach(f => { try { f(); } catch (e) {} }); mounted.clean = []; }
 function toast(msg, kind) {
   const t = $("#toast"); if (!t) return;
-  t.className = "toast show " + (kind || ""); t.textContent = nb(msg);
+  t.className = "toast show " + (kind || ""); const bt = document.querySelector(".bombtop"); if (bt) t.style.setProperty("--tt", Math.max(66, bt.getBoundingClientRect().bottom + 8) + "px"); t.textContent = nb(msg);
   clearTimeout(t._t); t._t = setTimeout(() => { t.className = "toast"; }, 3600);
 }
 let wake = null;
