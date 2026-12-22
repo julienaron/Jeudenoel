@@ -2189,6 +2189,12 @@ body:has(#phst) .toast,body:has(.mimask) .toast{top:calc(128px + env(safe-area-i
 body:has(.bombtop):not(:has(.dpad)):not(:has(.uvnap)) .toast{top:var(--tt,calc(150px + env(safe-area-inset-top)));bottom:auto}body:has(.bombtop):not(:has(.dpad)) .toast:not(.show){transform:translate(-50%,-500%)}
 @media (max-width:374px){.modlist{gap:6px 8px;font-size:.86rem}}
 
+/* v34 : phrase encore inconnue de Pif, vote qui attend deux preuves. Mêmes tailles avant et après : rien ne saute. */
+.stmt .qv{display:grid;align-items:center}.stmt .qv>*{grid-area:1/1}.stmt .qh{visibility:hidden}.stmt .qh>*{display:block}
+.stmt .lk{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--gold)}.stmt.locked{border-style:dashed}
+.votebar .btn.wait{background:var(--night-2);color:var(--snow);border-color:var(--ice)}
+.stmt .lk .ri{width:26px;height:26px;flex:none;border-radius:50%}
+
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js" onload="window.__sbok=1" onerror="window.__sbko=1"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2226%22 cy=%2226%22 r=%2218%22 fill=%22%23ffc633%22 stroke=%22%230b1228%22 stroke-width=%226%22/%3E%3Cpath d=%22M39 39l17 17%22 stroke=%22%230b1228%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
@@ -2895,7 +2901,12 @@ function genMimes(r, ph) {
   const n = Math.max(4, ph.length), fam = mshuf(r, ["animal", "action", "noel"]), kinds = Array.from({ length: n }, (_, i) => (i % 2 ? "grimace" : fam[(i / 2) % 3 | 0])), used = {}, off = Math.floor(r() * ph.length);
   return kinds.map((g, i) => ({ by: ph[(i + off) % ph.length], ...pickMime(r, g, used) }));
 }
-function pickMime(r, g, used) { const L = MIMES[g], free = L.map((_, k) => k).filter(k => !used[g + k]), w = free[Math.floor(r() * free.length)]; used[g + w] = 1; const rest = mshuf(r, L.map((_, k) => k).filter(k => k !== w)).slice(0, 5); return { g, w, o: mshuf(r, [w, ...rest]) }; }
+function pickMime(r, g, used) { const L = MIMES[g], free = L.map((_, k) => k).filter(k => !used[g + k]), w = free[Math.floor(r() * free.length)]; used[g + w] = 1; return { g, w, sd: 1 + Math.floor(r() * 1e6) }; }
+/* Chaque téléphone a ses propres propositions : la bonne réponse y est toujours, mais à une autre place et entourée d'autres pièges */
+function mimOpts(q, id, easy) {
+  const i = Math.max(0, phoneIds().indexOf(id)), n = easy ? 4 : 6, rest = mshuf(mkRng(q.sd), MIMES[q.g].map((_, k) => k).filter(k => k !== q.w)), o = Array.from({ length: n - 1 }, (_, k) => rest[(i * (n - 1) + k) % rest.length]);
+  o.splice((q.sd + i * (easy ? 1 : 2) + (easy ? 0 : Math.floor(i / 3))) % n, 0, q.w); return o;
+}
 /* Les grimaces dessinées */
 function grimSVG(k) {
   const I = "#0b1228", st = `stroke="${I}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"`, eye = (x, dx = 0, dy = 0, r = 7) => `<circle cx="${x}" cy="42" r="${r}" fill="#fff" ${st}/><circle cx="${x + dx}" cy="${42 + dy}" r="3.2" fill="${I}"/>`, shut = x => `<path d="M${x - 8} 42 Q${x} 49 ${x + 8} 42" fill="none" ${st}/>`, brow = (x, a) => `<path d="M${x - 9} ${29 + a} L${x + 9} ${29 - a}" ${st}/>`;
@@ -3329,6 +3340,16 @@ function recount() {
   if (vs.length && same) { const key = picks[0].join(); if (!G.lock || G.lock.key !== key) G.lock = { at: Date.now() + LOCK_MS(), pick: picks[0], key }; }
   else G.lock = null;
 }
+/* Dernier chapitre : le vote s'ouvre quand deux détectives différents ont trouvé une preuve. Seul (ou en test), pas de règle. */
+const proofBy = () => voters().filter(id => rolesFor(id, G.ch).some(r => factsOf(r, G.ch).some(f => f.k)));
+const voteWait = () => G.phase === "chapter" && G.ch === 2 && !G.test && voters().length > 1 && proofBy().length < 2;
+/* Chapitre 2 : Pif ne teste une phrase que si l'Oreille l'a écoutée. Rend le nom à prévenir, ou "" si la phrase est libre. */
+function pifWait(ch, who) {
+  if (ch !== 1 || G.phase !== "chapter" || G.test || voters().length < 2) return "";
+  const ear = voters().find(id => rolesFor(id, ch).includes("oreille")); if (!ear) return "";
+  const O = scn().ch[ch].oreille, K = G.know || {}, i = O.findIndex(o => o.who === who);
+  return (i < 0 ? O.some((_, j) => K[`${ch}:oreille:${j}`]) : K[`${ch}:oreille:${i}`]) ? "" : ear;
+}
 function clearVotes() { G.votes = {}; G.lock = null; }
 
 function fxSend(k, msg, to) { G.fx = { n: ++G.fxn, k, msg: msg || "", to: to || null }; }
@@ -3448,7 +3469,7 @@ function onIntent(from, k, d) {
     }
     /* Le briefing en cercle : tout le monde dit « prêt », puis chacun parle à son tour, puis on vote */
     case "brief":
-      if (G.phase !== "chapter" || G.brief || (G.briefed || {})[G.ch] || voters().length < 2) return;
+      if (G.phase !== "chapter" || G.brief || (G.briefed || {})[G.ch] || voters().length < 2 || voteWait()) return;
       G.brief = { ch: G.ch, by: from, ids: voters(), i: -1, rdy: { [from]: 1 }, at: Date.now() }; break;
     case "briefok":
       if (!G.brief || G.brief.i !== -1) return;
@@ -3462,6 +3483,7 @@ function onIntent(from, k, d) {
       if (G.phase !== "chapter" || d.ch !== G.ch || !Array.isArray(d.pick)) return;
       const ok = scn().ch[G.ch].options, pick = [...new Set(d.pick.filter(x => ok.includes(x)))].sort();
       if (scn().ch[G.ch].mode !== "multi" && pick.length > 1) return;
+      if (pick.length && voteWait()) return;
       if (pick.length) G.votes[from] = pick; else delete G.votes[from];
       recount(); break;
     }
@@ -3920,7 +3942,7 @@ function miniGo(m) {
   if (m.kind === "uv" && m.easy) m.maxStrikes = 3;
   if (m.kind === "topie") m.navMs = m.easy ? 45000 : 30000;
   if (m.kind === "silence") { m.runAt = now + 3500; m.wake = null;
-    if (m.mim) { m.tot = m.left = FAST ? 40000 : m.easy ? 140000 : 100000; if (m.easy) m.mim.forEach(q => { q.o = q.o.filter(x => x === q.w).concat(q.o.filter(x => x !== q.w).slice(0, 3)).sort((a, b) => a - b); }); } }
+    if (m.mim) { m.tot = m.left = FAST ? 40000 : m.easy ? 140000 : 100000; } }
   if (m.kind === "topie") { m.navAt = now; m.catAt = now; m.dist = topieDist(m); }
   if (m.kind === "uv") { m.ritual = now; m.end += 3400; }   /* « Éteignez la lumière ! » sur tous les téléphones avant le chrono */
   m.at = now;
@@ -3994,13 +4016,13 @@ function miniIntent(from, k, d) {
     if (k === "silundo") { if (!m.wake || m.wake.why !== "report" || m.wake.who !== from) return false; m.tries++; m.wake = null; m.endAt = 0; fxSend("info", "Fausse alerte ! La chance est rendue."); return true; }
     if (k === "silgo") { if (m.runAt || m.tries <= 0) return false; m.runAt = now + 3500; m.wake = null; return true; }
     if (m.mim && k === "mimguess") {
-      const q = m.mim[m.mi]; if (!q || !m.runAt || now < m.runAt || q.by === from || m.ok[from] || (m.lock[from] || 0) > now || !q.o.includes(d.o)) return false;
+      const q = m.mim[m.mi]; if (!q || !m.runAt || now < m.runAt || q.by === from || m.ok[from] || (m.lock[from] || 0) > now || !mimOpts(q, from, m.easy).includes(d.o)) return false;
       if (d.o !== q.w) { m.lock[from] = now + 4000; m.no = m.no || {}; (m.no[from] = m.no[from] || []).push(d.o); m.bad++; return true; }   /* pas de chance perdue, mais quatre secondes d'attente : on ne devine pas au hasard */
       m.ok[from] = 1; return mimNext(m, now);
     }
     if (m.mim && k === "mimswap") {
       const q = m.mim[m.mi]; if (!q || q.by !== from || m.swaps[m.mi] || Object.keys(m.ok).length || !m.runAt || m.left - Math.max(0, now - m.runAt) < 15000) return false;
-      const used = {}; m.mim.forEach(x => { used[x.g + x.w] = 1; }); Object.assign(q, pickMime(Math.random, q.g, used)); if (m.easy) q.o = [q.w, ...q.o.filter(x => x !== q.w).slice(0, 3)].sort((a, b) => a - b); m.swaps[m.mi] = 1; m.lock = {}; m.no = {}; m.left -= 8000; fxSend("info", `${G.players[from].name} change de mime !`); return true;
+      const used = {}; m.mim.forEach(x => { used[x.g + x.w] = 1; }); Object.assign(q, pickMime(Math.random, q.g, used)); m.swaps[m.mi] = 1; m.lock = {}; m.no = {}; m.left -= 8000; fxSend("info", `${G.players[from].name} change de mime !`); return true;
     }
     if (k === "noise") {
       if (!m.runAt || now < m.runAt) return false;
@@ -5643,8 +5665,9 @@ function mountPif(el, ch) {
     const fl = el.querySelector("#pflair"); fl.hidden = fn < 2; if (fn) fl.textContent = `${FLAIR[Math.min(4, Math.round(fo / fn * 3) + (fo === fn && fn >= 2 ? 1 : 0))]} : ${fo} bonne${fo > 1 ? "s" : ""} lecture${fo > 1 ? "s" : ""} sur ${fn}`;
     el.querySelector("#pst").innerHTML = P.items.map((it, i) => {
       const done = st.pif.res[i], g = st.pif.guess[i];
-      return `<button class="stmt${done ? " done" : ""}" data-i="${i}" ${!done && left() <= 0 ? "disabled" : ""}>
-        <span class="who">${av(it.who)} ${nameOf(it.who)} dit :</span>${quoteHTML(it)}
+      const w = done ? "" : pifWait(ch, it.who), lk = w ? `<span class="lk">${roleIco("oreille")}${w === LS.id ? "Écoute d'abord sa cassette" : C.oreille.some(o => o.who === it.who) ? `Cassette pas encore écoutée par ${pname(w)}` : `${pname(w)} n'a encore rien écouté`}</span>` : "";
+      return `<button class="stmt${done ? " done" : ""}${w ? " locked" : ""}" data-i="${i}" ${!done && left() <= 0 ? "disabled" : ""}>
+        <span class="who">${av(it.who)} ${nameOf(it.who)} dit :</span>${w ? `<span class="qv"><span class="qh" aria-hidden="true">${quoteHTML(it)}</span>${lk}</span>` : quoteHTML(it)}
         ${done && !g ? `<span class="verdict wait">Graphique à lire : touche pour juger</span>` : ""}
         ${g ? `<span class="verdict ${pifCls(it)}">${pifWord(it).replace(" !", "").toUpperCase()} · ${esc(cap1((it.v || POLY_OK[i % 3]).replace(/^(PETIT MENSONGE|MENSONGE|VRAI)\s*[.!]\s*/i, "")))}</span>` : ""}</button>`;
     }).join("");
@@ -5758,10 +5781,15 @@ function mountPif(el, ch) {
   function openMeter(i) { sel = i; test = null; suspense = 0; lostAt = 0; ov.hidden = false; document.body.classList.add("pm-open"); stamp.classList.remove("slam"); drawMeter(); ov.querySelector("#pmback").focus({ preventScroll: true }); }
   function closeMeter() { if (test && test.rec.length && !closeMeter.sure) { test.holding = false; const c = document.createElement("div"); c.className = "pm-ask"; c.innerHTML = `<div class="gm-in paper"><p class="gm-h">Arrêter la mesure ?</p><p class="mtext">Le test ne sera pas compté.</p><button class="btn gold" data-q="0">Continuer la mesure</button><button class="btn ghost dark" data-q="1">Arrêter</button></div>`; c.addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (!b) return; c.remove(); if (b.dataset.q === "1") { closeMeter.sure = true; closeMeter(); closeMeter.sure = false; } }); ov.appendChild(c); return; } test = null; scratchOff(); sens.classList.remove("holding"); ov.hidden = true; document.body.classList.remove("pm-open"); sel = null; drawList(); }
   ov.querySelector("#pmback").addEventListener("click", closeMeter); doneBtn.addEventListener("click", closeMeter);
-  el.querySelector("#pst").addEventListener("click", e => { const b = e.target.closest(".stmt"); if (!b || b.disabled) return; play("tick", { vol: .4 }); openMeter(+b.dataset.i); });
+  el.querySelector("#pst").addEventListener("click", e => { const b = e.target.closest(".stmt"); if (!b || b.disabled) return; play("tick", { vol: .4 });
+    const w = st.pif.res[b.dataset.i] ? "" : pifWait(ch, P.items[+b.dataset.i].who); if (w) { toast(w === LS.id ? "Reprends ton casque : écoute d'abord sa cassette avec l'Oreille." : `Demande à ${G.players[w].name} d'écouter cette cassette, puis de te raconter.`, "info"); return; }
+    openMeter(+b.dataset.i); });
+  /* Une cassette vient d'être écoutée : sa phrase s'ouvre toute seule */
+  const lockSig = () => P.items.map(it => (pifWait(ch, it.who) ? 1 : 0)).join(""); let ls0 = lockSig();
+  const lockT = setInterval(() => { if (!G || G.phase !== "chapter" || G.ch !== ch) return; const s = lockSig(); if (s === ls0) return; const opened = P.items.find((it, i) => ls0[i] === "1" && s[i] === "0" && C.oreille.some(o => o.who === it.who)); ls0 = s; drawList(); if (opened) { toast(`Phrase ${/^[AEIOUYÉÈH]/i.test(nameOf(opened.who)) ? "d'" : "de "}${nameOf(opened.who)} : tu peux la tester !`, "good"); buzz(30); } }, 500);
   drawList(); raf = requestAnimationFrame(frame);
   window.__pif = { open: openMeter, skip() { if (begin()) { test.skip = true; test.el = PT1 + PT2 + .01; test.holding = false; } }, state: () => ({ sel, test: !!test, cam, suspense }) };
-  return () => { cancelAnimationFrame(raf); scratchOff(); Pulse.close(); Mic.close(); ov.remove(); document.body.classList.remove("pm-open"); };
+  return () => { clearInterval(lockT); cancelAnimationFrame(raf); scratchOff(); Pulse.close(); Mic.close(); ov.remove(); document.body.classList.remove("pm-open"); };
 }
 /* Sur les autres téléphones : une petite fenêtre montre le polygraphe en direct, puis le tampon du verdict */
 const PolyLive = { el: null, pts: [], who: null, t: 0 };
@@ -6343,14 +6371,14 @@ MINI_UI.photos = {
     const fam = m.fam, have = !fam || FPhoto.load(fam.id);
     if (fam && !have) FPhoto.ask(fam.id);
     return { ic: MI.eye, t: fam ? "La photo de famille a été trafiquée !" : "Quelqu'un a trafiqué la photo",
-      x: `Chaque téléphone reçoit la même photo… avec <b>1 différence</b> : un objet en plus, en moins, échangé, repeint, ou d'une autre taille. Décrivez vos photos à voix haute, <b>sans les montrer</b>. Si les autres voient pareil et pas toi, c'est ton trucage ! ${m.easy ? "Cinq" : "Trois"} erreurs pour tout le groupe.${fam && !have ? "<br><b>La photo arrive sur ce téléphone…</b>" : ""}${!fam ? `<br><button class="btn ghost dark" data-a="fptake">Utiliser une photo de famille</button>` : ""}` };
+      x: `Chaque téléphone reçoit la même photo… avec <b>1 différence</b> : un objet en plus, en moins, échangé, repeint, ou d'une autre taille. Décrivez vos photos à voix haute. <b>Interdit de regarder le téléphone des autres !</b> Si les autres voient pareil et pas toi, c'est ton trucage ! ${m.easy ? "Cinq" : "Trois"} erreurs pour tout le groupe.${fam && !have ? "<br><b>La photo arrive sur ce téléphone…</b>" : ""}${!fam ? `<br><button class="btn ghost dark" data-a="fptake">Utiliser une photo de famille</button>` : ""}` };
   },
   mount(el, m) {
     const fam = m.fam;
     if (fam && !FPhoto.load(fam.id)) { el.innerHTML = `<p class="help center">La photo de famille arrive sur ce téléphone…</p>`; FPhoto.ask(fam.id); miniMounted = false; return; }
     const i = myIdx(), P = { base: m.base, mods: phoneIds().map(id => m.mods[id]) }, items = photoItems(P, i), VH = fam ? fam.H : 134;
     el.innerHTML = `<ul class="phchips" id="phchips"></ul>
-      <p class="help phhelp"><b>Qu'est-ce qui diffère sur ta photo ?</b> S'il manque un objet, touche l'endroit vide. <b>Appui long : agrandir.</b></p><div class="phhint" id="phhint"></div>
+      <p class="help phhelp"><b>Interdit de regarder les autres téléphones : parlez !</b> S'il manque un objet, touche l'endroit vide. <b>Appui long : agrandir.</b></p><div class="phhint" id="phhint"></div>
       <figure class="bigpola dev fitv" style="--vh:${(100 / VH).toFixed(3)}"><span class="phbulbs" id="phbulbs"></span><div class="stage photo" id="phst">${photoSVG(m, items, `<g id="phmark"></g>`)}<p class="phflat">Relève ton téléphone vers toi pour voir ta photo</p></div>
         <figcaption>Photo de ${pname(LS.id)}</figcaption></figure>
       <button class="btn gold stickb" id="phok" disabled>Vise un détail sur la photo</button><i class="whiteout" aria-hidden="true"></i>`;
@@ -6445,11 +6473,11 @@ function mimHTML(m) {
   if (mine) return `${bar}<div class="gagebox mim"><p class="kicker">À toi de mimer, sans un bruit !</p>${q.g === "grimace" ? grimSVG(q.w) : ""}<p class="gage">${esc(q.g === "grimace" ? w : w.charAt(0).toUpperCase() + w.slice(1))}</p><p class="mimw" id="mimwait" ${wait ? "" : "hidden"}>Prépare-toi… <b id="scd"></b></p></div>
     ${chips}<p class="help center">Cache ton écran ! Les autres cherchent sur leur téléphone.</p>${m.swaps[m.mi] || Object.keys(m.ok).length ? "" : `<button class="mini" data-ms="1">Trop dur ? Changer (8 s en moins)</button>`}${ear}${rep}`;
   return `${bar}<div class="mimask"><h2>${MIM_K[q.g]}</h2><p>${m.ok[LS.id] ? "Trouvé ! Chut, laisse chercher les autres." : lock ? "Raté ! Regarde encore 4 secondes…" : `Regarde bien <b>${pname(q.by)}</b>, et ne dis rien.`} <span id="mimwait" ${wait ? "" : "hidden"}>Départ dans <b id="scd"></b></span></p></div>
-    <div class="mimopts${q.g === "grimace" ? " faces" : ""}">${q.o.map(o => `<button data-mo="${o}" class="${m.ok[LS.id] && o === q.w ? "good" : no.includes(o) ? "no" : ""}" ${wait || lock || m.ok[LS.id] || no.includes(o) ? "disabled" : ""}>${q.g === "grimace" ? grimSVG(o) : ""}<span>${esc(nb(MIMES[q.g][o]))}</span></button>`).join("")}</div>${chips}${ear}${rep}`;
+    <div class="mimopts${q.g === "grimace" ? " faces" : ""}">${mimOpts(q, LS.id, m.easy).map(o => `<button data-mo="${o}" class="${m.ok[LS.id] && o === q.w ? "good" : no.includes(o) ? "no" : ""}" ${wait || lock || m.ok[LS.id] || no.includes(o) ? "disabled" : ""}>${q.g === "grimace" ? grimSVG(o) : ""}<span>${esc(nb(MIMES[q.g][o]))}</span></button>`).join("")}</div>${chips}${ear}${rep}`;
 }
 MINI_UI.silence = {
   brief(m) {
-    if (m && m.mim) return { ic: MI.zzz, t: "Chut, Nickie dort sur les preuves", x: `<ul class="brul"><li>Chacun son tour, on <b>mime</b> un mot ou une <b>grimace</b>, sans un bruit.</li><li>Les autres touchent la bonne réponse sur leur téléphone. Une erreur : quatre secondes d'attente.</li><li>Un bruit ou un rire réveille Nickie : <b>trois chances</b> pour tout le groupe.</li></ul>${m.go ? (SILMIC.an ? "Ton micro écoute." : "Tu joues sans micro : signale les bruits en gardant le doigt sur le bouton.") : ""}`, go: "Avec le micro", alt: "Sans micro" };
+    if (m && m.mim) return { ic: MI.zzz, t: "Chut, Nickie dort sur les preuves", x: `<ul class="brul"><li>Chacun son tour, on <b>mime</b> un mot ou une <b>grimace</b>, sans un bruit.</li><li>Les autres cherchent la bonne réponse. Chacun a <b>ses propres propositions</b> : inutile de copier ! Une erreur : quatre secondes d'attente.</li><li>Un bruit ou un rire réveille Nickie : <b>trois chances</b> pour tout le groupe.</li></ul>${m.go ? (SILMIC.an ? "Ton micro écoute." : "Tu joues sans micro : signale les bruits en gardant le doigt sur le bouton.") : ""}`, go: "Avec le micro", alt: "Sans micro" };
     return { ic: MI.zzz, t: "Chut, Nickie dort sur les preuves", x: `Pendant <b>${silenceDur()} secondes</b>, ton téléphone te donne des gages muets. Fais-les sans un bruit ni un rire ! ${G.mini && G.mini.go ? (SILMIC.an ? "Le micro entend les bruits tout seul." : "Tu joues sans micro : signale les bruits en gardant le doigt sur le bouton.") : "Le micro peut entendre les bruits tout seul. Sans lui, vous signalez les bruits."} <b>Trois chances</b> pour tout le groupe.`, go: "Avec le micro", alt: "Sans micro" }; },
   async prep() {
     Music.hush(true);
@@ -7145,7 +7173,7 @@ const RULES_LI = `<li>Un téléphone lance l'enquête. Les autres tapent son cod
       <li>Chaque erreur coûte une part de bûche. Plus de bûche : perdu !</li>`;
 function howto() {
   const o = document.createElement("div"); o.className = "gmenu msheet"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Comment on joue"); const rs = G && G.phase === "chapter" ? myRoles() : [];
-  o.innerHTML = `<div class="gm-in paper"><p class="gm-h">Comment on joue</p><ol class="brul">${RULES_LI}<li>Quand vous êtes d'accord, votez tous pareil : la réponse part toute seule.</li></ol>${rs.length ? `<p class="qlabel">Ta mission dans ce chapitre</p>${rs.map(r => `<p class="mtext"><b>${ROLES[r].short}.</b> ${ROLE_JOB[r][G.ch]}</p>`).join("")}` : ""}<button class="btn gold">J'ai compris</button></div>`;
+  o.innerHTML = `<div class="gm-in paper"><p class="gm-h">Comment on joue</p><ol class="brul">${RULES_LI}<li>Quand vous êtes d'accord, votez tous pareil : la réponse part toute seule.</li><li>Au dernier chapitre, il faut les preuves de deux détectives pour voter.</li></ol>${rs.length ? `<p class="qlabel">Ta mission dans ce chapitre</p>${rs.map(r => `<p class="mtext"><b>${ROLES[r].short}.</b> ${ROLE_JOB[r][G.ch]}</p>`).join("")}` : ""}<button class="btn gold">J'ai compris</button></div>`;
   o.addEventListener("click", e => { if (e.target === o || e.target.closest(".btn")) o.remove(); }); gameMenu(false); document.body.appendChild(o);
 }
 const fmtT = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${pad2(s % 60)}`; };
@@ -7447,7 +7475,7 @@ const ROLE_JOB = {
   loupe: ["Fouille la pièce : une preuve donne l'heure où tout allait encore bien.", "Trouve l'empreinte de pas et décris sa semelle.", "Trouve le fil de laine et l'échantillon d'ADN."],
   oreille: ["Écoute les témoins : l'un d'eux donne l'heure exacte de la découverte.", "Écoute les trois suspects parler de leurs chaussures.", "Écoute qui porte quel pull ce soir."],
   zoom: ["Regarde la caméra : qui entre, qui sort, et à quelle heure ?", "Choisis bien ton unique photo : elle montre les vraies chaussures.", "Choisis bien ton unique photo : elle montre le pull, et comment chacun ressort."],
-  pif: ["Passe les phrases au polygraphe : quelqu'un cache qu'il est entré.", "Un des trois ment sur ses chaussures : démasque-le.", "Un des deux suspects ment. Lequel ?"]
+  pif: ["Passe les phrases au polygraphe : quelqu'un cache qu'il est entré.", "Un des trois ment sur ses chaussures. Tu peux tester une phrase dès que l'Oreille l'a écoutée.", "Un des deux suspects ment. Lequel ?"]
 };
 /* Dossier bouclé avant les autres : qui aider, et quelle question lui poser */
 const ROLE_ASK = {
@@ -7515,6 +7543,7 @@ function drawStrings() {
 const boardHTML = () => ALL.map((id, i) => `<button class="pin${G.board[id] ? " out" : ""}${G.board[id] && boardSeen && !boardSeen[id] ? " fresh" : ""}" data-a="board" data-id="${id}" aria-pressed="${!!G.board[id]}" aria-label="${nm(id)}${G.board[id] ? ", barré" : ""}" style="--tilt:${[-3, 2, -1, 3, -2, 1, 2, -3][i]}deg"><img src="${pic(id)}" alt=""><span>${nm(id)}</span>${G.board[id] ? `<svg class="strike" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 14 Q48 52 90 84"/><path d="M88 12 Q54 46 12 86"/></svg>` : ""}</button>`).join("");
 function voteLine() {
   const vs = voters(), n = vs.filter(id => G.votes[id]).length;
+  if (voteWait()) return `Preuves : ${proofBy().length} sur 2`;
   return G.lock ? "Tout le monde est d'accord !" : vs.length > 1 && !(G.briefed || {})[G.ch] && !G.test ? "On fait le point !" : n && n === vs.length ? "Pas d'accord : parlez-en !" : n ? `On vote ! (${n} vote${n > 1 ? "s" : ""} sur ${vs.length})` : "On vote !";
 }
 function extrasHTML() {
@@ -7561,7 +7590,7 @@ function updateChapter() {
   $("#cork") && $("#cork").classList.toggle("linking", !!selPin); if (selPin && $("#cork")) $("#cork").style.setProperty("--th", threadOf(selPin));
   requestAnimationFrame(drawStrings);
   const ck = $("#cork"); if (ck && !ck._ro && window.ResizeObserver) { ck._ro = new ResizeObserver(() => drawStrings()); ck._ro.observe(ck); ck.querySelectorAll("img").forEach(im => im.addEventListener("load", drawStrings, { once: true })); }
-  const bv = $("#bvote"); if (bv) bv.textContent = voteLine();
+  const bv = $("#bvote"); if (bv) { const w = voteWait(); bv.textContent = voteLine(); bv.classList.toggle("wait", w); if (updateChapter.w === G.gid && !w && G.ch === 2) { updateChapter.w = 0; toast("Deux détectives ont une preuve : le vote est ouvert !", "good"); play("ok", { vol: .5 }); } else if (w) updateChapter.w = G.gid; }
   const b = $("#bhint"); if (b) { const none = left <= 0, done = n >= C.hints.length; b.disabled = none || done; setHTML(b, `<i class="ic ic-hint" aria-hidden="true"></i>` + (done ? "Plus d'indice pour ce chapitre" : none ? "Le Père Noël n'a plus d'indices" : `Demander un indice au Père Noël (reste\u00a0${left})`)); }
   renderCaches();
 }
@@ -7884,7 +7913,8 @@ document.addEventListener("click", e => {
       document.querySelectorAll(".tab").forEach(t => { const on = t.dataset.role === activeRole; t.classList.toggle("on", on); t.setAttribute("aria-selected", on); });
       document.querySelector(".role-h").innerHTML = roleIco(activeRole) + ROLES[activeRole].name;
       panelClean = MOUNT[activeRole]($("#rp"), G.ch); break;
-    case "opensheet": if (voters().length > 1 && !(G.briefed || {})[G.ch] && !G.test) { intent("brief"); break; }
+    case "opensheet": if (voteWait()) { const has = proofBy(), no = voters().filter(id => rolesFor(id, G.ch).length && !has.includes(id)); sfx(TICK); toast(`Pas encore ! Il faut les preuves de deux détectives. ${no.includes(LS.id) ? "Toi aussi, cherche la tienne !" : `${listFr(no.map(id => G.players[id].name))} ${no.length > 1 ? "cherchent" : "cherche"} encore : va aider !`}`, "info"); break; }
+      if (voters().length > 1 && !(G.briefed || {})[G.ch] && !G.test) { intent("brief"); break; }
       sheet.open = true; sheet.msg = LC(G.ch).lastErr || ""; sheet.pick = (myVote() || []).slice(); renderSheet(); break;
     case "closesheet": sheet.open = false; renderSheet(); break;
     case "board": buzz(10); if (selPin) { play("toggle", { vol: .5 }); intent("link", { p: selPin, id: b.dataset.id }); } else intent("board", { id: b.dataset.id }); break;
