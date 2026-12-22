@@ -2298,6 +2298,13 @@ button.hh{min-height:44px}.mhelp.in{width:44px;height:44px}.tkeep{min-height:44p
 .fcard{position:relative}.fcard .solved{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%) rotate(-12deg);font:900 .78rem/1 var(--body);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#a3261d;border:3px solid #a3261d;border-radius:5px;padding:4px 6px;background:rgba(255,253,246,.9);white-space:nowrap}
 .itsme q{display:block;max-width:330px;font:700 1.25rem/1.35 var(--hand);quotes:"« " " »";background:#fffdf6;color:var(--ink);padding:12px 14px;border-radius:6px;transform:rotate(-1deg)}.itsme .tap{opacity:.8;font-size:.9rem}.itsme.me img{width:min(30vw,120px)}
 
+/* v43 : trouvailles à dire à voix haute, téléphone absent */
+.kn-rule{margin:0 0 8px;font-size:.9rem;font-weight:700;color:#5a4a34}
+.kn .hid{margin:3px 0 0;font-size:.88rem;color:#5a4a34}.kn .hid i{font-style:normal;letter-spacing:-1px;opacity:.28;filter:blur(1.5px)}.kn .hid small{font-weight:800}
+.kn .tosay{border-left:4px solid var(--gold);padding-left:8px}
+.saybtn{margin-top:8px;min-height:44px;padding:0 14px;border-radius:99px;border:2px solid var(--ink);background:var(--gold);color:var(--ink);font:800 .95rem var(--body);cursor:pointer}
+#net button{min-height:44px}
+
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js" onload="window.__sbok=1" onerror="window.__sbko=1"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2226%22 cy=%2226%22 r=%2218%22 fill=%22%23ffc633%22 stroke=%22%230b1228%22 stroke-width=%226%22/%3E%3Cpath d=%22M39 39l17 17%22 stroke=%22%230b1228%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
@@ -2792,12 +2799,12 @@ const marksOf = t => { const raw = String(t).replace(/^.*Traduction : « (.*) »
   const s = raw.replace(/…/g, "… ").split(/(?<=[.!?…])\s+/).filter(x => /\[\[/.test(x)).map(plainTx).join(" ").trim(); return s.length <= 120 ? s : m.map(plainTx).join(", "); };
 function factsOf(role, ch) {
   const sc = scn(), C = sc.ch[ch], K = G.know || {}, out = [];
-  if (role === "loupe") C.loupe.forEach(z => { if ((G.pins || {})[ch + ":" + z.id]) out.push({ k: z.f ? 1 : 0, t: z.f || z.t }); });
-  if (role === "oreille") C.oreille.forEach((o, i) => { if (K[`${ch}:oreille:${i}`]) out.push({ k: 1, who: o.who, t: `${nm(o.who)} dit : « ${marksOf(o.tx)} »` }); });
-  if (role === "pif") C.pif.items.forEach((it, i) => { if (K[`${ch}:pif:${i}`]) out.push({ k: it.fib ? 0 : 1, who: it.who, t: `${nm(it.who)} : « ${plainTx(it.tx).replace(/^.*Traduction : « (.*) »\)$/, "$1")} » ${it.ok ? "C'est vrai." : it.fib ? "Petit mensonge, sans rapport." : "MENSONGE !"}` }); });
+  if (role === "loupe") C.loupe.forEach(z => { if ((G.pins || {})[ch + ":" + z.id]) out.push({ id: `${ch}:loupe:${z.id}`, k: z.f ? 1 : 0, t: z.f || z.t }); });
+  if (role === "oreille") C.oreille.forEach((o, i) => { if (K[`${ch}:oreille:${i}`]) out.push({ id: `${ch}:oreille:${i}`, k: 1, who: o.who, t: `${nm(o.who)} dit : « ${marksOf(o.tx)} »` }); });
+  if (role === "pif") C.pif.items.forEach((it, i) => { if (K[`${ch}:pif:${i}`]) out.push({ id: `${ch}:pif:${i}`, k: it.fib ? 0 : 1, who: it.who, t: `${nm(it.who)} : « ${plainTx(it.tx).replace(/^.*Traduction : « (.*) »\)$/, "$1")} » ${it.ok ? "C'est vrai." : it.fib ? "Petit mensonge, sans rapport." : "MENSONGE !"}` }); });
   if (role === "zoom") {
-    if (ch === 0) Object.entries(sc.foot).filter(([id]) => (G.camlog || {})[id + ":in"] || (G.camlog || {})[id + ":out"]).sort((a, b) => a[1].in - b[1].in).forEach(([id, f]) => { const a = G.camlog[id + ":in"], b = G.camlog[id + ":out"], h = m => `20\u00a0h\u00a0${String(Math.floor(m)).padStart(2, "0")}`; out.push({ k: 1, who: id, t: `${nm(id)} ${[a ? `entre à ${h(f.in)}` : "", b ? `sort à ${h(f.out)}` : ""].filter(Boolean).join(", ")}` }); });
-    Object.keys(K).filter(k => k.startsWith(ch + ":zoom:")).forEach(k => { const [, , kind, id, ph] = k.split(":"); if (!CHARS[id]) return; out.push({ k: 1, who: id, t: `${(G.camlog || {})[id + ":" + ph] ? nm(id) : "Une silhouette"} : ${plainTx(kind === "feet" ? sc.feet(id) : sc.torso(id, ph))}` }); });
+    if (ch === 0) Object.entries(sc.foot).filter(([id]) => (G.camlog || {})[id + ":in"] || (G.camlog || {})[id + ":out"]).sort((a, b) => a[1].in - b[1].in).forEach(([id, f]) => { const a = G.camlog[id + ":in"], b = G.camlog[id + ":out"], h = m => `20\u00a0h\u00a0${String(Math.floor(m)).padStart(2, "0")}`; out.push({ id: `${ch}:zoom:log:${id}`, k: 1, who: id, t: `${nm(id)} ${[a ? `entre à ${h(f.in)}` : "", b ? `sort à ${h(f.out)}` : ""].filter(Boolean).join(", ")}` }); });
+    Object.keys(K).filter(k => k.startsWith(ch + ":zoom:")).forEach(k => { const [, , kind, id, ph] = k.split(":"); if (!CHARS[id]) return; out.push({ id: k, k: 1, who: id, t: `${(G.camlog || {})[id + ":" + ph] ? nm(id) : "Une silhouette"} : ${plainTx(kind === "feet" ? sc.feet(id) : sc.torso(id, ph))}` }); });
   }
   return out.sort((a, b) => b.k - a.k);
 }
@@ -3148,8 +3155,8 @@ function genGarden(r) {
 MINI_INFO.uv = { title: "La lampe UV", need: 2, pitch: "Dans le noir, vos téléphones posés deviennent la scène du crime. Une lampe UV y fait apparaître des traces : laquelle est celle du coupable ?" };
 MINI_IDS.push("uv");
 /* Deux manches dès deux téléphones : la lampe change de mains. Une seule en accéléré ou en essai automatique (?nowarm=1). */
-const UV_R = n => (FAST || n < 2 || /[?&]nowarm=1/.test(location.search) ? 1 : 2);
-const UV_S = () => (FAST ? 25 : UV_R(phoneIds().length) > 1 ? 80 : 120);
+const UV_R = n => (FAST || n < 2 || /[?&]nowarm=1/.test(location.search) ? 1 : Math.min(4, n));   /* autant de manches que de téléphones */
+const UV_S = () => (FAST ? 25 : [120, 120, 80, 60, 50][UV_R(phoneIds().length)]);
 const UV_COLS = [{ n: "rouge", c: "#ff2a2a" }, { n: "jaune", c: "#ffe600" }, { n: "verte", c: "#00e65c" }, { n: "bleue", c: "#2a6bff" }];
 const STAINS = {
   chien:    { f: ["quatre doigts ronds", "des griffes pointues devant", "un coussinet tout simple, en ovale"], n: "une empreinte de la patte de Nickie", d: "4 doigts ronds avec de petites griffes pointues devant", pair: "chat" },
@@ -3598,7 +3605,7 @@ function onIntent(from, k, d) {
       G.seed = 1 + Math.floor(Math.random() * 1e9); G.vn = VN; G.found = []; G.extra = 0; G.extraH = 0; G.lab = null; G.call = null;
       G.gid = rid(); G.errors = 0; G.hintsUsed = 0; G.hintLvl = [0, 0, 0]; G.ch = 0;
       G.startedAt = null; G.endedAt = null; G.lost = null; G.deadline = null;
-      G.minis = G.minisOn ? pickMinis(G.seed, phoneIds().length, G.played) : null; if (G.minis && !G.runs && phoneIds().length > 1 && !G.minis.includes("neige")) G.minis[0] = "neige";   /* la première partie de la soirée a toujours sa bataille de boules de neige */ G.mini = null; G.board = {}; G.camlog = {}; G.pins = {}; G.know = {}; G.rdy = {}; G.brief = null; G.briefed = {}; G.santa = null; G.callSoon = 0; G.subs = {}; clearVotes();
+      G.minis = G.minisOn ? pickMinis(G.seed, phoneIds().length, G.played) : null; if (G.minis && !G.runs && phoneIds().length > 1 && !G.minis.includes("neige")) G.minis[0] = "neige";   /* la première partie de la soirée a toujours sa bataille de boules de neige */ G.mini = null; G.board = {}; G.camlog = {}; G.pins = {}; G.know = {}; G.said = {}; G.rdy = {}; G.brief = null; G.briefed = {}; G.santa = null; G.callSoon = 0; G.subs = {}; clearVotes();
       G.runs = (G.runs || 0) + 1; if (G.minis) { G.played = [...new Set([...(G.played || []), ...G.minis])]; if (G.played.length >= MINI_IDS.length) G.played = [...G.minis]; }
       /* En solo, pas de téléphones à poser : le rideau se lève tout de suite */
       startWall("intro"); if (phoneIds().length < 2) launchWall(); break;
@@ -3613,6 +3620,10 @@ function onIntent(from, k, d) {
       /* Le Père Noël appelle celui qui a demandé ; l'indice se punaise chez tout le monde quand il a raccroché */
       G.santa = { id: rid(), to: from, ch: G.ch, n: G.hintLvl[G.ch], ok: false, at: Date.now() }; fxSend("hint", P.name); break;
     case "santaok": if (!G.santa || G.santa.id !== d.id) return; G.santa.ok = true; break;
+    case "said": {   /* le joueur a annoncé ses trouvailles à voix haute : elles s'écrivent chez tout le monde */
+      if (G.phase !== "chapter" || !Array.isArray(d.ks)) return; G.said = G.said || {};
+      d.ks.slice(0, 40).forEach(k => { const m = /^([012]):(loupe|oreille|pif|zoom):[\w:-]{1,40}$/.exec(String(k)); if (m && +m[1] === G.ch && (rolesFor(from, G.ch).includes(m[2]) || from === G.host)) G.said[k] = 1; }); break;
+    }
     case "know": {
       const m = /^([012]):(oreille|pif|zoom):([\w:]{1,24})$/.exec(String(d.k || "")); if (!m || +m[1] !== G.ch || G.phase !== "chapter") return;
       G.know = G.know || {}; if (G.know[d.k]) return; G.know[d.k] = Date.now(); break;
@@ -3705,7 +3716,7 @@ function onIntent(from, k, d) {
       missingRoles().forEach(r => { const id = here.slice().sort((a, b) => G.players[a].roles.length - G.players[b].roles.length)[0]; G.players[id].roles.push(r); });
       G.order.forEach((id, i) => { const p = G.players[id]; if (p && (!p.name || p.name === "Détective")) p.name = p.who ? CHARS[p.who].name : "Détective n°" + (i + 1); });
       G.story = STORIES[G.pick] ? G.pick : "buche"; G.seed = 1 + Math.floor(Math.random() * 1e9); G.vn = VN; G.gid = rid(); G.ch = 0;
-      G.found = []; G.extra = 0; G.extraH = 0; G.errors = 0; G.hintsUsed = 0; G.hintLvl = [0, 0, 0]; G.lab = null; G.call = null; G.board = {}; G.camlog = {}; G.pins = {}; G.know = {}; G.rdy = {}; G.brief = null; G.briefed = {}; G.santa = null; G.callSoon = 0; clearVotes();
+      G.found = []; G.extra = 0; G.extraH = 0; G.errors = 0; G.hintsUsed = 0; G.hintLvl = [0, 0, 0]; G.lab = null; G.call = null; G.board = {}; G.camlog = {}; G.pins = {}; G.know = {}; G.said = {}; G.rdy = {}; G.brief = null; G.briefed = {}; G.santa = null; G.callSoon = 0; clearVotes();
       G.startedAt = Date.now(); G.endedAt = null; G.lost = null; G.deadline = null; G.mini = null;
       if (k === "testmini") { G.minis = [d.kind]; G.test = { mini: d.kind }; miniStart(0); }
       else { G.minis = null; G.test = { role: d.role }; G.phase = "chapter"; }
@@ -6227,7 +6238,8 @@ function missionSheet() {
 }
 const PACE_TX = { portrait: ["photo 3 secondes, 9 détails", "photo 4 secondes, 6 détails", "photo 2 secondes, 9 détails"], simon: ["1 ou 2 boules chacun, suites de 3 à 6", "1 ou 2 boules chacun, suites de 2 à 5", "2 ou 3 boules chacun, suites de 4 à 7"], photos: ["3 erreurs permises", "5 erreurs permises, indice plus tôt", "2 erreurs permises"], silence: ["25 secondes", "15 secondes", "40 secondes"], bombe: ["3 minutes", "4 minutes 30", "2 minutes, 2 erreurs au lieu de 3"], topie: ["2 minutes 30", "3 minutes 45, plan plus long", "1 minute 45, plan plus court"], uv: ["2 manches de 1 min 20, 2 piles", "2 manches de 2 minutes, 3 piles", "2 manches d'une minute, 1 seule pile"] };
 const paceOf = m => (m.easy ? 1 : m.hard ? 2 : 0), PACE_N = ["Normal", "Tranquille", "Corsé"];
-const paceTx = m => m.kind === "neige" ? `${ngGoal(m)} lutins en ${PACE_TX.neige[paceOf(m)]}` : (m.kind === "silence" && m.mim ? ["4 mimes, 6 réponses, 1 min 40", "4 mimes, 4 réponses, 2 min 20", "4 mimes, 6 réponses, 1 min 10"] : PACE_TX[m.kind])[paceOf(m)];
+const uvPace = m => { const r = m.rounds || UV_R(phoneIds().length), s = Math.round(UV_S() * endK(m)), d = s >= 60 ? `${Math.floor(s / 60)} min${s % 60 ? " " + String(s % 60).padStart(2, "0") : ""}` : `${s} secondes`; return `${r > 1 ? `${r} manches de ${d} : chacun tient la lampe une fois` : d}, ${m.easy ? "3 piles" : m.hard ? "1 seule pile" : "2 piles"}`; };
+const paceTx = m => m.kind === "uv" ? uvPace(m) : m.kind === "neige" ? `${ngGoal(m)} lutins en ${PACE_TX.neige[paceOf(m)]}` : (m.kind === "silence" && m.mim ? ["4 mimes, 6 réponses, 1 min 40", "4 mimes, 4 réponses, 2 min 20", "4 mimes, 6 réponses, 1 min 10"] : PACE_TX[m.kind])[paceOf(m)];
 function paceHTML(m) {
   if (!IAM_HOST) return m.easy || m.hard ? `<p class="help center">Rythme ${PACE_N[paceOf(m)].toLowerCase()} : ${paceTx(m)}.</p>` : "";
   const opts = [1, 0, 2], cur = paceOf(m);
@@ -7134,7 +7146,7 @@ const UVHum = { o: null, g: null,
 MINI_UI.uv = {
   brief(m) {
     const naps = uvNaps(m), k = naps.indexOf(LS.id);
-    const man = m.go && MINI_UI.uv._L && !MINI_UI.uv._L.cam && MINI_UI.uv._L.manual, two = m.rounds > 1 && m.round < 2, bs = (n, x) => `<span class="bstep"><i>${n}</i><span>${x}</span></span>`;
+    const man = m.go && MINI_UI.uv._L && !MINI_UI.uv._L.cam && MINI_UI.uv._L.manual, two = m.rounds > 1 && m.round < m.rounds, bs = (n, x) => `<span class="bstep"><i>${n}</i><span>${x}</span></span>`;
     const lf = (m.easy ? 3 : m.hard ? 1 : 2) - m.strikes, pil = lf < 2 ? "Pas droit à l'erreur !" : `${lf > 2 ? "Trois" : "Deux"} erreurs et la lampe s'éteint.`;
     return LS.id === m.lamp ? { ic: MI.lamp, t: "Tu tiens la lampe UV", x: bs(1, man ? "Touche une couleur : une trace s'allume." : `${m.go ? "" : "Autorise la caméra. "}Vise une tache sur un téléphone posé, à 10 ou 20 cm : une trace s'allume.`) + bs(2, "<b>Décris-la à voix haute.</b> Les autres ont chacun un indice sur celle du coupable.") + bs(3, `Tout colle ? Touche le bouton doré. ${pil}`), go: "Avec la caméra", alt: "Sans caméra" }
       : { ic: MI.phone, t: `Tu es le morceau de sol n° ${k + 1}`, x: bs(1, `Pose ton téléphone à plat, dans l'ordre 1, 2${naps.length > 2 ? ", 3" : ""}.`) + bs(2, "Relève-le pour lire <b>ton indice</b> : personne d'autre n'a le même. Puis repose-le.") + bs(3, `Écoute ${pname(m.lamp)} décrire les traces : dis si ça colle ou pas !${two ? " Ensuite, la lampe change de mains." : ""}`) };
@@ -7307,7 +7319,9 @@ PACE_TX.neige = ["2 minutes", "3 minutes, lutins moins pressés", "2 minutes, lu
 const NG_S = () => (FAST ? 30 : 120), NG_SNOW = 4, NG_BALLS = 3, NG_DIG = 3;
 const NG_WARM = !FAST && !/[?&]nowarm=1/.test(location.search);   /* ?nowarm=1 : essais automatiques */
 /* À 2 ou 3, une seule personne fait la neige et les boules : on demande un peu moins de lutins */
-const ngGoal = m => { const few = phoneIds().length < 4; return m.easy ? (few ? 6 : 7) : m.hard ? (few ? 11 : 14) : few ? 8 : 10; };
+const ngGoal = m => { const few = phoneIds().length < 4; return m.easy ? (few ? 6 : 7) : m.hard ? (few ? 13 : 16) : few ? 10 : 12; };
+/* À quatre, la pelle et les boules sont deux joueurs : il faut deux tas de neige pour une boule, et la pelle ne chôme plus */
+const ngNeed = m => (m.warm || !m.post || m.post.pelle === m.post.forme ? 1 : 2);
 const ngOn = () => phoneIds().filter(id => id === G.host || G.players[id].on !== false);
 /* ---------- Côté hôte ---------- */
 function neigeSetup(m) {
@@ -7327,7 +7341,7 @@ function neigeGo(m) {
 }
 function neigeStart(m, now) {
   if (m.warm) Object.assign(m, { warm: null, snow: 2, balls: [1], hits: 0, dogs: 0, st: {}, win: [null, null, null, null, null, null], sn: 0, last: null });
-  const n = ngOn().length; m.end = now + m.total; m.rotAt = now; m.rotMs = Math.round(m.total / (n === 3 ? 3 : 4)); m.t0 = now; m.nextAt = now + 1500;
+  const n = ngOn().length; m.end = now + m.total; m.rotAt = now; m.rotMs = Math.round(m.total / 6);   /* on change de poste toutes les 20 secondes : chacun tire tôt */ m.t0 = now; m.nextAt = now + 1500;
 }
 const ngWarmLeft = m => ["pelle", "forme", "guet", "tir"].filter(p => !m.warm.done[p] && !(p === "guet" && m.post.guet === m.post.tir));
 function neigeTick(m, now) {
@@ -7356,7 +7370,7 @@ function neigeIntent(m, from, k, d) {
     return false; }
   if (k === "ngdig") { if (from !== m.post.pelle || m.snow >= NG_SNOW) return false; m.snow++; S(from).dig++; return true; }
   if (k === "ngroll") {
-    if (from !== m.post.forme || m.snow < 1 || m.balls.length >= NG_BALLS) return false; m.snow--;
+    if (from !== m.post.forme || m.snow < ngNeed(m) || m.balls.length >= NG_BALLS) return false; m.snow -= ngNeed(m);
     if (!d.q) return true;   /* trop roulée : elle s'est effritée */
     m.balls.push(d.q === 2 ? 2 : 1); S(from).roll++; return true;
   }
@@ -7424,15 +7438,15 @@ function ngSplat(c, x, y, k, s = 1) { const a = 1 - Math.max(0, k - .5) * 2; if 
 const NG_FLY = 430;
 const ngMine = m => ["pelle", "forme", "guet", "tir"].filter(p => m.post[p] === LS.id);
 /* Quand un téléphone tient plusieurs postes, l'écran passe tout seul à celui qui presse */
-function ngMode(m) { const P = ngMine(m); if (P.includes("tir") && (P.length < 3 || m.balls.length)) return "tir"; if (P.includes("guet")) return P.length > 2 ? (m.snow && m.balls.length < NG_BALLS ? "forme" : "pelle") : "guet"; if (P.includes("forme") && (P.length === 1 || (m.snow && m.balls.length < NG_BALLS))) return "forme"; return P.includes("pelle") ? "pelle" : "voir"; }
+function ngMode(m) { const P = ngMine(m); if (P.includes("tir") && (P.length < 3 || m.balls.length)) return "tir"; if (P.includes("guet")) return P.length > 2 ? (m.snow >= ngNeed(m) && m.balls.length < NG_BALLS ? "forme" : "pelle") : "guet"; if (P.includes("forme") && (P.length === 1 || (m.snow >= ngNeed(m) && m.balls.length < NG_BALLS))) return "forme"; return P.includes("pelle") ? "pelle" : "voir"; }
 /* La consigne du moment, avec les prénoms : quel geste, pour qui, et qui on attend */
 const ngWho = id => (id === LS.id ? "toi" : G.players[id] ? G.players[id].name : "ton équipe");
 function ngHow(m, p) {
   const P = m.post, me = LS.id, W = m.warm;
   if (W && W.okAt) return "Tout le monde a compris. Attention… c'est parti !";
   if (W && W.done[p]) { const L = [...new Set(ngWarmLeft(m).map(q => P[q]))].filter(id => id !== me); if (L.length && !ngWarmLeft(m).some(q => P[q] === me)) return `Bravo, c'est ça ! On attend ${listFr(L.map(ngWho))}.`; }
-  if (p === "pelle") return m.snow >= NG_SNOW ? `Tas plein ! ${P.forme === me ? "Fais des boules." : `${ngWho(P.forme)} a assez de neige. Touche pour encourager.`}` : `Glisse le doigt vers le HAUT. ${P.forme === me ? "Il te faut de la neige." : `Ta neige va chez ${ngWho(P.forme)}.`}`;
-  if (p === "forme") return m.snow < 1 ? `Attends la neige de ${ngWho(P.pelle)}.` : m.balls.length >= NG_BALLS ? `${ngWho(P.tir)} a assez de boules. Touche pour encourager.` : `Tourne le doigt en ROND, lâche dans le VERT. ${P.tir === me ? "Puis tu tireras." : `La boule va chez ${ngWho(P.tir)}.`}`;
+  if (p === "pelle") return m.snow >= NG_SNOW ? `Tas plein ! ${P.forme === me ? "Fais des boules." : `${ngWho(P.forme)} a assez de neige. Touche pour encourager.`}` : `Glisse le doigt vers le HAUT. ${P.forme === me ? "Il te faut de la neige." : `Ta neige va chez ${ngWho(P.forme)}${ngNeed(m) > 1 ? " : 2 tas pour une boule" : ""}.`}`;
+  if (p === "forme") return m.snow < ngNeed(m) ? `Attends la neige de ${ngWho(P.pelle)}${ngNeed(m) > 1 ? " : il faut 2 tas" : ""}.` : m.balls.length >= NG_BALLS ? `${ngWho(P.tir)} a assez de boules. Touche pour encourager.` : `Tourne le doigt en ROND, lâche dans le VERT. ${P.tir === me ? "Puis tu tireras." : `La boule va chez ${ngWho(P.tir)}.`}`;
   if (p === "guet") return `Cherche les lutins avec le doigt et CRIE leur numéro à ${ngWho(P.tir)} !`;
   if (p === "tir") return !m.balls.length ? `Attends une boule de ${ngWho(P.forme)}.` : P.guet === me ? "Tire l'élastique vers le BAS, vise un lutin, lâche !" : `Écoute le numéro de ${ngWho(P.guet)}. Tire vers le BAS, vise, lâche !`;
   return "";
@@ -7473,7 +7487,7 @@ MINI_UI.neige = {
     cv.addEventListener("pointermove", e => { const M = ready(), D = S.drag; if (!M || !D || D.id !== e.pointerId) return; const p = pos(e);
       if (S.mode === "guet") { S.tx = p.x / W; S.ty = p.y / H; }
       else if (S.mode === "pelle") { D.x = p.x; if (p.y > D.y) { D.sy = p.y; D.done = false; } D.y = p.y; if (!D.done && D.sy - p.y > 46) { D.done = true; dig(M, p.x); } }
-      else if (S.mode === "forme" && M.snow > 0 && M.balls.length < NG_BALLS && !S.wait) { const a = Math.atan2(p.y - H * .5, p.x - W / 2); let da = a - D.a; if (da > Math.PI) da -= 6.283; if (da < -Math.PI) da += 6.283; D.a = a; if (Math.hypot(p.x - W / 2, p.y - H * .5) > 14) { S.ang += da; S.spun += Math.abs(da) / (6.283 * 2.2); }
+      else if (S.mode === "forme" && M.snow >= ngNeed(M) && M.balls.length < NG_BALLS && !S.wait) { const a = Math.atan2(p.y - H * .5, p.x - W / 2); let da = a - D.a; if (da > Math.PI) da -= 6.283; if (da < -Math.PI) da += 6.283; D.a = a; if (Math.hypot(p.x - W / 2, p.y - H * .5) > 14) { S.ang += da; S.spun += Math.abs(da) / (6.283 * 2.2); }
         const st = Math.floor(S.spun * 8); if (st !== S.stp) { S.stp = st; play("neige3", { vol: .4, rate: 1.1 + S.spun * .5 }); buzz(8); }
         if (S.spun > 1.32) { S.spun = 0; S.puff = performance.now(); S.wait = performance.now(); S.drag = null; say("Trop roulée, elle s'effrite !"); play("neige2", { vol: .7, rate: .7 }); buzz([40, 30, 40]); intent("ngroll", { q: 0 }); } }
       else if (S.mode === "tir") { D.x = p.x - D.ox; D.y = p.y - D.oy; } });
@@ -7521,7 +7535,7 @@ MINI_UI.neige = {
         for (let i = 0; i < NG_DIG; i++) { c.beginPath(); c.arc(W / 2 + (i - 1) * 34, 34, 11, 0, 7); c.fillStyle = i < S.dig ? "#3ddc84" : "rgba(255,255,255,.18)"; c.fill(); c.strokeStyle = "#0b1228"; c.lineWidth = 3; c.stroke(); }
         if (M.snow >= NG_SNOW) text("Tas plein ! Touche pour encourager", W / 2, H * .3, 18, "#ffc633"); else if (idle()) { const k = (t % 1200) / 1200; hand(W / 2 + 34, H * .84 - H * .34 * Math.min(1, k * 1.5), k > .8 ? 1 - (k - .8) * 5 : 1); }
       } else if (S.mode === "forme") {
-        flakes(t); const cx = W / 2, cy = H * .5, R = Math.min(W * .36, H * .34), can = M.snow > 0 && M.balls.length < NG_BALLS, p = Math.min(1.32, S.spun);
+        flakes(t); const cx = W / 2, cy = H * .5, R = Math.min(W * .36, H * .34), can = M.snow >= ngNeed(M) && M.balls.length < NG_BALLS, p = Math.min(1.32, S.spun);
         const arc = (a, b2, col, w = 20) => { c.beginPath(); c.arc(cx, cy, R, -1.571 + a / 1.32 * 6.283, -1.571 + b2 / 1.32 * 6.283); c.strokeStyle = col; c.lineWidth = w; c.lineCap = "butt"; c.stroke(); };
         arc(0, 1.32, "#0b1228", 28); arc(0, 1.32, "#31487a"); arc(.82, 1, "#ffc633"); arc(1, 1.2, "#3ddc84"); arc(1.2, 1.32, "#d42a20"); if (p > 0) { arc(0, p, "rgba(255,255,255,.55)"); const a = -1.571 + p / 1.32 * 6.283; c.beginPath(); c.arc(cx + Math.cos(a) * R, cy + Math.sin(a) * R, 14, 0, 7); c.fillStyle = "#fff"; c.fill(); c.strokeStyle = "#0b1228"; c.lineWidth = 4; c.stroke(); }
         const gone = S.gone && now - S.gone.t < 500 ? (now - S.gone.t) / 500 : 1; if (gone < 1) ngBall(c, cx + W * .7 * gone, cy - Math.sin(gone * 3.14) * 70, R * .62 * (1 - gone * .5), S.gone.q);
@@ -7770,8 +7784,11 @@ function updateHud() {
   const nbn = $("#net");
   if (nbn) {
     const stale = G && !IAM_HOST && Net.mode !== "solo" && Date.now() - lastStateAt > 15000;
-    nbn.hidden = !(stale || (netDown && G));
-    setHTML(nbn, stale ? `${pname(G.host)} ne répond plus. <button data-a="takeover">Prendre le relais</button>` : "Connexion perdue, on réessaie…");
+    /* Un téléphone s'est éteint en pleine épreuve : on le dit, et l'hôte peut passer */
+    const lost = G && !stale && G.phase === "mini" && G.mini && G.mini.go && !G.mini.result ? phoneIds().filter(id => id !== G.host && G.players[id] && G.players[id].on === false) : [];
+    nbn.hidden = !(stale || (netDown && G) || lost.length);
+    const lostTx = lost.length ? `${lost.map(pname).join(" et ")} ne répond${lost.length > 1 ? "ent" : ""} plus. ` : "";
+    if (!(lost.length && nbn.querySelector("[data-sure]"))) setHTML(nbn, stale ? `${pname(G.host)} ne répond plus. <button data-a="takeover">Prendre le relais</button>` : lost.length ? lostTx + (IAM_HOST ? `Rallume son téléphone, ou <button data-a="skipmini">Passer l'épreuve</button>` : `Rallumez son téléphone, ou ${pname(G.host)} peut passer l'épreuve.`) : "Connexion perdue, on réessaie…");
   }
   if (!G || !$("#hud")) return;
   const mx = maxSlices(G), left = mx - G.errors;
@@ -8080,7 +8097,10 @@ function knownNow(ch) {
   const own = r => { const id = phoneIds().find(p => rolesFor(p, ch).includes(r)); return id ? pname(id) : ""; };
   const rows = ROLE_IDS.map(r => [r, factsOf(r, ch)]);
   if (!rows.some(x => x[1].length)) return `<p class="kn-empty">Rien pour l'instant : les trouvailles de chaque détective s'écriront ici.</p>`;
-  return `<ul class="kn">${rows.map(([r, f]) => `<li>${roleIco(r)}<div><b>${ROLES[r].short}</b> <small>${own(r)}</small>${f.length ? f.map(x => `<p${x.k ? "" : ` class="minor"`}>${esc(nb(x.t))}</p>`).join("") : `<p class="minor">cherche encore…</p>`}</div></li>`).join("")}</ul>`;
+  /* À plusieurs, une trouvaille ne s'écrit chez les autres qu'une fois dite à voix haute par celui qui l'a faite */
+  const multi = phoneIds().length > 1, S = G.said || {}, mine = r => rolesFor(LS.id, ch).includes(r), gone = r => { const id = phoneIds().find(p => rolesFor(p, ch).includes(r)); return !id || (G.players[id] && G.players[id].on === false); };
+  return `${multi ? `<p class="kn-rule">Dis tes trouvailles <b>à voix haute</b> : elles s'écrivent alors chez tout le monde.</p>` : ""}<ul class="kn">${rows.map(([r, f]) => { const open = !multi || gone(r), todo = multi && mine(r) ? f.filter(x => !S[x.id]).map(x => x.id) : [];
+    return `<li>${roleIco(r)}<div><b>${ROLES[r].short}</b> <small>${own(r)}</small>${f.length ? f.map(x => open || mine(r) || S[x.id] ? `<p class="${x.k ? "" : "minor"}${multi && mine(r) && !S[x.id] ? " tosay" : ""}">${esc(nb(x.t))}</p>` : `<p class="hid" aria-label="Trouvaille pas encore annoncée"><i aria-hidden="true">██████ ████ ███████</i> <small>Demande à ${esc(own(r))} !</small></p>`).join("") : `<p class="minor">cherche encore…</p>`}${todo.length ? `<button class="saybtn" data-a="said" data-ks="${esc(todo.join(","))}">C'est dit à voix haute${todo.length > 1 ? ` (${todo.length})` : ""}</button>` : ""}</div></li>`; }).join("")}</ul>`;
 }
 /* L'ouverture : la gazette passe d'un téléphone à l'autre autour de la table, puis chacun reçoit le tampon de son rôle */
 function deliverGazette(roles) {
@@ -8524,6 +8544,7 @@ document.addEventListener("click", e => {
     case "board": buzz(10); if (selPin) { play("toggle", { vol: .5 }); intent("link", { p: selPin, id: b.dataset.id }); } else intent("board", { id: b.dataset.id }); break;
     case "pinsel": selPin = selPin === b.dataset.k ? null : b.dataset.k; play("tick", { vol: .4 }); updateChapter(); break;
     case "vote": sfx(TICK); buzz(15); LC(G.ch).lastErr = ""; sheet.msg = ""; saveLS(); intent("vote", { ch: G.ch, pick: sheet.pick }); break;
+    case "said": play("select", { vol: .5 }); intent("said", { ks: (b.dataset.ks || "").split(",") }); break;
     case "unvote": if (b.id === "lockshow" && Date.now() - (+b.dataset.t || 0) < 900) break;   /* un double appui sur « Voter » ne retire pas le vote */ play("close", { vol: .5 }); intent("vote", { ch: G.ch, pick: [] }); break;
     case "minison": sfx(TICK); intent("minison", { on: !G.minisOn }); break;
     case "pick": {
