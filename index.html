@@ -594,8 +594,6 @@ ul.rules{list-style:none;padding-left:0}
 .zp[aria-pressed=true],[data-ph][aria-pressed=true]{background:var(--gold);outline:3px solid var(--red)}
 .good-note{font-weight:800;color:#3fbf6a;margin:8px 0}
 .camlog li.done{background:#183a2a;color:#cfeedd}
-.zlineup{margin-top:10px;display:block}.zlineup summary{font-weight:800;cursor:pointer;padding:6px 0}
-.zlineup canvas{width:100%;aspect-ratio:360/210;border-radius:10px;border:2px solid var(--ink);display:block}
 
 .uvcam{position:relative;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/3}
 .uvcam video{width:100%;height:100%;object-fit:cover;filter:saturate(1.2)}
@@ -2014,7 +2012,7 @@ button.hh::after{content:"";position:absolute;inset:-6px}
 .polaroid.folded .ffact{display:block}
 .giveup{min-height:44px!important}
 .dt-ticket.good{background:#eaf5e6;color:#17351f}
-.zpicking #zlog,.zpicking .zlineup,.zpicking h3{display:none}
+.zpicking #zlog,.zpicking h3{display:none}
 .zq1{display:flex;gap:12px;align-items:center}.zq1 .av{width:56px;height:56px}
 .helpc{border-left:8px solid #2f8a3a}.helpc ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}.helpc li{display:flex;gap:10px;align-items:flex-start}.helpc li p{margin:0}
 #rmut,#rread{width:100%}
@@ -2040,7 +2038,7 @@ body:has(.hud) .globe{top:auto;right:auto;left:10px;bottom:calc(10px + env(safe-
 .gzr-in .btn{box-shadow:0 0 0 10px rgba(11,18,40,.92),0 -18px 22px 6px rgba(11,18,40,.92)}
 .hh{background:none;color:inherit;padding:0;font-size:inherit}
 button.hh{background:var(--gold);color:var(--ink);font-weight:800;padding:0 12px}
-.settings>summary::after,.recall>summary::after,.zlineup>summary::after,.decoys>summary::after{content:"⌄";margin-left:auto;font-size:1.3em;line-height:1}
+.settings>summary::after,.recall>summary::after,.decoys>summary::after{content:"⌄";margin-left:auto;font-size:1.3em;line-height:1}
 .giant p{white-space:normal;width:86%}
 .wholist{padding-top:14px;row-gap:20px}
 .p-k+h2,.poster-in h2{font-family:var(--display)}
@@ -2254,6 +2252,28 @@ body:has(#globe):has(#mute) .globe{top:calc(62px + env(safe-area-inset-top))}
 .acctray .accb svg{pointer-events:none}
 .accgh{position:fixed;left:0;top:0;z-index:5;pointer-events:none;filter:drop-shadow(0 8px 8px rgba(0,0,0,.5))}.accgh svg{width:100%;height:100%;display:block;overflow:visible}
 body:has(.wholist):has(#globe) .globe{position:absolute}   /* au salon, la boule à neige défile avec la page : elle ne cache plus de texte */
+
+.brief{margin:2px 0 6px}
+
+/* v40 : portrait-robot, une catégorie par page */
+.drawcard .skband{top:62px}.ftabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px -4px 6px;padding:2px 4px;position:relative}.ftabs::-webkit-scrollbar{display:none}
+.ftab{flex:none;min-height:44px;padding:4px 12px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:800 .92rem/1 var(--body);cursor:pointer}
+.ftab.ok{background:#cfeedd}.ftab.ok::after{content:" ✓";color:#0b6e41;font-weight:900}.ftab.on{background:var(--gold);box-shadow:0 3px 0 var(--ink)}
+.fpages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-bottom:12px}.fpages::-webkit-scrollbar{display:none}
+.fpage{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;min-width:0;padding:0 2px 5px}.fpk{margin:2px 0 6px;font-weight:900}
+.fpage .opts4{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:92px}
+.fpage .o4.ico{flex-direction:column;justify-content:center;text-align:center;gap:4px;padding:5px 3px;min-height:0;line-height:1.1;font-size:.84rem}
+.fpage .o4.ico .ico{width:58px;height:42px}
+.skn{min-height:2.7em;margin:6px 0 0}
+
+/* v40 : photo de près, chats, lutins */
+.zcard canvas{width:100%;border-radius:8px;display:block}.zwhat{font:400 1.3rem/1.15 var(--display);margin:8px 0 4px}.zwhat b{font-weight:400}.zcard p{margin:4px 0}.zwhy{border-top:2px dashed #c9bfa5;padding-top:6px;font-weight:700}
+.catgo{animation:catgo .8s ease-in-out infinite alternate}@keyframes catgo{from{transform:translateX(-.5px)}to{transform:translateX(1px)}}@media (prefers-reduced-motion:reduce){.catgo{animation:none}}
+.nghow{min-height:2.75em;display:grid;place-items:center;line-height:1.3;color:#fff}.ngstage{height:clamp(280px,calc(100vh - 352px),500px)}
+.ngwarm{display:grid;justify-items:center;gap:0;line-height:1.2;text-align:center}.ngwarm b{font:400 1.25rem/1.15 var(--display);color:var(--gold)}.ngwarm span{font-weight:700;font-size:.92rem}
+.ngchain li.done{border-color:#3ddc84;background:rgba(61,220,132,.18)}
+.ngsteps{margin:10px 0 0;padding:0;list-style:none;counter-reset:n;display:grid;gap:4px}.ngsteps li{counter-increment:n;display:block;position:relative;padding:5px 8px 5px 36px;border-radius:8px;background:rgba(11,18,40,.06)}.ngsteps li::before{content:counter(n);position:absolute;left:7px;top:5px;width:21px;height:21px;border-radius:50%;background:var(--ink);color:#fff;font:800 .82rem/21px var(--body);text-align:center}.ngsteps li.me{background:var(--gold)}
+.ngwarm b{color:#a3261d}.ngwarm{padding-top:6px;padding-bottom:6px}.rolecard .ngsteps{margin-left:0;padding-left:0}.ngsteps li{margin:0;list-style:none}
 
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js" onload="window.__sbok=1" onerror="window.__sbko=1"></script>
@@ -2825,34 +2845,41 @@ const MINI_IDS = Object.keys(MINI_INFO);
 const miniRng = (slot) => mkRng((G.seed || 1) + slot * 7919);
 const mshuf = (r, a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-/* ---------- Portrait-robot : 6 catégories, 4 choix chacune ---------- */
+/* ---------- Portrait-robot : 9 catégories (6 en Tranquille) ----------
+   i : la place du détail dans le visage. Les places 6 (forme), 7 (peau) et 9 (âge) ne se choisissent pas. */
 const FACE_CATS = [
-  { k: "Cheveux", o: ["Chauve", "Bigoudis", "Crête punk", "Afro"] },
-  { k: "Chapeau", o: ["Aucun", "Bonnet de Noël", "Haut-de-forme", "Casquette"] },
-  { k: "Yeux", o: ["Normaux", "Lunettes rondes", "Monocle", "Lunettes noires"] },
-  { k: "Nez", o: ["Petit", "Nez rouge", "Gros nez", "Pointu"] },
-  { k: "Poils", o: ["Aucun", "Moustache", "Grande barbe", "Bouc"] },
-  { k: "Pull", o: ["Rouge", "Vert", "Bleu", "Jaune"] }
+  { i: 0, k: "Cheveux", a: "les cheveux", w: .45, o: ["Chauve", "Bigoudis", "Crête punk", "Afro", "Couettes", "Longs"] },
+  { i: 1, k: "Chapeau", a: "le chapeau", w: .4, o: ["Aucun", "Bonnet de Noël", "Haut-de-forme", "Casquette", "Couronne", "Bois de renne"] },
+  { i: 2, k: "Yeux", a: "les yeux", w: 1.25, o: ["Normaux", "Lunettes rondes", "Monocle", "Lunettes noires", "Cache-œil", "Clin d'œil"] },
+  { i: 3, k: "Nez", a: "le nez", w: 1.4, o: ["Petit", "Nez rouge", "Gros nez", "Pointu", "Pansement"] },
+  { i: 4, k: "Poils", a: "les poils", w: 1.15, o: ["Aucun", "Moustache", "Grande barbe", "Bouc", "Favoris", "Mal rasé"] },
+  { i: 5, k: "Pull", a: "le pull", w: .45, o: ["Rouge", "Vert", "Bleu", "Jaune", "Violet", "Orange"] },
+  { i: 10, k: "Bouche", a: "la bouche", w: 1.25, o: ["Petit sourire", "Toutes les dents", "Boudeuse", "Tire la langue", "Bouche en O"] },
+  { i: 11, k: "Signe particulier", s: "Signe", a: "le signe particulier", w: 1.2, o: ["Aucun", "Taches de rousseur", "Cicatrice", "Grain de beauté", "Boucles d'oreilles"] },
+  { i: 8, k: "Couleur des cheveux", s: "Couleur", a: "la couleur des cheveux", w: .5, o: ["Bruns", "Noirs", "Roux", "Gris", "Blonds", "Bleus"] }
 ];
-const faceDiff = (a, b) => FACE_CATS.reduce((t, _, i) => t + (a[i] !== b[i]), 0);
-/* Poids de chaque détail quand on fabrique un faux suspect : les détails voyants (cheveux, chapeau, pull)
+const FACE_N9 = FACE_CATS.length, faceCats = K => FACE_CATS.slice(0, K || FACE_N9);
+/* Un croquis vierge : -1, pas encore choisi ; -2, détail qu'on ne demande pas à ce niveau */
+const faceBlank = K => { const f = Array(12).fill(-2); faceCats(K).forEach(c => { f[c.i] = -1; }); return f; };
+const faceOK = (f, K, full) => Array.isArray(f) && f.length === 12 && faceCats(K).every(c => f[c.i] >= -1 && f[c.i] < c.o.length) && (!full || faceCats(K).filter(c => f[c.i] >= 0).length >= FACE_MIN(K));
+/* On peut envoyer un croquis avec deux ou trois trous : mieux vaut un « je ne sais plus » qu'un détail inventé */
+const FACE_MIN = K => (K > 6 ? 6 : 5);
+const faceDiff = (a, b, K) => faceCats(K).reduce((t, c) => t + (a[c.i] !== b[c.i]), 0);
+/* w, le poids de chaque détail quand on fabrique un faux suspect : les détails voyants (cheveux, chapeau, pull)
    changent rarement, pour qu'un bonnet ou une crête ne suffise pas à trouver le bon visage. */
-const LINEUP_W = [.45, .4, 1.25, 1.4, 1.15, .45];
-function pickCats(r, k) { const out = [], w = [...LINEUP_W]; while (out.length < k) { let t = w.reduce((a, b) => a + b, 0) * r(), i = 0; while ((t -= w[i]) > 0) i++; out.push(i); w[i] = 0; } return out; }
-/* Les 4 traits libres (forme, peau, cheveux, âge) : le suspect garde souvent ceux de la cible, pour brouiller les pistes */
-const extras = (r, base) => [3, 4, 4, 3].map((m, i) => (base && r() < .55 ? base[6 + i] : Math.floor(r() * m)));
+function pickCats(r, k, K) { const C = faceCats(K), out = [], w = C.map(c => c.w); while (out.length < k) { let t = w.reduce((a, b) => a + b, 0) * r(), i = 0; while ((t -= w[i]) > 0 && i < w.length - 1) i++; if (!w[i]) continue; out.push(C[i]); w[i] = 0; } return out; }
 /* La cible et 15 faux suspects. Chacun diffère de la cible sur 2 ou 3 détails, surtout les discrets :
-   jamais identique sur les 6 détails, donc la cible reste trouvable. */
-function genLineup(r, size) {
-  const target = [...FACE_CATS.map(() => Math.floor(r() * 4)), ...extras(r)], faces = [target];
-  let guard = 0;
+   jamais identique sur tous les détails demandés, donc la cible reste trouvable. La forme, la peau et l'âge brouillent les pistes. */
+function genLineup(r, size, K) {
+  const target = Array(12).fill(0), free = [[6, 3], [7, 4], [9, 3]]; FACE_CATS.forEach(c => { target[c.i] = Math.floor(r() * c.o.length); }); free.forEach(([i, n]) => { target[i] = Math.floor(r() * n); });
+  const faces = [target]; let guard = 0;
   while (faces.length < size && guard++ < 5000) {
-    const k = faces.length <= 8 ? 2 : 3, f = [...target.slice(0, 6), ...extras(r, target)];
-    pickCats(r, k).forEach(c => { f[c] = (f[c] + 1 + Math.floor(r() * 3)) % 4; });
-    if (!faces.some(g => faceDiff(f, g) === 0)) faces.push(f);
+    const k = faces.length <= 8 ? 2 : 3, f = [...target]; free.forEach(([i, n]) => { if (r() >= .55) f[i] = Math.floor(r() * n); });
+    pickCats(r, k, K).forEach(c => { const n = c.o.length; f[c.i] = (f[c.i] + 1 + Math.floor(r() * (n - 1))) % n; });
+    if (!faces.some(g => faceDiff(f, g, K) === 0)) faces.push(f);
   }
   const lineup = mshuf(r, faces);
-  return { target, lineup, ti: lineup.findIndex(f => faceDiff(f, target) === 0) };
+  return { K: K || FACE_N9, target, lineup, ti: lineup.indexOf(target) };
 }
 
 /* ---------- Simon : 4 pastilles réparties sur les téléphones ---------- */
@@ -3142,17 +3169,20 @@ function stainSVG(k) {
 /* Visages du portrait-robot.
    faceSVG : la « photo » détaillée (photo du témoin et planche des suspects).
    sketchSVG : le portrait-robot, croquis au crayon sur papier avec quelques touches de couleur.
-   Un visage = 6 détails à choisir (FACE_CATS), puis 4 traits que le dessinateur ne peut pas choisir :
-   forme du visage, peau, couleur des cheveux, âge. */
+   Un visage = 9 détails à choisir (FACE_CATS), et 3 traits que le dessinateur ne peut pas choisir :
+   forme du visage, peau, âge. */
 let FACE_N = 0;
 const FACE_SHAPES = ["M50 20 C63 20 71 30 71 43 C71 57 63 68 50 68 C37 68 29 57 29 43 C29 30 37 20 50 20Z",
   "M50 20 C63 20 71 29 71 42 C71 55 69 63 62 66 C57 68 54 68.5 50 68.5 C46 68.5 43 68 38 66 C31 63 29 55 29 42 C29 29 37 20 50 20Z",
   "M50 19 C62 19 69 29 69 42 C69 57 61 71 50 71 C39 71 31 57 31 42 C31 29 38 19 50 19Z"];
 const SKINS = [["#fbdcc2", "#f0bf98", "#d99a72"], ["#f2c9a0", "#dba578", "#b97d52"], ["#d9a074", "#b9784c", "#8f5632"], ["#a4704a", "#80522f", "#5a3519"]];
-const HAIRC = [["#5a3620", "#2e1a0e"], ["#3a3a42", "#111116"], ["#c8642a", "#8a3a12"], ["#e2ded6", "#9b958c"]];
-function faceSVG(f) {
+const HAIRC = [["#5a3620", "#2e1a0e"], ["#3a3a42", "#111116"], ["#c8642a", "#8a3a12"], ["#e2ded6", "#9b958c"], ["#f3d06a", "#b98f2a"], ["#5b9bf0", "#1c4a9c"]];
+/* Un même visage donne toujours le même dessin : sinon l'écran se reconstruirait à chaque message, et couperait un geste en cours */
+const FACE_MEMO = new Map(), faceMemo = (k, f) => { let v = FACE_MEMO.get(k); if (!v) { if (FACE_MEMO.size > 160) FACE_MEMO.clear(); FACE_MEMO.set(k, v = f()); } return v; };
+const faceSVG = f => faceMemo("f" + f, () => faceDraw(f)), sketchSVG = (f, op) => faceMemo("s" + f + "|" + (op ? op.vb : ""), () => sketchDraw(f, op));
+function faceDraw(f) {
   const [h, c, y, n, p, s] = f, fs = f[6] || 0, sk = SKINS[f[7] || 0], hc = HAIRC[f[8] || 0], age = f[9] || 0, id = "fc" + (++FACE_N), ink = "#2a1a12", line = `stroke="${ink}" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"`, thin = `stroke="${ink}" stroke-width="1.2" stroke-linecap="round" fill="none"`;
-  const PULL = [["#e0342b", "#a81d18", "#ffd9c9"], ["#1f9a4e", "#12683a", "#d9ffe6"], ["#2f6fe0", "#1d48a3", "#d9e8ff"], ["#f4c22b", "#c8930c", "#fff4cc"]][s];
+  const PULL = [["#e0342b", "#a81d18", "#ffd9c9"], ["#1f9a4e", "#12683a", "#d9ffe6"], ["#2f6fe0", "#1d48a3", "#d9e8ff"], ["#f4c22b", "#c8930c", "#fff4cc"], ["#9450cc", "#5d2a86", "#eed9ff"], ["#ff8f33", "#c95c0c", "#ffe6cc"]][s], mo = f[10] > 0 ? f[10] : 0, sg = f[11] > 0 ? f[11] : 0;
   const HAIR = hc, g = k => `url(#${id}${k})`;
   let d = `<defs>
     <linearGradient id="${id}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe9f7"/><stop offset="1" stop-color="#9fcde8"/></linearGradient>
@@ -3169,6 +3199,8 @@ function faceSVG(f) {
   /* Afro : la grosse masse de cheveux derrière la tête */
   if (h === 3) { o += `<path d="M50 9 C64 7 78 16 80 30 C86 36 85 50 78 56 C74 62 66 60 62 58 L38 58 C34 60 26 62 22 56 C15 50 14 36 20 30 C22 16 36 7 50 9Z" fill="${g("ha")}" ${line}/>`;
     for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2, cx = 50 + Math.cos(a) * 24, cy = 33 + Math.sin(a) * 19; o += `<path d="M${(cx - 2).toFixed(1)} ${cy.toFixed(1)} q2 -3 4 0" ${thin} stroke="${HAIR[0]}" stroke-opacity=".55" opacity=".7"/>`; } }
+  if (h === 4) [1, -1].forEach(z => { o += `<g transform="translate(50 0) scale(${z} 1)"><path d="M20 33 C31 28 39 40 37 54 C36 64 29 68 26 61 C23 54 27 46 20 42Z" fill="${g("ha")}" ${line}/><path d="M29 40 q4 8 1 18" ${thin} stroke="${HAIR[0]}" stroke-opacity=".6"/><circle cx="22" cy="37" r="3.6" fill="#e0291f" ${line}/></g>`; });
+  if (h === 5) o += `<path d="M50 14 C68 13 76 27 75 42 C75 58 82 66 79 79 C71 83 63 79 61 68 L39 68 C37 79 29 83 21 79 C18 66 25 58 25 42 C24 27 32 13 50 14Z" fill="${g("ha")}" ${line}/><path d="M27 50 q0 14 -2 24 M73 50 q0 14 2 24" ${thin} stroke="${HAIR[0]}" stroke-opacity=".6"/>`;
   /* Épaules et pull de Noël tricoté */
   o += `<path d="M6 100 C8 82 22 75 38 73 L62 73 C78 75 92 82 94 100Z" fill="${g("pu")}" ${line}/>`;
   const flake = (x, yy, r) => [0, 60, 120].map(a => { const t = a * Math.PI / 180, dx = (Math.cos(t) * r).toFixed(1), dy = (Math.sin(t) * r).toFixed(1); return `M${x - dx} ${yy - dy}L${x + +dx} ${yy + +dy}`; }).join("");
@@ -3190,30 +3222,43 @@ function faceSVG(f) {
   if (h === 0) o += `<path d="M38 25 Q45 21 52 22" stroke="#fff" stroke-width="2.6" fill="none" opacity=".75" stroke-linecap="round"/><path d="M30 41 Q31 35 34 32 M70 41 Q69 35 66 32" stroke="${HAIR[0]}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
   if (h === 1) { o += `<path d="M30 40 C30 26 39 20 50 20 C61 20 70 26 70 40 C66 33 58 30 50 30 C42 30 34 33 30 40Z" fill="${g("ha")}" ${line}/>`;
     [[33, 31], [41, 24.5], [50, 22.5], [59, 24.5], [67, 31], [30.5, 39], [69.5, 39]].forEach(([x, yy]) => { o += `<g transform="translate(${x} ${yy}) rotate(${(x - 50) * 1.6})"><rect x="-4.2" y="-3.4" width="8.4" height="6.8" rx="3.2" fill="#f7a8cb" ${line}/><path d="M-1.6 -3.2v6.4M1.6 -3.2v6.4" stroke="#c9568a" stroke-width=".9"/></g>`; }); }
-  if (h === 2) o += `<path d="M30 40 C31 31 35 26 40 24 M70 40 C69 31 65 26 60 24" stroke="${HAIR[0]}" stroke-width="1.4" stroke-dasharray="1 1.6" fill="none"/><path d="M42 26 L39 4 L45 17 L46 1 L50 15 L54 1 L55 17 L61 4 L58 26 Q50 22 42 26Z" fill="${g("gr")}" ${line}/><path d="M45 23 L46 11 M50 21 L50 9 M55 23 L54 11" stroke="#b9ffd0" stroke-width=".9" opacity=".8"/><path d="M45 26 L47 31 L50 26.5 L53 31 L55 26" fill="${g("gr")}" ${line}/>`;
+  if (h === 2) o += `<path d="M30 40 C31 31 35 26 40 24 M70 40 C69 31 65 26 60 24" stroke="${HAIR[0]}" stroke-width="1.4" stroke-dasharray="1 1.6" fill="none"/><path d="M42 26 L39 4 L45 17 L46 1 L50 15 L54 1 L55 17 L61 4 L58 26 Q50 22 42 26Z" fill="${g("ha")}" ${line}/><path d="M45 23 L46 11 M50 21 L50 9 M55 23 L54 11" stroke="#fff" stroke-width=".9" opacity=".45"/><path d="M45 26 L47 31 L50 26.5 L53 31 L55 26" fill="${g("ha")}" ${line}/>`;
   if (h === 3) o += `<path d="M31 40 C30 27 39 21 50 21 C61 21 70 27 69 40 C65 32 58 29 50 29 C42 29 35 32 31 40Z" fill="${g("ha")}" ${line}/><path d="M37 27 q2 -2 4 0 M46 24 q2 -2 4 0 M55 25 q2 -2 4 0" ${thin} stroke="${HAIR[0]}" stroke-opacity=".55"/>`;
+  if (h === 4 || h === 5) o += `<path d="M30 41 C28 26 38 19 50 19 C62 19 72 26 70 41 C68 33 62 29 ${h === 4 ? "50 25 C38 29 32 33 30 41Z" : "44 26 C40 31 33 33 30 41Z"}" fill="${g("ha")}" ${line}/>${h === 4 ? `<path d="M50 19.5V25" ${thin}/>` : `<path d="M44 26 q2 -4 6 -6.5" ${thin}/>`}`;
   /* Sourcils (le monocle fait lever le sourcil) */
   const bc = HAIR[1];
   o += `<path d="M36 ${y === 2 ? 37 : 38.5} Q41 35.5 46 38" stroke="${bc}" stroke-width="2.3" fill="none" stroke-linecap="round"/><path d="M54 38 Q59 ${y === 2 ? 32.5 : 35.5} 64 ${y === 2 ? 35 : 38.5}" stroke="${bc}" stroke-width="2.3" fill="none" stroke-linecap="round"/>`;
   /* Yeux */
   const eye = (x) => `<path d="M${x - 4.6} 44 Q${x} 40 ${x + 4.6} 44 Q${x} 47.5 ${x - 4.6} 44Z" fill="#fff" ${thin}/><circle cx="${x}" cy="44" r="2.3" fill="#5a3a22"/><circle cx="${x}" cy="44" r="1.1" fill="#111"/><circle cx="${x + .8}" cy="43.2" r=".6" fill="#fff"/>`;
-  if (y !== 3) o += eye(41) + eye(59);
+  if (y !== 3) o += eye(41) + (y < 4 ? eye(59) : y === 5 ? `<path d="M54.4 44.2 Q59 48.200 63.600 44.2" ${line} fill="none"/><path d="M63 45.500 l2 1.200 M60.500 46.600 l1 1.800" ${thin}/>` : "");
   /* Nez */
   if (n === 0) o += `<path d="M50 46 Q48.5 52 47 54 Q50 56 53 54" ${thin}/><circle cx="47.8" cy="54.2" r=".7" fill="${ink}" opacity=".5"/><circle cx="52.2" cy="54.2" r=".7" fill="${ink}" opacity=".5"/>`;
   if (n === 1) o += `<circle cx="50" cy="53" r="5.2" fill="${g("rn")}" ${line}/><ellipse cx="48.2" cy="51" rx="1.6" ry="1.1" fill="#fff" opacity=".85"/>`;
   if (n === 2) o += `<path d="M47 45 Q45 50 42.5 53.5 Q41.5 58.5 46.5 58.5 Q50 60.5 53.5 58.5 Q58.5 58.5 57.5 53.5 Q55 50 53 45" fill="${sk[1]}" ${line}/><path d="M45 56.5 q1.5 1 3 0 M52 56.5 q1.5 1 3 0" ${thin}/><ellipse cx="48" cy="52" rx="2" ry="1.3" fill="#fff" opacity=".45"/>`;
   if (n === 3) o += `<path d="M49 45 L60.5 55.5 Q54 57.5 48.5 55.5" fill="${sk[1]}" ${line}/><path d="M50 47.5 L56.5 53.5" stroke="#fff" stroke-width="1" opacity=".55"/>`;
+  if (n === 4) o += `<path d="M50 46 Q48.5 52 47 54 Q50 56 53 54" ${thin}/><g transform="rotate(-14 50 50.5)"><rect x="42.500" y="47.800" width="15" height="5.600" rx="2.600" fill="#f3cfa0" ${line}/><rect x="47.300" y="48.600" width="5.400" height="4" fill="#fff3dc"/><circle cx="45" cy="50.600" r=".5" fill="#a8743f"/><circle cx="55" cy="50.600" r=".5" fill="#a8743f"/></g>`;
+  if (y === 4) o += `<path d="M31 33 L69.5 49" stroke="#14141c" stroke-width="2"/><path d="M52 39.500 Q59 35.500 66 40.500 Q66.500 49 59 50.500 Q52.500 49 52 39.500Z" fill="#1c1c26" ${line}/><path d="M55 41.500 q3 -1.600 5 -1.200" stroke="#fff" stroke-width="1" opacity=".5" fill="none"/>`;
   /* Lunettes et monocle, par-dessus le nez */
   if (y === 1) o += `<g fill="rgba(255,255,255,.22)" stroke="#3a2a1a" stroke-width="1.5"><circle cx="41" cy="44" r="6.6"/><circle cx="59" cy="44" r="6.6"/></g><path d="M47.6 43.5 Q50 42 52.4 43.5 M34.4 43 L30 41.5 M65.6 43 L70 41.5" stroke="#3a2a1a" stroke-width="1.5" fill="none"/><path d="M37 41 l3 -2.4 M55 41 l3 -2.4" stroke="#fff" stroke-width="1" opacity=".8"/>`;
   if (y === 2) o += `<circle cx="59" cy="44" r="6.8" fill="rgba(255,255,255,.18)" stroke="#d4a017" stroke-width="2"/><circle cx="59" cy="44" r="6.8" fill="none" stroke="#8a6508" stroke-width=".6"/><path d="M55.5 40.5 l2.5 -1.8" stroke="#fff" stroke-width="1" opacity=".85"/><path d="M65.4 46.5 Q70 58 64 68 Q62 74 66 80" stroke="#d4a017" stroke-width="1.1" fill="none" stroke-dasharray="1.6 .8"/>`;
   if (y === 3) o += `<path d="M33.5 40 H47.5 Q48 47.5 41.5 48.5 Q34 48.5 33.5 40Z" fill="${g("sg")}" ${line}/><path d="M52.5 40 H66.5 Q66 48.5 58.5 48.5 Q52 47.5 52.5 40Z" fill="${g("sg")}" ${line}/><path d="M47.5 41.5 Q50 40 52.5 41.5 M33.5 40.5 L29.5 40 M66.5 40.5 L70.5 40" stroke="${ink}" stroke-width="1.6" fill="none"/><path d="M36 42.5 l4 -1.6 M55 42.5 l4 -1.6" stroke="#fff" stroke-width="1.2" opacity=".55"/>`;
   /* Bouche (la grande barbe la recouvre en partie) */
-  o += `<path d="M44 60 Q50 64.5 56 60" fill="#fff" stroke="${ink}" stroke-width="1.3" stroke-linecap="round"/><path d="M45.5 61.6 Q50 64 54.5 61.6" fill="#c4473f" opacity=".5"/><path d="M43 59.4 q-1 .4 -1.2 1.4 M57 59.4 q1 .4 1.2 1.4" ${thin}/>`;
+  if (!mo) o += `<path d="M44 60 Q50 64.5 56 60" fill="#fff" stroke="${ink}" stroke-width="1.3" stroke-linecap="round"/><path d="M45.5 61.6 Q50 64 54.5 61.6" fill="#c4473f" opacity=".5"/><path d="M43 59.4 q-1 .4 -1.2 1.4 M57 59.4 q1 .4 1.2 1.4" ${thin}/>`;
   /* Poils */
   if (p === 1) o += `<path d="M50 58 C46 55 40 55.5 37 58 C35 59.5 33 59 32.5 57 C33 61 37 62.5 40.5 61.5 C44 60.5 47.5 60 50 59.5 C52.5 60 56 60.5 59.5 61.5 C63 62.5 67 61 67.5 57 C67 59 65 59.5 63 58 C60 55.5 54 55 50 58Z" fill="${g("ha")}" ${line}/><path d="M42 57.5 q2 .5 4 1.5 M54 59 q2 -1 4 -1.5" ${thin} stroke="${HAIR[0]}" stroke-opacity=".55"/>`;
   if (p === 2) o += `<path d="M29.5 45 C29 58 34 70 42 75 Q50 80 58 75 C66 70 71 58 70.5 45 C68 53 64 57 59 57.5 C56 56 53 56.5 50 57.5 C47 56.5 44 56 41 57.5 C36 57 32 53 29.5 45Z M44 60.5 Q50 65 56 60.5 Q50 62.5 44 60.5Z" fill="${g("ha")}" fill-rule="evenodd" ${line}/>${[[36, 62], [40, 68], [46, 72], [54, 72], [60, 68], [64, 62], [50, 69]].map(([x, yy]) => `<path d="M${x} ${yy} q1.5 2.5 0 4.5" ${thin} stroke="${HAIR[0]}" stroke-opacity=".55"/>`).join("")}`;
   if (p === 3) o += `<path d="M45 64.5 Q50 66.5 55 64.5 Q54 72 50 76 Q46 72 45 64.5Z" fill="${g("ha")}" ${line}/><path d="M48 67 q1 3 2 6 M52 67 q-.5 2.5 -1 4" ${thin} stroke="${HAIR[0]}" stroke-opacity=".55"/>`;
+  if (p === 4) [1, -1].forEach(z => { o += `<path transform="translate(50 0) scale(${z} 1)" d="M20.500 38 L19.800 54 Q15.500 62 10.500 58.500 Q14.500 55 15 49 L16.800 39Z" fill="${g("ha")}" ${line}/>`; });
+  if (p === 5) o += `<path d="M33 53 Q36 66 50 66 Q64 66 67 53 M36 55.500 Q40 63 46 63.800 M64 55.500 Q60 63 54 63.800 M42 57.300 Q46 55.800 49 57 M58 57.300 Q54 55.800 51 57 M46 66 H54" stroke="${HAIR[1]}" stroke-width="1.700" stroke-dasharray=".5 1.700" stroke-linecap="round" fill="none" opacity=".85"/>`;
+  if (mo) { const dy = p === 1 ? 2.600 : 0; o += `<g transform="translate(0 ${dy})">` + ["", `<path d="M41 58 Q50 60.500 59 58 Q57.500 67 50 67 Q42.500 67 41 58Z" fill="#fff" ${line}/><path d="M41.800 62 H58.200 M46 59.500 V66 M50 60 V67 M54 59.500 V66" ${thin}/>`, `<path d="M43.500 63.800 Q50 58 56.500 63.800" ${line} fill="none"/><path d="M47 66.200 q3 1.200 6 0" ${thin}/>`, `<path d="M42.500 59.200 Q50 63.500 57.500 59.200" ${line} fill="none"/><path d="M46.800 61.300 V66 a3.500 3.500 0 0 0 7 0 V61Z" fill="#ff7f93" ${line}/><path d="M50.300 62.500 V66" ${thin} stroke-opacity=".6"/>`, `<ellipse cx="50" cy="62.200" rx="3.700" ry="4.300" fill="#5a1717" ${line}/><path d="M48 65 q2 -1.500 4 0" stroke="#ff7f93" stroke-width="1.500" fill="none"/>`][mo] + `</g>`; }
+  /* Signe particulier */
+  if (sg === 1) o += [[34.500, 50], [37, 52.500], [39.500, 50.500], [36, 54.800], [40, 54], [65.500, 50], [63, 52.500], [60.500, 50.500], [64, 54.800], [60, 54]].map(([x, yy]) => `<circle cx="${x}" cy="${yy}" r=".95" fill="#a8562a"/>`).join("");
+  if (sg === 2) o += `<path d="M34 46.500 L40.500 57" stroke="#a82b22" stroke-width="1.900" stroke-linecap="round"/><path d="M33.600 50.500 l4 -2 M35.600 53.600 l4 -2 M37.500 56.600 l4 -2" stroke="#7a1c16" stroke-width="1.100" stroke-linecap="round"/>`;
+  if (sg === 3) o += `<circle cx="61.500" cy="56" r="1.900" fill="#3a1d12"/><path d="M61.500 54.500 q.8 -1.800 2 -2" stroke="#3a1d12" stroke-width=".6" fill="none"/>`;
+  if (sg === 4) o += [27.500, 72.500].map(x => `<circle cx="${x}" cy="58.500" r="3.300" fill="none" stroke="#2a1a12" stroke-width="3"/><circle cx="${x}" cy="58.500" r="3.300" fill="none" stroke="#ffc633" stroke-width="1.600"/>`).join("");
   /* Chapeaux */
+  if (c === 4) o += `<path d="M31 30 L28 9 L39.500 18.500 L50 5 L60.500 18.500 L72 9 L69 30 Q50 25.500 31 30Z" fill="#ffc633" ${line}/><path d="M31.300 27 Q50 22.500 68.700 27" stroke="#c98a00" stroke-width="1.600" fill="none"/><circle cx="50" cy="18.500" r="2.300" fill="#d42a20" ${line}/><circle cx="39" cy="22" r="1.700" fill="#2f6fe0"/><circle cx="61" cy="22" r="1.700" fill="#1f9a4e"/>`;
+  if (c === 5) o += `<path d="M33 29 Q50 18 67 29" stroke="#d42a20" stroke-width="3.400" fill="none"/>` + [["${ink}", 5.400], ["#a5652f", 3]].map(([cl, w]) => [1, -1].map(z => `<path transform="translate(50 0) scale(${z} 1)" d="M9 23 C14 17 17 11 16 2 M14.500 14 L25 11 M16.500 7.500 L23 2.500" stroke="${cl[0] === "$" ? ink : cl}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`).join("")).join("");
   if (c === 1) o += `<path d="M29 31 C32 14 48 6 64 10 C74 12 82 20 84 30 C80 24 74 22 70 24 L71 31Z" fill="#d42a20" ${line}/><path d="M42 18 C50 13 60 12 68 16" stroke="#ff7a6e" stroke-width="2" fill="none" opacity=".6"/><rect x="26" y="27" width="48" height="9" rx="4.5" fill="#fffaf3" ${line}/>${[30, 36, 42, 48, 54, 60, 66, 71].map(x => `<circle cx="${x}" cy="${29.5 + (x % 2)}" r="1.1" fill="#dfe3ea"/>`).join("")}<circle cx="84" cy="31" r="5.5" fill="#fffaf3" ${line}/><circle cx="82.5" cy="29.5" r="1.4" fill="#dfe3ea"/>`;
   if (c === 2) o += `<path d="M36 4 H64 L62.5 26 H37.5Z" fill="#23232e" ${line}/><path d="M40 6 L39.5 24" stroke="#5a5a70" stroke-width="2.4" opacity=".7"/><path d="M37.2 19 H62.8 L62.5 24 H37.5Z" fill="#b51f1a"/><ellipse cx="50" cy="27" rx="25" ry="4.6" fill="#23232e" ${line}/><path d="M30 26.4 Q50 29.5 70 26.4" stroke="#5a5a70" stroke-width=".9" fill="none"/>`;
   if (c === 3) o += `<path d="M29 32 C29 17 38 11 50 11 C62 11 71 17 71 32Z" fill="#2f6fe0" ${line}/><path d="M50 11 V32 M39 13.5 Q36 22 35 32 M61 13.5 Q64 22 65 32" stroke="#1d48a3" stroke-width="1" fill="none"/><circle cx="50" cy="11.5" r="1.8" fill="#1d48a3" ${line}/><path d="M60 30 C70 27 84 27 92 32 C86 35.5 72 36 60 34Z" fill="#1d48a3" ${line}/><path d="M33 20 Q38 15 45 14" stroke="#8fb5ff" stroke-width="1.6" fill="none" opacity=".7"/>`;
@@ -3221,31 +3266,35 @@ function faceSVG(f) {
 }
 
 /* Le portrait-robot : trait de crayon tremblé, hachures de crayons de couleur pour ce qui compte */
-function sketchSVG(f, op) {
+function sketchDraw(f, op) {
   op = op || {};
-  const [h, c, y, n, p, s] = f, id = "sk" + (++FACE_N), gr = "#3d3b38";
+  const [h, c, y, n, p, s] = f, id = "sk" + (++FACE_N), gr = "#3d3b38", hcol = ["#7a4a2c", "#23232a", "#c8642a", "#a39c90", "#cf9c1c", "#3d74d8"][f[8]] || gr, mo = f[10], sg = f[11];
   const L = `stroke="${gr}" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"`, Lf = `stroke="${gr}" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"`;
   const H = (k, col, a, w) => `<pattern id="${id}${k}" patternUnits="userSpaceOnUse" width="${w || 2.6}" height="${w || 2.6}" patternTransform="rotate(${a})"><path d="M0 0V${w || 2.6}" stroke="${col}" stroke-width="1"/></pattern>`;
-  const PC = ["#d8463d", "#2f9a58", "#3d74d8", "#e0b023"][s], u = k => `url(#${id}${k})`;
-  const PCN = ["rouge", "vert", "bleu", "jaune"][s];
+  const PC = ["#d8463d", "#2f9a58", "#3d74d8", "#e0b023", "#8d46c2", "#ec7f22"][s], u = k => `url(#${id}${k})`;
+  const PCN = ["rouge", "vert", "bleu", "jaune", "violet", "orange"][s];
   let o = `<defs><filter id="${id}w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="1" seed="${s + 3 * h}"/><feDisplacementMap in="SourceGraphic" scale="1.3"/></filter>
-    ${H("pu", PC, 40)}${H("da", gr, 35, 1.9)}${H("ha", gr, 60, 2.4)}${H("rd", "#d8463d", -40)}${H("bl", "#3d74d8", -40)}${H("gn", "#2f9a58", 20)}${H("pk", "#e07aa8", 40)}${H("yl", "#c9971c", 40)}</defs>`;
+    ${H("pu", PC, 40)}${H("da", gr, 35, 1.9)}${H("ha", hcol, 60, f[8] >= 0 ? 1.7 : 2.4)}${H("rd", "#d8463d", -40)}${H("bl", "#3d74d8", -40)}${H("gn", "#2f9a58", 20)}${H("pk", "#e07aa8", 40)}${H("yl", "#c9971c", 40)}</defs>`;
   if (!op.vb) o += `<rect width="100" height="100" fill="#f6f2e7"/><path d="M0 92 Q50 88 100 93" stroke="#d9d2bf" stroke-width=".6" fill="none"/><text x="96" y="97" font-size="4" text-anchor="end" fill="#8a8273" font-family="Georgia,serif" font-style="italic">portrait-robot</text>`;
   /* Les notes du policier : la couleur du pull en toutes lettres, et ce qui reste à demander au témoin */
-  if (!op.vb) { const miss = FACE_CATS.filter((_, i) => !(f[i] >= 0)).map(x => x.k.toLowerCase());
+  if (!op.vb) { const miss = FACE_CATS.filter(q => f[q.i] === -1).map(q => (q.s || q.k).toLowerCase());
     if (s >= 0) o += `<text x="5" y="97" font-size="6" fill="${PC}" font-family="'Segoe Print','Comic Sans MS',cursive" transform="rotate(-4 5 97)">pull ${PCN}</text>`;
-    if (miss.length) o += `<text x="4" y="8" font-size="${miss.length > 3 ? 4.6 : 5.6}" fill="#b3261e" font-family="'Segoe Print','Comic Sans MS',cursive">? ${miss.join(", ")}</text>`; }
+    if (miss.length) o += `<text x="4" y="8" font-size="${miss.length > 3 ? 4.6 : 5.6}" ${miss.length > 5 ? `textLength="92" lengthAdjust="spacingAndGlyphs"` : ""} fill="#b3261e" font-family="'Segoe Print','Comic Sans MS',cursive">? ${miss.join(", ")}</text>`; }
   let d = "";
   if (h === 3) d += `<path d="M50 11 C62 9 77 17 78 30 C84 36 83 50 76 55 C72 59 66 58 63 57 M37 57 C34 58 28 59 24 55 C17 50 16 36 22 30 C23 17 38 9 50 11Z" fill="${u("ha")}" ${Lf}/>`;
+  if (h === 4) [1, -1].forEach(z => { d += `<path transform="translate(50 0) scale(${z} 1)" d="M20 33 C31 28 39 40 37 54 C36 64 29 68 26 61 C23 54 27 46 20 42Z" fill="${u("ha")}" ${Lf}/><circle cx="${50 + z * 22}" cy="37" r="3" fill="${u("rd")}" ${Lf}/>`; });
+  if (h === 5) d += `<path d="M50 14 C68 13 76 27 75 42 C75 58 82 66 79 79 C71 83 63 79 61 68 L39 68 C37 79 29 83 21 79 C18 66 25 58 25 42 C24 27 32 13 50 14Z" fill="${u("ha")}" ${Lf}/>`;
   d += `<path d="M8 100 C10 83 23 76 38 74 L62 74 C77 76 90 83 92 100" fill="${u("pu")}" ${Lf}/><path d="M38 74 Q50 81 62 74" ${L}/>`;
   d += `<path d="M42 63 V74 M58 63 V74" ${L}/><path d="M30.5 44 C25 42 25 52 30.5 54 M69.5 44 C75 42 75 52 69.5 54" ${L}/>`;
   d += `<path d="M50 21 C62 21 70 30 70 43 C70 56 62 67 50 67 C38 67 30 56 30 43 C30 30 38 21 50 21Z" fill="#fbf8f0" ${Lf}/><path d="M50.6 21.4 C61 22 69.5 31 69.4 42" ${L} stroke-opacity=".45"/>`;
   if (h === 0) d += `<path d="M31 40 q1 -5 3 -7 M69 40 q-1 -5 -3 -7" ${L} stroke-dasharray="1.2 1.2"/>`;
   if (h === 1) (c > 0 ? [[27, 35, 5.4], [27.5, 42, 5], [73, 35, 5.4], [72.5, 42, 5]] : [[34, 31, 4.2], [42, 25, 4.2], [50, 23.5, 4.2], [58, 25, 4.2], [66, 31, 4.2]]).forEach(([x, yy, r]) => { d += `<ellipse cx="${x}" cy="${yy}" rx="${r}" ry="${r * .8}" fill="${u("pk")}" ${Lf}/>`; });
-  if (h === 2) d += `<path d="M42 27 L39 5 L45 18 L47 2 L50 16 L53 2 L55 18 L61 5 L58 27" fill="${u("gn")}" ${Lf}/>`;
+  if (h === 2) d += `<path d="M42 27 L39 5 L45 18 L47 2 L50 16 L53 2 L55 18 L61 5 L58 27" fill="${u("ha")}" ${Lf}/>`;
   if (h === 3) d += `<path d="M31 40 C30 28 39 22 50 22 C61 22 70 28 69 40 C65 33 58 30 50 30 C42 30 35 33 31 40Z" fill="${u("ha")}" ${Lf}/>`;
+  if (h === 4 || h === 5) d += `<path d="M30 41 C28 26 38 19 50 19 C62 19 72 26 70 41 C68 33 62 29 ${h === 4 ? "50 25 C38 29 32 33 30 41Z" : "44 26 C40 31 33 33 30 41Z"}" fill="${u("ha")}" ${Lf}/>`;
   d += `<path d="M36 38.5 Q41 36 46 38 M54 38 Q59 ${y === 2 ? 33 : 36} 64 38.5" ${L} stroke-width="1.8"/>`;
-  if (y !== 3) d += `<path d="M37 44 Q41 41 45 44 Q41 46.5 37 44Z M55 44 Q59 41 63 44 Q59 46.5 55 44Z" ${L}/><circle cx="41" cy="44" r="1.4" fill="${gr}"/><circle cx="59" cy="44" r="1.4" fill="${gr}"/>`;
+  const ey = x => `<path d="M${x - 4} 44 Q${x} 41 ${x + 4} 44 Q${x} 46.5 ${x - 4} 44Z" ${L}/><circle cx="${x}" cy="44" r="1.4" fill="${gr}"/>`;
+  if (y !== 3) d += ey(41) + (y === 5 ? `<path d="M54.5 44 Q59 48 63.5 44" ${L}/>` : y === 4 ? "" : ey(59));
   if (n === 0) d += `<path d="M50 46 Q48 52 47 54 Q50 55.5 53 54" ${L}/>`;
   if (n === 1) d += `<circle cx="50" cy="53" r="5" fill="${u("rd")}" ${Lf}/>`;
   if (n === 2) d += `<path d="M47 45 Q44.5 50 42.5 54 Q42 58.5 46.5 58 Q50 60 53.5 58 Q58 58.5 57.5 54 Q55.5 50 53 45" ${L}/>`;
@@ -3253,10 +3302,21 @@ function sketchSVG(f, op) {
   if (y === 1) d += `<circle cx="41" cy="44" r="6.3" ${L}/><circle cx="59" cy="44" r="6.3" ${L}/><path d="M47.3 43.5 Q50 42 52.7 43.5" ${L}/>`;
   if (y === 2) d += `<circle cx="59" cy="44" r="6.6" fill="none" stroke="#c9971c" stroke-width="1.5"/><path d="M65.3 46.5 Q70 58 64 68" stroke="#c9971c" stroke-width="1" fill="none" stroke-dasharray="1.4 1"/>`;
   if (y === 3) d += `<path d="M34 40 H47.5 Q48 47.5 41.5 48 Q34.5 48 34 40Z M52.5 40 H66 Q65.5 48 58.5 48 Q52 47.5 52.5 40Z" fill="${u("da")}" ${Lf}/><path d="M47.5 41.5 Q50 40 52.5 41.5" ${L}/>`;
-  d += `<path d="M44.5 60.5 Q50 64 55.5 60.5" ${L}/>`;
+  if (n === 4) d += `<path d="M50 46 Q48 52 47 54 Q50 55.5 53 54" ${L}/><g transform="rotate(-14 50 50.5)"><rect x="42.500" y="47.800" width="15" height="5.600" rx="2.600" fill="#f7e3c4" ${Lf}/><path d="M47.500 48V53 M52.500 48V53" ${L} stroke-width=".7"/></g>`;
+  if (y === 4) d += `<path d="M31 33 L69.5 49" ${L} stroke-width="1.8"/><path d="M52 39.500 Q59 35.500 66 40.500 Q66.500 49 59 50.500 Q52.500 49 52 39.500Z" fill="${u("da")}" ${Lf}/>`;
+  if (!(mo > 0)) d += `<path d="M44.5 60.5 Q50 64 55.5 60.5" ${L}/>`;
   if (p === 1) d += `<path d="M50 58 C46 55 40 55.5 37 58 C35 59.5 33 59 32.5 57 C33 61 37 62.5 40.5 61.5 C44 60.5 47.5 60 50 59.5 C52.5 60 56 60.5 59.5 61.5 C63 62.5 67 61 67.5 57 C67 59 65 59.5 63 58 C60 55.5 54 55 50 58Z" fill="${u("ha")}" ${Lf}/>`;
   if (p === 2) d += `<path d="M30.5 46 C30 58 35 69 42 73 Q50 78 58 73 C65 69 70 58 69.5 46 C67 53 63 57 59 57.5 C56 56 53 56.5 50 57.5 C47 56.5 44 56 41 57.5 C37 57 33 53 30.5 46Z" fill="${u("ha")}" ${Lf}/><path d="M44.5 60.5 Q50 64 55.5 60.5" stroke="#fbf8f0" stroke-width="2.4" fill="none"/><path d="M44.5 60.5 Q50 64 55.5 60.5" ${L}/>`;
   if (p === 3) d += `<path d="M45 64.5 Q50 66.5 55 64.5 Q54 72 50 76 Q46 72 45 64.5Z" fill="${u("ha")}" ${Lf}/>`;
+  if (p === 4) [1, -1].forEach(z => { d += `<path transform="translate(50 0) scale(${z} 1)" d="M20.500 38 L19.800 54 Q15.500 62 10.500 58.500 Q14.500 55 15 49 L16.800 39Z" fill="${u("ha")}" ${Lf}/>`; });
+  if (p === 5) d += `<path d="M33 53 Q36 66 50 66 Q64 66 67 53 M36 55.500 Q40 63 46 63.800 M64 55.500 Q60 63 54 63.800" stroke="${hcol}" stroke-width="1.700" stroke-dasharray=".5 1.700" stroke-linecap="round" fill="none"/>`;
+  if (mo > 0) d += `<g transform="translate(0 ${p === 1 ? 2.600 : 0})">` + ["", `<path d="M41 58 Q50 60.500 59 58 Q57.500 67 50 67 Q42.500 67 41 58Z" fill="#fff" ${Lf}/><path d="M41.800 62 H58.200 M46 59.500 V66 M50 60 V67 M54 59.500 V66" ${L} stroke-width=".8"/>`, `<path d="M43.500 63.800 Q50 58 56.500 63.800" ${L} stroke-width="1.8"/>`, `<path d="M42.500 59.200 Q50 63.500 57.500 59.200" ${L}/><path d="M46.800 61.300 V66 a3.500 3.500 0 0 0 7 0 V61Z" fill="${u("rd")}" ${Lf}/>`, `<ellipse cx="50" cy="62.200" rx="3.700" ry="4.300" fill="${u("da")}" ${Lf}/>`][mo] + `</g>`;
+  if (sg === 1) d += [[34.500, 50], [37, 52.500], [39.500, 50.500], [36, 54.800], [65.500, 50], [63, 52.500], [60.500, 50.500], [64, 54.800]].map(([x, yy]) => `<circle cx="${x}" cy="${yy}" r="1" fill="#b0622f"/>`).join("");
+  if (sg === 2) d += `<path d="M34 46.500 L40.500 57" stroke="#d8463d" stroke-width="1.800" stroke-linecap="round"/><path d="M33.600 50.500 l4 -2 M35.600 53.600 l4 -2 M37.500 56.600 l4 -2" ${L} stroke-width="1"/>`;
+  if (sg === 3) d += `<circle cx="61.500" cy="56" r="2" fill="${gr}"/>`;
+  if (sg === 4) d += [27.500, 72.500].map(x => `<circle cx="${x}" cy="58.500" r="3.300" fill="none" stroke="#c9971c" stroke-width="1.700"/>`).join("");
+  if (c === 4) d += `<path d="M31 30 L28 9 L39.500 18.500 L50 5 L60.500 18.500 L72 9 L69 30 Q50 25.500 31 30Z" fill="${u("yl")}" ${Lf}/><circle cx="50" cy="18.500" r="2" fill="#d8463d"/>`;
+  if (c === 5) d += `<path d="M33 29 Q50 18 67 29" stroke="#d8463d" stroke-width="2.600" fill="none"/>` + [1, -1].map(z => `<path transform="translate(50 0) scale(${z} 1)" d="M9 23 C14 17 17 11 16 2 M14.500 14 L25 11 M16.500 7.500 L23 2.500" stroke="#7a4a2c" stroke-width="2.200" stroke-linecap="round" fill="none"/>`).join("");
   if (c === 1) d += `<path d="M29 31 C32 14 48 6 64 10 C74 12 82 20 84 30 L71 31Z" fill="${u("rd")}" ${Lf}/><rect x="26" y="27" width="48" height="8.5" rx="4" fill="#fbf8f0" ${Lf}/><circle cx="84" cy="31" r="5" fill="#fbf8f0" ${Lf}/>`;
   if (c === 2) d += `<path d="M36 4 H64 L62.5 26 H37.5Z" fill="${u("da")}" ${Lf}/><path d="M37.2 19.5 H62.8" stroke="#d8463d" stroke-width="2.6"/><ellipse cx="50" cy="27" rx="25" ry="4.4" fill="${u("da")}" ${Lf}/>`;
   if (c === 3) d += `<path d="M29 32 C29 17 38 11 50 11 C62 11 71 17 71 32Z" fill="${u("bl")}" ${Lf}/><path d="M60 30 C70 27 84 27 92 32 C86 35.5 72 36 60 34Z" fill="${u("bl")}" ${Lf}/>`;
@@ -3265,11 +3325,11 @@ function sketchSVG(f, op) {
 }
 
 /* Le pictogramme d'un choix : le croquis réduit à ce seul détail, cadré dessus */
-const ICO_VB = ["18 0 64 46", "14 0 82 44", "28 33 44 22", "34 41 32 22", "24 48 52 32", "0 68 100 32"];
-function optIcon(k, v) { const f = [-1, -1, -1, -1, -1, -1]; f[k] = v; return sketchSVG(f, { vb: ICO_VB[k] }); }
+const ICO_VB = { 0: "10 0 80 68", 1: "14 0 82 44", 2: "28 33 44 22", 3: "34 41 32 22", 4: "24 44 52 36", 5: "0 68 100 32", 8: "14 4 72 54", 10: "33 53 34 18", 11: "20 36 60 30" };
+function optIcon(k, v) { const f = Array(12).fill(-2); f[k] = v; if (k === 8) f[0] = 5; return sketchSVG(f, { vb: ICO_VB[k] }); }
 /* Le surnom d'un suspect, d'après ses détails */
-const NICK_H = ["Crâne-d'Œuf", "Bigoudi", "Crête-de-Coq", "Frisou"];
-const NICK_C = [[null, "aux binocles", "au monocle", "aux lunettes noires"], [null, "au nez rouge", "au gros pif", "au nez pointu"], [null, "à moustache", "à grande barbe", "au bouc"], [null, "au bonnet", "au chapeau claque", "à casquette"]];
+const NICK_H = ["Crâne-d'Œuf", "Bigoudi", "Crête-de-Coq", "Frisou", "Fifi", "Raiponce"];
+const NICK_C = [[null, "aux binocles", "au monocle", "aux lunettes noires", "le pirate", "au clin d'œil"], [null, "au nez rouge", "au gros pif", "au nez pointu", "au pansement"], [null, "à moustache", "à grande barbe", "au bouc", "à favoris", "mal rasé"], [null, "au bonnet", "au chapeau claque", "à casquette", "à la couronne", "aux bois de renne"]];
 function nick(f) { const opts = [NICK_C[0][f[2]], NICK_C[1][f[3]], NICK_C[2][f[4]], NICK_C[3][f[1]]], k0 = (f[0] + f[5]) % 4;
   for (let j = 0; j < 4; j++) { const c = opts[(k0 + j) % 4]; if (c) return NICK_H[f[0]] + " " + c; } return NICK_H[f[0]] + " tout court"; }
 
@@ -3994,7 +4054,7 @@ function miniStart(slot) {
   const m = { kind, slot, result: null, at: Date.now(), uid: rid() };
   if (kind === "portrait") {
     const off = (G.seed + slot) % n, p = i => ph[(i + off) % n];
-    const chain = (viewer, builder, finder) => ({ viewer, builder, finder, ...genLineup(r, 16), sketch: null, pick: null, sel: null, out: {} });
+    const chain = (viewer, builder, finder) => ({ viewer, builder, finder, ...genLineup(r, 16, m.easy ? 6 : 9), sketch: null, pick: null, sel: null, out: {} });
     /* À deux téléphones (essai), le dessinateur cherche aussi : le témoin ne doit jamais choisir */
     m.chains = n >= 4 ? [chain(p(0), p(1), p(2)), chain(p(3), p(2), p(1))] : [chain(p(0), p(1), n === 2 ? p(1) : p(2))];
   } else if (kind === "simon") {
@@ -4201,11 +4261,11 @@ function miniIntent(from, k, d) {
   if (m.kind === "portrait") {
     const ch = m.chains[d.c]; if (!ch) return false;
     if (k === "draft") {
-      if (ch.builder !== from || ch.sketch || !Array.isArray(d.f) || d.f.length !== 6) return false;
-      ch.draft = d.f.map(v => Math.max(-1, Math.min(3, v | 0))); return true;
+      if (ch.builder !== from || ch.sketch || !faceOK(d.f, ch.K)) return false;
+      ch.draft = d.f.map(v => v | 0); return true;
     }
     if (k === "sketch") {
-      if (ch.builder !== from || ch.sketch || !Array.isArray(d.f) || d.f.length !== 6 || d.f.some(v => !(v >= 0 && v <= 3))) return false;
+      if (ch.builder !== from || ch.sketch || !faceOK(d.f, ch.K, true)) return false;
       ch.sketch = d.f.map(v => v | 0); return true;
     }
     if (k === "resketch") { if (ch.builder !== from || !ch.sketch || ch.pick != null) return false; ch.draft = ch.sketch; ch.sketch = null; ch.sel = null; fxSend("info", `${G.players[from].name} corrige son croquis.`); return true; }
@@ -4268,6 +4328,8 @@ function rr(ctx, x, y, w, h, r) {
 const FONT = "'Bagel Fat One','Trebuchet MS',system-ui,sans-serif";
 
 /* ---------- Illustrations ---------- */
+/* Une vraie trace de pas (l'ancienne image montrait une chaussette) ; le motif de la semelle reste dans le texte, après nettoyage */
+ITEMS.empreinte = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%22240%22%20viewBox%3D%220%200%20160%20160%22%3E%3Cg%20transform%3D%22translate%2852%2092%29%20rotate%28-10%29%20scale%28-1%201%29%22%3E%3Cg%20stroke%3D%22%23fff%22%20stroke-width%3D%2216%22%20stroke-linejoin%3D%22round%22%20fill%3D%22%23fff%22%3E%3Cpath%20d%3D%22M-3%20-44C15%20-46%2023%20-28%2021%20-8C19%206%2014%2014%20-9%2013C-20%200%20-24%20-40%20-3%20-44Z%22/%3E%3Cpath%20d%3D%22M-9%2023C2%2024%2011%2023%2012%2024C16%2040%2010%2054%200%2054C-12%2054%20-14%2036%20-9%2023Z%22/%3E%3C/g%3E%3Cg%20fill%3D%22%235b4632%22%20stroke%3D%22%230b1228%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-3%20-44C15%20-46%2023%20-28%2021%20-8C19%206%2014%2014%20-9%2013C-20%200%20-24%20-40%20-3%20-44Z%22/%3E%3Cpath%20d%3D%22M-9%2023C2%2024%2011%2023%2012%2024C16%2040%2010%2054%200%2054C-12%2054%20-14%2036%20-9%2023Z%22/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%22translate%28108%2068%29%20rotate%2810%29%20scale%281%201%29%22%3E%3Cg%20stroke%3D%22%23fff%22%20stroke-width%3D%2216%22%20stroke-linejoin%3D%22round%22%20fill%3D%22%23fff%22%3E%3Cpath%20d%3D%22M-3%20-44C15%20-46%2023%20-28%2021%20-8C19%206%2014%2014%20-9%2013C-20%200%20-24%20-40%20-3%20-44Z%22/%3E%3Cpath%20d%3D%22M-9%2023C2%2024%2011%2023%2012%2024C16%2040%2010%2054%200%2054C-12%2054%20-14%2036%20-9%2023Z%22/%3E%3C/g%3E%3Cg%20fill%3D%22%235b4632%22%20stroke%3D%22%230b1228%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-3%20-44C15%20-46%2023%20-28%2021%20-8C19%206%2014%2014%20-9%2013C-20%200%20-24%20-40%20-3%20-44Z%22/%3E%3Cpath%20d%3D%22M-9%2023C2%2024%2011%2023%2012%2024C16%2040%2010%2054%200%2054C-12%2054%20-14%2036%20-9%2023Z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E";
 const clueImg = s => (s.id === "obj" ? ART.st[scn().story] : ITEMS[EMO2IMG[s.k]] || ITEMS.badge);
 const av = id => `<span class="av" aria-hidden="true"><img src="${pic(id)}" alt=""></span>`;
 const roleIco = r => `<img class="ri" src="${ART.r[r]}" alt="">`;
@@ -4407,29 +4469,24 @@ function nightFX(ctx, t, W, H, dl, dc) {
   ctx.textAlign = "right"; ctx.fillText(`20:${pad2(mm)}:${pad2(ss)}`, W - 10, 20);
   ctx.textAlign = "left"; ctx.font = "700 12px ui-monospace,Menlo,monospace"; ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.fillText("CAM 2 · COULOIR · NUIT", 10, H - 9);
 }
-/* Les suspects vus d'en haut, en pleine lumière, pour comparer */
-function drawLineup(ctx, W, H) {
-  ctx.fillStyle = "#e9e2d0"; ctx.fillRect(0, 0, W, H);
-  const cw = W / 4, chh = H / 2;
-  ALL.forEach((id, i) => {
-    const cx = cw * (i % 4) + cw / 2, cy = chh * Math.floor(i / 4) + chh / 2 - 8;
-    ctx.fillStyle = "rgba(11,18,40,.06)"; rr(ctx, cw * (i % 4) + 4, chh * Math.floor(i / 4) + 4, cw - 8, chh - 8, 10); ctx.fill();
-    drawTop(ctx, id, cx - (CHARS[id].dog ? 8 : 2), cy, 0, 1, true, CHARS[id].dog ? 1.05 : 1.6);
-    ctx.fillStyle = "#0b1228"; ctx.font = "800 13px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.fillText(CHARS[id].name, cx, chh * Math.floor(i / 4) + chh - 9);
-  });
+/* Une chaussure vue de face, dessinée pour qu'on la reconnaisse d'un coup d'œil */
+function drawShoe(c, kind, x, y, k, skin) {
+  const I = "#0b1228", P = (d, f, w = 3) => { const p = new Path2D(d); if (f) { c.fillStyle = f; c.fill(p); } if (w) { c.strokeStyle = I; c.lineWidth = w; c.stroke(p); } }, dot = (a, b, r, f, w = 0) => { c.beginPath(); c.arc(a, b, r, 0, 7); c.fillStyle = f; c.fill(); if (w) { c.strokeStyle = I; c.lineWidth = w; c.stroke(); } };
+  c.save(); c.translate(x, y); c.scale(k, k); c.lineJoin = c.lineCap = "round";
+  if (kind === "bottes") { P("M-19 -66 H19 L20 -22 C32 -18 34 -8 33 0 H-33 C-34 -8 -32 -18 -20 -22Z", "#f5c400"); P("M-35 -3 H35 V5 H-35Z", "#7a5a00"); P("M-21 -70 H21 V-60 H-21Z", "#ffe27a");
+    [[0, -42, 9], [-17, -10, 6], [17, -10, 6]].forEach(([a, b, r]) => { c.beginPath(); for (let i = 0; i < 10; i++) { const an = -1.571 + i * .628, q = i % 2 ? r * .45 : r; c[i ? "lineTo" : "moveTo"](a + Math.cos(an) * q, b + Math.sin(an) * q); } c.closePath(); c.fillStyle = "#fff"; c.fill(); c.strokeStyle = I; c.lineWidth = 2; c.stroke(); }); }
+  else if (kind === "licorne") { P("M-14 -70 H14 V-26 H-14Z", "#3a3a52"); P("M-32 0 C-36 -22 -24 -36 0 -36 C24 -36 36 -22 32 0Z", "#f2a6c8"); P("M-34 -2 H34 V5 H-34Z", "#b85f8c"); P("M-22 -28 L-26 -44 L-11 -34Z", "#f2a6c8"); P("M22 -28 L26 -44 L11 -34Z", "#f2a6c8"); P("M-6 -34 L0 -58 L6 -34Z", "#ffc633"); P("M-4 -42 L4 -40 M-3 -49 L3 -47", null, 2);
+    [["#8d46c2", -9], ["#45b8dc", 0], ["#8d46c2", 9]].forEach(([f, a]) => dot(a, -31, 6, f, 2)); P("M-17 -15 Q-12 -10 -7 -15 M7 -15 Q12 -10 17 -15", null, 3); P("M-4 -7 Q0 -4 4 -7", null, 2.5); dot(-21, -9, 3.5, "#ff7fa8"); dot(21, -9, 3.5, "#ff7fa8"); }
+  else if (kind === "rennes") { P("M-15 -70 H15 L16 -26 C30 -22 32 -8 30 3 H-30 C-32 -8 -30 -22 -16 -26Z", "#d42a20"); P("M-16 -70 H16 V-60 H-16Z", "#fff"); P("M-15.500 -50 H15.500 M-15.500 -44 H15.500", null, 0); c.strokeStyle = "#fff"; c.lineWidth = 3; c.beginPath(); c.moveTo(-14, -52); c.lineTo(14, -52); c.moveTo(-14, -46); c.lineTo(14, -46); c.stroke();
+    P("M-13 0 C-17 -18 -10 -26 0 -26 C10 -26 17 -18 13 0Z", "#a5652f"); c.strokeStyle = "#5a3414"; c.lineWidth = 3.500; c.beginPath(); c.moveTo(-8, -24); c.lineTo(-15, -38); c.moveTo(-12, -32); c.lineTo(-20, -33); c.moveTo(8, -24); c.lineTo(15, -38); c.moveTo(12, -32); c.lineTo(20, -33); c.stroke(); dot(-5, -16, 2.300, I); dot(5, -16, 2.300, I); dot(0, -7, 5, "#ff3b2f", 2); }
+  else { P("M-12 -70 H12 V-34 C24 -28 28 -14 26 0 H-26 C-28 -14 -24 -28 -12 -34Z", skin); P("M-35 0 C-36 -8 -30 -10 -26 -6 H26 C30 -10 36 -8 35 0 V6 H-35Z", "#19b5b0"); [-19, -9.500, 0, 9.500, 19].forEach((a, i) => dot(a, -5, 5.500 - Math.abs(i - 2) * .4, skin, 2)); c.strokeStyle = I; c.lineWidth = 11; const v = new Path2D("M-24 -18 Q-6 -24 -4.500 -8 Q4 -26 24 -18"); c.stroke(v); c.strokeStyle = "#ffe27a"; c.lineWidth = 6; c.stroke(v);
+    c.strokeStyle = "#7a4a1c"; c.lineWidth = 3.500; c.beginPath(); c.moveTo(0, -20); c.quadraticCurveTo(3, -30, 1, -38); c.stroke(); c.strokeStyle = I; c.lineWidth = 6.500; const f = new Path2D("M1 -38 Q-8 -46 -15 -37 M1 -38 Q10 -46 17 -37 M1 -38 Q-4 -50 -11 -50 M1 -38 Q6 -50 13 -50"); c.stroke(f); c.strokeStyle = "#1f9a4e"; c.lineWidth = 3.500; c.stroke(f); }
+  c.restore();
 }
 function drawFeet(ctx, id, W, H) {
-  const f = FW[scn().fw[id]], dog = CHARS[id].dog, xs = dog ? [.2, .4, .6, .8] : [.34, .66];
-  ctx.fillStyle = "#1b2a2c"; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = "#294447"; ctx.fillRect(0, H * .76, W, H * .24);
-  xs.forEach(k => {
-    const x = W * k, w = dog ? 30 : 40;
-    ctx.fillStyle = dog ? CHARS[id].col : "#2a2a3a"; ctx.fillRect(x - 8, 0, 16, H * .4);
-    ctx.fillStyle = f.col; rr(ctx, x - w / 2, H * .36, w, H * .44, 9); ctx.fill();
-    ctx.strokeStyle = "rgba(0,0,0,.35)"; ctx.lineWidth = 2; ctx.stroke();
-    ctx.font = `${dog ? 16 : 22}px serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(f.e, x, H * .58);
-  });
-  ctx.textBaseline = "alphabetic";
+  const kind = scn().fw[id], ch = CHARS[id], dog = ch.dog, xs = dog ? [.15, .38, .62, .85] : [.34, .66];
+  ctx.fillStyle = "#c9b28d"; ctx.fillRect(0, 0, W, H); ctx.fillStyle = "#8f2a22"; ctx.fillRect(0, H * .7, W, H * .3); ctx.fillStyle = "#c89b3c"; ctx.fillRect(0, H * .7, W, 4);
+  xs.forEach(k => drawShoe(ctx, kind, W * k, H * .88, (dog ? .7 : 1.12) * H / 120, dog ? ch.col : ch.skin || "#f0bf98"));
 }
 function drawTorso(ctx, id, ph, W, H) {
   const sc = scn(), c = CHARS[id];
@@ -4818,6 +4875,13 @@ function mountPuzzle(box, src, onDone) {
   render();
 }
 const GESTURE = { obj: "blow", f1: "tilt", door: "dust", photo: "puzzle", floor: "dust", f2: "tilt", f3: "blow", fiber: "tilt", sample: "dust", f4: "blow" };
+/* Ce qu'on dit d'une trouvaille avant de la nettoyer : c'est quoi, et ce qu'on pourra y lire. Le détail clé (heure, semelle, couleur, ADN) reste à découvrir. */
+const clueBrief = z => z.decoy ? z.tx
+  : z.id === "photo" ? "Une photo instantanée, tombée par terre et déchirée. L'appareil a imprimé l'heure dans le coin : recolle-la pour la lire."
+  : z.id === "floor" ? z.tx.split(". ")[0] + ". Nettoie-la pour voir la semelle : elle trahit les chaussures de quelqu'un."
+  : z.id === "fiber" ? z.tx.replace(" " + z.f.replace("Fil de laine ", ""), "") + " Nettoie-le pour voir sa couleur : il vient d'un pull."
+  : z.id === "sample" ? z.tx.replace(/ Le séquenceur.*$/, "") + " Nettoie pour lire l'ADN."
+  : z.tx;
 const GHELP = {
   dust: "Il y a une trace ! Frotte l'image avec ton doigt pour la relever à la poudre.",
   blow: "De la poussière recouvre tout ! Souffle fort sur le bas du téléphone pour la chasser.",
@@ -4984,7 +5048,7 @@ function mountRoom(host, ch, onPick, opts = {}) {
   try { const fs = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen({ navigationUI: "hide" });
     if (fs && fs.then) fs.then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape")).catch(() => {}); } catch (e) {}
   const send = () => { try { R3.fr.contentWindow.postMessage({ t: "loupe-init", room: sc.S.scene, ch, seed: G.seed, mute: Music.muted, shoe: ch === 1 ? FW[sc.fw[sc.X]].col : null, fiber: ch === 2 ? PULLS[sc.pl[sc.X]].a : null,
-    zones: C.loupe.map(z => ({ id: z.id, decoy: !!z.decoy, found: !!st.loupe[z.id] })) }, location.origin); } catch (e) { fail(); } };
+    zones: C.loupe.map(z => ({ id: z.id, decoy: !!z.decoy, found: !!st.loupe[z.id], t: z.t, tx: nb(clueBrief(z)), im: clueImg(z) })) }, location.origin); } catch (e) { fail(); } };
   /* Rien ne vient : la 3D ne marche pas ici. On passe à l'image à 360° pour toute la partie. */
   function fail() { if (!alive) return; R3_BAD = true; const fn = close; fn(false, true); try { R3.ov.remove(); } catch (e) {} R3 = null; const c2 = mountPano(host, ch, onPick, opts); ret.swap = c2; }
   R3.onHello = send; R3.onFail = fail; R3.onExit = () => close();
@@ -5046,7 +5110,7 @@ function mountLoupe(el, ch) {
         const tools = g === "blow" ? `<button class="btn small gold" data-sensor="mic">Activer le micro</button><p class="help dark small">Pas de micro ? Tape très vite sur la poussière, ou balaie-la avec le doigt.</p>`
           : g === "tilt" ? `<button class="btn small gold" data-sensor="tilt">Activer l'inclinaison</button><p class="help dark small">Pas de capteur ? Pousse les paillettes avec le doigt.</p>` : "";
         shownAt[s.id] = shownAt[s.id] || Date.now(); const waited = Date.now() - shownAt[s.id] > (g === "puzzle" ? 10000 : 20000);
-        return `<figure class="polaroid todust g-${g}" data-clue="${s.id}" ${tilt}>${media}${g === "blow" || g === "tilt" ? `<div class="gprog" aria-hidden="true"><i></i></div>` : ""}<figcaption><b>${s.t}</b><p class="dusthelp">${s.id === "photo" ? "Une photo souvenir. " : ""}${GHELP[g]}</p>${tools}<button class="giveup${waited ? " show" : ""}" data-dustskip="${s.id}" data-since="${shownAt[s.id]}">Je n'y arrive pas</button></figcaption></figure>`;
+        return `<figure class="polaroid todust g-${g}" data-clue="${s.id}" ${tilt}>${media}${g === "blow" || g === "tilt" ? `<div class="gprog" aria-hidden="true"><i></i></div>` : ""}<figcaption><b>${s.t}</b><p class="brief">${esc(nb(clueBrief(s)))}</p><p class="dusthelp">${GHELP[g]}</p>${tools}<button class="giveup${waited ? " show" : ""}" data-dustskip="${s.id}" data-since="${shownAt[s.id]}">Je n'y arrive pas</button></figcaption></figure>`;
       }
       return `<figure class="polaroid${fresh === s.id ? " slam" : ""}${got > 1 && s.id !== lastGot && !openP[s.id] ? " folded" : ""}" data-fold="${s.id}" data-clue="${s.id}" ${tilt}><img src="${clueImg(s)}" alt=""><span class="bigstamp">${s.f ? "Preuve clé" : "Preuve"}</span><figcaption><b>${s.t}</b>${s.f ? `<small class="ffact">${esc(nb(s.f))}</small>` : ""}<p>${s.tx}</p>${s.dna ? dnaHTML(s.dna) + `<p class="help dark">Compare avec le fichier ADN des détectives.</p>` : ""}</figcaption></figure>`;
     }).join("") + fakeHTML;
@@ -5149,13 +5213,12 @@ function mountZoom(el, ch) {
       <div class="zpass" id="zpass" hidden><p class="zs-h"><b>3</b>Quelqu'un passe !</p>
         <button class="btn" id="znote"><i class="ic ic-note" aria-hidden="true"></i>Noter ce passage</button>
         <div class="zoomtools">${tools.map(k => `<button class="tool" data-tool="${k}">Photo de près : ${k === "feet" ? "les pieds" : "le pull"}</button>`).join("")}</div>
-        <button class="btn ghost" id="zenh"><i class="ic ic-contrast" aria-hidden="true"></i>Agrandir les détails <b id="zenhn"></b></button>
+        <button class="btn ghost" id="zenh"><i class="ic ic-contrast" aria-hidden="true"></i>Rendre l'image plus nette <b id="zenhn"></b></button>
         ${tools.length ? `<p class="help small" id="zbatt"></p>` : ""}</div>
       <button class="mini" id="zretune">Image brouillée ? La régler à nouveau</button></div>
     <div id="zform"></div>
     <div id="zdet" class="zdet"></div>
-    <h3 class="h-sec">Journal de la caméra <small id="zcount"></small></h3><ol class="camlog" id="zlog"></ol>
-    <details class="zlineup"><summary>Les suspects vus d'en haut (pour comparer)</summary><canvas id="zline" aria-label="Les huit suspects vus du plafond, côte à côte"></canvas></details>`;
+    <h3 class="h-sec">Journal de la caméra <small id="zcount"></small></h3><ol class="camlog" id="zlog"></ol>`;
   const cv = el.querySelector("#zc"), ctx = setupCanvas(cv, 360, 220);
   /* Vieille caméra : l'image est pixelisée, chaque amélioration la rend plus nette pour ce passage. */
   const PIX = [5, 3.5, 2.2, 1], ENH = 3, off = document.createElement("canvas"), small = document.createElement("canvas");
@@ -5182,7 +5245,6 @@ function mountZoom(el, ch) {
     sctx.imageSmoothingEnabled = true; sctx.drawImage(off, 0, 0, w, h);
     ctx.imageSmoothingEnabled = false; ctx.drawImage(small, 0, 0, w, h, 0, 0, 360, 220); ctx.imageSmoothingEnabled = true;
   }
-  drawLineup(setupCanvas(el.querySelector("#zline"), 360, 210), 360, 210);
   const rng = hslider(el.querySelector("#zr"), { min: 0, max: FOOTAGE_LEN, step: .05, value: +st.zoom.t || 0, label: "Heure de la vidéo", marks: true, text: x => `20 h ${pad2(Math.floor(x))}`, onInput: x => { t = x; setPlay(false); } }), tt = el.querySelector("#zt"), pb = el.querySelector("#zplay"), log = el.querySelector("#zlog"), det = el.querySelector("#zdet");
   const zl = hslider(el.querySelector("#zl"), { min: 0, max: 100, step: 2, value: st.zoom.l, label: "Lumière", onInput: x => { st.zoom.l = x; }, onChange: saveLS }), zk = hslider(el.querySelector("#zk"), { min: 0, max: 100, step: 2, value: st.zoom.c, label: "Contraste", onInput: x => { st.zoom.c = x; }, onChange: saveLS }), zq = el.querySelector("#zq"), nb2 = el.querySelector("#znote"), form = el.querySelector("#zform"), cnt = el.querySelector("#zcount");
   const zenh = el.querySelector("#zenh"), zenhn = el.querySelector("#zenhn");
@@ -5321,13 +5383,16 @@ function mountZoom(el, ch) {
   const charges = scn().ch[ch].zoomCharges || 0, batt = el.querySelector("#zbatt");
   function showShot(sh, note) {
     const vis = footageVisible(sh.t);
-    det.innerHTML = (note || "") + `<p class="qlabel">Ta photo de près</p>` + vis.map((v, i) => { const named = known()[camKey(v.id, v.ph)];
-      return `<div class="clue open zcard"><canvas id="zd${i}"></canvas><p><b>${named ? CHARS[v.id].name : "Silhouette inconnue (note ce passage pour savoir qui c'est)"}</b> ${v.ph === "in" ? "(entre)" : "(sort)"} : ${sh.kind === "feet" ? scn().feet(v.id) : scn().torso(v.id, v.ph)}</p></div>`; }).join("");
+    const feet = sh.kind === "feet";
+    det.innerHTML = (note || "") + `<p class="qlabel">Ta photo de près : ${feet ? "les pieds" : "le pull"}</p>` + vis.map((v, i) => { const named = known()[camKey(v.id, v.ph)], ev = camEvents().find(e => e.id === v.id && e.ph === v.ph), tx = feet ? scn().feet(v.id).replace(/ \S+$/, "") : scn().torso(v.id, v.ph), k = tx.indexOf(". "), what = k > 0 ? tx.slice(0, k) : tx, more = k > 0 ? tx.slice(k + 2) : "";
+      return `<div class="clue open zcard"><canvas id="zd${i}" role="img" aria-label="${esc(what)}"></canvas><p class="zwhat"><b>${esc(what)}</b></p>${more && !/^Rien/.test(more) ? `<p><b>${esc(more)}</b></p>` : ""}
+        <p>${named ? `C'est <b>${CHARS[v.id].name}</b>` : "C'est quelqu'un"} qui ${v.ph === "in" ? "entre " + S.in : "sort " + S.from} vers ${hm(Math.floor(ev ? ev.m : sh.t))}.${named ? "" : " Note ce passage pour savoir qui c'est."}</p>
+        <p class="zwhy">${feet ? "À comparer avec l'empreinte trouvée par la Loupe : est-ce la même semelle ?" : "À comparer avec le fil de laine trouvé par la Loupe : est-ce la même couleur ?"}</p></div>`; }).join("");
     vis.forEach((v, i) => { const c = setupCanvas(det.querySelector("#zd" + i), 240, 120); sh.kind === "feet" ? drawFeet(c, v.id, 240, 120) : drawTorso(c, v.id, v.ph, 240, 120); });
   }
   function drawBatt() {
     if (!batt) return; const left = st.zoom.shot ? 0 : charges;
-    batt.innerHTML = `<i class="ic ic-power" aria-hidden="true"></i>${left ? "<b>Une seule photo de près</b> pour ce chapitre\u00a0: décidez ensemble de qui !" : "Ta photo de près est prise pour ce chapitre."}`;
+    batt.innerHTML = `<i class="ic ic-power" aria-hidden="true"></i>${left ? `<b>Une seule photo de près</b> pour ce chapitre\u00a0: décidez ensemble de qui ! ${tools.length > 1 ? "Les pieds montrent les chaussures, à comparer avec l'empreinte. Le pull montre la laine, à comparer avec le fil." : "Elle montre les chaussures, à comparer avec l'empreinte."}` : "Ta photo de près est prise pour ce chapitre."}`;
     el.querySelectorAll("[data-tool]").forEach(b => { b.hidden = !left; });
   }
   el.querySelectorAll("[data-tool]").forEach(b => b.addEventListener("click", () => {
@@ -6069,7 +6134,7 @@ const pname = id => (G.players[id] ? esc(G.players[id].name) : "?");
 const myIdx = () => phoneIds().indexOf(LS.id);
 
 /* ---------- Visage en pièces (portrait-robot) ---------- */
-const faceLabel = f => FACE_CATS.map((c, i) => `${c.k.toLowerCase()} : ${c.o[f[i]].toLowerCase()}`).join(", ");
+const faceLabel = f => FACE_CATS.map(c => `${c.k.toLowerCase()} : ${c.o[f[c.i]].toLowerCase()}`).join(", ");
 
 /* ---------- Écran commun ---------- */
 /* Petites icônes maison au trait (à la place des émojis) */
@@ -6117,7 +6182,7 @@ function missionSheet() {
   o.innerHTML = `<div class="gm-in paper"><p class="gm-h">Ma mission</p><p class="qlabel">${B.ic}${B.t}</p><div class="mtext">${B.x.replace(/<br><button[\s\S]*?<\/button>/, "")}</div><p class="help dark">Rythme <b>${PACE_N[paceOf(m)].toLowerCase()}</b> : ${paceTx(m)}.</p><button class="btn gold">C'est clair !</button></div>`;
   const sh0 = m.showAt; o.addEventListener("click", e => { if (e.target === o || e.target.closest(".btn")) { o.remove(); if (m.kind === "simon" && G.mini && G.mini.state === "input" && G.mini.pos === 0 && G.mini.showAt === sh0 && hostNow() - sh0 < 60000 && o._show) intent("simonrep", { free: 1 }); } }); o._show = m.kind === "simon" && m.state === "show"; document.body.appendChild(o); miniClean.push(() => o.remove());
 }
-const PACE_TX = { portrait: ["photo 2 secondes", "photo 4 secondes", "photo 1 seconde"], simon: ["1 ou 2 boules chacun, suites de 3 à 6", "1 ou 2 boules chacun, suites de 2 à 5", "2 ou 3 boules chacun, suites de 4 à 7"], photos: ["3 erreurs permises", "5 erreurs permises, indice plus tôt", "2 erreurs permises"], silence: ["25 secondes", "15 secondes", "40 secondes"], bombe: ["3 minutes", "4 minutes 30", "2 minutes, 2 erreurs au lieu de 3"], topie: ["2 minutes 30", "3 minutes 45, plan plus long", "1 minute 45, plan plus court"], uv: ["2 minutes, 2 piles", "3 minutes, 3 piles", "1 minute 30, 1 seule pile"] };
+const PACE_TX = { portrait: ["photo 3 secondes, 9 détails", "photo 4 secondes, 6 détails", "photo 2 secondes, 9 détails"], simon: ["1 ou 2 boules chacun, suites de 3 à 6", "1 ou 2 boules chacun, suites de 2 à 5", "2 ou 3 boules chacun, suites de 4 à 7"], photos: ["3 erreurs permises", "5 erreurs permises, indice plus tôt", "2 erreurs permises"], silence: ["25 secondes", "15 secondes", "40 secondes"], bombe: ["3 minutes", "4 minutes 30", "2 minutes, 2 erreurs au lieu de 3"], topie: ["2 minutes 30", "3 minutes 45, plan plus long", "1 minute 45, plan plus court"], uv: ["2 minutes, 2 piles", "3 minutes, 3 piles", "1 minute 30, 1 seule pile"] };
 const paceOf = m => (m.easy ? 1 : m.hard ? 2 : 0), PACE_N = ["Normal", "Tranquille", "Corsé"];
 const paceTx = m => m.kind === "neige" ? `${ngGoal(m)} lutins en ${PACE_TX.neige[paceOf(m)]}` : (m.kind === "silence" && m.mim ? ["4 mimes, 6 réponses, 1 min 40", "4 mimes, 4 réponses, 2 min 20", "4 mimes, 6 réponses, 1 min 10"] : PACE_TX[m.kind])[paceOf(m)];
 function paceHTML(m) {
@@ -6215,13 +6280,13 @@ MINI_UI.portrait = {
     const me = LS.id, R = [];
     m.chains.forEach((ch, c) => { const tag = m.chains.length > 1 ? ` (complice ${c ? "B" : "A"})` : "";
       if (ch.sketch) { if (ch.finder === me) R.push(`<b>Enquêteur${tag}.</b> Compare le croquis aux ${ch.lineup.length} visages. Barre ceux qui ne collent pas, puis désigne le complice.`); else R.push(`<b>Silence${tag} !</b> Pose ton téléphone à côté des autres et laisse ${pname(ch.finder)} chercher.`); return; }
-      if (ch.viewer === me) R.push(`<b>Témoin${tag}.</b> Assieds-toi tout contre ${pname(ch.builder)} : tu verras la photo ${m.easy ? "4 secondes" : m.hard ? "1 seconde" : "2 secondes"}, puis tu lui chuchoteras tout. Pas de questions permises : sois précis !`);
+      if (ch.viewer === me) R.push(`<b>Témoin${tag}.</b> Assieds-toi tout contre ${pname(ch.builder)} : tu verras la photo ${m.easy ? "4 secondes" : m.hard ? "2 secondes" : "3 secondes"}, puis tu lui chuchoteras tout. Pas de questions permises : sois précis !`);
       if (ch.builder === me) R.push(`<b>Dessinateur${tag}.</b> Colle ton oreille à ${pname(ch.viewer)} et compose le portrait-robot. <b>Interdit de poser des questions</b> : tu écoutes, tu dessines, bouche cousue.`);
       if (ch.finder === me && ch.finder !== ch.builder) R.push(`<b>Enquêteur${tag}.</b> Éloigne-toi de ${pname(ch.viewer)} et ${pname(ch.builder)} : ton téléphone va grésiller pour couvrir les chuchotements. Ensuite, tous les téléphones formeront le mur des suspects.`); });
     return { ic: MI.pen, t: R.length ? "Chacun à sa place" : "Tu observes", x: R.length ? R.join("<br>") : "Les autres jouent : regarde le croquis naître, sans souffler !", go: "Je suis en place !" };
   },
   mount(el, m) {
-    const L = LC("mini" + m.slot); if (!Array.isArray(L.draft) || L.draft.every(v => v === 0)) L.draft = [-1, -1, -1, -1, -1, -1]; L.peek = L.peek || 0;
+    const L = LC("mini" + m.slot), K0 = (m.chains[0] || {}).K; if (!faceOK(L.draft, K0)) L.draft = faceBlank(K0); L.peek = L.peek || 0;
     el.innerHTML = `<div id="prole" class="stack"></div>`;
     miniClean.push(() => PJam.off());
     const act = (b, c) => {
@@ -6234,17 +6299,21 @@ MINI_UI.portrait = {
         const step = calm() ? 350 : 650;
         [2, 1].forEach((v, i) => setTimeout(() => { const e = ov.querySelector("#cdn"); if (e) { e.textContent = v; e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop"); } sfx(TICK); }, step * (i + 1)));
         setTimeout(() => { hitSnd("click"); buzz(25); ov.classList.remove("cd"); ov.classList.add("shot");
-          ov.innerHTML = `<div class="flash-in"><p class="kicker">Regarde bien…</p><div class="flash-face">${faceSVG(ch.target)}</div><i class="flash-bar"${G.mini.easy || G.mini.hard ? ` style="animation-duration:${G.mini.easy ? 4 : 1}s"` : ""}></i></div><i class="whiteout" aria-hidden="true"></i>`;
-          setTimeout(() => { ov.remove(); MINI_UI.portrait.update(el, G.mini, null); }, G.mini && G.mini.easy ? 4000 : G.mini && G.mini.hard ? 1000 : 2000); }, step * 3);
+          ov.innerHTML = `<div class="flash-in"><p class="kicker">Regarde bien…</p><div class="flash-face">${faceSVG(ch.target)}</div><i class="flash-bar" style="animation-duration:${G.mini.easy ? 4 : G.mini.hard ? 2 : 3}s"></i></div><i class="whiteout" aria-hidden="true"></i>`;
+          setTimeout(() => { ov.remove(); MINI_UI.portrait.update(el, G.mini, null); }, G.mini && G.mini.easy ? 4000 : G.mini && G.mini.hard ? 2000 : 3000); }, step * 3);
       }
-      if (b.dataset.p === "opt") { L.draft[+b.dataset.k] = +b.dataset.v; L.relu = 0; saveLS(); sfx(TICK); intent("draft", { c, f: L.draft }); MINI_UI.portrait.update(el, G.mini, null); }
+      if (b.dataset.p === "opt") { const i = +b.dataset.k, was = L.draft[i]; L.draft[i] = +b.dataset.v; L.relu = 0; saveLS(); sfx(TICK); intent("draft", { c, f: L.draft }); MINI_UI.portrait.update(el, G.mini, null);
+        /* Premier choix dans cette catégorie : on glisse tout seul vers la prochaine encore vide */
+        if (was < 0) { const C = faceCats(ch.K), p = C.findIndex(q => q.i === i), nx = C.findIndex((q, j) => j > p && L.draft[q.i] < 0), to = nx >= 0 ? nx : C.findIndex(q => L.draft[q.i] < 0); if (to >= 0) setTimeout(() => el._go && el._go(to), 260); } }
+      if (b.dataset.p === "cat") { sfx(TICK); if (el._go) el._go(+b.dataset.k); }
       if (b.dataset.p === "out" && ch && ch.sel != null) { intent("pout", { c, i: ch.sel }); sfx(TICK); }
       if (b.dataset.p === "zoom" && ch && ch.sel != null) { const o = loupe(ch.lineup[ch.sel]); o.classList.add("tapclose"); o.addEventListener("click", () => o.remove()); setTimeout(() => o.remove(), 4000); }
       if (b.dataset.p === "skz" && ch && ch.sketch) { const o = loupe(ch.target); o.firstElementChild.innerHTML = sketchSVG(ch.sketch); o.classList.add("tapclose"); o.addEventListener("click", () => o.remove()); setTimeout(() => o.remove(), 4000); }
       if (b.dataset.p === "back" && ch && (ch.sel != null || Object.keys(ch.out || {}).length) && Date.now() - (el._sure || 0) > 4000) { const re = () => G.mini && G.mini.kind === "portrait" && MINI_UI.portrait.update(el, G.mini, null); el._sure = Date.now(); sfx(TICK); re(); setTimeout(re, 4100); return; }
       if (b.dataset.p === "back") { el._sure = 0; intent("resketch", { c }); L.relu = 0; saveLS(); sfx(TICK); }
-      if (b.dataset.p === "send" && L.draft.every(v => v >= 0) && !L.relu) { L.relu = 1; saveLS(); sfx(TICK); MINI_UI.portrait.update(el, G.mini, null); return; }
-      if (b.dataset.p === "send" && L.draft.every(v => v >= 0)) { intent("sketch", { c, f: L.draft }); sfx(OKS); }
+      const enough = ch && faceOK(L.draft, ch.K, true);
+      if (b.dataset.p === "send" && enough && !L.relu) { L.relu = 1; saveLS(); sfx(TICK); MINI_UI.portrait.update(el, G.mini, null); return; }
+      if (b.dataset.p === "send" && enough) { intent("sketch", { c, f: L.draft }); sfx(OKS); }
       if (b.dataset.p === "full") { L.full = !L.full; saveLS(); MINI_UI.portrait.update(el, G.mini, null); }
       if (b.dataset.p === "jam") { L.nojam = !L.nojam; saveLS(); MINI_UI.portrait.update(el, G.mini, null); }
       if (b.dataset.p === "pick" && ch && ch.sel != null) { intent("pick", { c, i: ch.sel }); }
@@ -6275,24 +6344,25 @@ MINI_UI.portrait = {
       const tag = multi ? ` <span class="chain">complice ${c ? "B" : "A"}</span>` : "", busy = id => m.chains.some(x => !x.sketch && (x.viewer === id || x.builder === id));
       if (ch.viewer === me) {
         if (!ch.sketch) cards.push([L.peek < 2 ? 0 : 1, `<section class="card"><p class="doc-h">Déposition du témoin</p><p class="qlabel">${MI.eye}Tu es le témoin${tag}</p>
-          ${L.peek < 2 ? `<p>La photo du complice s'affiche <b>${m.easy ? "4 secondes" : m.hard ? "1 seconde" : "2 secondes"}</b>. Retiens surtout le nez, les yeux et les poils, puis chuchote tout à <b>${pname(ch.builder)}</b>, qui n'a pas le droit de te poser de questions.</p><button class="btn gold" data-p="peek" data-c="${c}">${L.peek ? "Revoir la photo (dernière fois)" : "Voir la photo"}</button>`
+          ${L.peek < 2 ? `<p>La photo du complice s'affiche <b>${m.easy ? "4 secondes" : m.hard ? "2 secondes" : "3 secondes"}</b>. Retiens surtout le nez, les yeux et les poils, puis chuchote tout à <b>${pname(ch.builder)}</b>, qui n'a pas le droit de te poser de questions.</p><button class="btn gold" data-p="peek" data-c="${c}">${L.peek ? "Revoir la photo (dernière fois)" : "Voir la photo"}</button>`
             : `<p>Chuchote ! Voici ce que <b>${pname(ch.builder)}</b> dessine : corrige-le à l'oreille.</p>`}
-          ${L.peek ? `<div class="sketch small wait">${sketchSVG(ch.draft || [-1, -1, -1, -1, -1, -1])}</div>` : ""}</section>`]);
+          ${L.peek ? `<div class="sketch small wait">${sketchSVG(ch.draft || faceBlank(ch.K))}</div>` : ""}</section>`]);
         else if (ch.pick == null) cards.push([3, `<p class="cardline">${MI.eye}Témoin${tag} : bouche cousue, mains dans le dos !</p>`]);
       }
       if (ch.builder === me) {
-        if (!ch.sketch) { const left = L.draft.filter(v => v < 0).length;
-          cards.push([0, `<section class="card"><p class="doc-h">Portrait-robot</p><p class="qlabel">${MI.pen}Tu dessines${tag}</p>
-          <p>Écoute ${pname(ch.viewer)} et choisis chaque détail. <b class="noq">Interdit de poser des questions !</b></p>
-          <div class="skband"><div class="sketch live">${sketchSVG(L.draft)}</div><p>${left ? `Encore <b>${left}</b> détail${left > 1 ? "s" : ""} à choisir` : "Croquis complet !"}</p></div>
-          ${FACE_CATS.map((cat, k) => `<div class="cat"><span>${cat.k}${L.draft[k] < 0 ? ` <i class="q">?</i>` : ""}</span><div class="opts4">${cat.o.map((o, v) => `<button class="o4 ico${L.draft[k] === v ? " on" : ""}" data-p="opt" data-c="${c}" data-k="${k}" data-v="${v}" aria-pressed="${L.draft[k] === v}">${optIcon(k, v)}<span>${o}</span></button>`).join("")}</div></div>`).join("")}
-          <button class="btn gold" data-p="send" data-c="${c}" ${left ? "disabled" : ""}>${left ? `Choisis encore ${left} détail${left > 1 ? "s" : ""}` : L.relu ? `Sûr ? Envoyer à ${pname(ch.finder)}` : "Mon portrait est fini"}</button>${L.relu && !left ? `<p class="help dark">Vérifie ton croquis en silence, puis touche encore le bouton.</p>` : ""}</section>`]); }
+        if (!ch.sketch) { const C = faceCats(ch.K), left = C.filter(q => L.draft[q.i] < 0).length, can = faceOK(L.draft, ch.K, true), miss = C.filter(q => L.draft[q.i] < 0).map(q => q.a);
+          cards.push([0, `<section class="card drawcard"><p class="doc-h">Portrait-robot</p><p class="qlabel">${MI.pen}Tu dessines${tag}</p>
+          <p>Écoute ${pname(ch.viewer)}. <b class="noq">Interdit de poser des questions !</b></p>
+          <div class="skband"><div class="sketch live">${sketchSVG(L.draft)}</div><p>${left ? `Encore <b>${left}</b> détail${left > 1 ? "s" : ""}. Fais glisser les choix vers la gauche ou la droite.` : "Croquis complet !"}</p></div>
+          <div class="ftabs" id="ftabs" role="group" aria-label="Les détails à choisir">${C.map((q, j) => `<button class="ftab${L.draft[q.i] >= 0 ? " ok" : ""}" data-p="cat" data-k="${j}" data-c="${c}">${q.s || q.k}</button>`).join("")}</div>
+          <div class="fpages" id="fpages">${C.map(q => `<div class="fpage" role="group" aria-label="${q.k}"><p class="fpk">${q.k}</p><div class="opts4 n${q.o.length}">${q.o.map((o, v) => `<button class="o4 ico${L.draft[q.i] === v ? " on" : ""}" data-p="opt" data-c="${c}" data-k="${q.i}" data-v="${v}" aria-pressed="${L.draft[q.i] === v}">${optIcon(q.i, v)}<span>${o}</span></button>`).join("")}</div></div>`).join("")}</div>
+          <button class="btn gold" data-p="send" data-c="${c}" ${can ? "" : "disabled"}>${!can ? `Choisis encore ${left} détail${left > 1 ? "s" : ""}` : L.relu ? `Sûr ? Envoyer à ${pname(ch.finder)}` : "Mon portrait est fini"}</button><p class="help dark skn">${!can ? "" : L.relu ? "Vérifie ton croquis en silence, puis touche encore le bouton." : left ? `Il manque ${listFr(miss)}. Tu peux l'envoyer comme ça si le témoin ne sait plus.` : ""}</p></section>`]); }
         else if (ch.pick == null && ch.finder !== me) cards.push([3, `<p class="cardline">${MI.pen}Portrait${tag} envoyé : bouche cousue, laisse ${pname(ch.finder)} chercher !</p><button class="mini" data-p="back" data-c="${c}">${Date.now() - (el._sure || 0) < 4000 ? `Sûr ? ${pname(ch.finder)} cherche déjà` : "Une erreur ? Reprendre mon croquis"}</button>`]);
       }
       if (ch.finder === me && !ch.sketch && ch.builder !== me) {
         const j = !busy(me) && !L.nojam; jam = jam || j;
         cards.push([2, `<section class="card jamcard${j ? " on" : ""}"><p class="qlabel">${MI.find}Tu retrouves le complice${tag}</p><p>${pname(ch.viewer)} chuchote à ${pname(ch.builder)}. ${j ? "<b>Brouillage en cours</b> : ton téléphone grésille pour couvrir les chuchotements." : "Tiens-toi loin pour ne rien entendre."}</p>
-          <div class="sketch small wait">${sketchSVG(ch.draft || [-1, -1, -1, -1, -1, -1])}</div><button class="mini dark" data-p="jam" data-c="${c}">${L.nojam ? "Rallumer le brouillage" : "Couper le brouillage"}</button></section>`]);
+          <div class="sketch small wait">${sketchSVG(ch.draft || faceBlank(ch.K))}</div><button class="mini dark" data-p="jam" data-c="${c}">${L.nojam ? "Rallumer le brouillage" : "Couper le brouillage"}</button></section>`]);
       }
     });
     /* Le mur des suspects : chaque téléphone en montre une partie */
@@ -6307,13 +6377,21 @@ MINI_UI.portrait = {
         <div class="lineup s${W.idx.length}">${W.idx.map(i => `<div role="button" tabindex="0" class="lu${sel === i ? " on" : ""}${out[i] ? " out" : ""}" data-c="${c}" data-i="${i}" aria-label="Suspect ${i + 1}, ${nick(ch.lineup[i])} : ${faceLabel(ch.lineup[i])}${out[i] ? ", barré" : ""}" aria-pressed="${sel === i}">${faceSVG(ch.lineup[i])}${pfaceTag(ch.lineup[i], i)}</div>`).join("")}</div>
         ${fd && sel != null ? `<button class="btn gold stickb" data-p="pick" data-c="${c}" ${out[sel] ? "disabled" : ""}>${out[sel] ? "Ce visage est barré" : `C'est le n° ${sel + 1} !`}</button>` : ""}</section>`]);
     }
-    if (!cards.length) cards.push([1, `<section class="card"><p class="qlabel">${MI.eye}Tu regardes</p><p>Sans souffler la réponse ! Voici le portrait-robot en train de naître :</p>${m.chains.map(ch => `<div class="sketch small wait">${sketchSVG(ch.sketch || ch.draft || [-1, -1, -1, -1, -1, -1])}</div>`).join("")}</section>`]);
+    if (!cards.length) cards.push([1, `<section class="card"><p class="qlabel">${MI.eye}Tu regardes</p><p>Sans souffler la réponse ! Voici le portrait-robot en train de naître :</p>${m.chains.map(ch => `<div class="sketch small wait">${sketchSVG(ch.sketch || ch.draft || faceBlank(ch.K))}</div>`).join("")}</section>`]);
     if (jam) PJam.on(); else PJam.off();
     if (wc >= 0 && el._wc !== wc) { el._wc = wc; setTimeout(() => scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" }), 60); } if (wc < 0) el._wc = -1;
     const waiting = m.chains.filter(ch => ch.pick == null);
     let h = cards.map((x, k) => [x[0], k, x[1]]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]).join("");
     h += `<p class="help center">${waiting.length ? waiting.map(ch => { const id = !ch.sketch ? ch.builder : ch.finder; return id === me ? "À toi de jouer !" : !ch.sketch ? `${pname(id)} dessine…` : `${pname(id)} cherche…`; }).join(" · ") : ""}</p>`;
-    setHTML(el.querySelector("#prole"), h);
+    setHTML(el.querySelector("#prole"), h); this.pager(el);
+  },
+  /* Les catégories du croquis : une page chacune, qui défile au doigt. La page en cours survit à chaque nouveau dessin de l'écran. */
+  pager(el) {
+    const pg = el.querySelector("#fpages"), tb = el.querySelector("#ftabs"); if (!pg) { el._go = null; return; }
+    const tabs = [...tb.children], mark = () => { const k = el._pg || 0; tabs.forEach((t, j) => { t.classList.toggle("on", j === k); if (j === k) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current"); }); const t = tabs[k]; if (t) tb.scrollLeft = t.offsetLeft - (tb.clientWidth - t.offsetWidth) / 2; };
+    el._go = k => { el._pg = k; pg.scrollTo({ left: k * pg.clientWidth, behavior: calm() ? "auto" : "smooth" }); mark(); };
+    if (pg._on) return; pg._on = 1; pg.scrollLeft = (el._pg || 0) * pg.clientWidth; mark();
+    let tm = 0; pg.addEventListener("scroll", () => { clearTimeout(tm); tm = setTimeout(() => { if (!pg.isConnected) return; const k = Math.round(pg.scrollLeft / (pg.clientWidth || 1)); if (k !== el._pg) { el._pg = k; mark(); } }, 90); }, { passive: true });
   },
   /* La séance d'identification, sur tous les téléphones à la fois : noir, roulement qui fait le tour de la table, flash, le suspect s'avance, la photo se retourne, tampon. */
   seance(m, done) {
@@ -6337,13 +6415,13 @@ MINI_UI.portrait = {
   },
   /* Le rapport : le relais détail par détail, sans accuser personne */
   finale(m) {
-    return m.chains.map((ch, c) => { const ok = ch.pick === ch.ti, got = ch.lineup[ch.pick] || ch.target, sk = ch.sketch || ch.draft || [-1, -1, -1, -1, -1, -1];
-      const good = FACE_CATS.filter((_, i) => sk[i] === ch.target[i]).length;
-      const rows = FACE_CATS.map((cat, i) => { const a = ch.target[i], b = sk[i], g = got[i], lost = b !== a ? "entre la photo et le croquis" : g !== a ? "entre le croquis et le choix" : "";
-        return `<tr class="${lost ? "ko" : "ok"}"><th>${cat.k}</th><td>${cat.o[a]}</td><td class="${b !== a ? "bad" : ""}">${b >= 0 ? cat.o[b] : "?"}</td><td class="${b === a && g !== a ? "bad" : ""}">${cat.o[g]}</td><td aria-label="${lost ? "perdu " + lost : "transmis"}">${lost ? "✘" : "✔"}</td></tr>`; }).join("");
-      const ART_C = ["les cheveux", "le chapeau", "les yeux", "le nez", "les poils", "le pull"], lostL = FACE_CATS.map((cat, i) => sk[i] !== ch.target[i] ? ART_C[i] : null).filter(Boolean);
-      const line = ok ? (good === 6 ? "Croquis parfait, 6 détails sur 6 : quelle mémoire !" : `Le croquis avait ${good} bons détails sur 6, et pourtant ${pname(ch.finder)} l'a retrouvé !`)
-        : lostL.length ? `${lostL.length > 1 ? "Détails perdus" : "Détail perdu"} en chemin : ${listFr(lostL)}. Le chuchotement, c'est traître !` : `Le croquis était juste ! C'est au moment du choix que ça s'est joué : regarde bien ${listFr(ART_C.filter((_, i) => got[i] !== ch.target[i]))}.`;
+    return m.chains.map((ch, c) => { const ok = ch.pick === ch.ti, got = ch.lineup[ch.pick] || ch.target, sk = ch.sketch || ch.draft || faceBlank(ch.K);
+      const C = faceCats(ch.K), tot = C.length, good = C.filter(q => sk[q.i] === ch.target[q.i]).length;
+      const rows = C.map(cat => { const i = cat.i, a = ch.target[i], b = sk[i], g = got[i], lost = b !== a ? "entre la photo et le croquis" : g !== a ? "entre le croquis et le choix" : "";
+        return `<tr class="${lost ? "ko" : "ok"}"><th>${cat.s || cat.k}</th><td>${cat.o[a]}</td><td class="${b !== a ? "bad" : ""}">${b >= 0 ? cat.o[b] : "?"}</td><td class="${b === a && g !== a ? "bad" : ""}">${cat.o[g]}</td><td aria-label="${lost ? "perdu " + lost : "transmis"}">${lost ? "✘" : "✔"}</td></tr>`; }).join("");
+      const lostL = C.filter(q => sk[q.i] !== ch.target[q.i]).map(q => q.a);
+      const line = ok ? (good === tot ? `Croquis parfait, ${tot} détails sur ${tot} : quelle mémoire !` : `Le croquis avait ${good} bons détails sur ${tot}, et pourtant ${pname(ch.finder)} l'a retrouvé !`)
+        : lostL.length ? `${lostL.length > 1 ? "Détails perdus" : "Détail perdu"} en chemin : ${listFr(lostL)}. Le chuchotement, c'est traître !` : `Le croquis était juste ! C'est au moment du choix que ça s'est joué : regarde bien ${listFr(C.filter(q => got[q.i] !== ch.target[q.i]).map(q => q.a))}.`;
       return `<div class="rvwrap">${m.chains.length > 1 ? `<p class="qlabel">Complice ${c ? "B" : "A"}</p>` : ""}
       <div class="rv3"><figure>${faceSVG(ch.target)}<figcaption>La vraie photo<br><small>vue par ${pname(ch.viewer)}</small></figcaption></figure>
       <figure>${sketchSVG(sk)}<figcaption>Le croquis<br><small>de ${pname(ch.builder)}</small></figcaption></figure>
@@ -6383,14 +6461,14 @@ const simonDone = m => Math.max(0, m.len - (m.len0 || 3)) + (m.result === "win" 
 MINI_UI.simon = {
   brief(m) { const mine = m.pads.map((_, k) => k).filter(k => m.pads[k] === LS.id);
     return { ic: MI.ball, t: mine.length ? `Tu as ${mine.length > 1 ? "les boules" : "la boule"} ${listFr(mine.map(k => SIMON_PADS[k].nf))}` : "Pas de boule pour toi",
-      x: phoneIds().length > 1 ? "Baissez la lumière : la séquence passe d'un téléphone à l'autre, l'écran entier s'allume et la boule tinte. Ensuite, chacun touche ses boules, dans le même ordre. Quatre goupilles à lever pour ouvrir le coffre. La toute première erreur est offerte. Ensuite, vous avez trois chances." : "L'écran s'allume de la couleur de chaque boule. Regarde la séquence, puis refais-la dans le même ordre." }; },
+      x: phoneIds().length > 1 ? "Baissez la lumière : la séquence passe d'un téléphone à l'autre, l'écran entier s'allume et la boule tinte. Ensuite, chacun touche ses boules, dans le même ordre. Quatre verrous à ouvrir sur le coffre. La toute première erreur est offerte. Ensuite, vous avez trois chances." : "L'écran s'allume de la couleur de chaque boule. Regarde la séquence, puis refais-la dans le même ordre." }; },
   mount(el, m) {
     const mine = m.pads.map((_, k) => k).filter(k => m.pads[k] === LS.id), nPins = 4;
     /* Le téléphone entier devient la boule : un voile de sa couleur recouvre l'écran quand elle s'allume */
     const glow = document.createElement("div"); glow.className = "simonglow"; glow.setAttribute("aria-hidden", "true"); document.body.appendChild(glow);
     miniClean.push(() => glow.remove());
     el.innerHTML = `<div class="simonst" id="sst" aria-live="polite"><p class="sbig" id="ssb"></p><p class="ssub" id="ssu"></p></div>
-      <div class="spinrow"><span id="spinl">Goupilles</span><div class="spins" id="spins" aria-label="Goupilles de la serrure">${Array.from({ length: nPins }, () => `<i></i>`).join("")}</div></div><div class="spinrow sl2"><span>Chances</span><span id="slv" class="slives"></span></div>
+      <div class="spinrow"><span id="spinl">Verrous</span><div class="spins" id="spins" aria-label="Verrous du coffre">${Array.from({ length: nPins }, () => `<i></i>`).join("")}</div></div><div class="spinrow sl2"><span>Chances</span><span id="slv" class="slives"></span></div>
       <div class="sdots" id="sdots" aria-hidden="true"></div><div class="srepbox"><button class="mini" id="srep" hidden>Revoir la séquence une fois</button></div>
       <div class="pads n${mine.length}" data-t="Coffre à preuves">${mine.map(k => `<button class="pad" data-k="${k}" style="--pc:${SIMON_PADS[k].c}" aria-label="Boule ${SIMON_PADS[k].nf}"><img src="${ITEMS[SIMON_BALLS[k]]}" alt=""><i class="crack" aria-hidden="true"></i><span>${SIMON_PADS[k].n}</span></button>`).join("") || `<p class="help">Pas de boule sur ce téléphone : regarde et aide les autres.</p>`}</div>
       <p class="swait" id="swait"></p>`;
@@ -6438,8 +6516,8 @@ MINI_UI.simon = {
   update(el, m, prev) {
     const slv = el.querySelector("#slv"); if (!slv) return;
     setHTML(slv, m.result ? "" : chancesHTML(3 - Math.max(0, m.lives), 3));
-    /* Les goupilles : une par manche gagnée, avec un « clic » métallique */
-    const done = simonDone(m), pins = el.querySelectorAll("#spins i"); setHTML(el.querySelector("#spinl"), `Goupilles : <b>${done}</b> sur 4`);
+    /* Les verrous : une par manche gagnée, avec un « clic » métallique */
+    const done = simonDone(m), pins = el.querySelectorAll("#spins i"); setHTML(el.querySelector("#spinl"), `Verrous ouverts : <b>${done}</b> sur 4`);
     pins.forEach((p, i) => { const up = i < done; if (up && !p.classList.contains("up")) { p.classList.add("up"); if (prev && i >= simonDone(prev)) { play("tick", { vol: .7, rate: 1.6 }); setTimeout(() => bell(1568, 0, .08), 60); buzz(30); } } });
     if (m.result) { el.querySelectorAll(m.result === "win" && m.carolAt && hostNow() < m.carolAt + carolDur() ? "#sdots,#swait,#srep,.sl2" : ".pads,#sdots,#sst,#swait,#srep,.spinrow").forEach(x => { x.hidden = true; }); if (m.result === "win") { el.querySelector("#ssb").textContent = "Le coffre s'ouvre…"; el.querySelector("#ssu").textContent = "Écoutez, toute la table chante !"; } const t = $("#toast"); if (t) t.className = "toast"; }
     if (m.flash && (!prev || !prev.flash || prev.flash.n !== m.flash.n)) {
@@ -6469,7 +6547,7 @@ MINI_UI.simon = {
       <div class="sseq" aria-label="${win ? "La séquence réussie" : "La séquence qu'il fallait faire"}">${seq.map((k, i) => `<img src="${ITEMS[SIMON_BALLS[k]]}" alt="${SIMON_PADS[k].n}" style="--d:${(i * .22).toFixed(2)}s">`).join("")}</div></div>`;
   },
   finaleFx(m) { if (m.result !== "win") m.seq.slice(0, m.len).forEach((k, i) => setTimeout(() => tone(SIMON_PADS[k].f / 2, .16), 600 + i * 160)); },
-  reveal(m) { return m.result === "win" ? `<p>Les 4 goupilles sont levées : le coffre à preuves est ouvert !</p>` : `<p>Le coffre reste fermé. Voici la séquence qu'il fallait refaire, dans l'ordre.</p>`; }
+  reveal(m) { return m.result === "win" ? `<p>Les 4 verrous sont ouverts : le coffre à preuves est ouvert !</p>` : `<p>Le coffre reste fermé. Voici la séquence qu'il fallait refaire, dans l'ordre.</p>`; }
 };
 
 /* ---------- Photos truquées ---------- */
@@ -6881,9 +6959,10 @@ function gardenSVG(m, opts) {
     h += `<g class="rp" style="--k:${k + 1}"><circle cx="${m.goal[0] * 10 + 5}" cy="${m.goal[1] * 10 + 5}" r="4.4" fill="#ffc633"/><image href="${ART.p.topie}" x="${m.goal[0] * 10 + 1}" y="${m.goal[1] * 10 + 1}" width="8" height="8" clip-path="circle(3.9px at 4px 4px)"/></g>`;
     return h + `</svg>`;
   }
-  /* La prochaine case de chaque chat, en pointillés */
-  (m.cats || []).forEach(ct => { let j = ct.i + ct.dir; if (j < 0 || j >= ct.path.length) j = ct.i - ct.dir; const p = ct.path[j]; if (p) h += `<rect x="${p[0] * 10 + 1}" y="${p[1] * 10 + 1}" width="8" height="8" rx="2" fill="rgba(255,90,79,.16)" stroke="#ff5a4f" stroke-width=".5" stroke-dasharray="1 1"/>`; });
-  (m.cats || []).forEach(ct => { const [x, y] = ct.path[ct.i]; h += `<g class="cat" style="transform:translate(${x * 10}px,${y * 10}px)"><image href="${ITEMS.chat}" x=".6" y=".6" width="8.8" height="8.8"/><circle cx="5" cy="5" r="4.7" fill="none" stroke="#ff5a4f" stroke-width=".7" stroke-dasharray="1.4 1"/></g>`; });
+  /* Chaque chat, et une flèche qui part de lui vers la case où il va aller */
+  (m.cats || []).forEach(ct => { const [x, y] = ct.path[ct.i]; let j = ct.i + ct.dir; if (j < 0 || j >= ct.path.length) j = ct.i - ct.dir; const p = ct.path[j];
+    if (p) h += `<g transform="translate(${x * 10 + 5} ${y * 10 + 5}) rotate(${Math.round(Math.atan2(p[1] - y, p[0] - x) * 180 / Math.PI)})"><g class="catgo"><path d="M4.6 -1.3 H8.2 V-3.3 L12.6 0 L8.2 3.3 V1.3 H4.6Z" fill="#ff7a1a" stroke="#0b1228" stroke-width=".7" stroke-linejoin="round"/></g></g>`;
+    h += `<g class="cat" style="transform:translate(${x * 10}px,${y * 10}px)"><image href="${ITEMS.chat}" x=".4" y=".4" width="9.2" height="9.2"/></g>`; });
   const warp = m.last && m.last.kind === "peur";
   h += `<g class="topie${warp ? " warp" : ""}" style="transform:translate(${m.pos[0] * 10}px,${m.pos[1] * 10}px)"><circle class="lant" cx="5" cy="5" r="17" fill="url(#lant)"/><circle cx="5" cy="5" r="4.6" fill="#ffc633"/><clipPath id="tpc"><circle cx="5" cy="5" r="4.1"/></clipPath><image href="${ART.p.topie}" x=".9" y=".9" width="8.2" height="8.2" clip-path="url(#tpc)"/></g>`;
   h += `<g class="snow" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<circle cx="${(i * 37) % W}" cy="-2" r="${.35 + (i % 3) * .2}" fill="#fff" style="--d:${(i * .7) % 6}s;--s:${7 + (i % 4) * 2}s"/>`).join("")}</g>`;
@@ -6891,7 +6970,7 @@ function gardenSVG(m, opts) {
 }
 MINI_UI.topie = {
   brief(m) { const mine = Object.keys(m.owner).filter(d => m.owner[d] === LS.id).map(d => DIR_FR[d]);
-    const rules = `<ul class="brul"><li>Topie ramasse son <b>os</b> et la <b>chaussette</b>, puis rentre à la <b>niche</b>.</li><li>Un <b>chat</b> ou de la <b>boue</b> : retour au départ.</li><li>Toutes les ${m.easy ? 45 : m.hard ? 20 : 30} secondes, le plan et les flèches changent de mains.</li></ul>`;
+    const rules = `<ul class="brul"><li>Topie ramasse son <b>os</b> et la <b>chaussette</b>, puis rentre à la <b>niche</b>.</li><li>Un <b>chat</b> ou de la <b>boue</b> : retour au départ. La flèche orange montre où le chat va aller.</li><li>Toutes les ${m.easy ? 45 : m.hard ? 20 : 30} secondes, le plan et les flèches changent de mains.</li></ul>`;
     return LS.id === m.nav ? { ic: MI.map, t: m.navN > 1 ? "Tu as le plan" : "Tu commences avec le plan", x: `Toi seul vois le jardin : guide Topie en criant les directions.${mine.length ? ` Tu as aussi ${mine.length > 1 ? "les flèches" : "la flèche"} ${listFr(mine)}.` : ""}${rules}` }
       : { ic: MI.remote, t: `${m.navN > 1 ? "Tu as" : "Tu commences avec"} ${mine.length > 1 ? "les flèches" : "la flèche"} ${listFr(mine)}`, x: `Appuie sur ta flèche quand <b>${pname(m.nav)}</b> la crie : un appui, un pas. ${rules}` }; },
   mount(el, m) {
@@ -7165,14 +7244,14 @@ MINI_UI.uv = {
 
 /* ============================================================
    LA BATAILLE DE BOULES DE NEIGE : une chaîne à la main
-   La Pelle creuse → le Façonneur roule → le Guetteur repère les lutins (et le crie) → le Tireur tend l'élastique.
+   L'un creuse → l'autre roule → le troisième guette les lutins (et crie leur numéro) → le dernier tire à l'élastique.
    L'hôte tient le stock, les fenêtres et le score ; chaque téléphone dessine et anime son poste.
    ============================================================ */
 MINI_INFO.neige = { title: "La bataille de boules de neige", need: 2, pitch: "Des lutins voleurs se cachent dans le chalet d'en face. Formez une chaîne : creuser, rouler, guetter, tirer !" };
 MINI_IDS.push("neige"); MINI_GATE.push("neige");
 PACE_TX.neige = ["2 minutes", "3 minutes, lutins moins pressés", "2 minutes, lutins très agités"];
 const NG_S = () => (FAST ? 30 : 120), NG_SNOW = 4, NG_BALLS = 3, NG_DIG = 3;
-const NG_N = { pelle: "La Pelle", forme: "Le Façonneur", guet: "Le Guetteur", tir: "Le Tireur" };
+const NG_WARM = !FAST && !/[?&]nowarm=1/.test(location.search);   /* ?nowarm=1 : essais automatiques */
 /* À 2 ou 3, une seule personne fait la neige et les boules : on demande un peu moins de lutins */
 const ngGoal = m => { const few = phoneIds().length < 4; return m.easy ? (few ? 6 : 7) : m.hard ? (few ? 11 : 14) : few ? 8 : 10; };
 const ngOn = () => phoneIds().filter(id => id === G.host || G.players[id].on !== false);
@@ -7181,16 +7260,26 @@ function neigeSetup(m) {
   Object.assign(m, { rot: (G.seed + m.slot) % Math.max(1, phoneIds().length), rotN: 0, snow: 2, balls: [1], hits: 0, win: [null, null, null, null, null, null], sn: 0, st: {}, last: null, end: Date.now() + NG_S() * 1000 });
   ngDeal(m);
 }
-/* On passe de la Pelle au Façonneur, puis au Guetteur, puis au Tireur : chacun finit par tirer. Un téléphone parti est sauté. */
+/* On creuse, puis on roule, puis on guette, puis on tire : chacun finit par tirer. Un téléphone parti est sauté. */
 function ngDeal(m) {
   const on = ngOn(), n = on.length || 1, at = i => on[(((i - m.rot) % n) + n) % n];
   m.post = n >= 4 ? { pelle: at(0), forme: at(1), guet: at(2), tir: at(3) } : n === 3 ? { pelle: at(0), forme: at(0), guet: at(1), tir: at(2) } : n === 2 ? { pelle: at(0), forme: at(0), guet: at(1), tir: at(1) } : { pelle: at(0), forme: at(0), guet: at(0), tir: at(0) };
   m.sig = on.join(); m.rotAt = Date.now(); m.rotN++;
 }
-function neigeGo(m) { const now = Date.now(), n = ngOn().length; m.rotAt = now; m.rotMs = Math.round((m.end - now) / (n === 3 ? 3 : 4)); m.t0 = now; m.nextAt = now + 600; }
+/* L'échauffement : avant le chrono, chacun réussit une fois son geste. Rien ne compte encore. */
+function neigeGo(m) {
+  const now = Date.now(); m.total = m.end - now;
+  if (NG_WARM) { m.warm = { done: {}, until: now + 40000 }; m.end = now + 40000 + m.total + 5000; if (m.post.pelle === m.post.forme) m.snow = 1; m.t0 = now; m.nextAt = now + 300; } else neigeStart(m, now);
+}
+function neigeStart(m, now) {
+  if (m.warm) Object.assign(m, { warm: null, snow: 2, balls: [1], hits: 0, dogs: 0, st: {}, win: [null, null, null, null, null, null], sn: 0, last: null });
+  const n = ngOn().length; m.end = now + m.total; m.rotAt = now; m.rotMs = Math.round(m.total / (n === 3 ? 3 : 4)); m.t0 = now; m.nextAt = now + 1500;
+}
+const ngWarmLeft = m => ["pelle", "forme", "guet", "tir"].filter(p => !m.warm.done[p] && !(p === "guet" && m.post.guet === m.post.tir));
 function neigeTick(m, now) {
   let ch = false;
   if (ngOn().join() !== m.sig) { ngDeal(m); ch = true; }
+  if (m.warm) { if (now > m.warm.until || (m.warm.okAt && now > m.warm.okAt + 1300)) { neigeStart(m, now); return true; } if (!m.warm.okAt && !ngWarmLeft(m).length) { m.warm.okAt = now; ch = true; } }
   else if (ngOn().length > 1 && now - m.rotAt >= m.rotMs && m.end - now > 6000) { m.rot++; ngDeal(m); ch = true; }
   m.win.forEach((w, i) => { if (w && now > w.until) { m.win[i] = null; m.nextAt = Math.max(m.nextAt, now + 350); ch = true; } });
   const half = now - m.t0 > (m.end - m.t0) / 2, elf = m.win.filter(w => w && (w.k === "lutin" || w.k === "chef")).length, dog = m.win.some(w => w && CHARS[w.k]);
@@ -7204,6 +7293,13 @@ function neigeTick(m, now) {
 }
 function neigeIntent(m, from, k, d) {
   const now = Date.now(), S = id => (m.st[id] = m.st[id] || { dig: 0, roll: 0, hit: 0 });
+  if (m.warm) { const W = m.warm.done, P = m.post;
+    if (k === "ngsee" && from === P.guet) { W.guet = 1; return true; }
+    if (k === "ngdig" && from === P.pelle) { W.pelle = 1; m.snow = Math.min(NG_SNOW, m.snow + 1); return true; }
+    if (k === "ngroll" && from === P.forme && m.snow > 0) { m.snow--; if (d.q) { W.forme = 1; if (m.balls.length < NG_BALLS) m.balls.push(d.q === 2 ? 2 : 1); } if (!m.snow && P.pelle !== P.forme) m.snow = 1; if (m.balls.length >= NG_BALLS && P.tir !== P.forme) m.balls.pop(); return true; }
+    if (k === "ngshoot" && from === P.tir && m.balls.length) { W.tir = 1; const q = m.balls.shift(), w = d.w >= 0 && d.w < 6 ? d.w | 0 : -1, t = w >= 0 ? m.win[w] : null; if (t) m.win[w] = null; if (!m.balls.length && P.tir !== P.forme) m.balls.push(1);
+      m.last = { n: (m.last ? m.last.n : 0) + 1, by: from, w, u: Math.max(-.2, Math.min(1.2, +d.u || 0)), v: Math.max(-.3, Math.min(1.2, +d.v || 0)), q, k: t ? t.k : null, at: now }; return true; }
+    return false; }
   if (k === "ngdig") { if (from !== m.post.pelle || m.snow >= NG_SNOW) return false; m.snow++; S(from).dig++; return true; }
   if (k === "ngroll") {
     if (from !== m.post.forme || m.snow < 1 || m.balls.length >= NG_BALLS) return false; m.snow--;
@@ -7275,19 +7371,33 @@ const NG_FLY = 430;
 const ngMine = m => ["pelle", "forme", "guet", "tir"].filter(p => m.post[p] === LS.id);
 /* Quand un téléphone tient plusieurs postes, l'écran passe tout seul à celui qui presse */
 function ngMode(m) { const P = ngMine(m); if (P.includes("tir") && (P.length < 3 || m.balls.length)) return "tir"; if (P.includes("guet")) return P.length > 2 ? (m.snow && m.balls.length < NG_BALLS ? "forme" : "pelle") : "guet"; if (P.includes("forme") && (P.length === 1 || (m.snow && m.balls.length < NG_BALLS))) return "forme"; return P.includes("pelle") ? "pelle" : "voir"; }
-const NG_HOW = { pelle: "Glisse vite vers le haut pour creuser.", forme: "Tourne en rond, lâche dans le vert !", guet: "Promène les jumelles et crie le numéro !", tir: "Tire l'élastique vers le bas, vise, lâche !" };
+/* La consigne du moment, avec les prénoms : quel geste, pour qui, et qui on attend */
+const ngWho = id => (id === LS.id ? "toi" : G.players[id] ? G.players[id].name : "ton équipe");
+function ngHow(m, p) {
+  const P = m.post, me = LS.id, W = m.warm;
+  if (W && W.okAt) return "Tout le monde a compris. Attention… c'est parti !";
+  if (W && W.done[p]) { const L = [...new Set(ngWarmLeft(m).map(q => P[q]))].filter(id => id !== me); if (L.length && !ngWarmLeft(m).some(q => P[q] === me)) return `Bravo, c'est ça ! On attend ${listFr(L.map(ngWho))}.`; }
+  if (p === "pelle") return m.snow >= NG_SNOW ? `Tas plein ! ${P.forme === me ? "Fais des boules." : `${ngWho(P.forme)} a assez de neige. Touche pour encourager.`}` : `Glisse le doigt vers le HAUT. ${P.forme === me ? "Il te faut de la neige." : `Ta neige va chez ${ngWho(P.forme)}.`}`;
+  if (p === "forme") return m.snow < 1 ? `Attends la neige de ${ngWho(P.pelle)}.` : m.balls.length >= NG_BALLS ? `${ngWho(P.tir)} a assez de boules. Touche pour encourager.` : `Tourne le doigt en ROND, lâche dans le VERT. ${P.tir === me ? "Puis tu tireras." : `La boule va chez ${ngWho(P.tir)}.`}`;
+  if (p === "guet") return `Cherche les lutins avec le doigt et CRIE leur numéro à ${ngWho(P.tir)} !`;
+  if (p === "tir") return !m.balls.length ? `Attends une boule de ${ngWho(P.forme)}.` : P.guet === me ? "Tire l'élastique vers le BAS, vise un lutin, lâche !" : `Écoute le numéro de ${ngWho(P.guet)}. Tire vers le BAS, vise, lâche !`;
+  return "";
+}
+const NG_VERB = { pelle: ["Creuse", "TU CREUSES !"], forme: ["Roule", "TU ROULES !"], guet: ["Guette", "TU GUETTES !"], tir: ["Tire", "TU TIRES !"] };
+const NG_JOB = { pelle: ["creuse la neige", "Tu creuses la neige"], forme: ["roule les boules", "Tu roules les boules"], guet: ["crie où sont les lutins", "Tu cries où sont les lutins"], tir: ["tire", "Tu tires"] };
 MINI_UI.neige = {
   brief(m) {
-    const P = ngMine(m), n = phoneIds().length, L = [];
-    if (P.includes("pelle")) L.push(`<b>La Pelle.</b> Glisse le doigt vers le haut pour donner de la neige${P.includes("forme") ? "" : ` à ${pname(m.post.forme)}`}.`);
-    if (P.includes("forme")) L.push(`<b>Le Façonneur.</b> Fais tourner la neige avec le doigt et lâche dans la zone verte${P.includes("tir") ? "" : ` : la boule part chez ${pname(m.post.tir)}`}.`);
-    if (P.includes("guet") && !P.includes("tir")) L.push(`<b>Le Guetteur.</b> Toi seul vois les lutins, dans tes jumelles. Crie le numéro de la fenêtre à ${pname(m.post.tir)} !`);
-    if (P.includes("tir")) L.push(`<b>Le Tireur.</b> Tends l'élastique et lâche.${P.includes("guet") ? "" : ` Les fenêtres sont givrées : écoute ${pname(m.post.guet)} !`}`);
-    return { ic: MI.ball, t: `Ton premier poste : ${P.includes("tir") ? "le tir" : P.includes("guet") ? "le guet" : P.includes("pelle") && P.includes("forme") ? "la neige" : P.includes("forme") ? "les boules" : "la pelle"}`, x: `${L.join("<br>")}<ul class="brul"><li><b>${ngGoal(m)} lutins</b> à toucher. Le chef au chapeau rouge en vaut <b>3</b>.</li><li>Ne touchez ni Nickie ni Topie : un lutin s'échappe !</li>${n > 1 ? "<li>Les postes tournent : chacun tirera à son tour.</li>" : ""}</ul>` };
+    const P = ngMine(m), n = phoneIds().length, solo = m.post.guet === m.post.tir, L = [];
+    if (P.includes("pelle")) L.push("<b>Tu creuses :</b> glisse le doigt vers le haut.");
+    if (P.includes("forme")) L.push("<b>Tu roules :</b> tourne le doigt en rond, lâche dans le vert.");
+    if (P.includes("guet") && !P.includes("tir")) L.push(`<b>Tu guettes :</b> toi seul vois les lutins. Crie le numéro de leur fenêtre à ${pname(m.post.tir)} !`);
+    if (P.includes("tir")) L.push(`<b>Tu tires :</b> tire l'élastique vers le bas, vise, lâche.${solo ? "" : ` Tu ne vois pas les lutins : écoute ${pname(m.post.guet)} !`}`);
+    const steps = ["pelle", "forme", "guet", "tir"].filter(p => !(p === "guet" && solo));
+    return { ic: MI.ball, t: `Ton premier poste : ${P.includes("tir") ? "le tir" : P.includes("guet") ? "le guet" : P.includes("pelle") && P.includes("forme") ? "la neige" : P.includes("forme") ? "les boules" : "la pelle"}`, x: `<span class="ngjob">${L.join("<br>")}</span>${n > 1 ? `<ol class="ngsteps">${steps.map(p => `<li class="${m.post[p] === LS.id ? "me" : ""}">${m.post[p] === LS.id ? `<b>${NG_JOB[p][1]}</b>` : `<b>${pname(m.post[p])}</b> ${NG_JOB[p][0]}`}</li>`).join("")}</ol>` : ""}<ul class="brul"><li>Touchez <b>${ngGoal(m)} lutins</b>. Le chef au chapeau rouge en vaut <b>3</b>. Pas les chiens !</li>${n > 1 ? "<li>Les postes tournent. <b>Un échauffement</b> d'abord : le chrono attend.</li>" : ""}</ul>` };
   },
   mount(el, m) {
     el.innerHTML = `<div id="ngtop"></div><div class="ngstage"><canvas id="ngc" role="img" aria-label="Ton poste dans la bataille de boules de neige"></canvas><p class="ngswap" id="ngswap" hidden></p></div><p class="nghow" id="nghow" aria-live="polite"></p>`;
-    const cv = el.querySelector("#ngc"), c = cv.getContext("2d"), S = this.S = { mode: "", fx: [], ghost: {}, bx: .5, by: .5, tx: .5, ty: .5, dig: 0, digA: 0, toss: [], ang: 0, spun: 0, drag: null, puff: 0, sent: 0, note: "", noteT: 0 };
+    const cv = el.querySelector("#ngc"), c = cv.getContext("2d"), S = this.S = { mode: "", fx: [], ghost: {}, bx: .5, by: .5, tx: .5, ty: .5, dig: 0, digA: 0, toss: [], ang: 0, spun: 0, drag: null, puff: 0, sent: 0, note: "", noteT: 0, did: {}, actT: 0 };
     let W = 0, H = 0, raf = 0, lastS = "";
     const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(1.5, devicePixelRatio || 1); if (r.width && (Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1)) { W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; } c.setTransform(cv.width / W || 1, 0, 0, cv.height / H || 1, 0, 0); };
     const say = (t, ms = 1400) => { S.note = t; S.noteT = performance.now() + ms; };
@@ -7305,7 +7415,7 @@ MINI_UI.neige = {
       if (S.mode === "tir") { const r = rest(); if (!M.balls.length) { say("Plus de boule !"); play("error", { vol: .4 }); return; } if (Date.now() - S.sent < 350) return; if (Math.hypot(p.x - r.x, p.y - r.y) < 90) S.drag = { x: p.x, y: p.y, ox: p.x - r.x, oy: p.y - r.y, t: performance.now(), id: e.pointerId }; return; }
       if (S.mode === "forme" && full(M)) { yell(); return; }
       S.drag = { x: p.x, y: p.y, sx: p.x, sy: p.y, a: Math.atan2(p.y - H * .5, p.x - W / 2), t: performance.now(), id: e.pointerId };
-      if (S.mode === "guet") { S.tx = p.x / W; S.ty = p.y / H; } });
+      if (S.mode === "guet") { S.tx = p.x / W; S.ty = p.y / H; S.did.guet = 1; } });
     cv.addEventListener("pointermove", e => { const M = ready(), D = S.drag; if (!M || !D || D.id !== e.pointerId) return; const p = pos(e);
       if (S.mode === "guet") { S.tx = p.x / W; S.ty = p.y / H; }
       else if (S.mode === "pelle") { D.x = p.x; if (p.y > D.y) { D.sy = p.y; D.done = false; } D.y = p.y; if (!D.done && D.sy - p.y > 46) { D.done = true; dig(M, p.x); } }
@@ -7313,15 +7423,15 @@ MINI_UI.neige = {
         const st = Math.floor(S.spun * 8); if (st !== S.stp) { S.stp = st; play("neige3", { vol: .4, rate: 1.1 + S.spun * .5 }); buzz(8); }
         if (S.spun > 1.32) { S.spun = 0; S.puff = performance.now(); S.wait = performance.now(); S.drag = null; say("Trop roulée, elle s'effrite !"); play("neige2", { vol: .7, rate: .7 }); buzz([40, 30, 40]); intent("ngroll", { q: 0 }); } }
       else if (S.mode === "tir") { D.x = p.x - D.ox; D.y = p.y - D.oy; } });
-    const up = e => { const M = ready(), D = S.drag; if (!D || D.id !== e.pointerId) return; 
-      if (M && S.mode === "forme" && !S.wait && S.spun >= .82) { const q = S.spun >= 1 && S.spun <= 1.2 ? 2 : 1; S.spun = 0; S.wait = performance.now(); S.gone = { t: performance.now(), q }; say(q === 2 ? "Boule parfaite !" : "Boule un peu cabossée"); play(q === 2 ? "found" : "select", { vol: .5 }); buzz(q === 2 ? [20, 30, 50] : 20); intent("ngroll", { q }); }
+    const up = e => { const M = ready(), D = S.drag; if (!D || D.id !== e.pointerId) return; S.actT = performance.now();
+      if (M && S.mode === "forme" && !S.wait && S.spun >= .82) { const q = S.spun >= 1 && S.spun <= 1.2 ? 2 : 1; S.spun = 0; S.wait = performance.now(); S.did.forme = 1; S.gone = { t: performance.now(), q }; say(q === 2 ? "Boule parfaite !" : "Boule un peu cabossée"); play(q === 2 ? "found" : "select", { vol: .5 }); buzz(q === 2 ? [20, 30, 50] : 20); intent("ngroll", { q }); }
       if (M && S.mode === "tir" && e.type !== "pointercancel" && M.balls.length) { const A = aim(D); if (A.dy > 20) shoot(M, A); else say("Tire plus fort vers le bas !"); }
       if (M && S.mode === "pelle" && full(M) && !D.done && e.type !== "pointercancel") yell();
       S.drag = null; };
     cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
-    function dig(M, x) { if (M.snow + S.toss.length >= NG_SNOW) { yell(); return; } S.digA = performance.now(); S.dig++; play("neige" + (1 + S.dig % 2), { vol: .7, rate: .9 + S.dig * .1 }); buzz(18); if (S.dig >= NG_DIG) { S.dig = 0; S.toss.push(performance.now()); play("select", { vol: .4 }); intent("ngdig"); } }
+    function dig(M, x) { S.did.pelle = 1; if (M.snow + S.toss.length >= NG_SNOW) { yell(); return; } S.digA = performance.now(); S.dig++; play("neige" + (1 + S.dig % 2), { vol: .7, rate: .9 + S.dig * .1 }); buzz(18); if (S.dig >= NG_DIG) { S.dig = 0; S.toss.push(performance.now()); play("select", { vol: .4 }); intent("ngdig"); } }
     function shoot(M, A) { const b = boxTir(), R = ngWins(b), q = M.balls[0], mg = q === 2 ? 16 : 5; let w = -1; R.forEach((r, i) => { if (A.x > r.x - mg && A.x < r.x + r.w + mg && A.y > r.y - mg && A.y < r.y + r.h + mg) w = i; });
-      S.sent = Date.now(); play("fuite", { vol: .7, rate: .8 }); buzz(35); intent("ngshoot", { w, u: (A.x - b.x) / b.w, v: (A.y - b.y) / b.h }); }
+      S.did.tir = 1; S.sent = Date.now(); play("fuite", { vol: .7, rate: .8 }); buzz(35); intent("ngshoot", { w, u: (A.x - b.x) / b.w, v: (A.y - b.y) / b.h }); }
     this.onLast = (M, first) => { const l = M.last; if (!l || first) return; S.fx.push({ t: performance.now(), ...l }); if (l.k) S.ghost[l.w] = { k: l.k, at: 0, until: 9e15, off: performance.now() + NG_FLY };
       const at = calm() ? 0 : NG_FLY; setTimeout(() => { if (l.k && CHARS[l.k]) { play("splat", { vol: .8 }); setTimeout(() => bark(l.k), 160); buzz([120, 50, 120]); say(`Oh non, ${CHARS[l.k].name} !`, 1900); } else if (l.k) { play("splat", { vol: .9 }); setTimeout(() => play("ok", { vol: .45, rate: l.k === "chef" ? .8 : 1.1 }), 120); buzz([30, 30, 60]); say(l.k === "chef" ? "LE CHEF ! +3" : "Touché !"); } else { play("splat", { vol: .4, rate: .75 }); say(l.w >= 0 ? "Fenêtre vide !" : "Raté !"); } }, at); };
     this.turn = () => { S.drag = null; S.spun = 0; S.dig = 0; S.wait = 0; S.toss = []; S.mode = ""; };
@@ -7334,6 +7444,9 @@ MINI_UI.neige = {
     let sky = null, skyH = 0; const night = () => { if (skyH !== H) { skyH = H; sky = c.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#0c1734"); sky.addColorStop(1, "#2a4a80"); } c.fillStyle = sky; c.fillRect(0, 0, W, H); };
     const flakes = t => { c.fillStyle = "rgba(255,255,255,.75)"; for (let i = 0; i < 22; i++) { const x = (prand(i) * W + Math.sin(t / 900 + i) * 12 + W) % W, y = (prand(i + 40) * H + t * (.02 + prand(i + 9) * .03)) % H; c.beginPath(); c.arc(x, y, 1.2 + prand(i + 3) * 1.8, 0, 7); c.fill(); } };
     const FONT = getComputedStyle(document.body).fontFamily; const text = (s, x, y, px, col = "#fff") => { c.font = `900 ${px}px ${FONT}`; c.textAlign = "center"; c.textBaseline = "middle"; c.lineWidth = 6; c.lineJoin = "round"; c.strokeStyle = "#0b1228"; const mw = W - 24; c.strokeText(s, x, y, mw); c.fillStyle = col; c.fillText(s, x, y, mw); };
+    /* La main qui montre le geste : au début de chaque poste, puis si on hésite */
+    const idle = () => !S.drag && performance.now() - S.actT > (S.did[S.mode] ? 4500 : 500);
+    const hand = (x, y, al) => { c.save(); c.globalAlpha = Math.max(0, al); c.translate(x, y); c.rotate(-.25); c.fillStyle = "#ffd0a6"; c.strokeStyle = "#0b1228"; c.lineWidth = 3.5; c.lineJoin = "round"; c.beginPath(); c.moveTo(-8, 0); c.arc(0, 0, 8, 3.1416, 0); c.lineTo(8, 26); c.lineTo(24, 30); c.quadraticCurveTo(32, 33, 30, 44); c.lineTo(26, 62); c.lineTo(-6, 62); c.lineTo(-20, 44); c.quadraticCurveTo(-24, 36, -16, 34); c.lineTo(-8, 40); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(8, 28); c.lineTo(8, 38); c.moveTo(17, 30); c.lineTo(17, 39); c.lineWidth = 2.5; c.stroke(); c.fillStyle = "#d42a20"; ngRR(c, -9, 60, 38, 14, 5); c.fill(); c.lineWidth = 3.5; c.stroke(); c.restore(); };
     const flying = (b, from) => { const now = performance.now(); S.fx = S.fx.filter(f => now - f.t < NG_FLY + 900); S.fx.forEach(f => { const k = (now - f.t) / NG_FLY, x1 = b.x + b.w * f.u, y1 = b.y + b.h * f.v; if (k < 1) { const x = from.x + (x1 - from.x) * k, y = from.y + (y1 - from.y) * k - Math.sin(k * Math.PI) * H * .12; ngBall(c, x, y, 24 - 12 * k, f.q); } else { const kk = (now - f.t - NG_FLY) / 900; ngSplat(c, x1, y1, kk, f.q === 2 ? 1.25 : 1); if (f.k && CHARS[f.k] && kk < 1) { const im = ngImg(f.k), R = 32, sh = kk > .45 ? Math.sin(kk * 60) * .14 : 0; c.save(); c.translate(x1, y1); c.rotate(sh); c.beginPath(); c.arc(0, 0, R, 0, 7); c.fillStyle = "#ffc633"; c.fill(); c.save(); c.clip(); if (im && im.naturalWidth) c.drawImage(im, -R, -R, R * 2, R * 2); c.restore(); c.strokeStyle = "#0b1228"; c.lineWidth = 3; c.stroke(); if (kk < .55) { c.beginPath(); c.moveTo(-R, -8); c.quadraticCurveTo(-R * .9, -R * 1.35, 0, -R * 1.3); c.quadraticCurveTo(R * .9, -R * 1.35, R, -8); c.quadraticCurveTo(R * .5, -16, 0, -9); c.quadraticCurveTo(-R * .5, -16, -R, -8); c.fillStyle = "#fff"; c.fill(); c.stroke(); } else { c.fillStyle = "#fff"; for (let i = 0; i < 12; i++) { const a = i * .52, r = R + 60 * (kk - .55) * 2; c.beginPath(); c.arc(Math.cos(a) * r, Math.sin(a) * r, 4 * (1 - kk) * 2, 0, 7); c.fill(); } } c.restore(); }
       if (f.k && !CHARS[f.k]) { const im = ngImg(f.k, true), s = 58; if (im && im.naturalWidth && kk < .8) { c.save(); c.translate(x1, y1 + 190 * kk * kk - 40 * kk); c.rotate(kk * 2.4); c.drawImage(im, -s / 2, -s / 2, s, s * 1.08); c.restore(); } } } }); Object.keys(S.ghost).forEach(i => { if (now > S.ghost[i].off) delete S.ghost[i]; }); };
     const frame = () => {
@@ -7342,7 +7455,7 @@ MINI_UI.neige = {
       if (S.wait && now - S.wait > 1200) S.wait = 0;
       S.toss = S.toss.filter(x => now - x < 600);
       const busy = S.drag || S.spun > 0 || S.dig > 0; const md = ngMode(M); if (md !== S.mode && !(busy && ngMine(M).includes(S.mode) && !(S.mode === "tir" && !M.balls.length) && !(S.mode === "forme" && !M.snow))) { S.mode = md; S.drag = null; S.spun = 0; S.dig = 0; }
-      { const hw = full(M) ? "Touche l'écran pour encourager !" : NG_HOW[S.mode] || "", hp = el.querySelector("#nghow"); if (hp && hp.textContent !== hw) hp.textContent = hw; }
+      { const hw = ngHow(M, S.mode), hp = el.querySelector("#nghow"); if (hp && hp.textContent !== hw) hp.textContent = hw; }
       night();
       if (S.mode === "pelle") {
         const gy = H * .62, k = Math.min(1, (now - S.digA) / 260), lift = k < 1 ? Math.sin(k * Math.PI) : 0; flakes(t);
@@ -7352,7 +7465,7 @@ MINI_UI.neige = {
         const sx = S.drag ? Math.max(60, Math.min(W - 60, S.drag.x)) : W / 2, sy = gy + 40 - lift * 74 - (S.drag ? Math.max(0, S.drag.sy - S.drag.y) * .4 : Math.sin(t / 420) * 5); c.save(); c.translate(sx, sy); c.rotate(-.12 + lift * .3); c.lineWidth = 4; c.fillStyle = "#a5652f"; ngRR(c, -6, -8, 12, 128, 5); c.fill(); c.stroke(); c.fillStyle = "#d42a20"; c.beginPath(); c.moveTo(-34, -58); c.lineTo(34, -58); c.lineTo(30, -8); c.quadraticCurveTo(0, 14, -30, -8); c.closePath(); c.fill(); c.stroke(); if (S.dig || lift) { c.fillStyle = "#fff"; c.beginPath(); c.ellipse(0, -52, 34, 10 + 8 * (S.dig || NG_DIG), 0, 0, 7); c.fill(); c.stroke(); } c.restore();
         S.toss.forEach(q => { const z = (now - q) / 600; ngBall(c, W / 2 + (W * .5) * z, gy - 40 - Math.sin(z * 3.14) * H * .3, 30 * (1 - z * .5), 1); });
         for (let i = 0; i < NG_DIG; i++) { c.beginPath(); c.arc(W / 2 + (i - 1) * 34, 34, 11, 0, 7); c.fillStyle = i < S.dig ? "#3ddc84" : "rgba(255,255,255,.18)"; c.fill(); c.strokeStyle = "#0b1228"; c.lineWidth = 3; c.stroke(); }
-        if (M.snow >= NG_SNOW) text("Tas plein ! Touche pour encourager", W / 2, H * .3, 18, "#ffc633"); else if (!S.drag && now - S.digA > 2500) { const y = H * .42 - ((t / 9) % 50); text("↑", W / 2, y, 46, "#ffc633"); }
+        if (M.snow >= NG_SNOW) text("Tas plein ! Touche pour encourager", W / 2, H * .3, 18, "#ffc633"); else if (idle()) { const k = (t % 1200) / 1200; hand(W / 2 + 34, H * .84 - H * .34 * Math.min(1, k * 1.5), k > .8 ? 1 - (k - .8) * 5 : 1); }
       } else if (S.mode === "forme") {
         flakes(t); const cx = W / 2, cy = H * .5, R = Math.min(W * .36, H * .34), can = M.snow > 0 && M.balls.length < NG_BALLS, p = Math.min(1.32, S.spun);
         const arc = (a, b2, col, w = 20) => { c.beginPath(); c.arc(cx, cy, R, -1.571 + a / 1.32 * 6.283, -1.571 + b2 / 1.32 * 6.283); c.strokeStyle = col; c.lineWidth = w; c.lineCap = "butt"; c.stroke(); };
@@ -7360,8 +7473,8 @@ MINI_UI.neige = {
         const gone = S.gone && now - S.gone.t < 500 ? (now - S.gone.t) / 500 : 1; if (gone < 1) ngBall(c, cx + W * .7 * gone, cy - Math.sin(gone * 3.14) * 70, R * .62 * (1 - gone * .5), S.gone.q);
         else if (now - S.puff < 700) ngSplat(c, cx, cy, (now - S.puff) / 700, 2);
         else if (can && !S.wait) { c.save(); c.translate(cx, cy); c.rotate(S.ang); const r = R * (.4 + .24 * Math.min(1, p)), wob = Math.max(0, 1 - p); c.beginPath(); for (let i = 0; i <= 30; i++) { const a = i / 30 * 6.283, k = r * (1 + wob * .2 * Math.sin(i * 1.9) + wob * .1 * Math.cos(i * 3.1)); c[i ? "lineTo" : "moveTo"](Math.cos(a) * k, Math.sin(a) * k); } c.closePath(); c.fillStyle = "#eef5fd"; c.fill(); c.strokeStyle = "#0b1228"; c.lineWidth = 4; c.stroke(); c.fillStyle = "#b9cfe9"; [[-.3, -.2], [.25, .3], [.35, -.3]].forEach(([x, y]) => { c.beginPath(); c.ellipse(x * r, y * r, r * .14, r * .09, 0, 0, 7); c.fill(); }); c.restore();
-          if (!S.drag && !p) { const a = t / 420; c.beginPath(); c.arc(cx + Math.cos(a) * R * .72, cy + Math.sin(a) * R * .72, 12, 0, 7); c.fillStyle = "#ffc633"; c.fill(); c.strokeStyle = "#0b1228"; c.lineWidth = 3; c.stroke(); } if (p >= 1 && p <= 1.2) text("LÂCHE !", cx, cy, 34, "#3ddc84"); }
-        else if (!can && !S.wait) text(M.snow < 1 ? "Plus de neige ! Appelle la Pelle" : "Réserve pleine ! Touche pour encourager", cx, cy, 17, "#ffc633");
+          if (!S.drag && !p && idle()) { const a = t / 330; hand(cx + Math.cos(a) * R * .72, cy + Math.sin(a) * R * .72, 1); } if (p >= 1 && p <= 1.2) text("LÂCHE !", cx, cy, 34, "#3ddc84"); }
+        else if (!can && !S.wait) text(M.snow < 1 ? `Plus de neige ! Appelle ${ngWho(M.post.pelle)}` : "Réserve pleine ! Touche pour encourager", cx, cy, 17, "#ffc633");
       } else if (S.mode === "guet" || S.mode === "voir") {
         const b = boxGuet(); ngChalet(c, b, M, t, { ghost: S.ghost, noNum: 1 }); flying(b, { x: W / 2, y: H + 20 });
         S.bx += (S.tx - S.bx) * .3; S.by += (S.ty - S.by) * .3; const r = Math.min(W * .235, H * .23), x = S.bx * W, y = S.by * H, gap = r * .62;
@@ -7369,6 +7482,9 @@ MINI_UI.neige = {
         { const an = Math.acos(gap / r); c.beginPath(); c.rect(-9, -9, W + 18, H + 18); c.moveTo(x - gap + r * Math.cos(an), y + r * Math.sin(an)); c.arc(x - gap, y, r, an, 6.283 - an); c.arc(x + gap, y, r, 3.1416 + an, 3.1416 - an + 6.283); c.closePath(); c.fillStyle = "rgb(6,10,24)"; c.fill("evenodd"); }
         ngWins(b).forEach((q, i) => ngNum(c, q, i));
         const ang = Math.acos(gap / r); c.beginPath(); c.arc(x - gap, y, r, ang, 6.283 - ang); c.arc(x + gap, y, r, 3.1416 + ang, 3.1416 - ang + 6.283); c.closePath(); c.strokeStyle = "#ffc633"; c.lineWidth = 5; c.stroke();
+        if (S.mode === "guet" && !S.did.guet) hand(W * (.5 + .3 * Math.sin(t / 700)), H * .56, 1);
+        /* Échauffement : un lutin tenu une demi-seconde dans les jumelles, et le guet est validé */
+        if (M.warm && !M.warm.done.guet && S.did.guet) { const on = ngWins(b).some((q, i) => M.win[i] && Math.abs(q.x + q.w / 2 - x) < gap + r * .7 && Math.abs(q.y + q.h / 2 - y) < r * .8); S.seeT = on ? S.seeT || now : 0; if (S.seeT && now - S.seeT > 500) { S.seeT = now + 1500; say("Lutin repéré ! Crie son numéro !", 1800); play("found", { vol: .5 }); intent("ngsee"); } }
       } else {
         const b = boxTir(), r = rest(), clear = M.post.guet === LS.id; flakes(t); ngChalet(c, b, M, t, { frost: !clear, ghost: S.ghost });
         c.fillStyle = "#dfeaf8"; c.beginPath(); c.moveTo(0, H * .7); c.quadraticCurveTo(W / 2, H * .62, W, H * .7); c.lineTo(W, H); c.lineTo(0, H); c.closePath(); c.fill(); c.strokeStyle = "#0b1228"; c.lineWidth = 3; c.stroke();
@@ -7378,8 +7494,8 @@ MINI_UI.neige = {
         const band = p => { c.strokeStyle = "#0b1228"; c.lineWidth = 10; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(bp.x, bp.y + (ball ? 8 : 0)); c.stroke(); c.strokeStyle = "#d42a20"; c.lineWidth = 5; c.stroke(); }; band(L);
         if (ball) ngBall(c, bp.x, bp.y, 23, M.balls[0]); band(Rr);
         if (D && M.balls.length) { const A = aim(D); if (A.dy > 20) { c.fillStyle = "#fff"; for (let i = 1; i < 9; i++) { const k = i / 9; c.beginPath(); c.arc(r.x + (A.x - r.x) * k, r.y + (A.y - r.y) * k - Math.sin(k * 3.14) * H * .12, 4, 0, 7); c.fill(); } [["#0b1228", 8], ["#ffc633", 4]].forEach(([col, w]) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.arc(A.x, A.y, 19, 0, 7); c.moveTo(A.x - 27, A.y); c.lineTo(A.x - 11, A.y); c.moveTo(A.x + 11, A.y); c.lineTo(A.x + 27, A.y); c.moveTo(A.x, A.y - 27); c.lineTo(A.x, A.y - 11); c.moveTo(A.x, A.y + 11); c.lineTo(A.x, A.y + 27); c.stroke(); }); } }
-        else if (ball && now - (S.sent ? now - (Date.now() - S.sent) : 0) > 2500 && !D) text("↓", r.x, r.y + 48 + (t / 12) % 30, 34, "#d42a20");
-        if (!M.balls.length) text("Plus de boule ! Réclame !", W / 2, H * .93, 18, "#ffc633");
+        else if (ball && idle()) { const k = (t % 1500) / 1500; hand(r.x, r.y + 8 + 46 * Math.min(1, k * 1.6), k > .8 ? 1 - (k - .8) * 5 : 1); }
+        if (!M.balls.length) text(M.post.forme === LS.id ? "Plus de boule !" : `Plus de boule ! Appelle ${ngWho(M.post.forme)}`, W / 2, H * .93, 18, "#ffc633");
         flying(b, r);
       }
       extras(now);
@@ -7395,10 +7511,11 @@ MINI_UI.neige = {
     if (prev && prev.go && !m.result && prev.rotN === m.rotN) { const P0 = ngMine(m); if (m.snow > prev.snow && P0.includes("forme") && !P0.includes("pelle")) this.arrive && this.arrive(1); if (m.balls.length > prev.balls.length && P0.includes("tir") && !P0.includes("forme")) this.arrive && this.arrive(m.balls[m.balls.length - 1]); }
     if (m.result) { if (m.result !== "win" || calm() || m.skipped) el.querySelectorAll(".ngstage,#nghow,#ngtop").forEach(x => { x.hidden = true; }); return; }   /* victoire : on garde la scène, pour voir la dernière boule toucher */
     const P = ngMine(m), sig = P.join();
-    if (prev && prev.go && prev.rotN !== m.rotN) { const was = ["pelle", "forme", "guet", "tir"].filter(p => prev.post[p] === LS.id).join(); if (was !== sig) { this.turn && this.turn(); play("open", { vol: .6 }); buzz([40, 60, 40]); const p = P.includes("tir") ? "tir" : P[P.length - 1]; bigWord({ tir: "AU TIR !", guet: "AU GUET !", forme: "AUX BOULES !", pelle: "À LA PELLE !" }[p] || "", P.length > 1 && p === "forme" ? "Tu creuses et tu roules la neige." : NG_HOW[p]); } }
-    const cell = (p, ic, n, max) => `<li class="${m.post[p] === LS.id ? "me" : ""}"><b>${ic}</b><span>${pname(m.post[p])}</span>${max ? `<i class="ngst" aria-label="${n} sur ${max}">${Array.from({ length: max }, (_, i) => `<u class="${i < n ? "on" : ""}"></u>`).join("")}</i>` : ""}</li>`;
-    setHTML(el.querySelector("#ngtop"), `<div class="bombtop"><span class="btimer" data-end="${m.end}"></span><span class="ngscore"><img src="${elfURL("lutin")}" alt="">${m.hits}<small>/${ngGoal(m)}</small></span></div>
-      <ul class="ngchain" aria-label="La chaîne">${cell("pelle", "Pelle", m.snow, NG_SNOW)}${cell("forme", "Boules", m.balls.length, NG_BALLS)}${m.post.guet === m.post.tir ? "" : cell("guet", "Guet")}${cell("tir", "Tir")}</ul>`); tickTimer(el);
+    if (prev && prev.warm && !m.warm && !m.result) { play("open", { vol: .7 }); buzz([40, 60, 120]); bigWord("C'EST PARTI !", `${ngGoal(m)} lutins à toucher`); }
+    if (prev && prev.go && prev.rotN !== m.rotN) { const was = ["pelle", "forme", "guet", "tir"].filter(p => prev.post[p] === LS.id).join(); if (was !== sig) { this.turn && this.turn(); play("open", { vol: .6 }); buzz([40, 60, 40]); const p = P.includes("tir") ? "tir" : P[P.length - 1]; bigWord(NG_VERB[P.length > 1 && P.includes("forme") ? "forme" : p][1], ngHow(m, P.length > 1 && P.includes("forme") ? "forme" : p)); } }
+    const cell = (p, ic, n, max) => `<li class="${m.post[p] === LS.id ? "me" : ""}${m.warm && m.warm.done[p] ? " done" : ""}"><b>${ic}${m.warm && m.warm.done[p] ? " ✓" : ""}</b><span>${pname(m.post[p])}</span>${max ? `<i class="ngst" aria-label="${n} sur ${max}">${Array.from({ length: max }, (_, i) => `<u class="${i < n ? "on" : ""}"></u>`).join("")}</i>` : ""}</li>`;
+    setHTML(el.querySelector("#ngtop"), `${m.warm ? `<div class="bombtop ngwarm"><b>Échauffement</b><span>Fais ton geste une fois. Le chrono attend.</span></div>` : `<div class="bombtop"><span class="btimer" data-end="${m.end}"></span><span class="ngscore"><img src="${elfURL("lutin")}" alt="">${m.hits}<small>/${ngGoal(m)}</small></span></div>`}
+      <ul class="ngchain" aria-label="La chaîne">${cell("pelle", "Creuse", m.snow, NG_SNOW)}${cell("forme", "Roule", m.balls.length, NG_BALLS)}${m.post.guet === m.post.tir ? "" : cell("guet", "Guette")}${cell("tir", "Tire")}</ul>`); tickTimer(el);
   },
   /* Victoire : l'avalanche. La neige remplit l'écran, les lutins déboulent, puis tout glisse et découvre le rapport. Toucher pour passer. */
   seance(m, done) {
