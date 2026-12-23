@@ -82,7 +82,7 @@ h1,h2,p{margin:0}
 @keyframes ping{0%{scale:.45;opacity:1}100%{scale:1.15;opacity:0}}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}
 #flash.on{animation:flash .5s ease-out}
-@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+@keyframes flash{0%{opacity:0}35%{opacity:.26}100%{opacity:0}}
 #iris{position:fixed;inset:0;background:var(--ink);pointer-events:none;opacity:0;-webkit-mask:radial-gradient(circle at 50% 50%,transparent var(--iris),#000 calc(var(--iris) + .4%));mask:radial-gradient(circle at 50% 50%,transparent var(--iris),#000 calc(var(--iris) + .4%))}
 #iris.go{opacity:1;animation:iris .85s cubic-bezier(.5,0,.2,1) forwards}
 @keyframes iris{from{--iris:0%}to{--iris:125%}}
