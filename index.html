@@ -2651,6 +2651,14 @@ body:has(.wfam),body:has(.lostg){background:radial-gradient(circle at 50% 14%,#6
 body:has(.culprit){background:radial-gradient(circle at 50% 14%,#6a34ad,#2b1358 62%,#1b0d3d) fixed}#brief{background:radial-gradient(circle at 50% 34%,#6a34ad,#2b1358 62%,#1b0d3d)}
 .h-cast :is(img,act-r):nth-child(n+5){z-index:1}.h-cast::after{content:"";position:absolute;inset:74% 0 0;background:linear-gradient(transparent,#3a2a8c 45%)}
 
+/* ============================ v53 : on voit tous les visages en entier ============================ */
+.home .hero{--S:min(35vw,20vh,168px);height:clamp(300px,50vh,430px)}
+.h-cast :is(img,act-r):nth-child(n+5){width:var(--S);height:var(--S);max-width:none;bottom:calc(var(--S)*-.13);left:calc((var(--i) - 4)*25% + 12.5% - var(--S)/2)}
+.h-cast :is(img,act-r):nth-child(-n+4){width:calc(var(--S)*.92);height:calc(var(--S)*.92);max-width:none;bottom:calc(var(--S)*.63);left:calc(var(--i)*25% + 12.5% - var(--S)*.46);filter:brightness(.92)}
+.h-cast::after{inset:auto 0 0;height:calc(var(--S)*.84);background:linear-gradient(transparent,#3a2a8c 22%)}
+.rcard{position:relative;margin-top:92px}.rc-gr{position:absolute;right:6px;top:-112px;width:118px;height:auto;z-index:1;pointer-events:none}
+#lst.launchbar.pose{position:static}
+
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js" onload="window.__sbok=1" onerror="window.__sbko=1"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2226%22 cy=%2226%22 r=%2218%22 fill=%22%23ffc633%22 stroke=%22%230b1228%22 stroke-width=%226%22/%3E%3Cpath d=%22M39 39l17 17%22 stroke=%22%230b1228%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
@@ -8368,7 +8376,7 @@ function actCell(id, m, v) {
 }
 /* Un visage complet : yeux tournés vers (gx, gy), paupières fermées de k (0 à 1) */
 function actFace(id, m, v, gx, gy, k, big) {
-  const c = actCell(id, m, v) || actCell(id, m, 0); if (!c) return null; const F = ACT.f || (ACT.f = document.createElement("canvas")), N = c.width; if (F.width !== N) F.width = F.height = N; const x = F.getContext("2d"); x.globalCompositeOperation = "copy"; x.drawImage(c, 0, 0); x.globalCompositeOperation = "source-over";
+  const c = actCell(id, m, v) || actCell(id, m, 0); if (!c) return null; const F = ACT.f || (ACT.f = document.createElement("canvas")), N = c.width; if (F.width !== N) F.width = F.height = N; const x = F.getContext("2d"); x.clearRect(0, 0, N, N); x.drawImage(c, 0, 0);
   (RIG[id].e[m] || []).forEach(e => { const [bx, by, bw, bh] = e.b, r = Math.min(bw, bh) * (CHARS[id].dog ? .3 : id === "celia" ? .23 : .19) * (big || 1), cx = bx + bw / 2 + gx * (bw / 2 - r * 1.25), cy = by + bh / 2 + gy * (bh / 2 - r * 1.25);
     x.save(); x.beginPath(); e.h.forEach(([a, b], i) => x[i ? "lineTo" : "moveTo"](a * N, b * N)); x.closePath(); x.clip();
     x.fillStyle = "rgba(40,50,100,.13)"; x.fillRect(bx * N, by * N, bw * N, bh * N * .16);
@@ -8853,14 +8861,14 @@ function vHome(msg) {
   unmount(); mounted.key = "home"; G = null; scrollTo(0, 0); setTimeout(turnPage, 0);
   const cover = !homeOpened && !msg;
   $app.innerHTML = `<main class="wrap home">
-    <div class="hero" style="background-image:url(${ART2.bg.ciel})"><h1><small>Les enquêtes du</small>Réveillon</h1><div class="h-cast" aria-hidden="true">${["patrick", "virginie", "topie", "elisabeth", "stephanie", "julien", "nickie", "celia"].map((id, i) => `<img src="${persoX(id, ["ok", "gene", "ok", "rire", "peur", "gene", "ok", "rire"][i])}" alt="" style="--i:${i}" data-i="${i}">`).join("")}</div>${grelot("ruse", "h-gr")}</div>
+    <div class="hero" style="background-image:url(${ART2.bg.ciel})"><h1><small>Les enquêtes du</small>Réveillon</h1><div class="h-cast" aria-hidden="true">${["patrick", "virginie", "topie", "elisabeth", "stephanie", "julien", "nickie", "celia"].map((id, i) => `<img src="${persoX(id, ["ok", "gene", "ok", "rire", "peur", "gene", "ok", "rire"][i])}" alt="" style="--i:${i}" data-i="${i}">`).join("")}</div></div>
     <div class="field"><label for="pname">Ton prénom de détective</label><input id="pname" type="text" maxlength="20" autocomplete="off" value="${esc(LS.name)}" placeholder="Célia, Julien…"></div>
     <section class="door door-join"><img class="door-i" src="${ART6.bt.code}" alt=""><h2>J'ai un code</h2><p>Tape les 4 lettres affichées sur le téléphone qui lance l'enquête.</p>
       <div class="joinrow"><input id="jcode" class="codebox" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="····" aria-label="Code de la salle, 4 lettres"><button class="btn gold" data-a="join">Entrer</button></div></section>
     <p class="oops" id="herr" role="alert" ${msg ? "" : "hidden"}>${msg ? esc(msg) : ""}</p>
     <section class="door door-host"><img class="door-i" src="${ART6.bt.lance}" alt=""><h2>C'est moi qui lance l'enquête</h2><p>Un seul téléphone le fait : il choisit l'affaire et donne le code aux autres.</p>
       <button class="btn" data-a="create">Créer la salle</button></section>
-    <section class="card rcard"><h2 class="h-sec"><img src="${ART6.bt.regles}" alt="">Comment on joue</h2><ol class="brul">${RULES_LI}</ol></section>
+    <section class="card rcard">${grelot("ruse", "rc-gr")}<h2 class="h-sec"><img src="${ART6.bt.regles}" alt="">Comment on joue</h2><ol class="brul">${RULES_LI}</ol></section>
     <details class="other"><summary>Autres façons de jouer</summary>
       <button class="btn ghost" data-a="tryone"><img class="bi" src="${ART6.mi.joystick}" alt="">Tester un jeu tout de suite</button>
       <button class="btn ghost" data-a="solo"><img class="bi" src="${ART6.r.loupe}" alt="">Jouer une enquête seul</button>
@@ -8974,6 +8982,8 @@ function updateLobby() {
       <h3 class="h-sec">Un rôle</h3><div class="testgrid">${ROLE_IDS.map(r => `<button class="lvl" data-a="testrole" data-role="${r}"><b>${roleIco(r)}${ROLES[r].short}</b></button>`).join("")}</div>
       <h3 class="h-sec">Une épreuve</h3><div class="testgrid two">${MINI_IDS.map(k2 => `<button class="lvl" data-a="testmini" data-kind="${k2}"><img src="${ART6.mi[k2]}" alt=""><b>${MINI_INFO[k2].title}</b><small>${MINI_INFO[k2].need > np ? `Prévue pour ${MINI_INFO[k2].need} téléphones ou plus : ici, un seul joue tous les rôles.` : MINI_INFO[k2].need > 1 ? `À ${MINI_INFO[k2].need} téléphones ou plus.` : "Se joue aussi seul."}</small></button>`).join("")}</div>`); }
   const miss = missingRoles();
+  /* La barre du bas ne se pose par-dessus les cartes que quand elle sert : quand tout est prêt */
+  $("#lst").classList.toggle("pose", !(!miss.length && me() && (me().who || LS.guest)));
   setHTML($("#lst"), isHost
     ? `${on.length === 3 && miss.length ? `<p class="help">À trois, l'idéal : la même personne prend <b>Oreille et Pif</b>.</p>` : ""}${miss.length ? `<p class="help">Il manque : ${miss.map(r => ROLES[r].short).join(", ")}</p>` : ""}<button class="btn gold" data-a="start" ${miss.length ? "disabled" : ""}>Lancer l'enquête</button>`
     : `<p class="help center">${miss.length ? "Il manque : " + miss.map(r => ROLES[r].short).join(", ") : `Tout le monde est prêt. ${hn} va lancer l'enquête !`}</p>`);
