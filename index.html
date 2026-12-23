@@ -2711,6 +2711,16 @@ body:has(.home) #mute,body:has(.lobby) #mute{position:absolute}
 @keyframes uvzap{0%{background:#07040f}}
 .simonglow.on{opacity:.3;transition-duration:.14s}.simonglow.on.soft{opacity:.18}
 
+/* v56 : la petite règle en plus du moment */
+.twist{display:block;width:fit-content;max-width:100%;margin:8px auto;padding:7px 14px;border:3px solid #0b1228;border-radius:14px;background:#ffc633;color:#0b1228;font-weight:900;font-size:1.05rem;line-height:1.25;text-align:center}
+.bigword .trw{display:block;font-size:1.35rem;transform:none;margin:0 0 4px}
+.ev-tape i{animation:evd .5s infinite}
+.vue-bas svg{transform:rotate(180deg)}.vue-tangue svg{animation:tangue 1.9s ease-in-out infinite alternate}@keyframes tangue{from{transform:rotate(-24deg) translateX(-7%)}to{transform:rotate(24deg) translateX(7%)}}
+.mimask .twist{margin:6px auto;justify-self:center;align-self:center}
+/* Ce voile vert restait posé sur les commandes et bloquait les doigts */
+.e2-machine.good::after,.e2-machine::before{pointer-events:none}
+@keyframes flashg{0%{opacity:0}35%{opacity:.22}100%{opacity:0}}
+
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js" onload="window.__sbok=1" onerror="window.__sbko=1"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2226%22 cy=%2226%22 r=%2218%22 fill=%22%23ffc633%22 stroke=%22%230b1228%22 stroke-width=%226%22/%3E%3Cpath d=%22M39 39l17 17%22 stroke=%22%230b1228%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
@@ -3438,9 +3448,12 @@ const MIMES = {
   noel: ["le Père Noël coincé dans la cheminée", "un lutin très pressé", "un renne fatigué", "un bonhomme de neige qui fond", "une dinde qui s'enfuit", "un roi mage perdu", "un ange maladroit", "un enfant qui guette le Père Noël", "une boule de Noël qui tombe", "une guirlande qui clignote"],
   grimace: ["Tirer la langue", "Loucher", "Joues de hamster", "Bouche de poisson", "Très surpris", "Très fâché", "Clin d'œil", "Gros chagrin", "Sourire sans dents", "Dormir debout"]
 };
+/* Une façon de mimer, sur certains tours (jamais le premier, jamais une grimace) */
+const MIM_TW = ["Au ralenti !", "Assis, sans te lever !", "D'une seule main !", "En accéléré !", "En version géante !"];
 function genMimes(r, ph) {
+  const tw = mshuf(r, MIM_TW.map((_, i) => i));
   const n = Math.max(4, ph.length), fam = mshuf(r, ["animal", "action", "noel"]), kinds = Array.from({ length: n }, (_, i) => (i % 2 ? "grimace" : fam[(i / 2) % 3 | 0])), used = {}, off = Math.floor(r() * ph.length);
-  return kinds.map((g, i) => ({ by: ph[(i + off) % ph.length], ...pickMime(r, g, used) }));
+  return kinds.map((g, i) => ({ by: ph[(i + off) % ph.length], ...pickMime(r, g, used), c: i && g !== "grimace" && r() < .75 ? tw.pop() : null }));
 }
 function pickMime(r, g, used) { const L = MIMES[g], free = L.map((_, k) => k).filter(k => !used[g + k]), w = free[Math.floor(r() * free.length)]; used[g + w] = 1; return { g, w, sd: 1 + Math.floor(r() * 1e6) }; }
 /* Chaque téléphone a ses propres propositions : la bonne réponse y est toujours, mais à une autre place et entourée d'autres pièges */
@@ -3485,30 +3498,31 @@ const RIBBONS = [{ n: "rouge", c: "#d42a20" }, { n: "vert", c: "#0f9a5a" }, { n:
 const BTN_COLS = { rouge: "#d42a20", vert: "#0f9a5a", bleu: "#2f6fe0", or: "#e0a800" };
 const BTN_LABELS = ["NOËL", "BOUM", "ATTENDS", "OUVRE"];
 const KEY_COLS = [["Ψ", "Ω", "¶", "Ж", "★", "λ"], ["Ж", "♣", "Ψ", "§", "Ø", "∞"], ["Ω", "♪", "ß", "Ж", "Ξ", "¿"], ["★", "Ø", "Ξ", "Ф", "¶", "♣"], ["λ", "Ф", "∞", "♪", "Я", "©"], ["¿", "Я", "§", "π", "★", "ß"]];
+/* Le manuel change à chaque partie : 4 règles de fils tirées parmi 8, une par ruban ; les règles du bouton et les colonnes de symboles sont rebattues. */
+const wIdx = (w, c) => w.map((x, i) => (x === c ? i : -1)).filter(i => i >= 0);
 const WIRE_RULES = [
-  ["rouge", "S'il y a plus d'un fil rouge, coupe le dernier fil rouge. Sinon, coupe le deuxième fil."],
-  ["vert", "S'il n'y a aucun fil jaune, coupe le troisième fil. Sinon, coupe le premier fil jaune."],
-  ["or", "Si le dernier fil est blanc, coupe le premier fil. Sinon, coupe le dernier fil."],
-  ["bleu", "S'il y a exactement un fil bleu, coupe-le. Sinon, coupe l'avant-dernier fil."]
+  ["S'il y a plus d'un fil rouge, coupe le dernier fil rouge. Sinon, coupe le deuxième fil.", w => { const r = wIdx(w, "rouge"); return r.length > 1 ? r[r.length - 1] : 1; }],
+  ["S'il n'y a aucun fil jaune, coupe le troisième fil. Sinon, coupe le premier fil jaune.", w => { const y = wIdx(w, "jaune"); return y.length ? y[0] : 2; }],
+  ["Si le dernier fil est blanc, coupe le premier fil. Sinon, coupe le dernier fil.", w => (w[w.length - 1] === "blanc" ? 0 : w.length - 1)],
+  ["S'il y a exactement un fil bleu, coupe-le. Sinon, coupe l'avant-dernier fil.", w => { const b = wIdx(w, "bleu"); return b.length === 1 ? b[0] : w.length - 2; }],
+  ["Si le premier et le dernier fil ont la même couleur, coupe le deuxième fil. Sinon, coupe le premier fil.", w => (w[0] === w[w.length - 1] ? 1 : 0)],
+  ["S'il y a un fil blanc, coupe le premier fil blanc. Sinon, coupe le quatrième fil.", w => { const b = wIdx(w, "blanc"); return b.length ? b[0] : 3; }],
+  ["S'il y a cinq fils, coupe le quatrième fil. S'il y en a quatre, coupe le deuxième.", w => (w.length === 5 ? 3 : 1)],
+  ["S'il y a plus d'un fil vert, coupe le premier fil vert. Sinon, coupe le troisième fil.", w => { const v = wIdx(w, "vert"); return v.length > 1 ? v[0] : 2; }]
 ];
-const BTN_RULES = ["Si le bouton dit BOUM : appuie 1 fois.", "Sinon, si le bouton est bleu et dit NOËL : appuie 3 fois.", "Sinon, si le bouton est rouge : appuie 2 fois.", "Dans tous les autres cas : appuie autant de fois qu'il y a de fils sur le colis."];
+const btnRules = b => [`Si le bouton dit ${b.a} : appuie ${b.n[0]} fois.`, `Sinon, si le bouton est ${b.c1} et dit ${b.b} : appuie ${b.n[1]} fois.`, `Sinon, si le bouton est ${b.c2} : appuie ${b.n[2]} fois.`, "Dans tous les autres cas : appuie autant de fois qu'il y a de fils sur le colis."];
+const btnAnswer = (b, label, col, nW) => (label === b.a ? b.n[0] : col === b.c1 && label === b.b ? b.n[1] : col === b.c2 ? b.n[2] : nW);
 const BOMB_S = () => (FAST ? 25 : 180), TOPIE_S = () => (FAST ? 25 : 150);
-function wireAnswer(rb, w) {
-  const idx = c => w.map((x, i) => (x === c ? i : -1)).filter(i => i >= 0);
-  if (rb === "rouge") { const r = idx("rouge"); return r.length > 1 ? r[r.length - 1] : 1; }
-  if (rb === "vert") { const y = idx("jaune"); return y.length ? y[0] : 2; }
-  if (rb === "or") return w[w.length - 1] === "blanc" ? 0 : w.length - 1;
-  const b = idx("bleu"); return b.length === 1 ? b[0] : w.length - 2;
-}
-const btnAnswer = (label, col, nW) => (label === "BOUM" ? 1 : col === "bleu" && label === "NOËL" ? 3 : col === "rouge" ? 2 : nW);
 function genBomb(r) {
   const pick = a => a[Math.floor(r() * a.length)];
+  const wr = mshuf(r, RIBBONS.map(x => x.n)), ru = mshuf(r, WIRE_RULES.map((_, i) => i)).slice(0, 4), man = wr.map((n, i) => [n, ru[i]]), lab = mshuf(r, BTN_LABELS), bc = mshuf(r, Object.keys(BTN_COLS)), br = { a: lab[0], b: lab[1], c1: bc[0], c2: bc[1], n: mshuf(r, [1, 2, 3]) };
+  const sy = [...new Set(KEY_COLS.flat())], sw = mshuf(r, sy), kc = mshuf(r, KEY_COLS.map(c => c.map(x => sw[sy.indexOf(x)])));
   const ribbon = pick(RIBBONS).n, nW = 4 + Math.floor(r() * 2), wires = Array.from({ length: nW }, () => pick(WIRE_COLS).n);
   const label = pick(BTN_LABELS), bcol = pick(Object.keys(BTN_COLS));
   let col, keys, guard = 0;
-  do { col = Math.floor(r() * KEY_COLS.length); keys = mshuf(r, KEY_COLS[col]).slice(0, 4); guard++; }
-  while (guard < 300 && KEY_COLS.some((c, i) => i !== col && keys.every(s => c.includes(s))));
-  return { ribbon, wires, wire: wireAnswer(ribbon, wires), label, bcol, taps: btnAnswer(label, bcol, nW), keys, order: KEY_COLS[col].filter(s => keys.includes(s)) };
+  do { col = Math.floor(r() * kc.length); keys = mshuf(r, kc[col]).slice(0, 4); guard++; }
+  while (guard < 300 && kc.some((c, i) => i !== col && keys.every(s => c.includes(s))));
+  return { man, br, kc, ribbon, wires, wire: WIRE_RULES[man.find(x => x[0] === ribbon)[1]][1](wires), label, bcol, taps: btnAnswer(br, label, bcol, nW), keys, order: kc[col].filter(s => keys.includes(s)) };
 }
 
 /* ---------- La télécommande : un navigateur voit le jardin, les autres ont les flèches ---------- */
@@ -3544,8 +3558,9 @@ function gardenRoute(cells, s, g) {
 }
 /* Le jardin : un départ dans un coin, un os et une chaussette à ramasser, puis la niche.
    On garde les jardins où le meilleur trajet utilise les 4 flèches au moins 3 fois chacune : personne ne s'ennuie. */
-const ITEMS_TOPIE = ["os", "chaussette"];
+const TOPIE_2 = ["chaussette", "canard", "nounours", "pizza", "banane", "chapeau"];   /* le second trésor change à chaque partie */
 function genGarden(r) {
+  const ITEMS_TOPIE = ["os", TOPIE_2[Math.floor(r() * TOPIE_2.length)]], ty = mshuf(r, ["vif", "dodo", "", ""]);   /* un chat pressé, un chat qui fait la sieste au bout de sa ronde, ou deux chats tranquilles */
   const corners = [[0, 0], [GW - 1, 0], [0, GH - 1], [GW - 1, GH - 1]];
   for (let t = 0; t < 2000; t++) {
     const start = corners[Math.floor(r() * 4)], cells = Array.from({ length: GW * GH }, () => null), I = (x, y) => y * GW + x;
@@ -3565,7 +3580,7 @@ function genGarden(r) {
     for (let g = 0; g < 300 && cats.length < 2; g++) {
       const p = free(); if (!p) break; const hor = r() < .5, len = 3 + Math.floor(r() * 2), path = [];
       for (let k = 0; k < len; k++) { const x = p[0] + (hor ? k : 0), y = p[1] + (hor ? 0 : k); if (x >= GW || y >= GH || cells[I(x, y)] || Math.abs(x - start[0]) + Math.abs(y - start[1]) < 3) break; path.push([x, y]); }
-      if (path.length >= 3 && !cats.some(c => c.path.some(q => path.some(w => w[0] === q[0] && w[1] === q[1])))) cats.push({ path, i: 0, dir: 1 });
+      if (path.length >= 3 && !cats.some(c => c.path.some(q => path.some(w => w[0] === q[0] && w[1] === q[1])))) cats.push({ path, i: 0, dir: 1, ty: ty[cats.length] });
     }
     if (cats.length < 2) continue;
     return { cells, start, goal, best: route.length, cats, items: ITEMS_TOPIE.map((k, j) => ({ k, at: its[j] })) };
@@ -4434,14 +4449,16 @@ function simonSetup(m) {
     const v = Object.values(c), sc = (Math.min(n, L0) - first) * 6 + Math.max(...v) - Math.min(...v) + (Math.min(...v) ? 0 : 40) + Math.max(0, Math.min(K, goal - 1) - (m.easy ? 1 : 0) - new Set(part).size) * 3;
     if (sc < best) { best = sc; seq = q; }
   }
-  Object.assign(m, { seq, pads, len: L0, len0: L0, goal });
+  Object.assign(m, { seq, pads, len: L0, len0: L0, goal, rev: false, mix: 0, tw: m.easy ? (n > 1 && r() < .5 ? "echange" : "") : n > 1 && r() < .5 ? "echange" : "envers" });
 }
+/* La boule attendue : à la suite « à l'envers », on part de la fin */
+const simonWant = (m, i) => m.seq[m.rev ? m.len - 1 - i : i];
 function miniStart(slot) {
   const kind = G.minis[slot], r = miniRng(slot), ph = phoneIds(), n = ph.length;
   const m = { kind, slot, result: null, at: Date.now(), uid: rid(), easy: G.level === "petits", hard: G.level === "experts" };
   if (kind === "portrait") {
     const off = (G.seed + slot) % n, p = i => ph[(i + off) % n];
-    const chain = (viewer, builder, finder) => ({ viewer, builder, finder, ...genLineup(r, 16, m.easy ? 6 : 9), sketch: null, pick: null, sel: null, out: {} });
+    const chain = (viewer, builder, finder) => ({ viewer, builder, finder, ...genLineup(r, 16, m.easy ? 6 : 9), sketch: null, pick: null, sel: null, out: {}, vue: ["", "bas", "tangue"][Math.floor(r() * 3)] });
     /* À deux téléphones (essai), le dessinateur cherche aussi : le témoin ne doit jamais choisir */
     m.chains = n >= 4 ? [chain(p(0), p(1), p(3)), chain(p(3), p(2), p(0))] : [chain(p(0), p(1), n === 2 ? p(1) : p(2))];
   } else if (kind === "simon") {
@@ -4548,16 +4565,18 @@ function miniIntent(from, k, d) {
   if (m.kind === "simon" && k === "simon") {
     if (m.state !== "input" || m.pads[d.k] !== from) return false;
     const fn = m.fn = (m.fn || 0) + 1;
-    if (d.k === m.seq[m.pos]) {
+    const want = simonWant(m, m.pos); if (d.k === want) {
       m.pos++; m.flash = { k: d.k, n: fn, ok: true, by: from, at: now };
       if (m.pos >= m.len) {
         if (m.len >= m.goal) { m.carolAt = now + 900; return miniEnd(true); }
-        m.len++; m.pos = 0; m.state = "show"; m.showAt = now + 1400;
+        m.len++; m.pos = 0; m.state = "show"; m.showAt = now + 1400; m.rev = false;
+        /* Troisième suite : les boules changent de téléphone, ou la suite se refait à l'envers */
+        if (m.len === m.len0 + 2 && m.tw) { if (m.tw === "envers") m.rev = true; else { const ph = phoneIds(); m.pads = m.pads.map(id => ph[(ph.indexOf(id) + 1) % ph.length]); m.mix++; } m.showAt = now + 3600; }
       }
     } else {
       /* La toute première erreur est un essai : elle ne coûte rien */
       const free = !m.freed && m.len === (m.len0 || 3); if (free) m.freed = 1; else m.lives--;
-      m.flash = { k: d.k, n: fn, ok: false, free, by: from, at: now, want: m.seq[m.pos] };
+      m.flash = { k: d.k, n: fn, ok: false, free, by: from, at: now, want };
       if (m.lives <= 0) return miniEnd(false);
       m.pos = 0; m.state = "show"; m.showAt = now + 2600;
     }
@@ -4702,9 +4721,9 @@ function miniTick() {
   if (E2[m.kind]) return E2[m.kind].tick(m, now);
   if (m.kind === "topie") {
     let ch = false;
-    /* Les chats font leur ronde : un pas toutes les 1,6 s, en avant puis en arrière */
-    if (now - (m.catAt || 0) >= 1600) { m.catAt = now; ch = true;
-      for (const ct of m.cats || []) { if (ct.i + ct.dir < 0 || ct.i + ct.dir >= ct.path.length) ct.dir *= -1; ct.i += ct.dir;
+    /* Les chats font leur ronde : un pas toutes les 1,6 s (1,15 s pour un chat pressé), en avant puis en arrière ; le dormeur fait une sieste à chaque bout */
+    if (now >= (m.catAt || 0)) {
+      for (const ct of m.cats || []) { const vif = ct.ty === "vif" && !m.easy; if (now - (ct.at || m.catAt || 0) < (vif ? 1150 : 1600) || now < (ct.z || 0)) continue; ct.at = now; ch = true; if (ct.i + ct.dir < 0 || ct.i + ct.dir >= ct.path.length) ct.dir *= -1; ct.i += ct.dir; if (ct.ty === "dodo" && (ct.i === 0 || ct.i === ct.path.length - 1)) ct.z = now + 5200;
         const [x, y] = ct.path[ct.i]; if (x === m.pos[0] && y === m.pos[1]) topieFall(m, "chat", null, (m.last ? m.last.n : 0) + 1); } }
     /* Le plan change de main toutes les 30 secondes */
     if (phoneIds().length > 1 && now - m.navAt >= (m.navMs || 30000)) { const ph = phoneIds(); topieDeal(m, ph[(ph.indexOf(m.nav) + 1) % ph.length]); ch = true; }
@@ -6674,8 +6693,8 @@ MINI_UI.portrait = {
         const step = calm() ? 350 : 650;
         [2, 1].forEach((v, i) => setTimeout(() => { const e = ov.querySelector("#cdn"); if (e) { e.textContent = v; e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop"); } sfx(TICK); }, step * (i + 1)));
         setTimeout(() => { hitSnd("click"); buzz(25); ov.classList.remove("cd"); ov.classList.add("shot");
-          ov.innerHTML = `<div class="flash-in"><p class="kicker">Regarde bien…</p><div class="flash-face">${faceSVG(ch.target)}</div><i class="flash-bar" style="animation-duration:${G.mini.easy ? 4 : G.mini.hard ? 2 : 3}s"></i></div><i class="whiteout" aria-hidden="true"></i>`;
-          setTimeout(() => { ov.remove(); MINI_UI.portrait.update(el, G.mini, null); }, G.mini && G.mini.easy ? 4000 : G.mini && G.mini.hard ? 2000 : 3000); }, step * 3);
+          ov.innerHTML = `<div class="flash-in"><p class="kicker">${L.peek === 1 && ch.vue && !G.mini.easy ? (ch.vue === "bas" ? "Oups, la photo est à l'envers !" : "Oups, la photo a bougé !") : "Regarde bien…"}</p><div class="flash-face${L.peek === 1 && ch.vue && !G.mini.easy ? ` vue-${ch.vue}` : ""}">${faceSVG(ch.target)}</div><i class="flash-bar" style="animation-duration:${G.mini.easy ? 4 : G.mini.hard ? 2 : 3}s"></i></div><i class="whiteout" aria-hidden="true"></i>`;
+          setTimeout(() => { ov.remove(); if (G.mini && G.mini.kind === "portrait") MINI_UI.portrait.update(el, G.mini, null); }, G.mini && G.mini.easy ? 4000 : G.mini && G.mini.hard ? 2000 : 3000); }, step * 3);
       }
       if (b.dataset.p === "opt") { const i = +b.dataset.k, was = L.draft[i]; L.draft[i] = +b.dataset.v; L.relu = 0; saveLS(); sfx(TICK); intent("draft", { c, f: L.draft }); MINI_UI.portrait.update(el, G.mini, null);
         /* Premier choix dans cette catégorie : on glisse tout seul vers la prochaine encore vide */
@@ -6839,14 +6858,15 @@ MINI_UI.simon = {
     return { ic: MI.ball, t: mine.length ? `Tu as ${mine.length > 1 ? "les boules" : "la boule"} ${listFr(mine.map(k => SIMON_PADS[k].nf))}` : "Pas de boule pour toi",
       x: phoneIds().length > 1 ? `<span class="bstep"><i>1</i><span><b>Regardez.</b> Les boules s'allument une par une, d'un téléphone à l'autre.</span></span><span class="bstep"><i>2</i><span><b>Refaites-le.</b> Touche ${mine.length > 1 ? "tes boules" : "ta boule"} quand c'est ton tour, dans le même ordre.</span></span><span class="bstep"><i>3</i><span>Quatre suites, une boule de plus à chaque fois. Trois chances.</span></span>` : "L'écran s'allume de la couleur de chaque boule. Regarde la séquence, puis refais-la dans le même ordre." }; },
   mount(el, m) {
-    const mine = m.pads.map((_, k) => k).filter(k => m.pads[k] === LS.id), nPins = 4;
+    let mine = m.pads.map((_, k) => k).filter(k => m.pads[k] === LS.id); const nPins = 4;
+    const padsHTML = () => mine.map(k => `<button class="pad" data-k="${k}" style="--pc:${SIMON_PADS[k].c}" aria-label="Boule ${SIMON_PADS[k].nf}"><img src="${ITEMS[SIMON_BALLS[k]]}" alt=""><i class="crack" aria-hidden="true"></i><span>${SIMON_PADS[k].n}</span></button>`).join("") || `<p class="help">Pas de boule sur ce téléphone : regarde et aide les autres.</p>`;
     /* Le téléphone entier devient la boule : un voile de sa couleur recouvre l'écran quand elle s'allume */
     const glow = document.createElement("div"); glow.className = "simonglow"; glow.setAttribute("aria-hidden", "true"); document.body.appendChild(glow);
     miniClean.push(() => glow.remove());
     el.innerHTML = `<div class="simonst" id="sst" aria-live="polite"><p class="sbig" id="ssb"></p><p class="ssub" id="ssu"></p></div>
       <div class="srow"><div class="spinrow"><span id="spinl">Verrous</span><div class="spins" id="spins" aria-label="Verrous du coffre">${Array.from({ length: nPins }, () => `<i></i>`).join("")}</div></div><div class="spinrow sl2"><span>Chances</span><span id="slv" class="slives"></span></div></div>
       <div class="sdots" id="sdots" aria-hidden="true"></div>
-      <div class="pads n${mine.length}" data-t="Coffre à preuves">${mine.map(k => `<button class="pad" data-k="${k}" style="--pc:${SIMON_PADS[k].c}" aria-label="Boule ${SIMON_PADS[k].nf}"><img src="${ITEMS[SIMON_BALLS[k]]}" alt=""><i class="crack" aria-hidden="true"></i><span>${SIMON_PADS[k].n}</span></button>`).join("") || `<p class="help">Pas de boule sur ce téléphone : regarde et aide les autres.</p>`}</div>
+      <div class="pads n${mine.length}" data-t="Coffre à preuves">${padsHTML()}</div>
       <p class="swait" id="swait"></p><div class="srepbox"><button class="mini" id="srep" hidden>Revoir la séquence une fois</button></div>`;
     el.querySelector("#srep").addEventListener("click", () => { sfx(TICK); intent("simonrep"); });
     const light = (k, ok, long) => { const b = el.querySelector(`.pad[data-k="${k}"]`); if (!b) return; b.classList.remove("lit", "bad", "want"); void b.offsetWidth; b.classList.add(ok === false ? "bad" : ok === "want" ? "want" : "lit"); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove("lit", "bad", "want"), ok === false ? 1400 : ok === "want" ? 1300 : Math.max(380, long || 0));
@@ -6858,15 +6878,17 @@ MINI_UI.simon = {
     let stKey = "";
     const setSt = (a, b) => { if (a + "|" + b === stKey) return; stKey = a + "|" + b; sb.textContent = a; su.textContent = b; };
     /* On touche : on sait tout de suite si c'est la bonne boule (l'hôte confirme ensuite) */
-    el.querySelectorAll(".pad").forEach(b => b.addEventListener("pointerdown", e => {
+    pz.addEventListener("pointerdown", e => { const b = e.target.closest(".pad"); if (!b) return;
       e.preventDefault(); const k = +b.dataset.k, M = G.mini;
       if (!M || M.result) return;
       if (M.state !== "input") { buzz(40); b.classList.remove("nope"); void b.offsetWidth; b.classList.add("nope"); wait.textContent = "Attends, on regarde d'abord !"; clearTimeout(wait._t); wait._t = setTimeout(() => { wait.textContent = ""; }, 1300); return; }
       if (Date.now() - lpAt > 900 || lp < M.pos) lp = M.pos;
-      if (k === M.seq[lp]) { lp++; lpAt = Date.now(); light(k, true, 320); bell(SIMON_PADS[k].f); buzz(SIMON_PADS[k].hap); }
+      if (k === simonWant(M, lp)) { lp++; lpAt = Date.now(); light(k, true, 320); bell(SIMON_PADS[k].f); buzz(SIMON_PADS[k].hap); }
       else { MINI_UI.simon._pend = k; b.classList.remove("press"); void b.offsetWidth; b.classList.add("press"); buzz(15); }   /* c'est l'hôte qui dit si c'était faux */
       intent("simon", { k });
-    }));
+    });
+    /* Les boules ont changé de téléphone */
+    this._mix = M => { mine = M.pads.map((_, k) => k).filter(k => M.pads[k] === LS.id); pz.className = "pads n" + mine.length; pz.innerHTML = padsHTML(); };
     let raf = 0, lastI = -1, lastShow = 0, carolT = [];
     const frame = () => {
       const M = G.mini;
@@ -6879,8 +6901,9 @@ MINI_UI.simon = {
           if (t >= 0 && i < M.len && i !== lastI && (t % step) < step * .6) { lastI = i; const k = M.seq[i]; if (M.pads[k] === LS.id) { light(k, true, step * .6); bell(SIMON_PADS[k].f); buzz(SIMON_PADS[k].hap); } }
           drawDots(M.len, t < 0 ? -1 : Math.min(i, M.len), "show");
           if (recent) { const w = M.flash.want; setSt(M.flash.free ? "Celle-là ne compte pas !" : "La serrure résiste…", `c'était ${SIMON_PADS[w].art} de ${simonWho(M, w)}`); }
+          else if (M.rev) setSt(t < 0 ? "Attention…" : "Regardez et écoutez…", "À refaire en partant de la FIN !");
           else setSt(t < 0 ? "Regardez bien…" : "Regardez et écoutez…", M.lives < 3 || M.hard ? `${M.len} boules : dites les couleurs à voix haute !` : `${M.len} boules à retenir`);
-        } else { drawDots(M.len, M.pos, "input"); setSt(mine.length || phoneIds().length < 2 ? "À vous !" : "À eux !", mine.length ? `${M.pos} sur ${M.len} : touche ${mine.length > 1 ? "tes boules" : "ta boule"} au bon moment` : `${M.pos} sur ${M.len} : aide-les à se souvenir`); }
+        } else { drawDots(M.len, M.pos, "input"); setSt(M.rev ? "À l'envers !" : mine.length || phoneIds().length < 2 ? "À vous !" : "À eux !", mine.length ? `${M.pos} sur ${M.len} : touche ${mine.length > 1 ? "tes boules" : "ta boule"} au bon moment` : `${M.pos} sur ${M.len} : aide-les à se souvenir`); }
         if (pz) pz.classList.toggle("armed", M.state === "input");
       }
       raf = requestAnimationFrame(frame);
@@ -6896,6 +6919,7 @@ MINI_UI.simon = {
     const done = simonDone(m), pins = el.querySelectorAll("#spins i"); setHTML(el.querySelector("#spinl"), `Verrous <b>${done}</b>/4`);
     pins.forEach((p, i) => { const up = i < done; if (up && !p.classList.contains("up")) { p.classList.add("up"); if (prev && i >= simonDone(prev)) { play("tick", { vol: .7, rate: 1.6 }); setTimeout(() => bell(1568, 0, .08), 60); buzz(30); } } });
     if (m.result) { el.querySelectorAll(m.result === "win" && m.carolAt && hostNow() < m.carolAt + carolDur() ? "#sdots,#swait,#srep,.sl2" : ".pads,#sdots,#sst,#swait,#srep,.spinrow").forEach(x => { x.hidden = true; }); if (m.result === "win") { el.querySelector("#ssb").textContent = "Le coffre s'ouvre…"; el.querySelector("#ssu").textContent = "Écoutez, toute la table chante !"; } const t = $("#toast"); if (t) t.className = "toast"; }
+    if (prev && !m.result && m.len !== prev.len && m.tw && m.len === m.len0 + 2) { if (m.tw === "echange") this._mix(m); bigWord(m.tw === "envers" ? "À L'ENVERS !" : "ÉCHANGE !", m.tw === "envers" ? "Cette suite se refait en partant de la fin." : "Les boules ont changé de téléphone. Regarde les tiennes !"); play("open", { vol: .6 }); buzz([40, 60, 40]); }
     if (m.flash && (!prev || !prev.flash || prev.flash.n !== m.flash.n)) {
       const f = m.flash, mineK = m.pads[f.k] === LS.id;
       if (!f.ok) {
@@ -7064,15 +7088,16 @@ const SILMIC = { stream: null, actx: null, an: null, buf: null };
 /* L'écran des mimes : celui qui mime voit le mot (ou la grimace), les autres choisissent parmi les réponses */
 const MIM_K = { animal: "Quel animal ?", action: "Que fait-on ?", noel: "Qui ou quoi, à Noël ?", grimace: "Quelle grimace ?" };
 const NK_ST = ["Nickie dort profondément.", "Une oreille a bougé…", "Il ouvre un œil !", "Il va se réveiller !"];
+const mimTw = (m, q) => (q.c != null && !m.easy ? `<p class="twist">${MIM_TW[q.c]}</p>` : "");
 function mimHTML(m) {
   const q = m.mim[m.mi]; if (!q) return ""; const mine = q.by === LS.id, now = hostNow(), wait = now < m.runAt, lock = (m.lock[LS.id] || 0) > now, ids = phoneIds().filter(id => id !== q.by), nx = m.mim[m.mi + 1];
   const chips = `<ul class="phchips mc">${ids.map(id => `<li class="${m.ok[id] ? "ok" : ""}${id === LS.id ? " me" : ""}">${m.ok[id] ? "✓ " : ""}${pname(id)}</li>`).join("")}</ul>`, w = MIMES[q.g][q.w];
   const bar = `<div class="sprogrow"><span>Mime ${m.mi + 1} sur ${m.mim.length}</span><div class="sprog"><i></i></div>${chancesHTML(3 - m.tries, 3)}</div>`;
   const rep = `<button class="btn ghost holdbtn" data-s="report"><i class="holdfill" aria-hidden="true"></i><span>Un bruit ? Garde le doigt ici</span></button>`;
   const ear = `<p class="nkst" id="nkst" aria-live="polite">${SILMIC.an ? NK_ST[0] : "Sans micro : signalez les bruits."}</p>`, no = (m.no || {})[LS.id] || [];
-  if (mine) return `${bar}<div class="gagebox mim"><p class="kicker">À toi de mimer, sans un bruit !</p>${q.g === "grimace" ? grimSVG(q.w) : ""}<p class="gage">${esc(q.g === "grimace" ? w : w.charAt(0).toUpperCase() + w.slice(1))}</p><p class="mimw" id="mimwait" ${wait ? "" : `style="visibility:hidden"`}>Prépare-toi… <b id="scd"></b></p></div>
+  if (mine) return `${bar}<div class="gagebox mim"><p class="kicker">À toi de mimer, sans un bruit !</p>${q.g === "grimace" ? grimSVG(q.w) : ""}<p class="gage">${esc(q.g === "grimace" ? w : w.charAt(0).toUpperCase() + w.slice(1))}</p>${mimTw(m, q)}<p class="mimw" id="mimwait" ${wait ? "" : `style="visibility:hidden"`}>Prépare-toi… <b id="scd"></b></p></div>
     ${chips}<p class="help center">Cache ton écran ! Les autres cherchent sur leur téléphone.</p><button class="mini" data-ms="1" ${m.swaps[m.mi] || Object.keys(m.ok).length ? `disabled style="visibility:hidden"` : ""}>Trop dur ? Changer (8 s en moins)</button>${ear}${rep}`;
-  return `${bar}<div class="mimask"><h2>${MIM_K[q.g]}</h2><p>${m.ok[LS.id] ? "Trouvé ! Chut, laisse chercher les autres." : lock ? "Raté ! Regarde encore 4 secondes…" : wait && m.mi > 0 && m.mim[m.mi - 1].done ? `Bravo <b>${pname(m.mim[m.mi - 1].by)}</b> ! C'était « ${esc(nb(MIMES[m.mim[m.mi - 1].g][m.mim[m.mi - 1].w]))} ». Au tour de <b>${pname(q.by)}</b>.` : `Regarde bien <b>${pname(q.by)}</b>, et ne dis rien.`} <span id="mimwait" ${wait ? "" : "hidden"}>Départ dans <b id="scd"></b></span></p></div>
+  return `${bar}<div class="mimask"><h2>${MIM_K[q.g]}</h2>${mimTw(m, q)}<p>${m.ok[LS.id] ? "Trouvé ! Chut, laisse chercher les autres." : lock ? "Raté ! Regarde encore 4 secondes…" : wait && m.mi > 0 && m.mim[m.mi - 1].done ? `Bravo <b>${pname(m.mim[m.mi - 1].by)}</b> ! C'était « ${esc(nb(MIMES[m.mim[m.mi - 1].g][m.mim[m.mi - 1].w]))} ». Au tour de <b>${pname(q.by)}</b>.` : `Regarde bien <b>${pname(q.by)}</b>, et ne dis rien.`} <span id="mimwait" ${wait ? "" : "hidden"}>Départ dans <b id="scd"></b></span></p></div>
     <div class="mimopts${q.g === "grimace" ? " faces" : ""}">${mimOpts(q, LS.id, m.easy).map(o => `<button data-mo="${o}" class="${m.ok[LS.id] && o === q.w ? "good" : no.includes(o) ? "no" : ""}" ${wait || lock || m.ok[LS.id] || no.includes(o) ? "disabled" : ""}>${q.g === "grimace" ? grimSVG(o) : ""}<span>${esc(nb(MIMES[q.g][o]))}</span></button>`).join("")}</div>${chips}${ear}${rep}`;
 }
 MINI_UI.silence = {
@@ -7271,11 +7296,11 @@ MINI_UI.bombe = {
       const pages = m.pages[me] || [], over = k => m.done[k] ? `<p class="pgdone">Page terminée ! Aide les autres : ${["fils", "bouton", "symboles"].filter(k2 => !m.done[k2]).map(k2 => ({ fils: "les fils", bouton: "le bouton", symboles: "les symboles" })[k2]).join(" et ") || "tout"} à finir.</p>` : "";
       h += `<p class="help">Il n'y a que <b>${pname(m.dem)}</b> qui voit le colis. Ne montre pas ton écran !</p>`;
       if (pages.includes("fils")) h += `<section class="card manual${m.done.fils ? " over" : ""}"><p class="doc-h">Manuel de déminage · page 1</p>${over("fils")}<p class="mod-h">${m.done.fils ? `<i class="ic ic-check" aria-hidden="true"></i>` : `<i class="ic ic-warn" aria-hidden="true"></i>`} Les fils</p><p class="help dark"><b>1.</b> Demande la couleur du <b>ruban</b> et touche-la ici.</p>
-        <div class="ribs" role="group" aria-label="Couleur du ruban">${WIRE_RULES.map(([rb], i) => `<button class="rib${L.rib === i ? " on" : ""}" data-rib="${i}" aria-pressed="${L.rib === i}" style="--cc:${RIBBONS.find(x => x.n === rb).c}">${rb}</button>`).join("")}</div>
-        <div class="ribrule">${L.rib == null ? `<p class="help dark">La règle du bon ruban s'affichera ici.</p>` : `<p class="help dark"><b>2.</b> Demande combien il y a de fils, et leurs couleurs de haut en bas. Un fil déjà coupé compte toujours.</p><p class="bigrule">${wireWords(WIRE_RULES[L.rib][1])}</p>`}</div></section>`;
-      if (pages.includes("bouton")) h += `<section class="card manual${m.done.bouton ? " over" : ""}"><p class="doc-h">Manuel de déminage · page 2</p>${over("bouton")}<p class="mod-h">${m.done.bouton ? `<i class="ic ic-check" aria-hidden="true"></i>` : `<i class="ic ic-warn" aria-hidden="true"></i>`} Le bouton</p><p class="help dark">Demande la couleur du bouton et le mot écrit dessus. Lis les règles dans l'ordre : la première qui marche gagne.</p><ol class="rules">${BTN_RULES.map(t => `<li>${t}</li>`).join("")}</ol></section>`;
+        <div class="ribs" role="group" aria-label="Couleur du ruban">${m.B.man.map(([rb], i) => `<button class="rib${L.rib === i ? " on" : ""}" data-rib="${i}" aria-pressed="${L.rib === i}" style="--cc:${RIBBONS.find(x => x.n === rb).c}">${rb}</button>`).join("")}</div>
+        <div class="ribrule">${L.rib == null ? `<p class="help dark">La règle du bon ruban s'affichera ici.</p>` : `<p class="help dark"><b>2.</b> Demande combien il y a de fils, et leurs couleurs de haut en bas. Un fil déjà coupé compte toujours.</p><p class="bigrule">${wireWords(WIRE_RULES[m.B.man[L.rib][1]][0])}</p>`}</div></section>`;
+      if (pages.includes("bouton")) h += `<section class="card manual${m.done.bouton ? " over" : ""}"><p class="doc-h">Manuel de déminage · page 2</p>${over("bouton")}<p class="mod-h">${m.done.bouton ? `<i class="ic ic-check" aria-hidden="true"></i>` : `<i class="ic ic-warn" aria-hidden="true"></i>`} Le bouton</p><p class="help dark">Demande la couleur du bouton et le mot écrit dessus. Lis les règles dans l'ordre : la première qui marche gagne.</p><ol class="rules">${btnRules(m.B.br).map(t => `<li>${t}</li>`).join("")}</ol></section>`;
       if (pages.includes("symboles")) h += `<section class="card manual${m.done.symboles ? " over" : ""}"><p class="doc-h">Manuel de déminage · page 3</p>${over("symboles")}<p class="mod-h">${m.done.symboles ? `<i class="ic ic-check" aria-hidden="true"></i>` : `<i class="ic ic-warn" aria-hidden="true"></i>`} Les symboles</p><p class="help dark">Le démineur voit 4 symboles. Trouvez la seule colonne qui les contient tous les 4 : il appuie dans l'ordre de cette colonne, de haut en bas. Touche une colonne pour la voir en grand.</p>
-        <div class="symcols">${KEY_COLS.map((c, ci) => `<ol class="${L.col === ci ? "zoom" : ""}" aria-label="Colonne ${ci + 1}">${c.map(x => `<li>${x}</li>`).join("")}</ol>`).join("")}</div><div class="symbox">${L.col != null ? `<ol class="symzoom">${KEY_COLS[L.col].map(x => `<li><b>${x}</b> ${SYM_FR[x] || ""}</li>`).join("")}</ol>` : `<p class="help dark">Touche une colonne : ses 6 symboles s'écrivent ici, en grand.</p>`}</div></section>`;
+        <div class="symcols">${m.B.kc.map((c, ci) => `<ol class="${L.col === ci ? "zoom" : ""}" aria-label="Colonne ${ci + 1}">${c.map(x => `<li>${x}</li>`).join("")}</ol>`).join("")}</div><div class="symbox">${L.col != null ? `<ol class="symzoom">${m.B.kc[L.col].map(x => `<li><b>${x}</b> ${SYM_FR[x] || ""}</li>`).join("")}</ol>` : `<p class="help dark">Touche une colonne : ses 6 symboles s'écrivent ici, en grand.</p>`}</div></section>`;
     }
     setHTML(box, h); tickTimer(el);
   },
@@ -7303,7 +7328,7 @@ function bigWord(w, sub) {   /* un bandeau : l'écran ne s'éteint plus derrièr
 const ARROW = { haut: 0, droite: 90, bas: 180, gauche: 270 }, DIR_FR = { haut: "HAUT", bas: "BAS", gauche: "GAUCHE", droite: "DROITE" };
 const OBST_FR = { buisson: "le buisson", mare: "la mare", sapin: "le sapin", banc: "le banc", fleurs: "les fleurs", cadeaux: "la pile de cadeaux", nain: "le nain de jardin" };
 const OBST_SND = { buisson: .9, mare: .5, sapin: .8, banc: .6, fleurs: 1.1, cadeaux: 1.3, nain: 1.6 };
-const ITEM_FR = { os: "son os", chaussette: "la chaussette" };
+const ITEM_FR = { os: "son os", chaussette: "la chaussette", canard: "le canard", nounours: "le nounours", pizza: "la pizza", banane: "la banane", chapeau: "le chapeau" }, topie2 = m => ITEM_FR[((m.items || [])[1] || {}).k] || "la chaussette";
 const arrowSVG = d => `<svg viewBox="0 0 40 40" aria-hidden="true" style="transform:rotate(${ARROW[d]}deg)"><path d="M20 4 L36 22 H26 V36 H14 V22 H4 Z" fill="currentColor" stroke="#0b1228" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
 const PAW = `<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="26" rx="9" ry="7.5"/><circle cx="9" cy="16" r="4"/><circle cx="16.5" cy="9.5" r="4"/><circle cx="24.5" cy="9.5" r="4"/><circle cx="31.5" cy="16" r="4"/></g></svg>`;
 const PAWP = `<g><ellipse cx="0" cy="1.2" rx="1.5" ry="1.25"/><circle cx="-1.8" cy="-.6" r=".62"/><circle cx="-.6" cy="-1.7" r=".62"/><circle cx=".6" cy="-1.7" r=".62"/><circle cx="1.8" cy="-.6" r=".62"/></g>`;
@@ -7344,7 +7369,7 @@ function gardenSVG(m, opts) {
 const GIM = {}; const gim = src => GIM[src] || (GIM[src] = mkImg(src));
 const douxK = k => (k = clamp01(k)) * k * (3 - 2 * k);
 class Garden {
-  constructor(cv, m) { this.cv = cv; this.x = cv.getContext("2d"); this.bg = document.createElement("canvas"); this.cats = []; this.t = 0; this.dim = 0; this.lim = [...new Set([TI("os"), TI("chaussette"), ART3.t.niche, ART3.t.sol, ART6.chat[0], ART6.cours[0], ...m.cells.filter(c => c && (c.o || c.h)).map(c => TI(c.o || c.h))])].map(gim);
+  constructor(cv, m) { this.cv = cv; this.x = cv.getContext("2d"); this.bg = document.createElement("canvas"); this.cats = []; this.t = 0; this.dim = 0; this.lim = [...new Set([...m.items.map(q => TI(q.k)), ART3.t.niche, ART3.t.sol, ART6.chat[0], ART6.cours[0], ...m.cells.filter(c => c && (c.o || c.h)).map(c => TI(c.o || c.h))])].map(gim);
     this.p = { x: m.pos[0], y: m.pos[1], d: 1, run: 0 }; this.set(m); this.tick = this.tick.bind(this); requestAnimationFrame(this.tick); }
   set(m) {
     const n = performance.now(), L = m.last, p = this.p; this.m = m;
@@ -7383,6 +7408,7 @@ class Garden {
       if (q.a != null) { const dA = Math.atan2(Math.sin(q.a - (q.b ?? q.a)), Math.cos(q.a - (q.b ?? q.a))); q.b = (q.b ?? q.a) + dA * Math.min(1, dt / 90); x.save(); x.translate(X, Y); x.rotate(q.b); x.translate(Math.sin(s * 3.6 + i) * .5, 0); x.beginPath(); [[4.6, -1.3], [8.2, -1.3], [8.2, -3.3], [12.6, 0], [8.2, 3.3], [8.2, 1.3], [4.6, 1.3]].forEach(([a, b], j) => x[j ? "lineTo" : "moveTo"](a, b)); x.closePath(); x.fillStyle = "#ff7a1a"; x.fill(); x.lineJoin = "round"; x.strokeStyle = "#0b1228"; x.lineWidth = .7; x.stroke(); x.restore(); }
       L.push({ y: Y, g: () => this.bete(ART6.chat, Math.floor(q.s * 10 / (ART6.chat[3] * 9.4) * 12), X, Y + 4.3, 9.4, q.d, q.mv ? 1 : 1 + Math.sin(s * 2.6 + i) * .014) }); });
     L.sort((a, b) => a.y - b.y).forEach(o => o.g());
+    (m.cats || []).forEach((ct, i) => { const q = this.cats[i]; if (!q || q.mv || !(ct.z > hostNow())) return; x.fillStyle = "#fff"; x.strokeStyle = "#0b1228"; x.lineWidth = .6; x.lineJoin = "round"; [0, 1].forEach(j => { const u = (s * .5 + j * .5) % 1; x.globalAlpha = Math.sin(u * Math.PI); x.font = `900 ${3 + u * 1.6}px system-ui`; x.strokeText("Z", q.x * 10 + 8 + u * 2, q.y * 10 + 2 - u * 5); x.fillText("Z", q.x * 10 + 8 + u * 2, q.y * 10 + 2 - u * 5); }); x.globalAlpha = 1; });
     /* Les 20 dernières secondes : la nuit tombe doucement */
     const dm = !m.result && m.end - hostNow() < 20000 ? 1 : 0; this.dim += (dm - this.dim) * Math.min(1, dt / 700); if (this.dim > .01) { x.fillStyle = `rgba(4,10,28,${this.dim * .28})`; x.fillRect(-2.5, -3, W + 5, H + 4); }
     if (!calm()) { x.fillStyle = "rgba(255,255,255,.85)"; for (let i = 0; i < 14; i++) { const v = 7 + (i % 4) * 2, u = ((s + i * .7) % v) / v; x.beginPath(); x.arc((i * 37) % W + Math.sin(s + i) * 1.4, -3 + u * (H + 4), .35 + (i % 3) * .2, 0, 7); x.fill(); } }
@@ -7390,7 +7416,7 @@ class Garden {
 }
 MINI_UI.topie = {
   brief(m) { const mine = Object.keys(m.owner).filter(d => m.owner[d] === LS.id).map(d => DIR_FR[d]);
-    const rules = `<ul class="brul"><li>L'<b>os</b>, la <b>chaussette</b>, puis la <b>niche</b>.</li><li>Évitez les <b>chats</b> (flèche orange : où ils vont) et la <b>boue</b> : retour au départ !</li><li>Toutes les ${m.easy ? 45 : m.hard ? 20 : 30} secondes, on échange.</li></ul>`;
+    const rules = `<ul class="brul"><li>L'<b>os</b>, <b>${topie2(m)}</b>, puis la <b>niche</b>.</li><li>Évitez les <b>chats</b> (flèche orange : où ils vont) et la <b>boue</b> : retour au départ !</li><li>Toutes les ${m.easy ? 45 : m.hard ? 20 : 30} secondes, on échange.</li></ul>`;
     return LS.id === m.nav ? { ic: MI.map, t: m.navN > 1 ? "Tu as le plan" : "Tu commences avec le plan", x: `Toi seul vois le jardin : guide Topie en criant les directions.${mine.length ? ` Tu as aussi ${mine.length > 1 ? "les flèches" : "la flèche"} ${listFr(mine)}.` : ""}${rules}` }
       : { ic: MI.remote, t: `${m.navN > 1 ? "Tu as" : "Tu commences avec"} ${mine.length > 1 ? "les flèches" : "la flèche"} ${listFr(mine)}`, x: `Appuie sur ta flèche quand <b>${pname(m.nav)}</b> la crie : un appui, un pas. ${rules}` }; },
   mount(el, m) {
@@ -7449,7 +7475,7 @@ MINI_UI.topie = {
   },
   reveal(m) {
     const bits = [m.catn ? `${m.catn} rencontre${m.catn > 1 ? "s" : ""} avec le chat` : "", m.mud ? `${m.mud} bain${m.mud > 1 ? "s" : ""} de boue` : "", m.bonks ? `${m.bonks} bonk${m.bonks > 1 ? "s" : ""}` : ""].filter(Boolean);
-    return `<p>${m.result === "win" ? "Topie est rentrée avec son os et la chaussette !" : "Le temps est écoulé : Topie dort à la belle étoile ce soir."} ${bits.length ? `Au compteur : ${listFr(bits)}.` : m.result === "win" ? "Sans une seule bêtise !" : ""}</p>`;
+    return `<p>${m.result === "win" ? `Topie est rentrée avec son os et ${topie2(m)} !` : "Le temps est écoulé : Topie dort à la belle étoile ce soir."} ${bits.length ? `Au compteur : ${listFr(bits)}.` : m.result === "win" ? "Sans une seule bêtise !" : ""}</p>`;
   },
   /* Fin : le trajet de Topie se dessine en empreintes sur tous les téléphones, et Nickie l'attend à la niche */
   finale(m) {
@@ -7782,6 +7808,18 @@ function ngChalet(c, b, m, t, o) {
 function ngNum(c, r, i) { const x = r.x - 2, y = r.y - 1; c.beginPath(); c.arc(x, y, 14, 0, 7); c.fillStyle = "#ffc633"; c.fill(); c.strokeStyle = "#0b1228"; c.lineWidth = 3; c.stroke(); c.fillStyle = "#0b1228"; c.font = "900 17px system-ui,sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(i + 1, x, y + 1); }
 function ngBall(c, x, y, r, q) { const im = NGA[q === 2 ? "boule" : "paquet"]; if (ngOk(im)) c.drawImage(im, x - r * 1.06, y - r * 1.06, r * 2.12, r * 2.12); if (q === 2) { c.fillStyle = "#ffc633"; c.strokeStyle = "#0b1228"; c.lineWidth = Math.max(2, r * .14); c.lineJoin = "round"; c.beginPath(); for (let i = 0; i < 10; i++) { const a = -1.571 + i * .6283, k = r * (i % 2 ? .24 : .52); c[i ? "lineTo" : "moveTo"](x + Math.cos(a) * k, y + Math.sin(a) * k); } c.closePath(); c.stroke(); c.fill(); } }
 function ngSplat(c, x, y, k, s = 1) { const a = 1 - Math.max(0, k - .5) * 2; if (a <= 0) return; c.save(); c.globalAlpha = a; c.fillStyle = "#fff"; c.strokeStyle = "rgba(11,18,40,.5)"; c.lineWidth = 2; const R = (18 + 16 * Math.min(1, k * 6)) * s; c.beginPath(); for (let i = 0; i <= 20; i++) { const an = i / 20 * 6.283, r = R * (i % 2 ? .62 : 1); c[i ? "lineTo" : "moveTo"](x + Math.cos(an) * r, y + Math.sin(an) * r); } c.closePath(); c.fill(); c.stroke(); for (let i = 0; i < 9; i++) { const an = i * .7, r = R + 90 * k * s; c.beginPath(); c.arc(x + Math.cos(an) * r, y + Math.sin(an) * r + 120 * k * k, 4 * s * (1 - k), 0, 7); c.fill(); } c.restore(); }
+/* ---------- Chaque tas et chaque boule sont différents ----------
+   La toute première fois, le geste est simple : au milieu, 3 coups, le vert à sa place habituelle. Ensuite tout bouge.
+   Tas : où creuser (à chaque coup, ou à chaque tas en Tranquille) et combien de coups. Boule : où est le vert, et dans quel sens tourner. */
+const ngPick = (L, not) => { const A = L.filter(v => v !== not); return A[Math.floor(Math.random() * A.length)]; };
+const NG_SPOT = [.2, .4, .6, .8], NG_HEAP = { 2: "Poudreuse : 2 coups", 3: "", 4: "Neige tassée : 4 coups" };
+const ngHeap = (m, k, old) => k ? { x: ngPick(NG_SPOT, old && old.x), n: ngPick([2, 3, 3, 4]), hop: !m.easy } : { x: .5, n: NG_DIG, hop: false };
+function ngRoll(m, k) {
+  if (!k) return { a: 1, w: .2, dir: 0, mv: 0 };
+  const w = m.easy ? .25 : m.hard ? .15 : .2, mv = m.hard ? .06 : 0; return { a: .5 + mv + Math.random() * (.7 - w - mv * 2), w, dir: m.easy ? 0 : Math.random() < .5 ? 1 : -1, mv };
+}
+/* Les bornes sur l'anneau : jaune de y à a, vert de a à b, rouge de b à z (au-delà, elle s'effrite) */
+const ngZone = (r, t) => { const a = r.a + r.mv * Math.sin(t / 650); return { y: a - .18, a, b: a + r.w, z: a + r.w + .12 }; };
 /* ---------- L'écran ---------- */
 const NG_FLY = 430;
 const ngMine = m => ["pelle", "forme", "guet", "tir"].filter(p => m.post[p] === LS.id);
@@ -7793,8 +7831,8 @@ function ngHow(m, p) {
   const P = m.post, me = LS.id, W = m.warm;
   if (W && W.okAt) return "Tout le monde a compris. Attention… c'est parti !";
   if (W && W.done[p]) { const L = [...new Set(ngWarmLeft(m).map(q => P[q]))].filter(id => id !== me); if (L.length && !ngWarmLeft(m).some(q => P[q] === me)) return `Bravo, c'est ça ! On attend ${listFr(L.map(ngWho))}.`; }
-  if (p === "pelle") return m.snow >= NG_SNOW ? `Tas plein ! ${P.forme === me ? "Fais des boules." : `${ngWho(P.forme)} a assez de neige. Touche pour encourager.`}` : `Glisse le doigt vers le HAUT. ${P.forme === me ? "Il te faut de la neige." : `Ta neige va chez ${ngWho(P.forme)}${ngNeed(m) > 1 ? " : 2 tas pour une boule" : ""}.`}`;
-  if (p === "forme") return m.snow < ngNeed(m) ? `Attends la neige de ${ngWho(P.pelle)}${ngNeed(m) > 1 ? " : il faut 2 tas" : ""}.` : m.balls.length >= NG_BALLS ? `${ngWho(P.tir)} a assez de boules. Touche pour encourager.` : `Tourne le doigt en ROND, lâche dans le VERT. ${P.tir === me ? "Puis tu tireras." : `La boule va chez ${ngWho(P.tir)}.`}`;
+  if (p === "pelle") return m.snow >= NG_SNOW ? `Tas plein ! ${P.forme === me ? "Fais des boules." : `${ngWho(P.forme)} a assez de neige. Touche pour encourager.`}` : `Pose le doigt sur le ROND JAUNE et glisse vers le HAUT. ${P.forme === me ? "Il te faut de la neige." : `Ta neige va chez ${ngWho(P.forme)}${ngNeed(m) > 1 ? " : 2 tas pour une boule" : ""}.`}`;
+  if (p === "forme") return m.snow < ngNeed(m) ? `Attends la neige de ${ngWho(P.pelle)}${ngNeed(m) > 1 ? " : il faut 2 tas" : ""}.` : m.balls.length >= NG_BALLS ? `${ngWho(P.tir)} a assez de boules. Touche pour encourager.` : `Tourne le doigt en ROND${W || m.easy ? "" : ", dans le sens de la flèche"}. Lâche dans le VERT. ${P.tir === me ? "Puis tu tireras." : `La boule va chez ${ngWho(P.tir)}.`}`;
   if (p === "guet") return `Cherche les lutins avec le doigt et CRIE leur numéro à ${ngWho(P.tir)} !`;
   if (p === "tir") return !m.balls.length ? `Attends une boule de ${ngWho(P.forme)}.` : P.guet === me ? "Tire l'élastique vers le BAS, vise un lutin, lâche !" : `Écoute le numéro de ${ngWho(P.guet)}. Tire vers le BAS, vise, lâche !`;
   return "";
@@ -7804,8 +7842,8 @@ const NG_JOB = { pelle: ["creuse la neige", "Tu creuses la neige"], forme: ["rou
 MINI_UI.neige = {
   brief(m) {
     const P = ngMine(m), n = phoneIds().length, solo = m.post.guet === m.post.tir, L = [];
-    if (P.includes("pelle")) L.push("<b>Tu creuses :</b> glisse le doigt vers le haut.");
-    if (P.includes("forme")) L.push("<b>Tu roules :</b> tourne le doigt en rond, lâche dans le vert.");
+    if (P.includes("pelle")) L.push("<b>Tu creuses :</b> pose le doigt sur le rond jaune, glisse vers le haut. Le rond se déplace !");
+    if (P.includes("forme")) L.push("<b>Tu roules :</b> tourne le doigt en rond, lâche dans le vert. Il change de place à chaque boule !");
     if (P.includes("guet") && !P.includes("tir")) L.push(`<b>Tu guettes :</b> toi seul vois les lutins. Crie le numéro de leur fenêtre à ${pname(m.post.tir)} !`);
     if (P.includes("tir")) L.push(`<b>Tu tires :</b> tire l'élastique vers le bas, vise, lâche.${solo ? "" : ` Tu ne vois pas les lutins : écoute ${pname(m.post.guet)} !`}`);
     const steps = ["pelle", "forme", "guet", "tir"].filter(p => !(p === "guet" && solo));
@@ -7813,7 +7851,8 @@ MINI_UI.neige = {
   },
   mount(el, m) {
     el.innerHTML = `<div id="ngtop"></div><div class="ngstage"><canvas id="ngc" role="img" aria-label="Ton poste dans la bataille de boules de neige"></canvas><p class="ngswap" id="ngswap" hidden></p></div><p class="nghow" id="nghow" aria-live="polite"></p>`;
-    const cv = el.querySelector("#ngc"), c = cv.getContext("2d"), S = this.S = { mode: "", fx: [], ghost: {}, bx: .5, by: .5, tx: .5, ty: .5, dig: 0, digA: 0, toss: [], ang: 0, spun: 0, drag: null, puff: 0, sent: 0, note: "", noteT: 0, did: {}, actT: 0 };
+    const cv = el.querySelector("#ngc"), c = cv.getContext("2d"), S = this.S = { mode: "", fx: [], ghost: {}, bx: .5, by: .5, tx: .5, ty: .5, dig: 0, digA: 0, toss: [], ang: 0, spun: 0, drag: null, puff: 0, sent: 0, note: "", noteT: 0, did: {}, actT: 0, nh: 0, nr: 0, heap: ngHeap(m, 0), roll: ngRoll(m, 0), sx: .5 };
+    const newRoll = M => { S.roll = ngRoll(M, ++S.nr); };
     let W = 0, H = 0, raf = 0, lastS = "";
     const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(1.5, devicePixelRatio || 1); if (r.width && (Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1)) { W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; } c.setTransform(cv.width / W || 1, 0, 0, cv.height / H || 1, 0, 0); };
     const say = (t, ms = 1400) => { S.note = t; S.noteT = performance.now() + ms; };
@@ -7830,22 +7869,22 @@ MINI_UI.neige = {
     cv.addEventListener("pointerdown", e => { const M = ready(); if (!M) return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {} audio(); const p = pos(e);
       if (S.mode === "tir") { const r = rest(); if (!M.balls.length) { say("Plus de boule !"); play("error", { vol: .4 }); return; } if (Date.now() - S.sent < 350) return; if (Math.hypot(p.x - r.x, p.y - r.y) < 90) S.drag = { x: p.x, y: p.y, ox: p.x - r.x, oy: p.y - r.y, t: performance.now(), id: e.pointerId }; return; }
       if (S.mode === "forme" && full(M)) { yell(); return; }
-      S.drag = { x: p.x, y: p.y, sx: p.x, sy: p.y, a: Math.atan2(p.y - H * .5, p.x - W / 2), t: performance.now(), id: e.pointerId };
+      S.drag = { x: p.x, y: p.y, sx: p.x, sy: p.y, x0: p.x, a: Math.atan2(p.y - H * .5, p.x - W / 2), t: performance.now(), id: e.pointerId };
       if (S.mode === "guet") { S.tx = p.x / W; S.ty = p.y / H; S.did.guet = 1; } });
     cv.addEventListener("pointermove", e => { const M = ready(), D = S.drag; if (!M || !D || D.id !== e.pointerId) return; const p = pos(e);
       if (S.mode === "guet") { S.tx = p.x / W; S.ty = p.y / H; }
-      else if (S.mode === "pelle") { D.x = p.x; if (p.y > D.y) { D.sy = p.y; D.done = false; } D.y = p.y; if (!D.done && D.sy - p.y > 46) { D.done = true; dig(M, p.x); } }
-      else if (S.mode === "forme" && M.snow >= ngNeed(M) && M.balls.length < NG_BALLS && !S.wait) { const a = Math.atan2(p.y - H * .5, p.x - W / 2); let da = a - D.a; if (da > Math.PI) da -= 6.283; if (da < -Math.PI) da += 6.283; D.a = a; if (Math.hypot(p.x - W / 2, p.y - H * .5) > 14) { S.ang += da; S.spun += Math.abs(da) / (6.283 * 2.2); }
+      else if (S.mode === "pelle") { D.x = p.x; if (p.y > D.y) { D.sy = p.y; D.x0 = p.x; D.done = false; } D.y = p.y; if (!D.done && D.sy - p.y > 46) { D.done = true; if (M.snow + S.toss.length < NG_SNOW && Math.abs(D.x0 - S.heap.x * W) > Math.max(48, W * .15)) { say("Pas là ! Creuse dans le rond"); play("error", { vol: .25, rate: .8 }); buzz(12); } else dig(M, p.x); } }
+      else if (S.mode === "forme" && M.snow >= ngNeed(M) && M.balls.length < NG_BALLS && !S.wait) { const a = Math.atan2(p.y - H * .5, p.x - W / 2); let da = a - D.a; if (da > Math.PI) da -= 6.283; if (da < -Math.PI) da += 6.283; D.a = a; if (Math.hypot(p.x - W / 2, p.y - H * .5) > 14) { const dr = S.roll.dir; S.ang += da; if (!dr) S.spun += Math.abs(da) / (6.283 * 2.2); else { S.spun = Math.max(0, S.spun + da * dr / (6.283 * 2.2)); S.bad = da * dr < 0 ? (S.bad || 0) - da * dr : Math.max(0, (S.bad || 0) - Math.abs(da)); if (S.bad > 1.6) { S.bad = 0; say("Dans l'autre sens !"); buzz(12); } } }
         const st = Math.floor(S.spun * 8); if (st !== S.stp) { S.stp = st; play("neige3", { vol: .4, rate: 1.1 + S.spun * .5 }); buzz(8); }
-        if (S.spun > 1.32) { S.spun = 0; S.puff = performance.now(); S.wait = performance.now(); S.drag = null; say("Trop roulée, elle s'effrite !"); play("neige2", { vol: .7, rate: .7 }); buzz([40, 30, 40]); intent("ngroll", { q: 0 }); } }
+        if (S.spun > ngZone(S.roll, performance.now()).z) { newRoll(M); S.spun = 0; S.puff = performance.now(); S.wait = performance.now(); S.drag = null; say("Trop roulée, elle s'effrite !"); play("neige2", { vol: .7, rate: .7 }); buzz([40, 30, 40]); intent("ngroll", { q: 0 }); } }
       else if (S.mode === "tir") { D.x = p.x - D.ox; D.y = p.y - D.oy; } });
     const up = e => { const M = ready(), D = S.drag; if (!D || D.id !== e.pointerId) return; S.actT = performance.now();
-      if (M && S.mode === "forme" && !S.wait && S.spun >= .82) { const q = S.spun >= 1 && S.spun <= 1.2 ? 2 : 1; S.spun = 0; S.wait = performance.now(); S.did.forme = 1; S.gone = { t: performance.now(), q }; say(q === 2 ? "Boule parfaite !" : "Boule un peu cabossée"); play(q === 2 ? "found" : "select", { vol: .5 }); buzz(q === 2 ? [20, 30, 50] : 20); intent("ngroll", { q }); }
+      if (M && S.mode === "forme" && !S.wait && S.spun >= ngZone(S.roll, performance.now()).y) { const z = ngZone(S.roll, performance.now()), q = S.spun >= z.a && S.spun <= z.b ? 2 : 1; newRoll(M); S.spun = 0; S.wait = performance.now(); S.did.forme = 1; S.gone = { t: performance.now(), q }; say(q === 2 ? "Boule parfaite !" : "Boule un peu cabossée"); play(q === 2 ? "found" : "select", { vol: .5 }); buzz(q === 2 ? [20, 30, 50] : 20); intent("ngroll", { q }); }
       if (M && S.mode === "tir" && e.type !== "pointercancel" && M.balls.length) { const A = aim(D); if (A.dy > 20) shoot(M, A); else say("Tire plus fort vers le bas !"); }
       if (M && S.mode === "pelle" && full(M) && !D.done && e.type !== "pointercancel") yell();
       S.drag = null; };
     cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
-    function dig(M, x) { S.did.pelle = 1; if (M.snow + S.toss.length >= NG_SNOW) { yell(); return; } S.digA = performance.now(); S.dig++; play("neige" + (1 + S.dig % 2), { vol: .7, rate: .9 + S.dig * .1 }); buzz(18); if (S.dig >= NG_DIG) { S.dig = 0; S.toss.push(performance.now()); play("select", { vol: .4 }); intent("ngdig"); } }
+    function dig(M, x) { S.did.pelle = 1; if (M.snow + S.toss.length >= NG_SNOW) { yell(); return; } S.digA = performance.now(); S.dig++; play("neige" + (1 + S.dig % 2), { vol: .7, rate: .9 + S.dig * .1 }); buzz(18); if (S.dig < S.heap.n) { if (S.heap.hop) S.heap.x = ngPick(NG_SPOT, S.heap.x); } else { S.dig = 0; S.from = S.heap.x; S.heap = ngHeap(M, ++S.nh, S.heap); S.toss.push(performance.now()); play("select", { vol: .4 }); intent("ngdig"); } }
     function shoot(M, A) { const b = boxTir(), R = ngWins(b), q = M.balls[0], mg = q === 2 ? 16 : 5; let w = -1; R.forEach((r, i) => { if (A.x > r.x - mg && A.x < r.x + r.w + mg && A.y > r.y - mg && A.y < r.y + r.h + mg) w = i; });
       S.did.tir = 1; S.sent = Date.now(); play("fuite", { vol: .7, rate: .8 }); buzz(35); intent("ngshoot", { w, u: (A.x - b.x) / b.w, v: (A.y - b.y) / b.h }); }
     this.onLast = (M, first) => { const l = M.last; if (!l || first) return; S.fx.push({ t: performance.now(), ...l }); if (l.k) S.ghost[l.w] = { k: l.k, at: 0, until: 9e15, off: performance.now() + NG_FLY };
@@ -7876,20 +7915,23 @@ MINI_UI.neige = {
       if (S.mode === "pelle") {
         const gy = H * .62, k = Math.min(1, (now - S.digA) / 260), lift = k < 1 ? Math.sin(k * Math.PI) : 0; flakes(t);
         c.fillStyle = "#dfeaf8"; c.strokeStyle = "#0b1228"; c.lineWidth = 3; c.beginPath(); c.moveTo(-5, gy); c.quadraticCurveTo(W * .25, gy - 34, W * .5, gy + 8); c.quadraticCurveTo(W * .78, gy + 34, W + 5, gy - 14); c.lineTo(W + 5, H + 5); c.lineTo(-5, H + 5); c.closePath(); c.fill(); c.stroke();
-        c.fillStyle = "#b9cfe9"; c.beginPath(); c.ellipse(W * .5, gy + 46, 62 + S.dig * 6, 18 + S.dig * 5, 0, 0, 7); c.fill();
+        c.fillStyle = "#b9cfe9"; const Hx = S.heap.x * W, wide = Math.min(54, W * .14); c.beginPath(); c.ellipse(Hx, gy + 52, wide + S.dig * 4, 17 + S.dig * 4, 0, 0, 7); c.fill();
+        if (M.snow < NG_SNOW) { const pu = Math.sin(t / 380) * 3; c.setLineDash([11, 8]); c.lineDashOffset = -t / 60; c.lineCap = "round"; [["#0b1228", 8], ["#ffc633", 4.5]].forEach(([col, w]) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.ellipse(Hx, gy + 52, wide + 12 + pu, 30 + pu * .5, 0, 0, 7); c.stroke(); }); c.setLineDash([]); c.lineCap = "butt"; }
         /* la pelle suit le doigt et se charge */
-        const sx = S.drag ? Math.max(60, Math.min(W - 60, S.drag.x)) : W / 2, sy = gy + 40 - lift * 74 - (S.drag ? Math.max(0, S.drag.sy - S.drag.y) * .4 : Math.sin(t / 420) * 5); c.save(); c.translate(sx, sy); c.rotate(-.12 + lift * .3); { const full = S.dig || lift, im = NGA[full ? "pellen" : "pelle"], hh = Math.min(230, H * .5), ww = hh * im.naturalWidth / Math.max(1, im.naturalHeight); if (ngOk(im)) c.drawImage(im, -ww / 2, -hh * .36, ww, hh); } c.restore();
-        S.toss.forEach(q => { const z = (now - q) / 600; ngBall(c, W / 2 + (W * .5) * z, gy - 40 - Math.sin(z * 3.14) * H * .3, 30 * (1 - z * .5), 1); });
-        for (let i = 0; i < NG_DIG; i++) { c.beginPath(); c.arc(W / 2 + (i - 1) * 34, 34, 11, 0, 7); c.fillStyle = i < S.dig ? "#3ddc84" : "rgba(255,255,255,.18)"; c.fill(); c.strokeStyle = "#0b1228"; c.lineWidth = 3; c.stroke(); }
-        if (M.snow >= NG_SNOW) text("Tas plein ! Touche pour encourager", W / 2, H * .3, 18, "#ffc633"); else if (idle()) { const k = (t % 1200) / 1200; hand(W / 2 + 34, H * .84 - H * .34 * Math.min(1, k * 1.5), k > .8 ? 1 - (k - .8) * 5 : 1); }
+        S.sx += ((S.drag ? Math.max(34, Math.min(W - 34, S.drag.x)) / W : S.heap.x) - S.sx) * (S.drag ? .5 : .14); const sx = S.sx * W, sy = gy + 40 - lift * 74 - (S.drag ? Math.max(0, S.drag.sy - S.drag.y) * .4 : Math.sin(t / 420) * 5); c.save(); c.translate(sx, sy); c.rotate(-.12 + lift * .3); { const full = S.dig || lift, im = NGA[full ? "pellen" : "pelle"], hh = Math.min(230, H * .5), ww = hh * im.naturalWidth / Math.max(1, im.naturalHeight); if (ngOk(im)) c.drawImage(im, -ww / 2, -hh * .36, ww, hh); } c.restore();
+        S.toss.forEach(q => { const z = (now - q) / 600; ngBall(c, W * ((S.from || .5) + (1.05 - (S.from || .5)) * z), gy - 40 - Math.sin(z * 3.14) * H * .3, 30 * (1 - z * .5), 1); });
+        if (M.snow < NG_SNOW && NG_HEAP[S.heap.n]) text(NG_HEAP[S.heap.n], W / 2, 64, 15);
+        for (let i = 0; i < S.heap.n; i++) { c.beginPath(); c.arc(W / 2 + (i - (S.heap.n - 1) / 2) * 34, 34, 11, 0, 7); c.fillStyle = i < S.dig ? "#3ddc84" : "rgba(255,255,255,.18)"; c.fill(); c.strokeStyle = "#0b1228"; c.lineWidth = 3; c.stroke(); }
+        if (M.snow >= NG_SNOW) text("Tas plein ! Touche pour encourager", W / 2, H * .3, 18, "#ffc633"); else if (idle()) { const k = (t % 1200) / 1200; hand(Hx + (S.heap.x > .7 ? -6 : 14), H * .84 - H * .34 * Math.min(1, k * 1.5), k > .8 ? 1 - (k - .8) * 5 : 1); }
       } else if (S.mode === "forme") {
-        flakes(t); const cx = W / 2, cy = H * .5, R = Math.min(W * .36, H * .34), can = M.snow >= ngNeed(M) && M.balls.length < NG_BALLS, p = Math.min(1.32, S.spun);
-        const arc = (a, b2, col, w = 20) => { c.beginPath(); c.arc(cx, cy, R, -1.571 + a / 1.32 * 6.283, -1.571 + b2 / 1.32 * 6.283); c.strokeStyle = col; c.lineWidth = w; c.lineCap = "butt"; c.stroke(); };
-        arc(0, 1.32, "#0b1228", 28); arc(0, 1.32, "#31487a"); arc(.82, 1, "#ffc633"); arc(1, 1.2, "#3ddc84"); arc(1.2, 1.32, "#d42a20"); if (p > 0) { arc(0, p, "rgba(255,255,255,.55)"); const a = -1.571 + p / 1.32 * 6.283; c.beginPath(); c.arc(cx + Math.cos(a) * R, cy + Math.sin(a) * R, 14, 0, 7); c.fillStyle = "#fff"; c.fill(); c.strokeStyle = "#0b1228"; c.lineWidth = 4; c.stroke(); }
+        flakes(t); const cx = W / 2, cy = H * .5, R = Math.min(W * .36, H * .34), can = M.snow >= ngNeed(M) && M.balls.length < NG_BALLS, p = Math.min(1.32, S.spun), dr = S.roll.dir || 1, Z = ngZone(S.roll, now), at = v => -1.571 + dr * v / 1.32 * 6.283;
+        const arc = (a, b2, col, w = 20) => { c.beginPath(); c.arc(cx, cy, R, at(a), at(b2), dr < 0); c.strokeStyle = col; c.lineWidth = w; c.lineCap = "butt"; c.stroke(); };
+        arc(0, 1.32, "#0b1228", 28); arc(0, 1.32, "#31487a"); if (can && !S.wait) { arc(Z.y, Z.a, "#ffc633"); arc(Z.a, Z.b, "#3ddc84"); arc(Z.b, Z.z, "#d42a20"); } if (p > 0) { arc(0, p, "rgba(255,255,255,.55)"); const a = at(p); c.beginPath(); c.arc(cx + Math.cos(a) * R, cy + Math.sin(a) * R, 14, 0, 7); c.fillStyle = "#fff"; c.fill(); c.strokeStyle = "#0b1228"; c.lineWidth = 4; c.stroke(); }
         const gone = S.gone && now - S.gone.t < 500 ? (now - S.gone.t) / 500 : 1; if (gone < 1) ngBall(c, cx + W * .7 * gone, cy - Math.sin(gone * 3.14) * 70, R * .62 * (1 - gone * .5), S.gone.q);
         else if (now - S.puff < 700) ngSplat(c, cx, cy, (now - S.puff) / 700, 2);
         else if (can && !S.wait) { c.save(); c.translate(cx, cy); c.rotate(S.ang); const r = R * (.4 + .24 * Math.min(1, p)), wob = Math.max(0, 1 - p); { const a0 = c.globalAlpha; c.globalAlpha = 1; if (ngOk(NGA.paquet)) c.drawImage(NGA.paquet, -r * (1 + wob * .12), -r, r * 2 * (1 + wob * .12), r * 2); c.globalAlpha = Math.max(0, Math.min(1, (p - .45) / .4)); if (ngOk(NGA.boule)) c.drawImage(NGA.boule, -r, -r, r * 2, r * 2); c.globalAlpha = a0; } c.restore();
-          if (!S.drag && !p && idle()) { const a = t / 330; hand(cx + Math.cos(a) * R * .72, cy + Math.sin(a) * R * .72, 1); } if (p >= 1 && p <= 1.2) text("LÂCHE !", cx, cy, 34, "#3ddc84"); }
+          if (!S.drag && !p && idle()) { const a = dr * t / 330; hand(cx + Math.cos(a) * R * .72, cy + Math.sin(a) * R * .72, 1); } if (S.roll.dir) { /* la flèche du sens, à l'intérieur de l'anneau */ const q = R * .8, a0 = -1.571 + dr * (.25 + Math.sin(t / 420) * .1), a1 = a0 + dr * 1.15, hx = cx + Math.cos(a1) * q, hy = cy + Math.sin(a1) * q, tg = a1 + dr * 1.571; [["#0b1228", 13, 5], ["#ffc633", 7, 0]].forEach(([col, w, g]) => { c.strokeStyle = c.fillStyle = col; c.lineWidth = w; c.lineCap = "round"; c.beginPath(); c.arc(cx, cy, q, a0, a1, dr < 0); c.stroke(); c.save(); c.translate(hx, hy); c.rotate(tg); c.beginPath(); c.moveTo(17 + g, 0); c.lineTo(-3 - g * .6, -12 - g); c.lineTo(-3 - g * .6, 12 + g); c.closePath(); c.fill(); c.restore(); }); c.lineCap = "butt"; }
+          if (p >= Z.a && p <= Z.b) text("LÂCHE !", cx, cy, 34, "#3ddc84"); }
         else if (!can && !S.wait) text(M.snow < 1 ? `Plus de neige ! Appelle ${ngWho(M.post.pelle)}` : "Réserve pleine ! Touche pour encourager", cx, cy, 17, "#ffc633");
       } else if (S.mode === "guet" || S.mode === "voir") {
         const b = boxGuet(); ngChalet(c, b, M, t, { ghost: S.ghost, noNum: 1 }); flying(b, { x: W / 2, y: H + 20 });
@@ -7917,7 +7959,7 @@ MINI_UI.neige = {
       extras(now);
       if (now < S.noteT) text(S.note, W / 2, S.mode === "forme" ? H * .06 + 12 : S.mode === "pelle" ? H * .2 : S.mode === "tir" ? H * .655 : H * .5, 26, "#fff");
     };
-    raf = requestAnimationFrame(frame); this.dbg = () => ({ W, H, rest: rest(), wins: ngWins(boxTir()), mode: S.mode, box: boxTir(), spun: S.spun });
+    raf = requestAnimationFrame(frame); this.dbg = () => ({ W, H, rest: rest(), wins: ngWins(boxTir()), mode: S.mode, box: boxTir(), spun: S.spun, heap: S.heap, roll: S.roll, zone: ngZone(S.roll, performance.now()), dig: S.dig });
     let beat = 0; const iv = setInterval(() => { const M = ready(), tm = el.querySelector(".btimer"), sw = el.querySelector("#ngswap"); if (!M || !tm) return; const left = M.end - hostNow(); tm.textContent = mmss(left); tm.classList.toggle("urgent", left < 15000); if (left < 15000 && Date.now() - beat > 1000) { beat = Date.now(); play("tick", { vol: .25, rate: .7 }); }
       const s = Math.ceil((M.rotMs - (hostNow() - M.rotAt)) / 1000), on = phoneIds().length > 1 && s > 0 && s <= 4 && left > s * 1000 + 6000; sw.hidden = !on; if (on && lastS !== s) { lastS = s; sw.textContent = `On change de poste dans ${s}…`; play("tick", { vol: .3 }); } }, 200);
     miniClean.push(() => { cancelAnimationFrame(raf); clearInterval(iv); });
@@ -8011,7 +8053,7 @@ const MAC = {
   cur: ["Pompe à guimauve", "Débit de sauce", "Force du pet", "Taux de paillettes", "Pression du slip", "Niveau de bêtise"],
   tir: ["Cloche à dinde", "Chasse d'eau", "Corde du bourdon", "Queue du renard", "Frein à traîneau", "Barbe du Père Noël"]
 };
-const MAC_EV = { secoue: ["TOUS : SECOUEZ !", "Secoue ton téléphone"], doigt: ["TOUS : UN DOIGT !", "Garde le doigt appuyé sur l'écran"], retourne: ["TOUS : À L'ENVERS !", "Pose ton téléphone face contre la table"] };
+const MAC_EV = { secoue: ["TOUS : SECOUEZ !", "Secoue ton téléphone"], tape: ["TOUS : TAPEZ !", "Tapote l'écran 15 fois, le plus vite possible"], doigt: ["TOUS : UN DOIGT !", "Garde le doigt appuyé sur l'écran"], retourne: ["TOUS : À L'ENVERS !", "Pose ton téléphone face contre la table"] };
 const macGoal = m => Math.max(2, m.nph) * lvl3(m, 4, 6, 8), macHeat = m => lvl3(m, 8, 6, 5), macMs = m => lvl3(m, 17000, 12000, 8500);
 function macOrder(m, id, now) {
   const on = e2on(), oth = on.filter(x => x !== id), used = new Set(Object.entries(m.ord).filter(([k, o]) => k !== id && o).map(([, o]) => o.to + o.i)), L = [];
@@ -8028,7 +8070,7 @@ e2add("machine", { title: "La machine à jouets", need: 2, pitch: "La machine de
   go(m, now) { m.start = now + E2_IN; },
   tick(m, now) {
     if (now < m.start) return false; let ch = false;
-    if (m.ev) { const left = e2on().filter(id => !m.ev.done[id]); if (!left.length || now > m.ev.until) { if (left.length) { m.heat++; m.last = { n: (m.last ? m.last.n : 0) + 1, ok: false, ev: 1 }; } else { m.ok += 2; m.last = { n: (m.last ? m.last.n : 0) + 1, ok: true, ev: 1 }; } m.ev = null; ch = true; } }
+    if (m.ev) { const left = e2on().filter(id => !m.ev.done[id]); if (!left.length || now > m.ev.until) { if (left.length) { m.heat++; m.last = { n: (m.last ? m.last.n : 0) + 1, ok: false, ev: 1 }; } else { m.ok += 2; m.last = { n: (m.last ? m.last.n : 0) + 1, ok: true, ev: 1 }; } m.ev = null; ch = true; /* Grelot en profite pour déplacer les commandes de chacun */ m.mix = (m.mix || 0) + 1; Object.keys(m.ctl).forEach(id => { const L = m.ctl[id], t = mshuf(Math.random, L.map((_, i) => i)); if (t.every((v, i) => v === i)) t.reverse(); m.ctl[id] = t.map(i => ({ ...L[i], h: (L[i].h + i) % 5 })).map((c, i) => ({ ...c, h: (c.h - i + 10) % 5 })); }); } }
     if (!m.ev) e2on().forEach(id => { const o = m.ord[id]; if (o && now > o.until) { m.heat++; m.last = { n: (m.last ? m.last.n : 0) + 1, ok: false, for: id }; m.ord[id] = null; ch = true; } if (!m.ord[id]) { macOrder(m, id, now); ch = true; } });
     if (m.heat >= macHeat(m)) return miniEnd(false); if (m.ok >= macGoal(m)) return miniEnd(true); return ch;
   },
@@ -8040,33 +8082,34 @@ e2add("machine", { title: "La machine à jouets", need: 2, pitch: "La machine de
     const hit = Object.keys(m.ord).filter(id => { const o = m.ord[id]; return o && o.to === from && o.i === d.i && (C.t === "btn" || C.t === "tir" || o.v === C.v); });
     hit.forEach(id => { m.ok++; m.made = [...(m.made || []).filter(x => x !== m.ord[id].name), m.ord[id].name].slice(-3); m.last = { n: (m.last ? m.last.n : 0) + 1, ok: true, for: id, by: from }; m.ord[id] = null; });
     if (m.ok >= macGoal(m)) return miniEnd(true);
-    if (hit.length && Math.floor(m.ok / 7) > m.evn) { m.evn = Math.floor(m.ok / 7); const K = ["secoue", "doigt", "retourne"]; m.ev = { k: K[(m.evn + (G.seed || 0)) % 3], until: now + 9000, done: {}, n: m.evn }; Object.keys(m.ord).forEach(id => { m.ord[id] = null; }); }
+    if (hit.length && Math.floor(m.ok / 7) > m.evn) { m.evn = Math.floor(m.ok / 7); const K = ["secoue", "doigt", "retourne", "tape"].filter(x => x !== m.ev0); m.ev0 = K[Math.floor(Math.random() * K.length)]; m.ev = { k: m.ev0, until: now + 9000, done: {}, n: m.evn }; Object.keys(m.ord).forEach(id => { m.ord[id] = null; }); }
     else hit.forEach(id => macOrder(m, id, now)); return true;
   }
 }, e2Ui({
   brief: m => ({ ic: MI.remote, t: "Crie, écoute, appuie !", x: bst(1, "Un <b>ordre</b> s'affiche en haut. Le bouton est presque toujours <b>chez un autre</b> : crie-le !") + bst(2, "Tends l'oreille : les autres crient des ordres <b>pour toi</b>.") + bst(3, "<b>TOUS</b> clignote ? Tout le monde fait le geste en même temps.") + bst(4, `Un ordre oublié chauffe la chaudière. À ${macHeat(m)}, elle explose.`) }),
   mount(el, m) {
     const b = e2Stage(el, m, "machine", ART2.bg.machine), S = this.S = { ord: 0, last: m.last ? m.last.n : 0 };
-    b.innerHTML = `<div class="mac-ord" id="mord"></div><div class="mac-grid">${(m.ctl[LS.id] || []).map((c, i) => `<div class="mac-c t-${c.t}" data-i="${i}" style="--h:${["#ff5a4e", "#ffc633", "#3ddc84", "#4aa8ff", "#c77dff"][(c.h + i) % 5]}"><b>${c.n}</b><div class="mac-k">${c.t === "btn" ? `<button class="kb" data-v="1" aria-label="${c.n}"><i></i></button>` : c.t === "lev" ? `<button class="kl" data-v="1" aria-label="${c.n}"><i></i><u>I</u><u>0</u></button>` : c.t === "cur" ? `<div class="kc">${[1, 2, 3, 4].map(v => `<button data-v="${v}">${v}</button>`).join("")}</div>` : `<button class="kt" data-v="1" aria-label="Tirer : ${c.n}"><i></i></button>`}</div></div>`).join("")}</div><div class="mac-ev" id="mev" hidden></div>`;
+    const grid = m => { b.querySelector(".mac-grid").innerHTML = (m.ctl[LS.id] || []).map((c, i) => `<div class="mac-c t-${c.t}" data-i="${i}" style="--h:${["#ff5a4e", "#ffc633", "#3ddc84", "#4aa8ff", "#c77dff"][(c.h + i) % 5]}"><b>${c.n}</b><div class="mac-k">${c.t === "btn" ? `<button class="kb" data-v="1" aria-label="${c.n}"><i></i></button>` : c.t === "lev" ? `<button class="kl" data-v="1" aria-label="${c.n}"><i></i><u>I</u><u>0</u></button>` : c.t === "cur" ? `<div class="kc">${[1, 2, 3, 4].map(v => `<button data-v="${v}">${v}</button>`).join("")}</div>` : `<button class="kt" data-v="1" aria-label="Tirer : ${c.n}"><i></i></button>`}</div></div>`).join(""); wire(); };
+    b.innerHTML = `<div class="mac-ord" id="mord"></div><div class="mac-grid"></div><div class="mac-ev" id="mev" hidden></div>`;
     b.addEventListener("pointerdown", e => { const k = e.target.closest("[data-v]"), c = e.target.closest(".mac-c"); if (!k || !c || k.closest(".kt")) return; const i = +c.dataset.i, t = G.mini.ctl[LS.id][i].t; k.classList.remove("hit"); void k.offsetWidth; k.classList.add("hit"); play(t === "lev" ? "toggle" : "select", { vol: .6, rate: .9 + i * .12 }); buzz(18); intent("mac", { i, v: +k.dataset.v }); });
     /* La cordelette : il faut vraiment tirer */
-    b.querySelectorAll(".kt").forEach(k => { let y0 = null, ok = false; const set = v => k.style.setProperty("--d", v + "px"); k.addEventListener("pointerdown", e => { y0 = e.clientY; ok = false; k.setPointerCapture(e.pointerId); }); k.addEventListener("pointermove", e => { if (y0 == null) return; const v = Math.max(0, Math.min(46, e.clientY - y0)); set(v); if (v > 34 && !ok) { ok = true; bell(740, 0, .12); buzz([20, 30, 40]); intent("mac", { i: +k.closest(".mac-c").dataset.i, v: 1 }); } }); const up = () => { y0 = null; set(0); }; k.addEventListener("pointerup", up); k.addEventListener("pointercancel", up); });
+    const wire = () => { b.querySelectorAll(".kt").forEach(k => { let y0 = null, ok = false; const set = v => k.style.setProperty("--d", v + "px"); k.addEventListener("pointerdown", e => { y0 = e.clientY; ok = false; k.setPointerCapture(e.pointerId); }); k.addEventListener("pointermove", e => { if (y0 == null) return; const v = Math.max(0, Math.min(46, e.clientY - y0)); set(v); if (v > 34 && !ok) { ok = true; bell(740, 0, .12); buzz([20, 30, 40]); intent("mac", { i: +k.closest(".mac-c").dataset.i, v: 1 }); } }); const up = () => { y0 = null; set(0); }; k.addEventListener("pointerup", up); k.addEventListener("pointercancel", up); }); }; S.mix = m.mix || 0; grid(m); this.grid = grid;
     /* Les gestes de groupe */
     const evDone = () => { const M = G && G.mini; if (M && M.ev && !M.ev.done[LS.id] && !S.sent) { S.sent = true; play("found", { vol: .6 }); buzz(60); intent("macev", {}); } };
     let q = 0, la = null, hold = 0; const mo = e => { const M = G && G.mini, a = e.accelerationIncludingGravity; if (!M || !M.ev || !a || a.x == null) return; if (M.ev.k === "secoue") { if (la) q += Math.abs(a.x - la[0]) + Math.abs(a.y - la[1]) + Math.abs(a.z - la[2]); la = [a.x, a.y, a.z]; if (q > 260) { q = 0; evDone(); } } if (M.ev.k === "retourne") { if (a.z < -7.5) { if (++hold > 12) { hold = 0; evDone(); } } else hold = 0; } };
     addEventListener("devicemotion", mo); const ev = b.querySelector("#mev"); let ht = 0, taps = 0;
-    ev.addEventListener("pointerdown", () => { const M = G.mini; if (!M.ev) return; if (M.ev.k === "doigt") { ev.classList.add("held"); ht = setTimeout(evDone, 1300); } else if (hostNow() > M.ev.until - 6500) { if (++taps >= (M.ev.k === "secoue" ? 8 : 3)) evDone(); ev.classList.toggle("tapped"); buzz(10); } });
+    ev.addEventListener("pointerdown", () => { const M = G.mini; if (!M.ev) return; if (M.ev.k === "doigt") { ev.classList.add("held"); ht = setTimeout(evDone, 1300); } else if (M.ev.k === "tape") { play("tick", { vol: .5, rate: 1 + taps * .05 }); buzz(12); ev.classList.toggle("tapped"); if (++taps >= 15) evDone(); } else if (hostNow() > M.ev.until - 6500) { if (++taps >= (M.ev.k === "secoue" ? 8 : 3)) evDone(); ev.classList.toggle("tapped"); buzz(10); } });
     ["pointerup", "pointercancel"].forEach(n => ev.addEventListener(n, () => { clearTimeout(ht); ev.classList.remove("held"); })); this.reset = () => { q = 0; la = null; hold = 0; taps = 0; S.sent = false; };
     let raf = 0; const bar = () => { raf = requestAnimationFrame(bar); const M = G && G.mini, o = M && M.ord && M.ord[LS.id], e = b.querySelector("#mord i"); if (o && e) { const p = Math.max(0, (o.until - hostNow()) / (o.until - o.at)); e.style.transform = `scaleX(${p})`; e.parentElement.classList.toggle("hot", p < .33); } }; bar();
     miniClean.push(() => { removeEventListener("devicemotion", mo); cancelAnimationFrame(raf); clearTimeout(ht); });
   },
   update(el, m) {
-    if (m.result) return; const b = el.querySelector("#e2b"), S = this.S; if (!b || !S) return; const o = m.ord[LS.id];
+    if (m.result) return; const b = el.querySelector("#e2b"), S = this.S; if (!b || !S) return; const o = m.ord[LS.id]; if ((m.mix || 0) !== S.mix) { S.mix = m.mix; this.grid(m); e2Pop(b, b.clientWidth / 2, b.clientHeight * .5, "TOUT A BOUGÉ !"); play("glitch", { vol: .35 }); }
     setHTML(el.querySelector("#e2score"), `<span class="mac-j">${ITEMS.nounours ? `<img src="${ITEMS.nounours}" alt="">` : ""}<b>${m.ok}</b>/${macGoal(m)}</span><span class="mac-h" aria-label="Chaleur ${m.heat} sur ${macHeat(m)}">${Array.from({ length: macHeat(m) }, (_, i) => `<u class="${i < m.heat ? "on" : ""}"></u>`).join("")}</span>`);
     el.querySelector(".e2").style.setProperty("--heat", (m.heat / macHeat(m)).toFixed(2));
     if (o && S.ord !== o.n) { S.ord = o.n; const oe = b.querySelector("#mord"); oe.innerHTML = `<small>CRIE :</small><b>${o.t === "lev" ? (o.v ? "ALLUME" : "ÉTEINS") + "<br>" : o.t === "tir" ? "TIRE<br>" : ""}${esc(nb(o.name))}${o.t === "cur" ? ` <em>sur ${o.v}</em>` : ""}</b><span><i></i></span>`; oe.classList.remove("new"); void oe.offsetWidth; oe.classList.add("new"); } else if (!o && !m.ev) setHTML(b.querySelector("#mord"), hostNow() < m.start ? "<small>Attention…</small>" : "");
     (m.ctl[LS.id] || []).forEach((c, i) => { const e = b.querySelector(`.mac-c[data-i="${i}"]`); if (c.t === "lev") e.classList.toggle("on", !!c.v); if (c.t === "cur") e.querySelectorAll("[data-v]").forEach(x => x.classList.toggle("on", +x.dataset.v === c.v)); });
-    const ev = b.querySelector("#mev"); if (m.ev) { if (S.ev !== m.ev.n) { S.ev = m.ev.n; S.ord = 0; this.reset(); play("glitch", { vol: .5 }); buzz([80, 50, 80, 50, 80]); } const d = m.ev.done[LS.id], left = e2on().filter(id => !m.ev.done[id]); ev.hidden = false; setHTML(ev, d ? `<b>BIEN !</b><p>On attend ${left.map(pname).join(", ") || "…"}</p>` : `<b>${MAC_EV[m.ev.k][0]}</b><div class="evp ev-${m.ev.k}"><i></i></div><p>${MAC_EV[m.ev.k][1]}</p>${m.ev.k !== "doigt" ? "<small>Rien ne se passe ? Tapote l'écran.</small>" : ""}`); } else ev.hidden = true;
+    const ev = b.querySelector("#mev"); if (m.ev) { if (S.ev !== m.ev.n) { S.ev = m.ev.n; S.ord = 0; this.reset(); play("glitch", { vol: .5 }); buzz([80, 50, 80, 50, 80]); } const d = m.ev.done[LS.id], left = e2on().filter(id => !m.ev.done[id]); ev.hidden = false; setHTML(ev, d ? `<b>BIEN !</b><p>On attend ${left.map(pname).join(", ") || "…"}</p>` : `<b>${nb(MAC_EV[m.ev.k][0])}</b><div class="evp ev-${m.ev.k}"><i></i></div><p>${MAC_EV[m.ev.k][1]}</p>${m.ev.k !== "doigt" && m.ev.k !== "tape" ? "<small>Rien ne se passe ? Tapote l'écran.</small>" : ""}`); } else ev.hidden = true;
     if (m.last && m.last.n !== S.last) { S.last = m.last.n; const e = el.querySelector(".e2"); e.classList.remove("good", "shake"); void e.offsetWidth; if (m.last.ok) { e.classList.add("good"); play("found", { vol: m.last.by === LS.id || m.last.for === LS.id ? .6 : .2 }); } else { e.classList.add("shake"); play("fuite", { vol: .6 }); buzz(160); } }
   },
   reveal: m => `<p>${m.result === "win" ? `La machine repart : ${m.ok} ordres exécutés !` : `La chaudière a explosé après ${m.ok} ordre${m.ok > 1 ? "s" : ""} sur ${macGoal(m)}.`}</p>`
@@ -8080,6 +8123,10 @@ e2add("machine", { title: "La machine à jouets", need: 2, pitch: "La machine de
 const TR_R = { 2: ["pilote", "vigie"], 3: ["pilote", "vigie", "livreur"], 4: ["pilote", "vigie", "livreur", "lanterne"] };
 const TR_N = { pilote: "PILOTE", vigie: "VIGIE", livreur: "LIVREUR", lanterne: "LANTERNE" };
 const TR_H = { pilote: "Penche ton téléphone à gauche et à droite. Tu vois mal : écoute la vigie !", vigie: "Crie où passer ! Et TOUCHE les oies pour les chasser.", livreur: "Guide le pilote vers la cheminée, puis lâche le cadeau pile au-dessus.", lanterne: "Secoue ton téléphone (ou frotte) : ta lumière aide le pilote à voir." };
+/* Chaque changement de poste amène une surprise (jamais au départ) */
+const TR_W = { village: ["LE VILLAGE !", "Plein de cheminées : préparez les cadeaux !"], oies: ["LES OIES !", "Un vol d'oies arrive : vigie, chasse-les !"], vent: ["LE VENT !", "Il pousse le traîneau : penche du côté opposé !"], orage: ["L'ORAGE !", "Beaucoup de nuages : criez la bonne direction !"] };
+const TR_MIX = { calme: k => (k % 3 === 1 ? "chem" : k % 4 === 3 ? "oie" : "orage"), village: k => (k % 2 ? "chem" : k % 4 === 2 ? "oie" : "orage"), oies: k => (k % 3 === 1 ? "chem" : k % 3 === 2 ? "oie" : k % 2 ? "oie" : "orage"), orage: k => (k % 4 === 1 ? "chem" : "orage") };
+const trWind = (m, s, t) => { const w = (m.wx || [])[s]; return w && w.k === "vent" ? w.d * (.3 + .16 * Math.sin(t * 1.4)) * (m.easy ? .6 : 1) : 0; };
 const trSeg = m => Math.max(0, Math.min(m.segs - 1, Math.floor((hostNow() - m.start) / m.segMs)));
 const trRole = (m, id, s) => { const L = TR_R[Math.min(4, m.ids.length)] || TR_R[2], k = (m.ids.indexOf(id) - s + m.ids.length * 9) % m.ids.length; return L[k] || "vigie"; };
 e2add("traineau", { title: "Le traîneau fou", need: 2, pitch: "Le pilote ne voit rien, la vigie voit tout, et il y a des cadeaux à livrer. Penchez, criez, lâchez !" }, {
@@ -8087,8 +8134,8 @@ e2add("traineau", { title: "Le traîneau fou", need: 2, pitch: "Le pilote ne voi
     const n = Math.min(4, ph.length); Object.assign(m, { ids: [...ph], segs: n, segMs: FAST ? 5000 : 19000, hits: 0, out: {}, gifts: 0, miss: 0, last: null, r0: Math.floor(r() * 1e9) });
   },
   go(m, now) {
-    const r = mkRng(m.r0), gap = lvl3(m, 2.5, 2, 1.55), D = m.segMs / 1000; m.start = now + E2_IN; m.end2 = m.start + m.segs * m.segMs; m.obs = []; m.lives = lvl3(m, 7, 5, 3);
-    for (let s = 0; s < m.segs; s++) { const t0 = s * D + 3.2, t1 = (s + 1) * D - 1.6; let k = 0, px = 9; for (let t = t0; t < t1; t += gap, k++) { const kind = k % 3 === 1 ? "chem" : k % 4 === 3 ? "oie" : "orage"; let x; do x = [-.72, -.36, 0, .36, .72][Math.floor(r() * 5)]; while (x === px); px = x; m.obs.push({ t: +t.toFixed(2), x, k: kind }); } }
+    const r = mkRng(m.r0), gap = lvl3(m, 2.5, 2, 1.55), D = m.segMs / 1000; m.start = now + E2_IN; m.end2 = m.start + m.segs * m.segMs; m.obs = []; m.lives = lvl3(m, 7, 5, 3); { const L = mshuf(r, Object.keys(TR_W)); m.wx = Array.from({ length: m.segs }, (_, i) => (i ? { k: L[(i - 1) % L.length], d: r() < .5 ? -1 : 1 } : null)); }
+    for (let s = 0; s < m.segs; s++) { const t0 = s * D + 3.2, t1 = (s + 1) * D - 1.6; let k = 0, px = 9; for (let t = t0; t < t1; t += gap, k++) { const kind = (TR_MIX[(m.wx[s] || {}).k] || TR_MIX.calme)(k); let x; do x = [-.72, -.36, 0, .36, .72][Math.floor(r() * 5)]; while (x === px); px = x; m.obs.push({ t: +t.toFixed(2), x, k: kind }); } }
     m.chims = m.obs.filter(o => o.k === "chem").length; m.goal = Math.max(1, Math.round(m.chims * lvl3(m, .3, .42, .6)));
   },
   tick(m, now) {
@@ -8123,13 +8170,13 @@ e2add("traineau", { title: "Le traîneau fou", need: 2, pitch: "Le pilote ne voi
     const mo = e => { const a = e.accelerationIncludingGravity; if (!a || a.x == null) return; if (la) S.shake += (Math.abs(a.x - la[0]) + Math.abs(a.y - la[1])) / 420; la = [a.x, a.y]; }; addEventListener("devicemotion", mo);
     const frame = () => {
       raf = requestAnimationFrame(frame); const M = G && G.mini; if (!M || M.kind !== "traineau" || !cv.isConnected) return; size(); if (!W) return; const now = performance.now(), dl = Math.min(.05, (now - pt) / 1000); pt = now; const t = (hostNow() - M.start) / 1000, sg = trSeg(M), R = trRole(M, LS.id, sg), n = M.ids.length;
-      if (S.seg !== sg) { const was = S.seg; S.seg = sg; Tilt.base = null; S.light = .6; S.rl = .6; b.querySelector("#trr").textContent = TR_N[R]; b.querySelector("#trr").className = "tr-role r-" + R; b.querySelector("#trh").textContent = R === "vigie" && n === 2 ? "Guide le pilote, TOUCHE les oies, et lâche les cadeaux sur les cheminées !" : TR_H[R]; b.querySelector("#trd").hidden = !(R === "livreur" || (R === "vigie" && n === 2)); if (was >= 0 && !M.result) { bigWord(TR_N[R] + " !", ""); play("open", { vol: .7 }); buzz([50, 50, 50]); } }
+      if (S.seg !== sg) { const was = S.seg; S.seg = sg; Tilt.base = null; S.light = .6; S.rl = .6; b.querySelector("#trr").textContent = TR_N[R]; b.querySelector("#trr").className = "tr-role r-" + R; b.querySelector("#trh").textContent = R === "vigie" && n === 2 ? "Guide le pilote, TOUCHE les oies, et lâche les cadeaux sur les cheminées !" : TR_H[R]; b.querySelector("#trd").hidden = !(R === "livreur" || (R === "vigie" && n === 2)); if (was >= 0 && !M.result) { { const w = TR_W[((M.wx || [])[sg] || {}).k]; bigWord(TR_N[R] + " !", w ? `<b class="trw">${w[0]}</b> ${w[1]}` : ""); } play("open", { vol: .7 }); buzz([50, 50, 50]); } }
       if (M.result) return;
-      if (R === "pilote") { const g = S.dragx != null ? (S.dragx / W * 2 - 1) * 1.15 : Tilt.on ? Tilt.g[0] : S.kx || 0; S.tx = Math.max(-1, Math.min(1, g)); if (now - S.sent > 150) { S.sent = now; live("trx", { x: +S.tx.toFixed(2) }); } M.obs.forEach((o, i) => { if (o.k === "orage" && !M.out[i] && !S.done[i] && t > o.t) { S.done[i] = 1; if (t < o.t + .5 && Math.abs(o.x - S.x) < .3) intent("trhit", { i }); } }); }
+      if (R === "pilote") { const g = S.dragx != null ? (S.dragx / W * 2 - 1) * 1.15 : Tilt.on ? Tilt.g[0] : S.kx || 0; S.tx = Math.max(-1, Math.min(1, g + trWind(M, sg, t))); if (now - S.sent > 150) { S.sent = now; live("trx", { x: +S.tx.toFixed(2) }); } M.obs.forEach((o, i) => { if (o.k === "orage" && !M.out[i] && !S.done[i] && t > o.t) { S.done[i] = 1; if (t < o.t + .5 && Math.abs(o.x - S.x) < .3) intent("trhit", { i }); } }); }
       if (R === "lanterne") { S.light = Math.min(1, S.light + S.shake * .5) - dl * .16; S.light = Math.max(0, S.light); S.rl = S.light; if (now - S.sent > 280) { S.sent = now; live("trl", { v: +S.light.toFixed(2) }); } } S.shake = 0;
       const ox = S.x; S.x += (S.tx - S.x) * Math.min(1, dl * 7); S.vx += ((S.x - ox) / Math.max(dl, .001) - S.vx) * .15; const cvx = S.kick ? Math.sin(now / 22) * S.kick : 0; if (S.kick) S.kick = Math.max(0, S.kick - dl * 26);
       const bg = e2pic(ART2.bg.ciel); c.save(); c.translate(cvx, 0); if (bg.naturalWidth) { const k = Math.max(W * 1.2 / 640, H * 1.04 / 960); c.drawImage(bg, (W - 640 * k) / 2 - S.x * W * .09, (H - 960 * k) * .5 + Math.sin(now / 900) * 4, 640 * k, 960 * k); }
-      c.strokeStyle = "rgba(255,255,255,.75)"; c.lineCap = "round"; flakes.forEach(f => { f.d += dl * f.v * .62; if (f.d > 1) f.d -= 1; const z = f.d * f.d, r0 = z * H * .75, r1 = (z + .025 * f.v) * H * .75; c.lineWidth = 1 + z * 3; c.globalAlpha = Math.min(1, z * 3); c.beginPath(); c.moveTo(W / 2 + Math.cos(f.a) * r0, H * .4 + Math.sin(f.a) * r0); c.lineTo(W / 2 + Math.cos(f.a) * r1, H * .4 + Math.sin(f.a) * r1); c.stroke(); }); c.globalAlpha = 1;
+      c.strokeStyle = "rgba(255,255,255,.75)"; c.lineCap = "round"; const wd = trWind(M, sg, t) * W * .5; flakes.forEach(f => { f.d += dl * f.v * .62; if (f.d > 1) f.d -= 1; const z = f.d * f.d, r0 = z * H * .75, r1 = (z + .025 * f.v) * H * .75; c.lineWidth = 1 + z * 3; c.globalAlpha = Math.min(1, z * 3); c.beginPath(); c.moveTo(W / 2 + Math.cos(f.a) * r0, H * .4 + Math.sin(f.a) * r0); c.lineTo(W / 2 + Math.cos(f.a) * r1 + wd * z, H * .4 + Math.sin(f.a) * r1); c.stroke(); }); c.globalAlpha = 1;
       const vis = n < 4 ? 1.25 : .45 + S.rl * 1.5, all = R === "vigie", gift = R === "livreur" || (all && n === 2);
       M.obs.map((o, i) => [o, i]).filter(([o, i]) => o.t - t < 4.6 && o.t - t > -.3 && (!M.out[i] || o.k === "chem")).sort((a, z) => z[0].t - a[0].t).forEach(([o, i]) => {
         const dt = o.t - t; let al = Math.min(1, (4.6 - dt) * 2); if (o.k === "chem") { if (!gift) return; } else if (!all) { if (R === "livreur" || dt > vis) return; al = Math.min(1, (vis - dt) * 2.4); } if (S.done["o" + i]) return;
@@ -8161,11 +8208,11 @@ e2add("grenier", { title: "Le grenier en pagaille", need: 2, pitch: "Chacun a se
   go(m, now) {
     const r = mkRng(m.r0), K = mshuf(r, GR_K), N = lvl3(m, 5, 6, 8), n = m.ids.length; let q = 0; m.N = N; m.own = {}; m.ids.forEach(id => { for (let i = 0; i < N; i++) { const k = K[q++ % K.length]; m.own[k] = id; m.pos[k] = i; } }); m.at2 = { ...m.own };
     m.start = now + E2_IN; m.lookEnd = m.start + (FAST ? 800 : lvl3(m, 13000, 11000, 9000)); m.dark = m.lookEnd + (FAST ? 300 : 3600); m.maxErr = lvl3(m, 6, 4, 3); m.phEnd = m.lookEnd; m.lose = lvl3(m, 2, 3, 4);
-    m.end2 = m.dark + (FAST ? 20000 : lvl3(m, 130000, 95000, 75000)); m.n = n;
+    m.end2 = m.dark + (FAST ? 20000 : lvl3(m, 130000, 95000, 75000)); m.n = n; m.raid = !FAST && !m.easy && r() < .6;
   },
-  shuffle(m) {
-    const r = Math.random, give = {}, all = []; m.ids.forEach(id => { give[id] = mshuf(r, Object.keys(m.own).filter(k => m.own[k] === id)).slice(0, m.lose); give[id].forEach(k => all.push(k)); });
-    let deal = null; for (let t = 0; t < 400 && !deal; t++) { const L = mshuf(r, all), D = {}; let ok = true; m.ids.forEach((id, i) => { const h = L.slice(i * m.lose, (i + 1) * m.lose); if (h.some(k => m.own[k] === id)) ok = false; D[id] = h; }); if (ok) deal = D; }
+  shuffle(m, lose = m.lose) {
+    const r = Math.random, give = {}, all = []; m.ids.forEach(id => { give[id] = mshuf(r, Object.keys(m.own).filter(k => m.own[k] === id && m.at2[k] === id)).slice(0, lose); give[id].forEach(k => all.push(k)); });
+    let deal = null; for (let t = 0; t < 400 && !deal; t++) { const L = mshuf(r, all), D = {}; let ok = true; m.ids.forEach((id, i) => { const h = L.slice(i * lose, (i + 1) * lose); if (h.some(k => m.own[k] === id)) ok = false; D[id] = h; }); if (ok) deal = D; }
     if (!deal) { deal = {}; m.ids.forEach((id, i) => { deal[m.ids[(i + 1) % m.ids.length]] = give[id]; }); }
     Object.entries(deal).forEach(([id, L]) => L.forEach(k => { m.at2[k] = id; })); m.ids.forEach(id => { mshuf(r, Object.keys(m.at2).filter(k => m.at2[k] === id)).forEach((k, i) => { m.pos[k] = i; }); });
   },
@@ -8176,7 +8223,9 @@ e2add("grenier", { title: "Le grenier en pagaille", need: 2, pitch: "Chacun a se
   },
   intent(m, from, k, d) {
     if (k !== "grgive" || m.ph !== "rendre" || m.at2[d.k] !== from || !m.ids.includes(d.to) || d.to === from) return false; const n = (m.last ? m.last.n : 0) + 1;
-    if (m.own[d.k] === d.to) { m.at2[d.k] = d.to; m.last = { n, ok: true, k: d.k, by: from, to: d.to }; if (Object.keys(m.own).every(x => m.own[x] === m.at2[x])) return miniEnd(true); return true; }
+    if (m.own[d.k] === d.to) { m.at2[d.k] = d.to; m.last = { n, ok: true, k: d.k, by: from, to: d.to }; const left = Object.keys(m.own).filter(x => m.own[x] !== m.at2[x]).length; if (!left) return miniEnd(true);
+      /* Presque fini ? Il arrive que Grelot repasse et échange encore un objet par personne */
+      if (m.raid && left <= Math.ceil(m.ids.length / 2)) { m.raid = false; m.raided = 1; m.ph = "noir"; this.shuffle(m, 1); m.dark = Date.now() + 3600; m.end2 += 3600 + 9000 * m.ids.length; } return true; }
     m.err++; m.last = { n, ok: false, k: d.k, by: from, to: d.to, mine: m.own[d.k] === from }; if (m.err >= m.maxErr) return miniEnd(false); return true;
   }
 }, e2Ui({
@@ -8196,7 +8245,7 @@ e2add("grenier", { title: "Le grenier en pagaille", need: 2, pitch: "Chacun a se
     setHTML(el.querySelector("#e2score"), m.ph === "rendre" ? `<span><b>${bad}</b> objet${bad > 1 ? "s" : ""} à rendre</span><span class="tr-l">${Array.from({ length: m.maxErr }, (_, i) => `<u class="${i < m.maxErr - m.err ? "on" : ""}"></u>`).join("")}</span>` : `<span>${m.ph === "voir" ? "Apprends tout par cœur !" : ""}</span>`);
     setHTML(b.querySelector("#grw"), m.ph === "rendre" ? m.ids.filter(id => id !== LS.id).map(id => `<button data-to="${esc(id)}"><span class="pf">${pface(id)}</span><b>${pname(id)}</b></button>`).join("") : "");
     setHTML(b.querySelector("#grs"), m.ph === "voir" ? "Voici TES objets" : m.ph === "rendre" ? "Pas à toi ? Glisse-le sur son propriétaire." : "");
-    if (m.ph !== S.ph) { const was = S.ph; S.ph = m.ph; const d = b.querySelector("#grd"); d.hidden = m.ph !== "noir"; if (m.ph === "noir") { play("coupure", { vol: .8 }); buzz([100, 60, 100]); setTimeout(() => play("glitch", { vol: .3 }), 900); } if (m.ph === "rendre" && was) { play("open", { vol: .7 }); buzz(60); S.sig = ""; } }
+    if (m.ph !== S.ph) { const was = S.ph; S.ph = m.ph; const d = b.querySelector("#grd"); d.hidden = m.ph !== "noir"; if (m.ph === "noir") { d.querySelector("b").textContent = m.raided ? "ENCORE MOI !" : "HI HI HI !"; play("coupure", { vol: .8 }); buzz([100, 60, 100]); setTimeout(() => play("glitch", { vol: .3 }), 900); } if (m.ph === "rendre" && was) { play("open", { vol: .7 }); buzz(60); S.sig = ""; } }
     const sig = m.ph + mine.join(); if (S.sig !== sig && m.ph !== "noir") { const old = new Set((S.mine || [])); S.sig = sig; S.mine = mine; b.querySelector("#grb").innerHTML = [0, 1, 2].map(r => `<div class="gr-row">${mine.filter((_, i) => i % 3 === r).map(k => `<button class="gr-i${m.ph === "rendre" && !old.has(k) && m.last && m.last.k === k ? " in" : ""}" data-k="${k}" style="--d:${(m.pos[k] * .05).toFixed(2)}s"><img src="${ITEMS[k]}" alt="${k.replace("_", " ")}" draggable="false"></button>`).join("")}</div>`).join(""); }
     if (m.last && m.last.n !== S.last) { S.last = m.last.n; if (m.last.ok) { play("found", { vol: m.last.to === LS.id || m.last.by === LS.id ? .7 : .25 }); if (m.last.to === LS.id) { buzz(40); e2Pop(b, b.clientWidth / 2, b.clientHeight * .4, "IL EST REVENU !"); } } else { play("error", { vol: .6 }); const e = el.querySelector(".e2"); e.classList.remove("shake"); void e.offsetWidth; e.classList.add("shake"); if (m.last.by === LS.id) { buzz(160); e2Pop(b, b.clientWidth / 2, b.clientHeight * .4, m.last.mine ? "MAIS IL EST À TOI !" : "PAS À LUI !", "bad"); } } }
   },
@@ -8210,16 +8259,17 @@ e2add("grenier", { title: "Le grenier en pagaille", need: 2, pitch: "Chacun a se
 const TB_WHY = {
   cote: ["ils se racontent des blagues", "il faut bien quelqu'un pour couper la viande", "ils partagent la même serviette", "sinon, ça boude", "c'est la tradition depuis 1987"],
   loin: ["la dernière fois, ça a fini en bataille de purée", "ça pique les frites", "ça chante trop fort", "ça ronfle entre les plats", "ça souffle les bougies des autres"],
+  une: ["pour se lancer des petits pois par-dessus", "assez près pour parler, trop loin pour piquer les frites", "c'est la distance de sécurité", "il faut un arbitre au milieu"],
   face: ["pour le concours de grimaces", "pour surveiller le fromage", "pour se faire des clins d'œil", "pour la bataille de pouces"]
 };
 const tbDist = (S, a, b) => { const d = Math.abs(S.indexOf(a) - S.indexOf(b)); return Math.min(d, 8 - d); };
-const tbOk = (S, q) => { const d = tbDist(S, q.a, q.b); return q.k === "cote" ? d === 1 : q.k === "loin" ? d > 1 : d === 4; };
-const tbTx = q => `<b>${nm(q.a)}</b> ${q.k === "cote" ? "à côté de" : q.k === "loin" ? "PAS à côté de" : "en face de"} <b>${nm(q.b)}</b>`;
+const tbOk = (S, q) => { const d = tbDist(S, q.a, q.b); return q.k === "cote" ? d === 1 : q.k === "loin" ? d > 1 : q.k === "une" ? d === 2 : d === 4; };
+const tbTx = q => q.k === "une" ? `UNE personne entre <b>${nm(q.a)}</b> et <b>${nm(q.b)}</b>` : `<b>${nm(q.a)}</b> ${q.k === "cote" ? "à côté de" : q.k === "loin" ? "PAS à côté de" : "en face de"} <b>${nm(q.b)}</b>`;
 e2add("table", { title: "Le plan de table", need: 2, pitch: "Huit convives, une table, et des caprices que vous êtes seuls à connaître. Mettez tout le monde d'accord !" }, {
   setup(m, r, ph) { m.r0 = Math.floor(r() * 1e9); m.ids = [...ph]; m.seat = mshuf(r, ALL); m.rules = []; m.hold = {}; m.mv = 0; m.last = null; },
   go(m, now) {
-    const r = mkRng(m.r0), n = m.ids.length, tot = Math.max(n * 2, lvl3(m, 6, 8, 11)); let best = null;
-    for (let t = 0; t < 60; t++) { const sol = mshuf(r, ALL), L = [], pair = new Set(); let g = 0; while (L.length < tot && g++ < 900) { const [a, b] = mshuf(r, ALL), kk = L.length % 5, k = kk === 1 || kk === 3 ? "loin" : kk === 4 ? "face" : "cote", key = [a, b].sort().join(), q = { k, a, b, w: Math.floor(r() * 9) }; if (pair.has(key) || !tbOk(sol, q)) continue; if (L.filter(x => x.a === a || x.b === a || x.a === b || x.b === b).length > 4) continue; pair.add(key); L.push(q); }
+    const r = mkRng(m.r0), n = m.ids.length, tot = Math.max(n * 2, lvl3(m, 6, 8, 11)), MX = [["cote", "loin", "cote", "loin", "face"], ["cote", "une", "loin", "cote", "face"], ["une", "loin", "cote", "face", "une"], ["face", "cote", "loin", "une", "cote"]], mx = MX[m.easy ? 0 : Math.floor(r() * MX.length)]; let best = null;
+    for (let t = 0; t < 60; t++) { const sol = mshuf(r, ALL), L = [], pair = new Set(); let g = 0; while (L.length < tot && g++ < 900) { const [a, b] = mshuf(r, ALL), k = mx[L.length % 5], key = [a, b].sort().join(), q = { k, a, b, w: Math.floor(r() * 9) }; if (pair.has(key) || !tbOk(sol, q)) continue; if (L.filter(x => x.a === a || x.b === a || x.a === b || x.b === b).length > 4) continue; pair.add(key); L.push(q); }
       const st = mshuf(r, ALL), bad = L.filter(q => !tbOk(st, q)).length; if (L.length === tot && (!best || bad > best.bad)) best = { L, st, bad }; if (best && best.bad >= tot * .6) break; }
     { const c = {}; m.rules = best.L.map((q, i) => ({ ...q, w: (c[q.k] = (c[q.k] == null ? q.w : c[q.k] + 1)), to: m.ids[i % n] })); }   /* jamais deux fois la même raison à la suite */ m.seat = best.st; m.start = now + E2_IN; m.end2 = m.start + (FAST ? 20000 : lvl3(m, 210000, 160000, 130000));
   },
@@ -8250,13 +8300,13 @@ e2add("table", { title: "Le plan de table", need: 2, pitch: "Huit convives, une 
    5. LE MANGEUR DE MOTS (jeu de mots)
    Chacun écrit un seul mot pour faire deviner. Deux indices pareils ? Grelot les mange.
    ============================================================ */
-const MOTS = "sapin,bûche,traîneau,renne,cheminée,bougie,fromage,girafe,dentiste,pyjama,fantôme,parapluie,volcan,pirate,crocodile,toilettes,moustache,trampoline,ascenseur,chocolat,dinosaure,piscine,chaussette,trompette,igloo,lasagnes,requin,brosse à dents,licorne,camping,boulanger,tondeuse,éléphant,château,robot,crêpe,koala,aspirateur,sirène,ketchup,maîtresse,skateboard,baleine,vampire,escargot,feu d'artifice,poubelle,hamster,extraterrestre,doudou,spaghetti,magicien,cactus,bibliothèque,perroquet,confiture,guitare,bonhomme de neige,momie,sous-marin".split(",");
+const MOTS = "sapin,bûche,traîneau,renne,cheminée,bougie,fromage,girafe,dentiste,pyjama,fantôme,parapluie,volcan,pirate,crocodile,toilettes,moustache,trampoline,ascenseur,chocolat,dinosaure,piscine,chaussette,trompette,igloo,lasagnes,requin,brosse à dents,licorne,camping,boulanger,tondeuse,éléphant,château,robot,crêpe,koala,aspirateur,sirène,ketchup,maîtresse,skateboard,baleine,vampire,escargot,feu d'artifice,poubelle,hamster,extraterrestre,doudou,spaghetti,magicien,cactus,bibliothèque,perroquet,confiture,guitare,bonhomme de neige,momie,sous-marin,boxeur,arc-en-ciel,hérisson,cornichon,coiffeur,montgolfière,squelette,tortue,pompier,yaourt,araignée,tracteur,princesse,pieuvre,barbecue,valise,champignon,ronflement,télécommande,flamant rose,dragon,cartable,hibou,mammouth,bulldozer,moutarde,cascade,pingouin,balançoire,sorcière,oreiller,harmonica,dromadaire,cirque,tire-bouchon,fusée,choucroute,détective,toboggan,papillon".split(",");
 const motN = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/[^a-z0-9]/g, "").replace(/(s|x)$/, "");
 function motClose(a, b) { a = motN(a); b = motN(b); if (!a) return false; if (a === b) return true; if (b.length < 5 || Math.abs(a.length - b.length) > 1) return false; let i = 0, j = 0, e = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; } else { if (++e > 1) return false; if (a.length > b.length) i++; else if (a.length < b.length) j++; else { i++; j++; } } } return e + (a.length - i) + (b.length - j) <= 1; }
 const motLive = m => { const c = {}; Object.values(m.clue).forEach(x => { const k = motN(x); c[k] = (c[k] || 0) + 1; }); return id => c[motN(m.clue[id])] === 1; };
 e2add("mot", { title: "Le mangeur de mots", need: 3, pitch: "Un mot chacun pour faire deviner le secret. Mais si deux personnes écrivent le même, Grelot l'avale !" }, {
   setup(m, r, ph) { m.ids = [...ph]; m.words = mshuf(r, MOTS).slice(0, 8); m.rd = 0; m.rounds = Math.min(4, ph.length); m.good = 0; m.ph = "indice"; m.clue = {}; m.res = null; },
-  start(m, now) { m.dev = m.ids[(m.rd + G.seed) % m.ids.length]; m.word = m.words[m.rd]; m.clue = {}; m.res = null; m.tries = 0; m.ph = "indice"; m.phEnd = now + (FAST ? 6000 : lvl3(m, 75000, 55000, 40000)); m.phn = (m.phn || 0) + 1; },
+  start(m, now) { m.dev = m.ids[(m.rd + G.seed) % m.ids.length]; m.word = m.words[m.rd]; m.clue = {}; m.res = null; m.tries = 0; m.lim = m.rd && !m.easy && Math.random() < .5 ? (m.hard ? 5 : 6) : 0; m.ph = "indice"; m.phEnd = now + (FAST ? 6000 : lvl3(m, 75000, 55000, 40000)); m.phn = (m.phn || 0) + 1; },
   go(m, now) { m.start = now + E2_IN; m.need = lvl3(m, Math.max(1, m.rounds - 2), m.rounds - 1, m.rounds); this.start(m, m.start); },
   tick(m, now) {
     const on = e2on(), wr = m.ids.filter(id => id !== m.dev && on.includes(id));
@@ -8267,7 +8317,7 @@ e2add("mot", { title: "Le mangeur de mots", need: 3, pitch: "Un mot chacun pour 
   },
   res(m, now, ok) { m.res = ok ? "ok" : "ko"; if (ok) m.good++; m.ph = "res"; m.phEnd = 0; m.next = now + (FAST ? 500 : 4200); m.phn++; },
   intent(m, from, k, d, now) {
-    const w = String(d.w || "").trim().slice(0, 20); if (k === "motclue") { if (m.ph !== "indice" || from === m.dev || !w || /\s/.test(w)) return false; const a = motN(w), b = motN(m.word); if (!a || a.includes(b) || (b.includes(a) && a.length > 3)) { fxSend("bad", "Interdit : c'est presque le mot secret !", from); return true; } m.clue[from] = w; return true; }
+    const w = String(d.w || "").trim().slice(0, 20); if (k === "motclue") { if (m.ph !== "indice" || from === m.dev || !w || /\s/.test(w)) return false; const a = motN(w), b = motN(m.word); if (!a || a.includes(b) || (b.includes(a) && a.length > 3)) { fxSend("bad", "Interdit : c'est presque le mot secret !", from); return true; } if (m.lim && a.length > m.lim) { fxSend("bad", `Trop long : ${m.lim} lettres au maximum cette fois.`, from); return true; } m.clue[from] = w; return true; }
     if (k === "motguess") { if (m.ph !== "devine" || from !== m.dev || !w) return false; m.guess = w; if (motClose(w, m.word)) this.res(m, now, true); else if (++m.tries >= lvl3(m, 3, 2, 1)) this.res(m, now, false); else m.badn = (m.badn || 0) + 1; return true; } return false;
   }
 }, e2Ui({
@@ -8281,7 +8331,7 @@ e2add("mot", { title: "Le mangeur de mots", need: 3, pitch: "Un mot chacun pour 
     setHTML(el.querySelector("#e2score"), `<span>Mot ${m.rd + 1}/${m.rounds}</span><span class="mot-s">${Array.from({ length: m.need || 1 }, (_, i) => `<u class="${i < m.good ? "on" : ""}"></u>`).join("")}</span>`);
     const who = `<ul class="mot-w">${wr.map(id => `<li class="${m.clue[id] ? "ok" : ""}"><span class="pf">${pface(id)}</span>${pname(id)}</li>`).join("")}</ul>`, key = m.phn + ":" + (sent ? 1 : 0);
     if (S.key !== key) { S.key = key; const cards = `<ul class="mot-c">${wr.filter(id => m.clue[id]).map((id, i) => `<li class="${alive(id) ? "" : "dead"}" style="--i:${i}"><b>${esc(m.clue[id])}</b><small>${pname(id)}</small></li>`).join("")}</ul>`;
-      if (m.ph === "indice") { b.innerHTML = dev ? `<p class="mot-t">TU DEVINES</p><div class="mot-hide">${grelot("ruse")}<b>?</b></div><p class="e2say">Ferme les yeux et laisse-les écrire.</p>${who}` : `<p class="mot-t">Fais deviner à ${pname(m.dev)}</p><div class="mot-secret"><small>LE MOT SECRET</small><b>${esc(m.word)}</b></div>${sent ? `<p class="e2say">Ton indice : <b>${esc(sent)}</b>. Chut !</p>` : `<form class="mot-f"><input type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Un seul mot…" aria-label="Ton indice"><button class="btn gold">Envoyer</button></form>`}${who}`; }
+      if (m.ph === "indice") { b.innerHTML = dev ? `<p class="mot-t">TU DEVINES</p><div class="mot-hide">${grelot("ruse")}<b>?</b></div><p class="e2say">Ferme les yeux et laisse-les écrire.</p>${who}` : `<p class="mot-t">Fais deviner à ${pname(m.dev)}</p><div class="mot-secret"><small>LE MOT SECRET</small><b>${esc(m.word)}</b></div>${m.lim && !sent ? `<p class="twist">${m.lim} lettres maximum !</p>` : ""}${sent ? `<p class="e2say">Ton indice : <b>${esc(sent)}</b>. Chut !</p>` : `<form class="mot-f"><input type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${m.lim ? `${m.lim} lettres maximum…` : "Un seul mot…"}" aria-label="Ton indice"><button class="btn gold">Envoyer</button></form>`}${who}`; }
       else if (m.ph === "mange") { const dead = wr.filter(id => m.clue[id] && !alive(id)).length; b.innerHTML = `<p class="mot-t">${dead ? "MIAM ! Des indices pareils !" : "Rien à manger… Grelot boude."}</p>${dev ? `<div class="mot-hide"><b>…</b></div>` : cards}<div class="mot-g ${dead ? "eat" : ""}">${grelot(dead ? "rire" : "rage")}</div>`; if (dead && !calm() && !FAST) spCroque(b, dev); else play(dead ? "splat" : "ko", { vol: .6, at: 1.1 }); buzz(dead ? [0, 700, 80, 260, 80, 260, 120] : 30); }
       else if (m.ph === "devine") b.innerHTML = dev ? `<p class="mot-t">Quel est le mot secret ?</p>${cards.replace(/<li class="dead".*?<\/li>/g, `<li class="gone"><b>burp !</b></li>`)}<form class="mot-f"><input type="text" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Je pense à…" aria-label="Ta réponse"><button class="btn gold">C'est ça !</button></form><p class="e2say" id="mote"></p>` : `<p class="mot-t">${pname(m.dev)} réfléchit…</p><div class="mot-secret"><small>LE MOT SECRET</small><b>${esc(m.word)}</b></div>${cards}<p class="e2say">Pas un mot, pas une grimace !</p>`;
       else b.innerHTML = `<p class="mot-t">${m.res === "ok" ? "TROUVÉ !" : "RATÉ !"}</p><div class="mot-secret pop ${m.res}"><small>C'ÉTAIT</small><b>${esc(m.word)}</b></div>${cards}<div class="mot-g">${grelot(m.res === "ok" ? "rage" : "rire")}</div>`, play(m.res === "ok" ? "miniwin" : "ko", { vol: .7 }), buzz(m.res === "ok" ? [40, 40, 90] : 160), m.res === "ok" && burst(b.querySelector(".mot-secret"));
@@ -8295,12 +8345,14 @@ e2add("mot", { title: "Le mangeur de mots", need: 3, pitch: "Un mot chacun pour 
    6. LE THERMOMÈTRE À BÊTISES (se mettre d'accord)
    Un joueur voit la cible et donne un seul exemple. Les autres poussent la même aiguille.
    ============================================================ */
-const TH = [["Pas grave", "CATASTROPHE"], ["Sent bon", "PUE"], ["Dégoûtant", "Délicieux"], ["Ne fait pas peur", "TERRIFIANT"], ["Cadeau nul", "Cadeau génial"], ["Silencieux", "ASSOURDISSANT"], ["Minuscule", "GIGANTESQUE"], ["Facile", "IMPOSSIBLE"], ["Ringard", "Super stylé"], ["Pas drôle", "À mourir de rire"], ["Mou", "Dur comme la pierre"], ["Lent", "Rapide comme l'éclair"], ["Inutile", "Indispensable"], ["Autorisé", "Interdit par Mima"]];
+const TH = [["Pas grave", "CATASTROPHE"], ["Sent bon", "PUE"], ["Dégoûtant", "Délicieux"], ["Ne fait pas peur", "TERRIFIANT"], ["Cadeau nul", "Cadeau génial"], ["Silencieux", "ASSOURDISSANT"], ["Minuscule", "GIGANTESQUE"], ["Facile", "IMPOSSIBLE"], ["Ringard", "Super stylé"], ["Pas drôle", "À mourir de rire"], ["Mou", "Dur comme la pierre"], ["Lent", "Rapide comme l'éclair"], ["Inutile", "Indispensable"], ["Autorisé", "Interdit par Mima"], ["Glacé", "BRÛLANT"], ["Tout propre", "CRADO"], ["Pas cher", "HORS DE PRIX"], ["Tout doux", "ÇA PIQUE"], ["Ennuyeux", "PASSIONNANT"], ["Fragile", "INCASSABLE"], ["Courant", "RARISSIME"], ["Calme", "SUPER ÉNERVÉ"], ["Tout neuf", "PRÉHISTORIQUE"], ["Se mange", "Surtout pas !"]];
+/* Certaines manches imposent le genre d'exemple */
+const TH_TW = ["un animal", "un objet de la maison", "un métier", "un personnage de film ou de dessin animé", "quelque chose qu'on trouve à l'école", "quelque chose de Noël", "un sport ou un jeu"];
 const thPts = d => (d <= .05 ? 4 : d <= .11 ? 3 : d <= .18 ? 2 : 0), thPol = (v, r) => { const a = Math.PI * (1 - v); return [150 + Math.cos(a) * r, 150 - Math.sin(a) * r]; };
 const thArc = (a, b, r) => { const [x0, y0] = thPol(Math.max(0, a), r), [x1, y1] = thPol(Math.min(1, b), r); return `M150 150L${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z`; };
 e2add("thermo", { title: "Le thermomètre à bêtises", need: 2, pitch: "Un exemple bien choisi, une aiguille à pousser ensemble. Êtes-vous sur la même longueur d'onde ?" }, {
   setup(m, r, ph) { m.ids = [...ph]; m.th = mshuf(r, TH.map((_, i) => i)); m.rd = 0; m.rounds = ph.length < 3 ? 4 : Math.min(4, ph.length); m.pts = 0; m.v = .5; m.okd = {}; m.ph = "dit"; m.r0 = Math.floor(r() * 1e9); },
-  start(m, now) { const r = mkRng(m.r0 + m.rd * 97); m.say = m.ids[(m.rd + G.seed) % m.ids.length]; m.card = m.th[m.rd]; m.tg = +(.1 + r() * .8).toFixed(3); m.v = .5; m.okd = {}; m.ph = "dit"; m.phEnd = now + (FAST ? 6000 : lvl3(m, 90000, 70000, 50000)); m.got = null; m.phn = (m.phn || 0) + 1; },
+  start(m, now) { const r = mkRng(m.r0 + m.rd * 97); m.say = m.ids[(m.rd + G.seed) % m.ids.length]; m.card = m.th[m.rd]; m.tg = +(.1 + r() * .8).toFixed(3); m.v = .5; m.okd = {}; m.thm = m.rd && TH[m.card][0] !== "Se mange" && r() < (m.easy ? .3 : .6) ? Math.floor(r() * TH_TW.length) : null; m.ph = "dit"; m.phEnd = now + (FAST ? 6000 : lvl3(m, 90000, 70000, 50000)); m.got = null; m.phn = (m.phn || 0) + 1; },
   go(m, now) { m.start = now + E2_IN; m.need = Math.round(m.rounds * lvl3(m, 1.75, 2.25, 3)); this.start(m, m.start); },
   tick(m, now) { const vo = m.ids.filter(id => id !== m.say && e2on().includes(id)); if (m.ph === "dit" && (now >= m.phEnd || (vo.length && vo.every(id => m.okd[id])))) { m.ph = "res"; m.phEnd = 0; m.got = thPts(Math.abs(m.v - m.tg)); m.pts += m.got; m.next = now + (FAST ? 600 : 5600); m.phn++; return true; } if (m.ph === "res" && now >= m.next) { if (m.pts >= m.need) return miniEnd(true); if (m.rd + 1 >= m.rounds) return miniEnd(false); m.rd++; this.start(m, now); return true; } return false; },
   intent(m, from, k, d) { if (m.ph !== "dit" || from === m.say) return false; if (k === "thv") { m.v = Math.max(0, Math.min(1, +d.v || 0)); m.okd = {}; m.by = from; return true; } if (k === "thok") { if (m.okd[from]) delete m.okd[from]; else m.okd[from] = 1; return true; } return false; }
@@ -8322,7 +8374,7 @@ e2add("thermo", { title: "Le thermomètre à bêtises", need: 2, pitch: "Un exem
     if (S.phn !== m.phn) { S.phn = m.phn; const w = m.tg, z = q("#thz"), c = q("#thc"); z.innerHTML = [[.18, "#ffc633"], [.11, "#ff9f1c"], [.05, "#e0241b"]].map(([d, f]) => `<path d="${thArc(w - d, w + d, 138)}" fill="${f}" stroke="#0b1228" stroke-width="2"/>`).join(""); const open = me || m.ph === "res"; c.style.transition = open && m.ph === "res" && !me ? "transform .7s cubic-bezier(.6,0,.2,1)" : "none"; c.style.transform = open ? "rotate(-180deg)" : "rotate(0)"; c.style.opacity = open && me ? 0 : 1;
       if (m.ph === "res") { const P = m.got; play("roulement", { vol: .5 }); setTimeout(() => { if (!q("#thgr")) return; q("#thgr").innerHTML = grelot(P >= 3 ? "rage" : P ? "ruse" : "rire"); bigWord(P === 4 ? "EN PLEIN DEDANS !" : P === 3 ? "TOUT PRÈS !" : P === 2 ? "PAS MAL !" : "À L'OUEST !", `+${P} point${P > 1 ? "s" : ""}`); play(P >= 3 ? "miniwin" : P ? "found" : "ko", { vol: .7 }); buzz(P ? [40, 40, 90] : 200); if (P >= 3) burst(q(".th-d")); }, 900); } else q("#thgr").innerHTML = ""; }
     setHTML(q("#tht"), m.ph === "res" ? "Verdict…" : me ? "Donne UN exemple" : `Écoute ${pname(m.say)}`);
-    const vo = m.ids.filter(id => id !== m.say); setHTML(q("#thx"), m.ph === "res" ? "" : me ? "La cible est dans la zone rouge. Dis une chose qui serait juste là. Un seul exemple !" : `Glissez l'aiguille là où ${pname(m.say)} imagine la réponse.`);
+    const vo = m.ids.filter(id => id !== m.say); setHTML(q("#thx"), m.ph === "res" ? "" : (m.thm != null ? `<span class="twist">${me ? "Ton exemple" : "Son exemple"} : ${TH_TW[m.thm]}</span>` : "") + (me ? "La cible est dans la zone rouge. Dis une chose qui serait juste là. Un seul exemple !" : `Glissez l'aiguille là où ${pname(m.say)} imagine la réponse.`));
     setHTML(q("#thk"), m.ph === "res" ? "" : `${me ? "" : `<button class="btn gold${m.okd[LS.id] ? " on" : ""}">${m.okd[LS.id] ? "Validé ✓" : "On est d'accord"}</button>`}<ul class="mot-w">${vo.map(id => `<li class="${m.okd[id] ? "ok" : ""}"><span class="pf">${pface(id)}</span>${pname(id)}</li>`).join("")}</ul>`);
   },
   reveal: m => `<p>${m.pts} point${m.pts > 1 ? "s" : ""}, il en fallait ${m.need}.</p>`
@@ -8619,7 +8671,7 @@ function spTopie(m, done) {
   spShow(m, done, T0, out + 2500, "topie", `<div class="sp-bg" style="background-image:url(${ART2.bg.jardin})"></div>${last ? `<img class="sp-niche" src="${ART4.niche}" alt=""><img class="sp-nk" src="${ART5.nickie}" alt="">` : ""}<div class="sp-pas">${Array.from({ length: 7 }, (_, k) => `<svg viewBox="-3 -3 6 6" style="left:${4 + k * 14}%;bottom:${k % 2 ? 11 : 15}%;--k:${k}">${PAWP}</svg>`).join("")}</div><img class="sp-top" src="${ART5.topie}" alt="">`, (o, at) => {
     const t = o.querySelector(".sp-top"), W = innerWidth;
     at(i * LAP, () => { o.classList.add("go"); bark("topie"); buzz([25, 60, 25, 60, 25, 60, 25]); t.animate([{ transform: "translate(-110%,0)" }, { transform: `translate(${last ? W * .5 - t.offsetWidth * .62 : W + 40}px,0)` }], { duration: last ? 850 : 1150, easing: last ? "cubic-bezier(.2,.6,.4,1)" : "linear", fill: "forwards" }); if (last) setTimeout(() => { t.classList.add("stop"); bark("nickie"); burst(o.querySelector(".sp-niche"), 30); }, 900); });
-    at(out, () => spBravo(o, "BRAVO TOPIE !", `<img class="spimg" src="${persoX("topie", "rire")}" alt="">`, "Elle est rentrée à la niche, avec son os et la chaussette."));
+    at(out, () => spBravo(o, "BRAVO TOPIE !", `<img class="spimg" src="${persoX("topie", "rire")}" alt="">`, `Elle est rentrée à la niche, avec son os et ${topie2(m)}.`));
   });
 }
 
