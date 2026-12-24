@@ -105,6 +105,7 @@ body.hit::after{content:"";position:fixed;inset:0;pointer-events:none;box-shadow
 .role span span{font-weight:700;font-size:1rem}
 .role em{display:block;font-style:normal;font-size:.875rem;color:var(--pine);margin-top:2px}
 .levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.levels:has(.lvl:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
 .lvl{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--night-2);border:3px solid var(--ice);border-radius:14px;padding:10px;cursor:pointer;min-height:96px}
 .lvl b{font-size:1rem}
 .lvl small{font-size:.8125rem;color:var(--muted);font-weight:700}
@@ -3759,7 +3760,7 @@ const GHANDS = {
   nickie: "Les pattes bien propres.", topie: "Les pattes bien propres."
 };
 const GJOB = {
-  loupe: ["Fouille la pièce. Tout ce qui se mesure peut servir.", "Relève les traces, et trouve comment ouvrir le coffret.", "Relève tout. Un objet ouvre peut-être autre chose."],
+  loupe: ["Fouille la pièce. Tout ce qui se mesure peut servir.", "Relève tout ce qui traîne, et trouve comment ouvrir le coffret.", "Relève tout. Un objet ouvre peut-être autre chose."],
   oreille: ["Écoute bien ce que chacun a fait en entrant.", "Écoute bien ce que chacun raconte de sa soirée. Tends l'oreille jusqu'au bout des cassettes.", "Écoute tout : même un détail sur un meuble peut compter."],
   zoom: ["Regarde la caméra : qui entre, qui sort, et à quelle heure ?", "Deux photos de près, pas plus. Choisis qui, et quelle partie regarder. Et fouille le couloir des yeux.", "Une seule photo de près : choisis bien."],
   pif: ["Passe les phrases au polygraphe.", "Quelqu'un ment sur sa soirée. Regarde aussi ton papier de très près.", "Quelqu'un ment sur son pull. Tu n'as qu'un seul test."]
@@ -3855,7 +3856,7 @@ function grands(sc, seed, H) {
     `Le rapport du coffret dit que seule la trace ${TR.de} date de ce soir. Zoom, photographie ${TR.zone === "feet" ? "les pieds" : TR.zone === "hair" ? "les cheveux" : "les mains"} de celui qui dit ne pas y être allé.`
   ];
   c1.win = `Bien vu ! Seule la trace ${TR.de} date de ce soir. ${listNames(two)} en portent, pas ${nm(E)} : hors de cause ! Mais il reste deux suspects…`;
-  c1.provedTx = `les traces innocentent <b>${nm(E)}</b>`;
+  c1.provedTx = `les traces innocentent <b>${nm(E)}</b>`; c1.title = "Drôles de traces";
   sc.call = `Allô ? J'ai tout vu par la fenêtre ! ${nm(E)} n'a pas ${TR.nope} ce soir, j'en mettrais ma main au feu. Regardez les deux autres de plus près. Bisous !`;
 
   /* Variante « à la Sherlock » (quand les trois suspects savent écrire) : on ne suit plus une trace, on cherche la main qui écrit */
@@ -3882,7 +3883,7 @@ function grands(sc, seed, H) {
     c1.wrongDefault = "Pas encore ! De quelle main écrit le coupable, et qui écrit de l'autre ?";
     c1.hints[1] = `Le rapport du coffret dit que le coupable écrit de la main ${Hd}. Un gaucher étale son encre en écrivant, et on porte sa montre au poignet de l'autre main. Zoom, photographie les mains de celui qui dit n'avoir aucune préférence.`;
     c1.win = `Élémentaire ! Le coupable écrit de la main ${Hd}. ${listNames(two)} aussi, mais pas ${nm(E)} : hors de cause ! Mais il reste deux suspects…`;
-    c1.provedTx = `la main qui écrit innocente <b>${nm(E)}</b>`;
+    c1.provedTx = `la main qui écrit innocente <b>${nm(E)}</b>`; c1.title = "La main qui écrit";
     sc.call = `Allô ? J'ai tout vu par la fenêtre ! ${nm(E)} écrit de la main ${Op}, j'en mettrais ma main au feu. Regardez les deux autres de plus près. Bisous !`;
   }
 
@@ -7177,7 +7178,28 @@ function drawClock(x, k) {
 }
 
 /* Photo de près des cheveux ou des mains : la silhouette agrandie, et la trace dessinée par-dessus */
+/* Variante Sherlock : les deux mains posées sur la table, la montre à un poignet, l'encre sur une main */
+function drawHands(ctx, h, W, H) {
+  nearBG(ctx, W, H, "#b07a48", "#3a2412"); ctx.fillStyle = "#ffcf5a"; ctx.fillRect(0, H * .1, W, 3); ctx.fillRect(0, H * .9, W, 3);
+  const u = H / 100; ctx.lineJoin = "round"; ctx.lineCap = "round";
+  ["gauche", "droite"].forEach((side, i) => {
+    const cx = W * (i ? .7 : .3), by = H * 1.0, m = i ? -1 : 1;
+    ctx.save(); ctx.translate(cx, by); ctx.scale(1.32, 1.32); ctx.strokeStyle = "#0b1228"; ctx.lineWidth = Math.max(1.6, u * 1.3);
+    ctx.fillStyle = "#3d6fb3"; ctx.beginPath(); ctx.roundRect(-13 * u, -14 * u, 26 * u, 22 * u, 4 * u); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#f2c79e"; ctx.beginPath(); ctx.roundRect(-10 * u, -26 * u, 20 * u, 14 * u, 3 * u); ctx.fill(); ctx.stroke();
+    for (let f = 0; f < 4; f++) { const x = (-9.6 + f * 5.2) * u * m, L = [15, 19, 20, 17][f] * u; ctx.beginPath(); ctx.roundRect(Math.min(x, x + 4.6 * u * m), -43 * u - L, 4.6 * u, L + 4 * u, 2.3 * u); ctx.fill(); ctx.stroke(); }
+    ctx.beginPath(); ctx.roundRect(-12 * u, -46 * u, 24 * u, 22 * u, 6 * u); ctx.fill(); ctx.stroke();
+    ctx.save(); ctx.translate(13 * u * m, -34 * u); ctx.rotate(.6 * m); ctx.beginPath(); ctx.roundRect(-2.6 * u, -9 * u, 5.2 * u, 14 * u, 2.6 * u); ctx.fill(); ctx.stroke(); ctx.restore();
+    if (side !== h) { ctx.fillStyle = "#0b1228"; ctx.beginPath(); ctx.roundRect(-11 * u, -22 * u, 22 * u, 6 * u, 2 * u); ctx.fill(); ctx.fillStyle = "#ffc633"; ctx.beginPath(); ctx.arc(0, -19 * u, 5.4 * u, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, -19 * u); ctx.lineTo(0, -22.5 * u); ctx.moveTo(0, -19 * u); ctx.lineTo(2.6 * u, -19 * u); ctx.stroke(); }
+    else { ctx.fillStyle = "#1d2b8f"; const r = mkRng(7 + i); const spots = h === "gauche" ? [[-8.4 * m, -55], [-10.6 * m, -47], [-11.4 * m, -39], [-10.8 * m, -31]] : [[-7.3 * m, -56], [-2.1 * m, -60], [3.1 * m, -61], [8.3 * m, -58]];
+      spots.forEach(([x, y]) => { ctx.beginPath(); ctx.ellipse(x * u, y * u, (1.8 + r() * 1.2) * u, (2.4 + r() * 1.4) * u, r() * 3, 0, 7); ctx.fill(); }); }
+    ctx.restore();
+    ctx.fillStyle = "#fff8d6"; ctx.strokeStyle = "#0b1228"; ctx.lineWidth = 1.4; ctx.font = `800 ${Math.max(10, 7 * u)}px system-ui,sans-serif`; const tw = ctx.measureText("main " + side).width + 8 * u; ctx.beginPath(); ctx.roundRect(cx - tw / 2, H * .9 - 13 * u, tw, 11 * u, 2 * u); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#0b1228"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("main " + side, cx, H * .9 - 7.2 * u);
+  });
+}
 function drawNear(ctx, id, kind, W, H) {
+  if (scn().hand && kind === "hands" && scn().three.includes(id)) return drawHands(ctx, scn().hand.of(id), W, H);
   const sc = scn(), dg = !!CHARS[id].dog, tr = ((sc.carried || {})[id] || []).find(k => GTR[k].zone === kind);
   whenIm(WKIM[id], () => {
     nearBG(ctx, W, H, kind === "hair" ? "#5a62b8" : "#b07a48", kind === "hair" ? "#1a1c44" : "#3a2412");
@@ -7303,6 +7325,7 @@ function animateTitle(h, scene) {
 /* Les preuves envoient des impulsions vers les suspects : les innocentés s'éteignent. */
 function wireData(ch) {
   const sc = scn();
+  if (sc.deep) return ch === 0 ? { ev: ["Caméra", sc.clock.kind === "bougie" ? "Bougie" : "Playlist"], sus: ALL, keep: sc.ch[0].answer } : ch === 1 ? { ev: [sc.hand ? "Écriture" : "Traces", "Coffret"], sus: sc.three, keep: sc.two } : { ev: ["Fil de laine", "ADN", "Tiroir"], sus: sc.two, keep: sc.ch[2].answer };
   if (ch === 0) return { ev: ["Caméra", "Heures"], sus: ALL, keep: sc.ch[0].answer };
   if (ch === 1) return { ev: ["Empreinte"], sus: sc.three, keep: sc.two };
   return { ev: ["Fil de laine", "ADN", "Polygraphe"], sus: sc.two, keep: [sc.X] };
