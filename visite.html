@@ -3069,6 +3069,7 @@ figure>figcaption{text-overflow:ellipsis}.revel figcaption,.bigpola figcaption,.
 .kv .kb{top:60%;width:56%}.kv::before{display:none}.kv .kb i{inset:0}.kv s{background-size:100% auto}
 .kg s{width:21%;height:56%}
 .kv::before{display:block;visibility:hidden;top:60%;width:76%;max-height:none;transition:visibility 0s .1s}.kv.open::before{visibility:visible;transition:none}
+.kz{height:min(100cqh,138px)}.kz i{height:112px;bottom:auto;top:min(56cqh,66px)}.mac-c.on .kz i{transform:translate(-50%,calc(-44px + var(--d,0px)))}.mac-c.on .kz::after{height:min(16cqh,20px)}
 
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js" onload="window.__sbok=1" onerror="window.__sbko=1"></script>
@@ -9045,7 +9046,7 @@ function actCell(id, m, v) {
 }
 /* Un visage complet : yeux tournés vers (gx, gy), paupières fermées de k (0 à 1) */
 function actFace(id, m, v, gx, gy, k, big) {
-  v = m === "rire" ? (v ? 1 : 0) : m === "gene" ? [0, 1, 1, 0, 4][v] : m === "peur" && v === 2 ? 1 : v; const c = actCell(id, m, v) || actCell(id, m, 0); if (!c) return null; const F = ACT.f || (ACT.f = document.createElement("canvas")), N = c.width; if (F.width !== N || F.height !== N) F.width = F.height = N;   /* une toile neuve fait 300 × 150 : sans la hauteur, le bas du visage disparaît */ const x = F.getContext("2d"); x.clearRect(0, 0, N, N); x.drawImage(c, 0, 0);
+  v = m === "rire" ? (v ? 1 : 0) : m === "gene" ? [0, 1, 1, 0, 4][v] : m === "peur" ? [0, 4, 0, 3, 4][v] : v; const c = actCell(id, m, v) || actCell(id, m, 0); if (!c) return null; const F = ACT.f || (ACT.f = document.createElement("canvas")), N = c.width; if (F.width !== N || F.height !== N) F.width = F.height = N;   /* une toile neuve fait 300 × 150 : sans la hauteur, le bas du visage disparaît */ const x = F.getContext("2d"); x.clearRect(0, 0, N, N); x.drawImage(c, 0, 0);
   (RIG[id].e[m] || []).forEach(e => { const [bx, by, bw, bh] = e.b, r = Math.min(bw, bh) * (CHARS[id].dog ? .3 : id === "celia" ? .23 : .19) * (big || 1), cx = bx + bw / 2 + gx * (bw / 2 - r * 1.25), cy = by + bh / 2 + gy * (bh / 2 - r * 1.25);
     x.save(); x.beginPath(); e.h.forEach(([a, b], i) => x[i ? "lineTo" : "moveTo"](a * N, b * N)); x.closePath(); x.clip();
     x.fillStyle = "rgba(40,50,100,.13)"; x.fillRect(bx * N, by * N, bw * N, bh * N * .16);
