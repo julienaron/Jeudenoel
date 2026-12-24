@@ -3108,7 +3108,7 @@ body:has(#brief) #mute{place-items:center!important}
 .gd-dial button{width:54px;height:60px;border:3px solid #0b1228;border-radius:10px;background:#0b1228;color:#ffc633;font:400 2rem/1 var(--display);box-shadow:inset 0 -6px 0 rgba(255,255,255,.12);cursor:pointer}
 .gd-dial button:active{transform:translateY(2px)}
 .gd-lock .oops{margin:0}.gd-lock .help{margin:0;text-align:center}
-.gd-open{margin:10px 0 0;padding:10px 12px;border-left:6px solid #0f7a4d;background:#e3f3e8;border-radius:8px}
+.gd-open{margin:10px 0 0;padding:10px 12px;border:2.5px solid #0f7a4d;background:#e3f3e8;border-radius:12px}
 .gd-combo{margin-top:12px}.gd-combo p{margin:0 0 8px}
 .gd-cbrow{display:flex;gap:10px;align-items:stretch;margin-bottom:8px}
 .gd-cbrow input{width:96px;min-height:48px;border:3px solid #0b1228;border-radius:12px;background:#fff;color:#0b1228;font:400 1.6rem/1 var(--display);text-align:center}
@@ -3119,6 +3119,56 @@ body:has(#brief) #mute{place-items:center!important}
 .gd-dong.gd-ding .gd-sym{animation:gdding .7s ease-out}
 @keyframes gdding{0%{transform:rotate(0) scale(1)}20%{transform:rotate(-24deg) scale(1.35)}50%{transform:rotate(18deg) scale(1.2)}100%{transform:rotate(0) scale(1)}}
 @media (prefers-reduced-motion:reduce){.gd-dong.gd-ding .gd-sym{animation:none;outline:3px solid #ffc633;border-radius:50%}}
+
+/* v66 : grands effets des Grands détectives */
+.gd-dial button{overflow:hidden;touch-action:none;display:grid;place-items:center}
+.gd-dial button i{font-style:normal;display:block}
+.gd-dial button i.gd-up{animation:gdup .22s cubic-bezier(.2,.9,.3,1)}
+.gd-dial button i.gd-dn{animation:gddn .22s cubic-bezier(.2,.9,.3,1)}
+@keyframes gdup{from{transform:translateY(70%);opacity:.2}to{transform:none;opacity:1}}
+@keyframes gddn{from{transform:translateY(-70%);opacity:.2}to{transform:none;opacity:1}}
+.gd-lock.gd-non{animation:gdnon .4s ease-out}
+@keyframes gdnon{0%,100%{transform:none}20%{transform:translateX(-7px) rotate(-1deg)}45%{transform:translateX(6px) rotate(1deg)}70%{transform:translateX(-3px)}}
+.gd-chest{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start}
+.gd-chest .gd-rap{margin:0}
+.gd-pad{width:44px;height:52px;overflow:visible}
+.gd-pad .gd-anse{transform-origin:34px 26px;transform:translateY(-5px) rotate(28deg)}
+.gd-chest.gd-new .gd-pad{animation:gdshake .7s ease-in-out}
+.gd-chest.gd-new .gd-anse{animation:gdanse 1s .65s cubic-bezier(.2,1.5,.4,1) both}
+.gd-chest.gd-new .gd-rap{animation:gdrap .8s 1.2s cubic-bezier(.16,1,.3,1) both}
+@keyframes gdshake{0%,100%{transform:none}15%{transform:rotate(-9deg)}35%{transform:rotate(8deg)}55%{transform:rotate(-6deg)}75%{transform:rotate(4deg)}}
+@keyframes gdanse{from{transform:none}to{transform:translateY(-5px) rotate(28deg)}}
+@keyframes gdrap{from{clip-path:inset(0 0 100% 0);transform:translateY(-14px);opacity:0}to{clip-path:inset(0);transform:none;opacity:1}}
+.gd-tiroir{margin:4px 0 10px;border:3px solid #0b1228;border-radius:12px;background:#5a3a1c;overflow:hidden}
+.gd-tface{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;height:54px;background:#8a5a2b;border-bottom:3px solid #0b1228}
+.gd-tnum{background:#ffc633;color:#0b1228;border:2px solid #0b1228;border-radius:6px;padding:2px 8px;font:800 .875rem/1.3 var(--body,inherit)}
+.gd-ttrou{width:12px;height:18px;border-radius:6px 6px 3px 3px;background:#0b1228}
+.gd-tcle{position:absolute;left:calc(50% + 34px);top:8px;width:38px;height:38px;object-fit:contain;transform:rotate(90deg)}
+.gd-tin{display:grid;place-items:center;background:#3a2412;height:96px}
+.gd-tin img{width:84px;height:84px;object-fit:contain}
+.gd-combo.gd-new .gd-tcle{animation:gdcle 1s cubic-bezier(.3,0,.2,1) both}
+.gd-combo.gd-new .gd-tin{animation:gdtin .9s 1s cubic-bezier(.16,1,.3,1) both}
+.gd-combo.gd-new .gd-tin img{animation:gdgant .6s 1.6s cubic-bezier(.2,1.4,.4,1) both}
+.gd-combo.gd-new .gd-cb{animation:gdrap .7s 2s cubic-bezier(.16,1,.3,1) both}
+@keyframes gdcle{0%{transform:translateX(60px) rotate(0);opacity:0}45%{transform:translateX(0) rotate(0);opacity:1}100%{transform:rotate(90deg)}}
+@keyframes gdtin{from{height:0}to{height:96px}}
+@keyframes gdgant{from{transform:scale(.4) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+.gd-lensbox{position:relative;touch-action:none;border-radius:10px;overflow:hidden;cursor:grab}
+.gd-lensbox canvas:first-child{display:block;width:100%}
+.zcard.gd-flou .gd-lensbox>canvas:first-child{filter:blur(5px) brightness(.72) saturate(.7)}
+.zcard .gd-lensbox canvas.gd-lens{position:absolute;left:0;top:0;width:92px;height:92px;max-width:none;aspect-ratio:auto;border-radius:50%;border:4px solid #ffc633;box-shadow:0 6px 14px rgba(0,0,0,.45);pointer-events:none}
+.zcard.gd-flou .zwhat,.zcard.gd-flou .zwhat~p:not(.gd-lenstip),.zcard.gd-flou .zqui{display:none}
+.gd-lenstip{margin:8px 0 0;font-weight:800}
+.zcard .gd-dong2{color:#3b2f6b}
+.zcard.gd-net .zwhat{animation:gdrap .6s cubic-bezier(.16,1,.3,1) both}
+.gd-chain ol{list-style:none;margin:6px 0 0;padding:0 0 0 22px;position:relative;display:grid;gap:10px}
+.gd-chain ol::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:3px;border-radius:2px;background:#d42a20;transform-origin:top;animation:gdfil 3.4s .3s linear both}
+.gd-chain li{position:relative;animation:gdpas .5s calc(.4s + var(--i) * .85s) cubic-bezier(.16,1,.3,1) both}
+.gd-chain li::before{content:"";position:absolute;left:-22px;top:.3em;width:15px;height:15px;border-radius:50%;background:#d42a20;border:2.5px solid #0b1228;box-sizing:border-box}
+.gd-chain li.gd-moi span{background:#ffc633;border:2px solid #0b1228;border-radius:8px;padding:3px 8px;display:inline-block;font-weight:800}
+@keyframes gdfil{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes gdpas{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.gd-chest.gd-new *,.gd-combo.gd-new *,.gd-chain li,.gd-chain ol::before,.gd-dial button i,.gd-lock.gd-non,.zcard.gd-net .zwhat{animation:none!important}}
 
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js" onload="window.__sbok=1" onerror="window.__sbko=1"></script>
@@ -3815,6 +3865,7 @@ function grands(sc, seed, H) {
     B ? `La bougie neuve mesure ${L0} cm. Sur la photo, ${Lp} cm. Elle fond de 1 cm ${mns(rate)}, et elle a été allumée à ${hs}. La photo date donc de…` : `La musique démarre à ${hs}. Sur la photo, la chanson n° ${song} commence : ${song - 1} chansons de ${mn(rate)} sont déjà passées. La photo date donc de…`
   ];
   c0.wrongBase = "Pas encore ! À quelle heure la photo a-t-elle été prise ?";
+  c0.chain = [`${nm(I1)} entre à ${hs} et ${B ? "allume la bougie" : "lance la musique"}.`, B ? `Sur la photo, la bougie a fondu de ${burn} cm, à 1 cm ${mns(rate)}.` : `Sur la photo, ${song - 1} chansons de ${mn(rate)} sont déjà passées.`, `La photo date donc de ${h0}, et tout allait bien.`, `Entre ${h0} et ${h1}, la caméra ne voit entrer que ${listNames(three)}.`];
   c0.win = `Bravo ! ${B ? `La bougie a été allumée à ${hs} et elle a fondu de ${burn} cm` : `La musique a démarré à ${hs} et ${song - 1} chansons sont passées`} : la photo date de ${h0}, et tout allait bien. ${nm(I1)} et ${nm(P0)} étaient déjà repartis : hors de cause ! Entre ${h0} et ${h1}, il reste ${listNames(three)}.`;
 
   /* ---------- Chapitre 2 : les traces, et le coffret à trois chiffres ---------- */
@@ -3857,6 +3908,7 @@ function grands(sc, seed, H) {
   ];
   c1.win = `Bien vu ! Seule la trace ${TR.de} date de ce soir. ${listNames(two)} en portent, pas ${nm(E)} : hors de cause ! Mais il reste deux suspects…`;
   c1.provedTx = `les traces innocentent <b>${nm(E)}</b>`; c1.title = "Drôles de traces";
+  c1.chain = ["Trois chiffres cachés chez trois détectives : le coffret s'ouvre.", `Le labo est formel : seule la trace ${TR.de} date de ce soir.`, `${nm(X)} jure n'être allé${fe(X)} nulle part : le polygraphe dit non.`, `${listNames(two)} portent cette trace. Pas ${nm(E)} : hors de cause !`];
   sc.call = `Allô ? J'ai tout vu par la fenêtre ! ${nm(E)} n'a pas ${TR.nope} ce soir, j'en mettrais ma main au feu. Regardez les deux autres de plus près. Bisous !`;
 
   /* Variante « à la Sherlock » (quand les trois suspects savent écrire) : on ne suit plus une trace, on cherche la main qui écrit */
@@ -3884,6 +3936,7 @@ function grands(sc, seed, H) {
     c1.hints[1] = `Le rapport du coffret dit que le coupable écrit de la main ${Hd}. Un gaucher étale son encre en écrivant, et on porte sa montre au poignet de l'autre main. Zoom, photographie les mains de celui qui dit n'avoir aucune préférence.`;
     c1.win = `Élémentaire ! Le coupable écrit de la main ${Hd}. ${listNames(two)} aussi, mais pas ${nm(E)} : hors de cause ! Mais il reste deux suspects…`;
     c1.provedTx = `la main qui écrit innocente <b>${nm(E)}</b>`; c1.title = "La main qui écrit";
+    c1.chain = ["Trois chiffres cachés chez trois détectives : le coffret s'ouvre.", `Le labo est formel : le coupable écrit de la main ${Hd}.`, `${nm(X)} dit n'avoir aucune main préférée : le polygraphe dit non.`, `L'encre et la montre parlent : ${listNames(two)} écrivent de la main ${Hd}. Pas ${nm(E)} : hors de cause !`];
     sc.call = `Allô ? J'ai tout vu par la fenêtre ! ${nm(E)} écrit de la main ${Op}, j'en mettrais ma main au feu. Regardez les deux autres de plus près. Bisous !`;
   }
 
@@ -4691,8 +4744,8 @@ function onIntent(from, k, d) {
       if (!ALL.includes(d.id) || G.phase === "lobby") return;
       if (G.board[d.id]) delete G.board[d.id]; else G.board[d.id] = true;
       break;
-    case "unlock": { const L = scn().ch[G.ch].lock; if (G.phase !== "chapter" || !L || String(d.code) !== L.code) return; G.open = G.open || {}; if (G.open[G.ch]) return; G.open[G.ch] = 1; break; }
-    case "combo": { const C = scn().ch[G.ch].combo; if (G.phase !== "chapter" || !C || (G.combo || {})[G.ch]) return; if (+d.n === C.sum) { G.combo = G.combo || {}; G.combo[G.ch] = 1; } else wrongAnswer("Ces deux numéros n'ouvrent rien. Une part de bûche en moins !"); break; }
+    case "unlock": { const L = scn().ch[G.ch].lock; if (G.phase !== "chapter" || !L || String(d.code) !== L.code) return; G.open = G.open || {}; if (G.open[G.ch]) return; G.open[G.ch] = 1; fxSend("info", `${P.name} a ouvert le coffret de la police !`); break; }
+    case "combo": { const C = scn().ch[G.ch].combo; if (G.phase !== "chapter" || !C || (G.combo || {})[G.ch]) return; if (+d.n === C.sum) { G.combo = G.combo || {}; G.combo[G.ch] = 1; fxSend("info", `${P.name} a ouvert le tiroir n° ${C.b} !`); } else wrongAnswer("Ces deux numéros n'ouvrent rien. Une part de bûche en moins !"); break; }
     case "camnote": {
       const [id, ph] = String(d.k || "").split(":"), f = scn().foot[id];
       if (!f || (ph !== "in" && ph !== "out") || (ph === "out" && f.out == null)) return;
@@ -6492,7 +6545,7 @@ function mountZoom(el, ch) {
       return `<div class="clue open zcard"><canvas id="zd${i}" role="img" aria-label="${esc(what)}"></canvas><p class="zwhat"><b>${esc(what)}</b></p>${more && !/^Rien/.test(more) ? `<p><b>${esc(more)}</b></p>` : ""}
         <p>${named ? `C'est <b>${CHARS[v.id].name}</b>` : "C'est quelqu'un"} qui ${v.ph === "in" ? "entre " + S.in : "sort " + S.from} vers ${hm(Math.floor(ev ? ev.m : sh.t))}.${named ? "" : " Reste à savoir qui !"}</p>${named ? "" : `<button class="btn gold zqui" data-zqui="1">Dire qui c'est</button>`}
         <p class="zwhy">${D ? (scn().hand ? "À comparer avec les deux écritures relevées par la Loupe : laquelle date de ce soir ?" : "À comparer avec les traces relevées par la Loupe : laquelle date de ce soir ?") : feet ? "À comparer avec l'empreinte trouvée par la Loupe : est-ce la même semelle ?" : "À comparer avec le fil de laine trouvé par la Loupe : est-ce la même couleur ?"}</p></div>`; }).join("");
-    vis.forEach((v, i) => { const c = setupCanvas(det.querySelector("#zd" + i), 240, 120); D && sh.kind !== "feet" ? drawNear(c, v.id, sh.kind, 240, 120) : sh.kind === "feet" ? (drawFeet(c, v.id, 240, 120), D && drawWet(c, v.id, 240, 120)) : drawTorso(c, v.id, v.ph, 240, 120); });
+    vis.forEach((v, i) => { const c = setupCanvas(det.querySelector("#zd" + i), 240, 120); D && sh.kind !== "feet" ? drawNear(c, v.id, sh.kind, 240, 120) : sh.kind === "feet" ? (drawFeet(c, v.id, 240, 120), D && drawWet(c, v.id, 240, 120)) : drawTorso(c, v.id, v.ph, 240, 120); if (D) mountLens(det.querySelector("#zd" + i), st, sh.kind + ":" + v.id); });
   }
   det.addEventListener("click", e => { if (!e.target.closest("[data-zqui]") || !st.zoom.shot) return; setPlay(false); t = st.zoom.shot.t; rng.value = t; sfx(TICK); toCam(); setTimeout(() => { if (!nb2.disabled) nb2.click(); else nb2.scrollIntoView({ block: "center" }); }, 420); });
   let nommes = ""; const reShot = setInterval(() => { if (!st.zoom.shot) return; const s = footageVisible(st.zoom.shot.t).map(v => +!!known()[camKey(v.id, v.ph)]).join(); if (s !== nommes) { nommes = s; showShot(st.zoom.shot); } }, 700);
@@ -7260,17 +7313,18 @@ function mountDong(el, C, st) {
 /* Le cadenas du coffret */
 function lockHTML(ch) {
   const L = scn().ch[ch].lock, st = LC(ch), a = st.lk = st.lk || [0, 0, 0];
-  if ((G.open || {})[ch]) return `<p class="gd-open"><b>Cadenas ouvert !</b> ${esc(nb(L.inside))}</p>`;
-  return `<div class="gd-lock"><div class="gd-dials">${L.order.map((sy, i) => `<span class="gd-dial">${GSYM[sy]}<button data-gdlk="${i}" aria-label="Chiffre : ${GSYMN[sy]}">${a[i]}</button></span>`).join("")}</div><p class="oops" id="gdmsg" hidden></p><button class="btn small gold" data-gdgo="1">Essayer ce code</button><p class="help dark small">Chaque dessin se retrouve chez un autre détective, avec son chiffre.</p></div>`;
+  if ((G.open || {})[ch]) { const neu = !st.lkSeen; if (neu) setTimeout(() => { st.lkSeen = 1; saveLS(); }, 2600);
+    return `<div class="gd-open gd-chest${neu ? " gd-new" : ""}"><svg class="gd-pad" viewBox="0 0 48 56" aria-hidden="true"><path class="gd-anse" d="M14 26V16a10 10 0 0 1 20 0v10" fill="none" stroke="#0b1228" stroke-width="5" stroke-linecap="round"/><rect x="6" y="24" width="36" height="28" rx="6" fill="#ffc633" stroke="#0b1228" stroke-width="3"/><circle cx="24" cy="36" r="4" fill="#0b1228"/><path d="M24 38v7" stroke="#0b1228" stroke-width="3.4" stroke-linecap="round"/></svg><p class="gd-rap"><b>Cadenas ouvert !</b> ${esc(nb(L.inside))}</p></div>`; }
+  return `<div class="gd-lock"><div class="gd-dials">${L.order.map((sy, i) => `<span class="gd-dial">${GSYM[sy]}<button data-gdlk="${i}" aria-label="Chiffre : ${GSYMN[sy]}. Touche ou fais glisser pour changer."><i>${a[i]}</i></button></span>`).join("")}</div><p class="oops" id="gdmsg" hidden></p><button class="btn small gold" data-gdgo="1">Essayer ce code</button><p class="help dark small">Fais rouler les molettes. Chaque dessin se retrouve chez un autre détective, avec son chiffre.</p></div>`;
 }
 function lockClick(e, ch, st) {
   const L = scn().ch[ch].lock; if (!L) return false;
   const d = e.target.closest("[data-gdlk]");
-  if (d) { const a = st.lk = st.lk || [0, 0, 0], i = +d.dataset.gdlk; a[i] = (a[i] + 1) % 10; d.textContent = a[i]; sfx(TICK); buzz(8); saveLS(); return true; }
+  if (d) { if (gdSwipe.ate) { gdSwipe.ate = 0; return true; } gdRoll(d, st, 1); return true; }
   if (e.target.closest("[data-gdgo]")) {
     const code = (st.lk || [0, 0, 0]).join(""), m = document.querySelector("#gdmsg");
     if (code === L.code) { intent("unlock", { ch, code }); play("select", { vol: .6 }); }
-    else { play("error", { vol: .6 }); buzz(120); if (m) { m.hidden = false; m.textContent = "Le cadenas ne bouge pas. Ce n'est pas le bon code."; } }
+    else { play("error", { vol: .6 }); buzz(120); const k = document.querySelector(".gd-lock"); if (k) { k.classList.remove("gd-non"); void k.offsetWidth; k.classList.add("gd-non"); } if (m) { m.hidden = false; m.textContent = "Le cadenas ne bouge pas. Ce n'est pas le bon code."; } }
     return true;
   }
   return !!e.target.closest(".gd-lock");
@@ -7283,9 +7337,51 @@ function renderCombo() {
   if (!C) { if (el.innerHTML) el.innerHTML = ""; gdComboWas = null; return; }
   const done = !!(G.combo || {})[G.ch];
   if (gdComboWas === false && done) { play("found", { vol: .7 }); buzz([20, 40, 20]); }
-  if (gdComboWas === done && el.innerHTML) return; gdComboWas = done;
-  el.innerHTML = done ? `<section class="card gd-combo done"><p class="qlabel">Deux preuves combinées</p><p class="gd-cb"><img src="${ITEMS[EMO2IMG[C.k]] || ITEMS.badge}" alt=""><span>${esc(nb(C.tx))}</span></p></section>`
+  if (gdComboWas === done && el.innerHTML) return; const neu = gdComboWas === false && done; gdComboWas = done;
+  el.innerHTML = done ? `<section class="card gd-combo done${neu ? " gd-new" : ""}"><p class="qlabel">Deux preuves combinées</p><div class="gd-tiroir" aria-hidden="true"><div class="gd-tface"><span class="gd-tnum">n° ${C.b}</span><span class="gd-ttrou"></span><img class="gd-tcle" src="${ITEMS.gd_cle || ITEMS.badge}" alt=""></div><div class="gd-tin"><img src="${ITEMS[EMO2IMG[C.k]] || ITEMS.badge}" alt=""></div></div><p class="gd-cb"><span>${esc(nb(C.tx))}</span></p></section>`
     : `<section class="card gd-combo"><p class="qlabel">Combiner deux preuves</p><p>Deux preuves portent un numéro et vont ensemble ? Additionnez les deux numéros, puis tapez le total.</p><div class="gd-cbrow"><input id="gdn" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="?" aria-label="Total des deux numéros"><button class="btn small gold" data-a="combo">Essayer</button></div><p class="help dark small">Attention : un mauvais total coûte une part de bûche.</p></section>`;
+}
+
+/* Les molettes du cadenas : on touche, ou on fait rouler du doigt vers le haut ou vers le bas */
+const gdSwipe = { el: null, y: 0, ate: 0 };
+function gdRoll(d, st, dir) {
+  const a = st.lk = st.lk || [0, 0, 0], i = +d.dataset.gdlk; a[i] = (a[i] + dir + 10) % 10;
+  d.innerHTML = `<i class="${dir > 0 ? "gd-up" : "gd-dn"}">${a[i]}</i>`; sfx(TICK); buzz(8); saveLS();
+}
+document.addEventListener("pointerdown", e => { const d = e.target.closest && e.target.closest("[data-gdlk]"); gdSwipe.el = d; gdSwipe.y = e.clientY; gdSwipe.ate = 0; }, { passive: true });
+document.addEventListener("pointerup", e => { const d = gdSwipe.el; gdSwipe.el = null; if (!d || !document.contains(d)) return; const dy = e.clientY - gdSwipe.y; if (Math.abs(dy) < 14) return; gdSwipe.ate = 1; setTimeout(() => { gdSwipe.ate = 0; }, 350); gdRoll(d, LC(G.ch), dy < 0 ? 1 : -1); }, { passive: true });
+
+/* La loupe de Sherlock : la photo de près est floue, on promène la loupe dessus pour trouver soi-même le détail */
+function mountLens(cv, st, key) {
+  if (!cv) return; const card = cv.closest(".zcard"), seen = st.zoom.seen = st.zoom.seen || {};
+  if (seen[key] || !card) return;
+  const box = document.createElement("div"); box.className = "gd-lensbox"; cv.replaceWith(box); box.appendChild(cv);
+  const lens = document.createElement("canvas"), R = 46, Z = 1.9, dpr = Math.min(2, window.devicePixelRatio || 1); lens.className = "gd-lens"; lens.width = lens.height = R * 2 * dpr; lens.hidden = true; box.appendChild(lens);
+  const tip = document.createElement("p"); tip.className = "gd-lenstip"; tip.textContent = "Promène la loupe sur la photo : que remarques-tu ?"; box.after(tip);
+  const skip = document.createElement("button"); skip.className = "gd-dong2"; skip.textContent = "La loupe ne marche pas ? Tout afficher"; tip.after(skip);
+  card.classList.add("gd-flou"); const GX = 8, GY = 4, hit = new Set(), lx = lens.getContext("2d");
+  function done() { if (seen[key]) return; seen[key] = 1; saveLS(); card.classList.remove("gd-flou"); card.classList.add("gd-net"); lens.remove(); tip.remove(); skip.remove(); play("found", { vol: .6 }); buzz([15, 30, 15]); }
+  function at(e) {
+    const r = box.getBoundingClientRect(), x = Math.max(0, Math.min(r.width, e.clientX - r.left)), y = Math.max(0, Math.min(r.height, e.clientY - r.top));
+    lens.hidden = false; lens.style.transform = `translate(${x - R}px,${y - R - 30}px)`;
+    const sx = cv.width / r.width, sy = cv.height / r.height, w = R * 2 / Z;
+    lx.setTransform(1, 0, 0, 1, 0, 0); lx.clearRect(0, 0, lens.width, lens.height); lx.save(); lx.beginPath(); lx.arc(R * dpr, R * dpr, R * dpr, 0, 7); lx.clip();
+    lx.fillStyle = "#1a1228"; lx.fillRect(0, 0, lens.width, lens.height); lx.drawImage(cv, (x - w / 2) * sx, (y - w / 2) * sy, w * sx, w * sy, 0, 0, lens.width, lens.height); lx.restore();
+    hit.add(Math.min(GX - 1, Math.floor(x / r.width * GX)) + ":" + Math.min(GY - 1, Math.floor(y / r.height * GY)));
+    if (hit.size >= GX * GY * .55) done();
+  }
+  let down = false;
+  box.addEventListener("pointerdown", e => { down = true; try { box.setPointerCapture(e.pointerId); } catch (_) {} at(e); });
+  box.addEventListener("pointermove", e => { if (down) at(e); });
+  ["pointerup", "pointercancel"].forEach(n => box.addEventListener(n, () => { down = false; lens.hidden = true; }));
+  skip.addEventListener("click", done);
+}
+
+/* « Élémentaire ! » : le raisonnement se déroule indice après indice, et chaque téléphone a sa ligne qui s'allume */
+function chainHTML(C) {
+  if (!scn().deep || !C.chain) return "";
+  const ids = Object.keys(G.players || {}).sort(), n = Math.max(1, ids.length), me = Math.max(0, ids.indexOf(LS.id));
+  return `<section class="card gd-chain"><p class="qlabel">Élémentaire !</p><ol>${C.chain.map((s, i) => `<li style="--i:${i}"${n > 1 && i % n === me ? ` class="gd-moi"` : ""}><span>${esc(nb(s))}</span></li>`).join("")}</ol>${n > 1 ? `<p class="help dark small">La ligne dorée est la tienne : lis-la tout haut quand vient ton tour.</p>` : ""}</section>`;
 }
 
 /* ============================================================
@@ -10760,7 +10856,7 @@ function vWin() {
   const C = scn().ch[G.ch];
   $app.innerHTML = `${hudHTML()}<main class="wrap">
     <div class="wfam" aria-hidden="true">${mshuf(mkRng(G.seed + G.ch), ALL.filter(i => i !== scn().X)).slice(0, 4).map((id, i) => `<img src="${persoX(id, "rire")}" alt="" style="--i:${i}">`).join("")}</div><div class="stamp pop">${G.ch === 2 ? "Verdict<br>scellé !" : `Chapitre ${G.ch + 1}<br>résolu !`}</div>
-    <section class="card"><p>${nb(C.win)}</p></section>
+    ${chainHTML(C)}<section class="card"><p>${nb(C.win)}</p></section>
     <section class="card wires"><svg id="wsvg" role="img" aria-labelledby="wcap"></svg><p class="w-cap" id="wcap"></p></section>
     <div id="rdybox"></div>
   </main>`;
