@@ -3079,6 +3079,25 @@ figure>figcaption{text-overflow:ellipsis}.revel figcaption,.bigpola figcaption,.
 .g-bref{margin:10px 0 0;padding:8px 0 0;border-top:2px solid currentColor;font-size:var(--t-s,15px);line-height:1.4}.g-bref b{text-transform:none;margin-right:2px}.g-bref i{opacity:.75}
 .card.sent{margin-top:12px}
 
+/* v62 : petits téléphones, rien ne dépasse et rien ne se recouvre */
+.sp-tx{font-size:clamp(2rem,10.6vw,3.6rem);left:16px;right:16px;padding:14px 8px 16px;background:#0b1228;border:5px solid #ffc633;border-radius:22px;-webkit-text-stroke:0}
+@keyframes spring{from{opacity:.4;transform:scale(.4)}to{opacity:0;transform:scale(20)}}
+.mac-ord b{max-width:100%}
+.se-stamp{width:max-content;max-width:100%;margin:18px auto 14px}
+.key small{overflow-wrap:anywhere}
+.tk-cheminee header{margin-bottom:max(0px,13vw)}.tk-chien header{margin-bottom:22px}
+@media (max-height:700px){
+.tk-cheminee .chim{width:min(56vw,210px)}.tk-cheminee .rope{height:118px}
+.tk-chien:not(.free) .dogb:not(.far){width:min(68vw,250px)}
+[data-ep=portrait] .epcast{display:none}
+[data-ep=silence] .sleep.small .nk{width:min(30vw,112px)}[data-ep=silence] .mimopts button{min-height:46px;padding:4px 8px}[data-ep=silence] .mimask p{margin:0}
+.e2-thermo .mot-w,.e2-mot .mot-w{flex-wrap:nowrap;gap:5px;width:100%;justify-content:center}.e2-thermo .mot-w li,.e2-mot .mot-w li{flex:0 1 auto;min-width:0;padding:3px 8px 3px 4px;font-size:.875rem;gap:5px}.e2-thermo .mot-w .pf,.e2-mot .mot-w .pf{width:28px;height:28px;flex:none}.e2-thermo .mot-w li>span:last-child,.e2-mot .mot-w li>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+}
+
+body:has(#brief) #mute{place-items:center!important}
+.gzr-in .btn{box-shadow:0 0 0 10px rgba(11,18,40,.96),0 24px 0 10px rgba(11,18,40,.96),0 -18px 22px 6px rgba(11,18,40,.92)}
+@media (max-height:700px){.home .hero{height:43vh}.h-cast :is(img,act-r):nth-child(-n+4){bottom:27%}}
+
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js" onload="window.__sbok=1" onerror="window.__sbko=1"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2226%22 cy=%2226%22 r=%2218%22 fill=%22%23ffc633%22 stroke=%22%230b1228%22 stroke-width=%226%22/%3E%3Cpath d=%22M39 39l17 17%22 stroke=%22%230b1228%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
@@ -5508,7 +5527,7 @@ function drawFinale(ctx, t, W, H, g) {
       const sp = .25 + prand(i) * .5, yy = ((t - 10.2 + prand(i + 40) * 5) * sp * H * .35) % (H * 1.1) - H * .05;
       ctx.fillStyle = cols[i % 5]; ctx.save(); ctx.translate(prand(i + 11) * W, yy); ctx.rotate(t * (1 + prand(i)) + i); ctx.fillRect(-s * .01, -s * .018, s * .02, s * .036); ctx.restore();
     }
-    bigText(ctx, "AFFAIRE RÉSOLUE !", W / 2, H * .9, Math.min(H * .12, W * .1) * clamp01((t - 10.2) / .4 + .1), "#fff", "#0f7a4d", 0, W * .92);
+    if (g) wallText(ctx, g, ["AFFAIRE RÉSOLUE !"], H * .9, 0, Math.min(H * .12, W * .1), clamp01((t - 10.2) / .4 + .1), "#fff", "#0f7a4d"); else bigText(ctx, "AFFAIRE RÉSOLUE !", W / 2, H * .9, Math.min(H * .12, W * .1) * clamp01((t - 10.2) / .4 + .1), "#fff", "#0f7a4d", 0, W * .92);
   }
 }
 
@@ -7080,7 +7099,7 @@ function updateMini() {
 /* La fin d'une épreuve se joue à l'écran : une scène par épreuve, un tampon, et la part de bûche qui vole vers le compteur */
 function miniFinale(m, quiet) {
   const U = MINI_UI[m.kind], win = m.result === "win", box = $("#mres"); if (!box || !document.querySelector(".mini-head")) return;   /* l'écran a changé pendant la séance */
-  document.querySelector(".mini-head").classList.add("done");
+  document.querySelector(".mini-head").classList.add("done"); delete document.body.dataset.ep;
   if (m.skipped) { box._h = null; box.innerHTML = `<section class="fin lose skipped" aria-live="polite"><p class="doc-h">Rapport d'épreuve</p><figure class="rate"><img src="${ART4.f.dodo}" alt=""><figcaption>Grelot s'est endormi en vous attendant.</figcaption></figure><p class="fin-stamp">Épreuve passée</p><p class="fin-line">Pas de part de bûche cette fois, mais l'enquête continue.</p></section><div id="rdybox"></div>`; updateReady(); scrollTo({ top: 0 }); return; }
   box._h = null; box.innerHTML = `<section class="fin ${m.result} fin-${m.kind}" aria-live="polite">
       <p class="doc-h">Rapport d'épreuve</p><div class="fin-scene">${win ? "" : `<figure class="rate"><img src="${ART4.f[m.kind] || ART2.g.rire}" alt=""><figcaption>${RATE[m.kind] || ""}</figcaption></figure>`}${U.finale && win && m.kind !== "photos" ? U.finale(m) : win && m.kind === "photos" ? `<img class="fin-part" src="${ITEMS.part}" alt="">` : ""}</div>
@@ -8656,7 +8675,7 @@ e2add("machine", { title: "La machine à jouets", need: 2, pitch: "La machine de
     if (m.result) return; const b = el.querySelector("#e2b"), S = this.S; if (!b || !S) return; const o = m.ord[LS.id]; if ((m.mix || 0) !== S.mix) { S.mix = m.mix; this.grid(m); e2Pop(b, b.clientWidth / 2, b.clientHeight * .5, "NOUVEAUX BOUTONS !"); play("glitch", { vol: .35 }); }
     setHTML(el.querySelector("#e2score"), `<span class="mac-j">${ITEMS.nounours ? `<img src="${ITEMS.nounours}" alt="">` : ""}<b>${m.ok}</b>/${macGoal(m)}</span><span class="mac-h" aria-label="Chaleur ${m.heat} sur ${macHeat(m)}">${IC3.flamme}${Array.from({ length: macHeat(m) }, (_, i) => `<u class="${i < m.heat ? "on" : ""}"></u>`).join("")}</span>`);
     el.querySelector(".e2").style.setProperty("--heat", (m.heat / macHeat(m)).toFixed(2));
-    if (o && S.ord !== o.n) { S.ord = o.n; const oe = b.querySelector("#mord"); oe.innerHTML = `<small>CRIE :</small><b>${MACK[o.t].verb(o.v)}<br>${esc(nb(o.name))}</b><span><i></i></span>`; oe.classList.remove("new"); void oe.offsetWidth; oe.classList.add("new"); } else if (!o && !m.ev) setHTML(b.querySelector("#mord"), hostNow() < m.start ? "<small>Attention…</small>" : "");
+    if (o && S.ord !== o.n) { S.ord = o.n; const oe = b.querySelector("#mord"); oe.innerHTML = `<small>CRIE :</small><b>${MACK[o.t].verb(o.v)}<br>${esc(nb(o.name))}</b><span><i></i></span>`; { const t = oe.querySelector("b"), w = oe.clientWidth - 20; t.style.fontSize = ""; for (let f = parseFloat(getComputedStyle(t).fontSize); t.scrollWidth > w && f > 14; f -= 1) t.style.fontSize = f + "px"; } oe.classList.remove("new"); void oe.offsetWidth; oe.classList.add("new"); } else if (!o && !m.ev) setHTML(b.querySelector("#mord"), hostNow() < m.start ? "<small>Attention…</small>" : "");
     (m.ctl[LS.id] || []).forEach((c, i) => { const e = b.querySelector(`.mac-c[data-i="${i}"]`); if (e && MACS[c.t]) MACS[c.t](e, c); });
     const ev = b.querySelector("#mev"); if (m.ev) { if (S.ev !== m.ev.n) { S.ev = m.ev.n; S.ord = 0; this.reset(); play("glitch", { vol: .5 }); buzz([80, 50, 80, 50, 80]); } const d = m.ev.done[LS.id], left = e2on().filter(id => !m.ev.done[id]); ev.hidden = false; setHTML(ev, `<span class="evt"><i></i></span>` + (d ? `<b>BIEN !</b><p>On attend ${left.map(pname).join(", ") || "…"}</p>` : `<b>${nb(MAC_EV[m.ev.k][0])}</b><div class="evp ev-${m.ev.k}"><i></i>${m.ev.k === "tape" ? `<b class="evn">15</b>` : ""}</div><p>${MAC_EV[m.ev.k][1]}</p>${m.ev.k !== "doigt" && m.ev.k !== "tape" ? `<small class="evh" hidden>Rien ne se passe ? Tapote l'écran, encore <u>${m.ev.k === "secoue" ? 8 : 3}</u> fois.</small>` : ""}`)); } else ev.hidden = true;
     if (m.last && m.last.n !== S.last) { S.last = m.last.n; const e = el.querySelector(".e2"); e.classList.remove("good", "shake"); void e.offsetWidth; if (m.last.ok) { macToy(b, m.ok); e.classList.add("good"); play("found", { vol: m.last.by === LS.id || m.last.for === LS.id ? .6 : .2 }); } else { e.classList.add("shake"); play("fuite", { vol: .6 }); buzz(160); if (m.last.ev && m.last.left) e2Pop(b, b.clientWidth / 2, b.clientHeight * .42, m.last.left.includes(LS.id) ? "Trop tard ! Il manquait toi." : `Trop tard ! Il manquait ${listFr(m.last.left.map(id => (G.players[id] || {}).name || "?"))}.`, "bad long"); if (m.last.name) { if (m.last.for === LS.id) e2Pop(b, b.clientWidth / 2, b.clientHeight * .42, `Oublié : ${m.last.name} !`, "bad long"); else if (m.last.by === LS.id) e2Pop(b, b.clientWidth / 2, b.clientHeight * .42, `Trop tard ! ${m.last.name}, c'était chez toi.`, "bad long"); } } }
@@ -8958,7 +8977,7 @@ e2add("thermo", { title: "Le thermomètre à bêtises", need: 2, pitch: "Un exem
 if (!/[?&](noroue|nowarm)=1/.test(location.search)) ["photos", "silence", "bombe", "topie"].forEach(k => { if (!MINI_UI[k].seance) MINI_UI[k].seance = e2End; });
 /* Les huit premières épreuves en plein écran : chacune son décor, plus de bandeau du chapitre pendant qu'on joue */
 const EP_BG = { portrait: "bureau", photos: "bureau", simon: "coffre", silence: "salon", bombe: "machine", topie: "jardin", neige: "ciel" };
-function epShell(m) { const b = document.body, k = m.go && !m.result && !E2[m.kind] ? m.kind : ""; if ((b.dataset.ep || "") === k) return; if (!k) { delete b.dataset.ep; return; } b.dataset.ep = k; b.style.setProperty("--epbg", EP_BG[k] ? `url(${ART2.bg[EP_BG[k]]})` : "none"); if (["portrait", "photos", "silence", "bombe", "topie"].includes(k) && miniPrev && !miniPrev.go && miniPrev.kind === k) { bigWord("C'EST PARTI !", ""); play("open", { vol: .7 }); buzz([40, 40, 90]); } }
+function epShell(m) { const b = document.body, fin = m.result && (m.skipped || !(MINI_UI[m.kind] || {}).seance || document.querySelector("#mres .fin")), k = m.go && !fin && !E2[m.kind] ? m.kind : ""; if ((b.dataset.ep || "") === k) return; if (!k) { delete b.dataset.ep; return; } b.dataset.ep = k; b.style.setProperty("--epbg", EP_BG[k] ? `url(${ART2.bg[EP_BG[k]]})` : "none"); if (["portrait", "photos", "silence", "bombe", "topie"].includes(k) && miniPrev && !miniPrev.go && miniPrev.kind === k) { bigWord("C'EST PARTI !", ""); play("open", { vol: .7 }); buzz([40, 40, 90]); } }
 Object.assign(ITEMS, { nickie_dort: ART2.o.dort, nickie_reveil: ART2.o.aboie, colis: ART2.o.bombe });
 /* Rythme affiché avant le départ */
 const E2_PACE = { machine: m => `${macGoal({ ...m, nph: phoneIds().length })} ordres, ${macMs(m) / 1000} secondes chacun`, traineau: m => { const g = trPlan(m).goal; return `${g} cadeau${g > 1 ? "x" : ""} à livrer, perdu au ${lvl3(m, 7, 5, 3)}e coup`; }, grenier: m => `${lvl3(m, 5, 6, 8)} objets chacun, perdu à la ${lvl3(m, 6, 4, 3)}e erreur`, table: m => lvl3(m, "6 caprices, 3 min 30", "8 caprices, 2 min 40", "11 caprices, 2 min 10"), mot: m => lvl3(m, "3 essais pour deviner", "2 essais pour deviner", "1 seul essai pour deviner"), thermo: m => lvl3(m, "1 min 30 par manche", "1 min 10 par manche", "50 secondes par manche") };
@@ -9249,7 +9268,7 @@ function spTopie(m, done) {
 function spColis(m, done) {
   if (m.result === "win") return e2End(m, done);
   const ids = phoneIds(), d0 = Math.max(0, ids.indexOf(m.dem)), i = spI(), rank = i === d0 ? 0 : 1 + ids.filter((_, k) => k !== d0).sort((a, b) => Math.abs(ids.indexOf(a) - d0) - Math.abs(ids.indexOf(b) - d0)).indexOf(LS.id), dir = i < d0 ? 1 : -1, B = 950 + rank * 280, T0 = (m.endAt || hostNow()) + 450;
-  spShow(m, r => (r === true ? done(true) : e2End(m, done)), T0, 950 + ids.length * 280 + 1500, "colis", `<div class="sp-bg" style="background-image:url(${ART2.bg.machine})"></div>${rank ? `<p class="sp-cri">À COUVERT !</p>` : `<img class="sp-pk" src="${ART3.c[m.B.ribbon]}" alt="">`}<i class="sp-ring"></i><i class="sp-flash"></i>`, (o, at, loop) => {
+  spShow(m, r => (r === true ? done(true) : e2End(m, done)), T0, 950 + ids.length * 280 + 1500, "colis", `<div class="sp-bg" style="background-image:url(${ART2.bg.machine})"></div>${rank ? `<p class="sp-cri">À COUVERT !</p>` : `<img class="sp-pk" src="${ART3.c[m.B.ribbon]}" alt="">`}<i class="sp-ring"></i>`, (o, at, loop) => {
     const Q = [], col = ["#d42a20", "#ffc633", "#3ddc84", "#4aa8ff", "#ff7ad1", "#fff"]; let lit = false;
     at(0, () => { o.classList.add("go"); play("roulement", { vol: .6 }); buzz([30, 60, 30, 50, 30, 40, 30, 30, 30, 20, 30]); });
     at(B, () => { lit = true; o.classList.add("boum"); if (rank) o.style.setProperty("--ox", dir > 0 ? "110%" : "-10%"); play("avalanche", { vol: rank ? .5 : 1, rate: 1.3 }); play("splat", { vol: 1, rate: .6 }); buzz(rank ? [160] : [300, 50, 120]); const W = innerWidth, H = innerHeight, x0 = rank ? (dir > 0 ? W : 0) : W / 2; for (let k = 0; k < 130; k++) { const a = rank ? (dir > 0 ? Math.PI : 0) + (Math.random() - .5) * 2 : Math.random() * 6.283, v = 260 + Math.random() * 760; Q.push({ x: x0, y: H * .48 + (rank ? (Math.random() - .5) * H * .5 : 0), vx: Math.cos(a) * v, vy: Math.sin(a) * v - 220, r: Math.random() * 6, w: 7 + Math.random() * 11, vr: (Math.random() - .5) * 18, c: col[k % 6] }); } });
@@ -9458,6 +9477,13 @@ function ouvFocus(t) {
   return lerp(K[i][1], K[i + 1][1], easeIO(clamp01((t - K[i][0]) / (K[i + 1][0] - K[i][0]))));
 }
 /* Le téléphone qui se trouve devant un point : c'est lui qui porte la bulle, jamais coupée par un bord */
+/* Un titre étalé sur le mur : jamais une lettre dans le joint entre deux téléphones. Nombre pair : les mots se rangent de part et d'autre du joint du milieu ; impair : tout tient sur le téléphone du milieu */
+function wallText(ctx, g, lines, y, lh, size, k, fill, stroke, rot = 0) {
+  if (k <= .01) return; const n = g.n, m = Math.floor(n / 2); if (n % 2) { const w = g.w[m] * .92, sz = Math.min(...lines.map(l => { ctx.font = `400 ${size}px ${FONT}`; return size * Math.min(1, w / ctx.measureText(l).width); })); lines.forEach((l, i) => bigText(ctx, l, g.x[m] + g.w[m] / 2, y + i * lh * Math.min(1, sz / size * 1.1), sz * k, fill, stroke, n > 1 ? 0 : rot)); return; }
+  const gl = g.x[m - 1] + g.w[m - 1], gr = g.x[m], pad = 14, L = lines.map(l => { const W = l.replace(/ ([!?])/g, "\u00a0$1").split(" "); ctx.font = `400 ${size}px ${FONT}`; const mw = a => ctx.measureText(a.join(" ")).width; if (W.length < 2) return ["", W[0], mw(W)]; let b = null; for (let i = 1; i < W.length; i++) { const x = Math.max(mw(W.slice(0, i)), mw(W.slice(i))); if (!b || x < b[2]) b = [W.slice(0, i).join(" "), W.slice(i).join(" "), x]; } return b; });
+  const s = size * Math.min(1, ...L.map(b => (Math.min(g.w[m - 1], g.w[m]) - pad * 2) / b[2]));
+  L.forEach(([a, b], i) => { ctx.font = `400 ${s}px ${FONT}`; const wa = ctx.measureText(a).width, wb = ctx.measureText(b).width, yy = y + i * lh * Math.min(1, s / size * 1.1); if (a) bigText(ctx, a, gl - pad - wa / 2, yy, s * k, fill, stroke, 0); bigText(ctx, b, gr + pad + wb / 2, yy, s * k, fill, stroke, 0); });
+}
 const phoneAt = (g, x) => { let i = 0; while (i < g.n - 1 && x > g.x[i] + g.w[i] + WGAP / 2) i++; return i; };
 function drawOuverture(ctx, t, g, pos) {
   const sc = scn(), wl = sc.S.wall, c = mzCam(g, ouvFocus(t)), room = crimeRoom(), [vx, vy] = MZ.V[room], low = g.H - g.low, x0 = pos == null ? 0 : g.x[pos], x1 = pos == null ? g.W : g.x[pos] + g.w[pos];
@@ -9495,7 +9521,7 @@ function drawOuverture(ctx, t, g, pos) {
   if (show && t > 16.9 && t < 19) { const k = back((t - 16.9) / .35) * (1 - clamp01((t - 18.7) / .3)); if (k > .01) bigText(ctx, wl.scream, px, low + ph * .27, Math.min(76, pw * .17) * k, "#fff", "#d42a20", -.06, pw * .9); }
   if (t > 18.8) { const k = clamp01((t - 18.8) / .5); ctx.fillStyle = `rgba(8,10,34,${(.55 * k).toFixed(3)})`; ctx.fillRect(x0 - 2, 0, x1 - x0 + 4, g.H); if (show) med(STIMG[sc.story], Math.max(.001, back((t - 18.9) / .5)), true);
     /* Le titre court sur toute la rangée, en lettres géantes */
-    const kk = back((t - 19.3) / .5); if (kk > .01) { const s = Math.min(ph * .15, g.W * .15); bigText(ctx, wl.title[0], g.W / 2, low + ph * .15, s * kk, "#ffc633", "#d42a20", g.n > 1 ? 0 : -.03, g.W * .92); bigText(ctx, wl.title[1], g.W / 2, low + ph * .15 + s * 1.12, s * kk, "#ffc633", "#d42a20", g.n > 1 ? 0 : -.03, g.W * .92); } }
+    const kk = back((t - 19.3) / .5); if (kk > .01) { const s = Math.min(ph * .15, g.W * .15); wallText(ctx, g, wl.title, low + ph * .15, s * 1.12, s, kk, "#ffc633", "#d42a20", -.03); } }
 }
 /* La médaille « avant » : un gros plan de la pièce dans la grande maison, avec le dessert posé là où il était. [x, y, taille, dessus de table] */
 const OUV_Z = { cuisine: [2274, 1440, 330, 1462], salon: [866, 1440, 400, 1512], entree: [1376, 1400, 420], chambre: [850, 930, 370], bain: [1590, 965, 330], piscine: [2850, 1370, 360], potager: [2766, 1545, 290] };
