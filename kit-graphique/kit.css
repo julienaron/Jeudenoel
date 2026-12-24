@@ -1,0 +1,63 @@
+/* Kit graphique « Les enquêtes du réveillon » : les couleurs, les écritures et les briques de base, prêtes pour une autre appli.
+   À charger après polices.css. Les valeurs sont celles du jeu tel qu'il s'affiche (relevées dans le navigateur). */
+:root{
+  --nuit:#1d0e42; --violet:#6a34ad; --violet-2:#2b1358; --panneau:#1b2a52;
+  --papier:#fffdf6; --neige:#f4f7fc; --creme:#fff8ea; --encre:#0b1228;
+  --or:#ffc633; --rouge:#d42a20; --sapin:#0f7a4d; --glace:#9ad8ff; --discret:#c5d3f0;
+  --titre:'Titre',system-ui,sans-serif; --texte:'Texte',system-ui,sans-serif; --journal:'Journal',Georgia,serif; --manchette:'Manchette',Georgia,serif;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{background:var(--nuit)}
+html,body{margin:0;min-height:100%}
+body{min-height:100dvh;background:radial-gradient(circle at 50% 18%,var(--violet),var(--violet-2) 62%,#1b0d3d);background-attachment:fixed;color:var(--neige);font:500 17px/1.42 var(--texte);-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+.page{max-width:480px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-direction:column;gap:14px}
+
+/* Titres */
+.titre-1{font-family:var(--titre);font-weight:400;color:var(--creme);font-size:clamp(2.3rem,11vw,3rem);line-height:1.06;text-wrap:balance}
+.titre-2{font-family:var(--titre);font-weight:400;color:var(--creme);font-size:1.875rem;line-height:1.06;text-wrap:balance}
+.titre-3{font-family:var(--titre);font-weight:400;color:var(--creme);font-size:1.25rem}
+.aide{color:var(--discret);font-size:1rem;font-weight:600}
+.fiche .aide{color:#46557a}
+.etiquette{font-family:var(--titre);color:var(--sapin);font-size:1rem}
+
+/* La fiche : une feuille de carnet lignée, posée sur le fond */
+.fiche{position:relative;background:var(--papier) linear-gradient(transparent 27px,rgba(120,150,200,.18) 28px) 0 0/100% 28px;color:var(--encre);border-radius:3px;padding:14px 16px;box-shadow:0 1px 0 rgba(0,0,0,.12),0 10px 18px rgba(0,0,0,.38)}
+.fiche p+p{margin-top:8px}
+.fiche.scotch::before{content:"";position:absolute;left:50%;top:-9px;width:74px;height:18px;transform:translateX(-50%) rotate(-2deg);background:rgba(240,214,140,.85)}
+
+/* Boutons : bord d'encre, ombre dure dessous, ils s'enfoncent quand on appuie */
+.bouton{width:100%;min-height:54px;padding:12px 18px;background:var(--sapin);color:#fff;border:3px solid var(--encre);border-radius:16px;box-shadow:0 5px 0 var(--encre);font-family:var(--titre);font-size:1.25rem;cursor:pointer}
+.bouton:active{transform:translateY(4px);box-shadow:0 1px 0 var(--encre)}
+.bouton.or{background:var(--or);color:var(--encre)}
+.bouton.rouge{background:var(--rouge)}
+.bouton.contour{background:transparent;color:var(--neige);border-color:var(--neige);box-shadow:none;font-family:var(--texte);font-size:1rem;font-weight:800}
+.bouton.petit{min-height:44px;font-size:1rem;padding:6px 12px}
+.bouton[disabled]{opacity:.45;cursor:not-allowed}
+
+/* Choix (une case par option, celle choisie passe en or) */
+.choix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.case{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--panneau);border:3px solid var(--glace);border-radius:14px;padding:10px;cursor:pointer;min-height:72px}
+.case b{font-size:1rem}.case small{font-size:.8125rem;color:var(--discret);font-weight:700}
+.case.choisie{background:var(--or);color:var(--encre);border-color:var(--encre)}.case.choisie small{color:var(--encre)}
+
+/* Pastille avec portrait, tampon, message qui descend du haut */
+.pastille{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:4px 12px 4px 6px;background:var(--panneau);border:3px solid var(--glace);border-radius:999px;font-weight:800}
+.pastille img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.tampon{align-self:center;display:inline-block;transform:rotate(-4deg);font-family:var(--titre);font-size:1.875rem;color:var(--or);border:5px solid var(--or);border-radius:14px;padding:6px 16px;text-align:center;line-height:1.1}
+.message{position:fixed;left:50%;top:12px;transform:translate(-50%,-140%);max-width:min(440px,calc(100% - 24px));z-index:50;background:var(--neige);color:var(--encre);border:3px solid var(--encre);border-radius:14px;padding:12px 14px;font-weight:800;box-shadow:0 5px 0 rgba(0,0,0,.45);transition:transform .25s}
+.message.visible{transform:translate(-50%,0)}
+
+/* Le journal (titre en capitales de presse, texte en serif) */
+.gazette{background:#f3ead6;color:#1a1408;padding:14px 16px;border-radius:2px;box-shadow:0 10px 18px rgba(0,0,0,.38)}
+.gazette h2{font-family:var(--manchette);font-weight:400;font-size:1.6rem;text-align:center;border-bottom:3px double #1a1408;padding-bottom:6px;margin-bottom:8px}
+.gazette p{font-family:var(--journal);font-weight:400;font-size:1.05rem;line-height:1.4}
+
+/* Images */
+.portrait{width:96px;height:96px;object-fit:contain}
+.objet{width:64px;height:64px;object-fit:contain}
