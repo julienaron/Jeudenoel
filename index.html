@@ -3166,10 +3166,15 @@ body:has(#brief) #mute{place-items:center!important}
 .gd-chain ol::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:3px;border-radius:2px;background:#d42a20;transform-origin:top;animation:gdfil 3.4s .3s linear both}
 .gd-chain li{position:relative;animation:gdpas .5s calc(.4s + var(--i) * .85s) cubic-bezier(.16,1,.3,1) both}
 .gd-chain li::before{content:"";position:absolute;left:-22px;top:.3em;width:15px;height:15px;border-radius:50%;background:#d42a20;border:2.5px solid #0b1228;box-sizing:border-box}
-.gd-chain li.gd-moi span{background:#ffc633;border:2px solid #0b1228;border-radius:8px;padding:3px 8px;display:inline-block;font-weight:800}
+.gd-chain li.gd-moi>span{background:#ffc633;border:2px solid #0b1228;border-radius:8px;padding:3px 8px;display:inline-block;font-weight:800}
 @keyframes gdfil{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes gdpas{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.gd-chest.gd-new *,.gd-combo.gd-new *,.gd-chain li,.gd-chain ol::before,.gd-dial button i,.gd-lock.gd-non,.zcard.gd-net .zwhat{animation:none!important}}
+
+/* v68 */
+.h-acc{margin:-4px 0 0;text-align:center;font-size:1.0625rem;font-weight:600;color:var(--muted);text-wrap:balance}.h-acc b{display:block;font-family:var(--display);font-weight:400;font-size:1.3rem;color:var(--gold)}
+.w-reste{margin:0;text-align:center;font-weight:700;color:var(--muted);text-wrap:balance}
+.gd-chain .gd-qui{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:3px;font-size:.8125rem;font-weight:800;color:#46557a}.gd-chain .gd-qui span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.gd-chain .gd-qui img,.gd-chain .gd-qui svg{width:18px;height:18px}
 
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js" onload="window.__sbok=1" onerror="window.__sbko=1"></script>
@@ -3522,7 +3527,7 @@ const FAM_ALIBIS = {
   patrick: ["Je surveillais la boîte de chocolats [[dans la salle à manger]]. Au début de la soirée, elle était pleine. Je n'ai pas d'autre explication.", "J'ai goûté un chocolat [[dans la salle à manger]], puis un deuxième pour comparer. La comparaison a duré toute la soirée."],
   virginie: ["Je mangeais mon tofu [[dans la salle à manger]]. J'en ai proposé à tout le monde. Bizarrement, plus personne n'avait faim.", "J'expliquais [[dans la salle à manger]] que le tofu, c'est délicieux. J'en ai parlé toute la soirée. Même le fromage avait l'air de bâiller."],
   julien: ["Je jouais à la console [[dans la salle à manger]]. J'ai dit : encore cinq minutes. C'était il y a trois heures.", "J'affrontais le dernier monstre de mon jeu vidéo [[dans la salle à manger]]. On ne quitte pas un monstre comme ça, c'est impoli."],
-  stephanie: ["Oh my god ! J'ai goûté les pâtisseries [[dans la salle à manger]], pour vérifier qu'elles étaient bonnes. J'ai tout goûté deux fois. Genau !", "J'hésitais entre l'éclair et le mille-feuille [[dans la salle à manger]]. Au bout d'une heure, j'ai pris les deux. En Guete, comme on dit chez moi !"],
+  stephanie: ["Oh my god ! J'ai goûté les pâtisseries [[dans la salle à manger]], pour vérifier qu'elles étaient bonnes. J'ai tout goûté deux fois. Genau !", "J'hésitais entre l'éclair et le mille-feuille [[dans la salle à manger]]. Au bout d'une heure, j'ai pris les deux. Genau !"],
   celia: ["J'écoutais de la K-pop au casque [[dans la salle à manger]]. Je n'ai rien entendu du tout, mais je connais toute la chorégraphie.", "J'ai répété une danse de K-pop [[dans la salle à manger]]. Le fromage a adoré."]
 };
 const FAM_FIBS = {
@@ -3553,7 +3558,7 @@ const BREVES = [
   "Juju est coincé au même niveau de son jeu vidéo depuis mardi. La famille lui envoie un sandwich.",
   "Stef a élu le meilleur éclair de l'année. Elle a dû en goûter onze.",
   "Célia passe de la K-pop en boucle. Pipa connaît déjà le refrain.",
-  "Stef a crié « Oh my god ! » en voyant la bûche, puis « Genau ! » à la première bouchée, puis « Merci vilmal ! » à la dernière."
+  "Stef a crié « Oh my god ! » en voyant la bûche, puis « Genau ! » à chaque bouchée. Il y a eu beaucoup de bouchées."
 ];
 
 const AWAY_ALIBIS = [
@@ -3657,6 +3662,7 @@ function buildScenario(storyId, seed, deep) {
       scene: `Ce soir, ${nm(Dv)} ${S.discover.replace(Dv === "patrick" ? "les clés de Patrick" : "§", "ses clés").replace(Dv === "julien" ? "la chambre de Julien" : "§", "sa chambre")}. Pour trouver les suspects, il vous faut deux horaires : la dernière fois où tout allait bien (la Loupe peut en trouver la preuve sur la scène), et le moment de la découverte (l'Oreille a le témoignage ${/^[AEIOUÉ]/.test(nm(Dv)) ? "d'" : "de "}${nm(Dv)}). Ensuite, regardez qui est entré ${S.in} entre les deux.`,
       question: `Qui a pu ${S.verb} ? Cochez tous les suspects possibles.`,
       mode: "multi", options: ALL, answer: [X, Sf, E], wrongBase: "Pas encore ! Relisez bien les heures.",
+      wrongMap: Object.fromEntries(ALL.filter(i => ![X, Sf, E].includes(i)).map(i => [i, i === P0 ? `${nm(P0)} est en trop : ${nm(P0)} est passé${fe(P0)} avant la photo, quand tout allait encore bien.` : i === Dv ? `${nm(Dv)} est en trop : c'est ${nm(Dv)} qui a découvert le drame.` : `${nm(i)} est en trop : la caméra ne voit jamais ${nm(i)} entrer ${S.in}.`])),
       hints: [`Oreille, à quelle heure ${nm(Dv)} a tout découvert ? Loupe, quelle heure est imprimée sur la photo tombée par terre ? Dites les deux heures à voix haute !`, `Une seule porte, filmée par la caméra. Qui est entré ${S.in} entre ${h0} et ${h1} ? Il y a exactement 3 suspects.`],
       win: `Bravo ! Entre ${h0} et ${h1}, trois suspects sont entrés ${S.in} : ${listNames(three)}. ${nm(P0)} était déjà sorti${fe(P0)}, ${nm(Dv)} a seulement découvert le drame, et les autres n'ont jamais traversé le couloir.`,
       zoomTools: [],
@@ -3749,7 +3755,7 @@ function buildScenario(storyId, seed, deep) {
   };
   const fin = deep ? grands(out, seed, { free, at }) : out;
   /* Stef est suisse : quand elle parle à la radio, une expression bien à elle ouvre ou ferme sa phrase. Aucun indice dedans. */
-  fin.ch.forEach((C, i) => (C.oreille || []).forEach(o => { if (o.who !== "stephanie" || /Oh my god|Genau|En Guete|vilmal/.test(o.tx)) return; const k = (seed + i) % 3; o.tx = k === 0 ? `Oh my god ! ${o.tx}` : k === 1 ? `${o.tx} Genau !` : `${o.tx} Merci vilmal !`; }));
+  fin.ch.forEach((C, i) => (C.oreille || []).forEach(o => { if (o.who !== "stephanie" || /Oh my god|Genau/.test(o.tx)) return; const k = (seed + i) % 3; if (k < 2) o.tx = k === 0 ? `Oh my god ! ${o.tx}` : `${o.tx} Genau !`; }));
   return fin;
 }
 
@@ -3869,7 +3875,8 @@ function grands(sc, seed, H) {
     B ? `La bougie neuve mesure ${L0} cm. Sur la photo, ${Lp} cm. Elle fond de 1 cm ${mns(rate)}, et elle a été allumée à ${hs}. La photo date donc de…` : `La musique démarre à ${hs}. Sur la photo, la chanson n° ${song} commence : ${song - 1} chansons de ${mn(rate)} sont déjà passées. La photo date donc de…`
   ];
   c0.wrongBase = "Pas encore ! À quelle heure la photo a-t-elle été prise ?";
-  c0.chain = [`${nm(I1)} entre à ${hs} et ${B ? "allume la bougie" : "lance la musique"}.`, B ? `Sur la photo, la bougie a fondu de ${burn} cm, à 1 cm ${mns(rate)}.` : `Sur la photo, ${song - 1} chansons de ${mn(rate)} sont déjà passées.`, `La photo date donc de ${h0}, et tout allait bien.`, `Entre ${h0} et ${h1}, la caméra ne voit entrer que ${listNames(three)}.`];
+  c0.wrongMap = { ...c0.wrongMap, [I1]: `${nm(I1)} est en trop : ${nm(I1)} est passé${fe(I1)} avant la photo, juste pour ${B ? "allumer la bougie" : "lancer la musique"}.` };
+  c0.chain = [[`${nm(I1)} entre à ${hs} et ${B ? "allume la bougie" : "lance la musique"}.`, "oreille", "pif"], [B ? `Sur la photo, la bougie a fondu de ${burn} cm, à 1 cm ${mns(rate)}.` : `Sur la photo, ${song - 1} chansons de ${mn(rate)} sont déjà passées.`, "loupe"], [`La photo date donc de ${h0}, et tout allait bien.`], [`Entre ${h0} et ${h1}, la caméra ne voit entrer que ${listNames(three)}.`, "zoom"]];
   c0.win = `Bravo ! ${B ? `La bougie a été allumée à ${hs} et elle a fondu de ${burn} cm` : `La musique a démarré à ${hs} et ${song - 1} chansons sont passées`} : la photo date de ${h0}, et tout allait bien. ${nm(I1)} et ${nm(P0)} étaient déjà repartis : hors de cause ! Entre ${h0} et ${h1}, il reste ${listNames(three)}.`;
 
   /* ---------- Chapitre 2 : les traces, et le coffret à trois chiffres ---------- */
@@ -3912,7 +3919,7 @@ function grands(sc, seed, H) {
   ];
   c1.win = `Bien vu ! Seule la trace ${TR.de} date de ce soir. ${listNames(two)} en portent, pas ${nm(E)} : hors de cause ! Mais il reste deux suspects…`;
   c1.provedTx = `les traces innocentent <b>${nm(E)}</b>`; c1.title = "Drôles de traces";
-  c1.chain = ["Trois chiffres cachés chez trois détectives : le coffret s'ouvre.", `Le labo est formel : seule la trace ${TR.de} date de ce soir.`, `${nm(X)} jure n'être allé${fe(X)} nulle part : le polygraphe dit non.`, `${listNames(two)} portent cette trace. Pas ${nm(E)} : hors de cause !`];
+  c1.chain = [["Trois chiffres cachés chez trois détectives : le coffret s'ouvre."], [`Le labo est formel : seule la trace ${TR.de} date de ce soir.`, "loupe"], [`${nm(X)} jure n'être allé${fe(X)} nulle part : le polygraphe dit non.`, "oreille", "pif"], [`${listNames(two)} portent cette trace. Pas ${nm(E)} : hors de cause !`, "zoom"]];
   sc.call = `Allô ? J'ai tout vu par la fenêtre ! ${nm(E)} n'a pas ${TR.nope} ce soir, j'en mettrais ma main au feu. Regardez les deux autres de plus près. Bisous !`;
 
   /* Variante « à la Sherlock » (quand les trois suspects savent écrire) : on ne suit plus une trace, on cherche la main qui écrit */
@@ -3940,7 +3947,7 @@ function grands(sc, seed, H) {
     c1.hints[1] = `Le rapport du coffret dit que le coupable écrit de la main ${Hd}. Un gaucher étale son encre en écrivant, et on porte sa montre au poignet de l'autre main. Zoom, photographie les mains de celui qui dit n'avoir aucune préférence.`;
     c1.win = `Élémentaire ! Le coupable écrit de la main ${Hd}. ${listNames(two)} aussi, mais pas ${nm(E)} : hors de cause ! Mais il reste deux suspects…`;
     c1.provedTx = `la main qui écrit innocente <b>${nm(E)}</b>`; c1.title = "La main qui écrit";
-    c1.chain = ["Trois chiffres cachés chez trois détectives : le coffret s'ouvre.", `Le labo est formel : le coupable écrit de la main ${Hd}.`, `${nm(X)} dit n'avoir aucune main préférée : le polygraphe dit non.`, `L'encre et la montre parlent : ${listNames(two)} écrivent de la main ${Hd}. Pas ${nm(E)} : hors de cause !`];
+    c1.chain = [["Trois chiffres cachés chez trois détectives : le coffret s'ouvre."], [`Le labo est formel : le coupable écrit de la main ${Hd}.`, "loupe"], [`${nm(X)} dit n'avoir aucune main préférée : le polygraphe dit non.`, "oreille", "pif"], [`L'encre et la montre parlent : ${listNames(two)} écrivent de la main ${Hd}. Pas ${nm(E)} : hors de cause !`, "zoom"]];
     sc.call = `Allô ? J'ai tout vu par la fenêtre ! ${nm(E)} écrit de la main ${Op}, j'en mettrais ma main au feu. Regardez les deux autres de plus près. Bisous !`;
   }
 
@@ -4612,6 +4619,12 @@ function pushState() {
 
 function wrongAnswer(msg) {
   G.errors++;
+  /* Deux erreurs de suite dans le même chapitre : le Père Noël offre un indice, sans le décompter */
+  const s = G.suite && G.suite.g === G.gid && G.suite.ch === G.ch ? G.suite : { g: G.gid, ch: G.ch, n: 0 }; s.n++; G.suite = s;
+  const C = scn().ch[G.ch], v = voters();
+  if (s.n >= 2 && G.errors < maxSlices(G) && C.hints && (G.hintLvl[G.ch] || 0) < C.hints.length && !(G.santa && !G.santa.ok && Date.now() - G.santa.at < 60000) && v.length) {
+    s.n = 0; G.hintLvl[G.ch] = (G.hintLvl[G.ch] || 0) + 1; G.santa = { id: rid(), to: v[G.errors % v.length], ch: G.ch, n: G.hintLvl[G.ch], ok: false, at: Date.now(), cadeau: 1 };
+    msg += " Deux erreurs de suite : le Père Noël vous offre un indice. Décrochez !"; }
   fxSend("wrong", msg);
   if (G.errors >= maxSlices(G)) { G.phase = "lost"; G.lost = "errors"; G.endedAt = Date.now(); }
 }
@@ -4649,14 +4662,16 @@ function endWall() {
 function judge(pick) {
   const c = scn().ch[G.ch];
   const sel = [...pick].sort(), ans = [...c.answer].sort();
-  if (sel.length === ans.length && sel.every((v, i) => v === ans[i])) { G.phase = "win"; G.rdy = {}; G.brief = null; fxSend("right"); return; }
+  if (sel.length === ans.length && sel.every((v, i) => v === ans[i])) { G.phase = "win"; G.winAt = Date.now(); G.suite = null; G.rdy = {}; G.brief = null; fxSend("right"); return; }
   if (G.ch === 1 && !G.call) G.callSoon = Date.now() + 5000;   /* une erreur au chapitre 2 : un ami de la famille appelle à la rescousse */
   if (c.mode === "multi") {
     const extra = sel.filter(x => !ans.includes(x)).length, miss = ans.filter(x => !sel.includes(x)).length;
     const parts = [];
     if (extra) parts.push(extra === 1 ? "Il y a un suspect de trop." : `Il y a ${extra} suspects de trop.`);
     if (miss) parts.push(miss === 1 ? "Il manque un suspect." : `Il manque ${miss} suspects.`);
-    wrongAnswer(`${c.wrongBase} ${parts.join(" ")}`);
+    /* On dit pourquoi : le premier suspect en trop est nommé, avec la preuve qui le met hors de cause. S'il en manque un, on dit où chercher. */
+    const trop = sel.find(x => !ans.includes(x)), why = trop && c.wrongMap && c.wrongMap[trop];
+    wrongAnswer(why ? `${why}${extra > 1 ? ` Et il y a encore ${extra - 1 > 1 ? `${extra - 1} suspects` : "un suspect"} de trop.` : ""}${miss ? ` ${parts[parts.length - 1]}` : ""}` : `${c.wrongBase} ${parts.join(" ")}${miss && !extra && G.ch === 0 ? " Zoom, relis le journal de la caméra entre les deux heures." : ""}`);
   } else wrongAnswer((c.wrongMap && c.wrongMap[sel[0]]) || c.wrongDefault);
 }
 
@@ -7384,8 +7399,8 @@ function mountLens(cv, st, key) {
 /* « Élémentaire ! » : le raisonnement se déroule indice après indice, et chaque téléphone a sa ligne qui s'allume */
 function chainHTML(C) {
   if (!scn().deep || !C.chain) return "";
-  const ids = Object.keys(G.players || {}).sort(), n = Math.max(1, ids.length), me = Math.max(0, ids.indexOf(LS.id));
-  return `<section class="card gd-chain"><p class="qlabel">Élémentaire !</p><ol>${C.chain.map((s, i) => `<li style="--i:${i}"${n > 1 && i % n === me ? ` class="gd-moi"` : ""}><span>${esc(nb(s))}</span></li>`).join("")}</ol>${n > 1 ? `<p class="help dark small">La ligne dorée est la tienne : lis-la tout haut quand vient ton tour.</p>` : ""}</section>`;
+  const ids = voters(), solo = ids.length < 2, qui = r => { const id = ids.find(i => rolesFor(i, G.ch).includes(r)); return id && !solo ? `${ROLES[r].name} · ${esc(G.players[id].name)}` : ROLES[r].name; }, mes = rolesFor(LS.id, G.ch);
+  return `<section class="card gd-chain"><p class="qlabel">Élémentaire !</p><ol>${C.chain.map((L, i) => { const [s, ...rs] = Array.isArray(L) ? L : [L], moi = !solo && rs.some(r => mes.includes(r)); return `<li style="--i:${i}"${moi ? ` class="gd-moi"` : ""}><span>${esc(nb(s))}</span>${rs.length ? `<small class="gd-qui">${rs.map(r => `<span>${roleIco(r)}${qui(r)}</span>`).join("")}</small>` : `<small class="gd-qui">Toute l'équipe</small>`}</li>`; }).join("")}</ol>${solo ? "" : `<p class="help dark small">Les lignes dorées sont tes trouvailles : lis-les tout haut.</p>`}</section>`;
 }
 
 /* ============================================================
@@ -9904,7 +9919,7 @@ function spOreille() { const n = Date.now(), im = document.getElementById("nkimg
 const HERO = { shake: null };
 function heroLife() {
   const H = document.querySelector(".hero"), cast = H && H.querySelector(".h-cast"); HERO.shake = null; if (!H || !cast) return; H.style.touchAction = "manipulation";
-  const E = ["peur", "rire", "gene"], CRI = { patrick: ["Oh la vache !", "Ho ho ho !", "C'est pas moi !", "Du chocolat ?"], virginie: ["Aaaah !", "Hi hi !", "Euh…", "Un peu de tofu ?"], topie: ["Kaï !", "Ouaf !", "Mmh ?"], elisabeth: ["Doux Jésus !", "Ha ha !", "Oh, ça va…", "La la laaa !", "Mon WhatsApp !"], stephanie: ["Oh my god !", "Trop drôle !", "Oups.", "Genau !", "Un éclair ?", "En Guete !", "Merci vilmal !"], julien: ["NOOON !", "Ha ha ha !", "J'ai rien fait !", "Encore une partie !"], nickie: ["Wouh !", "Ouaf ouaf !", "Quoi ?"], celia: ["Au secours !", "Trop bien !", "Chut !", "K-pop !"] }, IDS = ["patrick", "virginie", "topie", "elisabeth", "stephanie", "julien", "nickie", "celia"], IM = { get length() { return cast.children.length; }, keys: () => [...cast.children].keys(), slice: (a, b) => [...cast.children].slice(a, b) }; const im0 = k => cast.children[k];
+  const E = ["peur", "rire", "gene"], CRI = { patrick: ["Oh la vache !", "Ho ho ho !", "C'est pas moi !", "Du chocolat ?"], virginie: ["Aaaah !", "Hi hi !", "Euh…", "Un peu de tofu ?"], topie: ["Kaï !", "Ouaf !", "Mmh ?"], elisabeth: ["Doux Jésus !", "Ha ha !", "Oh, ça va…", "La la laaa !", "Mon WhatsApp !"], stephanie: ["Oh my god !", "Trop drôle !", "Oups.", "Genau !", "Un éclair ?"], julien: ["NOOON !", "Ha ha ha !", "J'ai rien fait !", "Encore une partie !"], nickie: ["Wouh !", "Ouaf ouaf !", "Quoi ?"], celia: ["Au secours !", "Trop bien !", "Chut !", "K-pop !"] }, IDS = ["patrick", "virginie", "topie", "elisabeth", "stephanie", "julien", "nickie", "celia"], IM = { get length() { return cast.children.length; }, keys: () => [...cast.children].keys(), slice: (a, b) => [...cast.children].slice(a, b) }; const im0 = k => cast.children[k];
   /* Le personnage touché : celui de devant dont le dessin est plein sous le doigt */
   const solid = (im, x, y) => { const r = actBox(im), P = actPic(im), nw = P.width || im.naturalWidth, nh = P.height || im.naturalHeight; if (x < r.left || x > r.right || y < r.top || y > r.bottom || !im.naturalWidth) return false; try { const c = document.createElement("canvas"); c.width = c.height = 1; const g = c.getContext("2d"); g.drawImage(P, -(x - r.left) / r.width * nw, -(y - r.top) / r.height * nh, nw, nh); return g.getImageData(0, 0, 1, 1).data[3] > 60; } catch (e) { return true; } };
   const cri = (tx, x, y) => { const b = document.createElement("b"); b.className = "h-cri"; b.textContent = tx; H.appendChild(b); const r = H.getBoundingClientRect(), w = b.offsetWidth; b.style.left = Math.max(6, Math.min(r.width - w - 6, x - r.left - w / 2)) + "px"; b.style.top = Math.max(4, y - r.top - 62) + "px"; setTimeout(() => b.remove(), 1150); };
@@ -10439,6 +10454,7 @@ function vHome(msg) {
   const cover = !homeOpened && !msg;
   $app.innerHTML = `<main class="wrap home">
     <div class="hero" style="background-image:url(${ART2.bg.ciel})"><h1><small>Les enquêtes du</small>Réveillon</h1><div class="h-cast" aria-hidden="true">${["patrick", "virginie", "topie", "elisabeth", "stephanie", "julien", "nickie", "celia"].map((id, i) => `<img src="${persoX(id, ["ok", "gene", "ok", "ok", "ok", "ok", "ok", "ok"][i])}" alt="" style="--i:${i}" data-i="${i}">`).join("")}</div></div>
+    <p class="h-acc">Cette nuit, quelqu'un a fait une bêtise.<b>Toute la famille est suspecte.</b></p>
     <div class="field"><label for="pname">Ton prénom de détective <small>(facultatif)</small></label><input id="pname" type="text" maxlength="20" autocomplete="off" value="${esc(LS.name)}" placeholder="Célia, Julien…"></div>
     <section class="door door-join"><img class="door-i" src="${ART6.bt.code}" alt=""><h2>J'ai un code</h2><p>Tape les 4 lettres du téléphone qui lance l'enquête.</p><p class="oops dooroops" role="alert" hidden></p>
       <div class="joinrow"><input id="jcode" class="codebox" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="····" aria-label="Code de la salle, 4 lettres"><button class="btn gold off" data-a="join">Entrer</button></div><p class="joinwait" hidden>On cherche la salle… <button class="mini" data-a="cancelgo">Annuler</button></p></section>
@@ -10485,12 +10501,12 @@ function vLobby() {
   $app.innerHTML = `<main class="wrap lobby">
     <div class="house-box"><div class="house" id="lhouse"></div>${solo ? `<div class="plaque"><b class="code small">Partie solo : tous les rôles</b></div>` : `<div class="plaque"><span class="kicker">Code de la salle</span><b class="code">${G.code}</b></div><small class="codehelp">Les autres tapent ce code sur leur téléphone.</small>`}<ul class="hplayers" id="lpl"></ul></div>
     <section class="lboard">
+      <div id="lsto"></div>
       <h2 class="h-cork">Qui es-tu ?</h2><p class="cork-help">Tout le monde est suspect, même les détectives. Tu pourras être interrogé pour de vrai !</p>
       <div class="wholist" id="lwho"></div>
-${solo ? `<div id="lsto"></div><div id="lmine" hidden></div><div id="lro" hidden></div>` : `      <h2 class="h-cork">Ton rôle</h2><p class="cork-help">Touche le rôle que tu veux, ou glisse ta carte dessus. Il faut que les 4 soient pris. Ils tournent à chaque chapitre.</p>
+${solo ? `<div id="lmine" hidden></div><div id="lro" hidden></div>` : `      <h2 class="h-cork">Ton rôle</h2><p class="cork-help">Touche le rôle que tu veux, ou glisse ta carte dessus. Il faut que les 4 soient pris. Ils tournent à chaque chapitre.</p>
       <div class="mycard-row" id="lmine"></div>
-      <div class="roles" id="lro"></div>
-      <div id="lsto"></div>`}
+      <div class="roles" id="lro"></div>`}
       <details class="settings plus"><summary><img class="bi" src="${ART6.bt.photo}" alt="">En plus : des photos de vous</summary><section class="stack"><div id="lself"></div>${solo ? "" : `<div class="fplobby" id="lfp"></div>`}</section></details>
     </section>
     ${G.host === LS.id ? `<details class="settings"><summary><img class="bi" src="${ART6.bt.regles}" alt="">Réglages de la partie</summary><section class="stack" id="llv"></section></details>
@@ -10934,11 +10950,16 @@ function renderCaches() {
 }
 
 /* ---------- Chapitre résolu ---------- */
+/* Entre deux chapitres : combien de temps il reste, d'après le rythme de la table */
+function resteHTML() {
+  if (G.ch >= 2 || !G.startedAt || !G.winAt || G.winAt <= G.startedAt) return ""; const n = 2 - G.ch, m = Math.max(5, Math.round((G.winAt - G.startedAt) / (G.ch + 1) * n / 60000 / 5) * 5);
+  return `<p class="w-reste">Encore ${n > 1 ? "deux chapitres" : "un chapitre"} : environ ${m} minutes à votre rythme. C'est le moment de faire une pause si vous voulez.</p>`;
+}
 function vWin() {
   const C = scn().ch[G.ch];
   $app.innerHTML = `${hudHTML()}<main class="wrap">
     <div class="wfam" aria-hidden="true">${mshuf(mkRng(G.seed + G.ch), ALL.filter(i => i !== scn().X)).slice(0, 4).map((id, i) => `<img src="${persoX(id, "rire")}" alt="" style="--i:${i}">`).join("")}</div><div class="stamp pop">${G.ch === 2 ? "Verdict<br>scellé !" : `Chapitre ${G.ch + 1}<br>résolu !`}</div>
-    ${chainHTML(C)}<section class="card"><p>${nb(C.win)}</p></section>
+    ${resteHTML()}${chainHTML(C)}<section class="card"><p>${nb(C.win)}</p></section>
     <section class="card wires"><svg id="wsvg" role="img" aria-labelledby="wcap"></svg><p class="w-cap" id="wcap"></p></section>
     <div id="rdybox"></div>
   </main>`;
