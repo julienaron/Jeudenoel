@@ -1666,8 +1666,8 @@ button.cover{position:fixed;inset:0;z-index:58;border:0;padding:24px 18px calc(2
   transform-origin:0 50%;transition:transform 1s cubic-bezier(.4,0,.2,1),opacity .4s .7s;box-shadow:inset -14px 0 30px rgba(0,0,0,.25)}
 button.cover.open{transform:perspective(1400px) rotateY(-100deg);opacity:0}
 .cv-tab{position:absolute;top:18px;left:18px;background:#e7c98f;border:2px solid #7a5527;border-radius:6px 6px 0 0;padding:6px 12px;font:800 .875rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:#5a3a14}
-.cv-stamp{position:absolute;top:62px;right:16px;transform:rotate(9deg);border:4px double #b3241b;color:#b3241b;border-radius:8px;padding:6px 12px;font:900 1rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.85;animation:stampin .5s .3s cubic-bezier(.2,.9,.3,1) backwards}
-@keyframes stampin{0%{transform:rotate(9deg) scale(2.2);opacity:0}100%{transform:rotate(9deg) scale(1);opacity:.85}}
+.cv-stamp{position:absolute;top:62px;right:16px;transform:rotate(9deg);border:4px double #b3241b;color:#b3241b;border-radius:8px;padding:6px 12px;font:900 1rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.85;animation:cvstampin .5s .3s cubic-bezier(.2,.9,.3,1) backwards}
+@keyframes cvstampin{0%{transform:rotate(9deg) scale(2.2);opacity:0}100%{transform:rotate(9deg) scale(1);opacity:.85}}
 .cv-label{background:#fffdf6;border:2px solid #7a5527;padding:10px 16px 12px;transform:rotate(-1.5deg);box-shadow:0 4px 0 rgba(0,0,0,.25);text-align:center;max-width:92%}
 .cv-label small{display:block;font:800 .8125rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#7a5527}
 .cv-label b{display:block;font:400 clamp(1.7rem,8.4vw,2.3rem)/1.05 var(--display);color:var(--red);margin-top:4px}
@@ -3175,6 +3175,8 @@ body:has(#brief) #mute{place-items:center!important}
 .h-acc{margin:-4px 0 0;text-align:center;font-size:1.0625rem;font-weight:600;color:var(--muted);text-wrap:balance}.h-acc b{display:block;font-family:var(--display);font-weight:400;font-size:1.3rem;color:var(--gold)}
 .w-reste{margin:0;text-align:center;font-weight:700;color:var(--muted);text-wrap:balance}
 .gd-chain .gd-qui{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:3px;font-size:.8125rem;font-weight:800;color:#46557a}.gd-chain .gd-qui span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.gd-chain .gd-qui img,.gd-chain .gd-qui svg{width:18px;height:18px}
+
+.th-leg{display:block;margin-top:4px;font-size:.8125rem;font-weight:700;opacity:.85;text-wrap:balance}
 
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js" onload="window.__sbok=1" onerror="window.__sbko=1"></script>
@@ -5887,8 +5889,8 @@ function bark(who) { const r = who === "topie" ? .85 : 1.25; play("ouaf", { rate
 
 /* Musique : un seul téléphone joue (l'hôte), pour éviter la cacophonie.
    Chaque fichier contient un demi-tour de plus de chaque côté : la boucle se referme sans blanc. Les morceaux s'enchaînent en fondu. */
-const MUS = {"calme": [0.5, 44.80662], "epreuve": [0.5, 84.5], "piste1": [0.5, 56.58569], "piste2": [0.5, 107.16701], "piste3": [0.5, 156.0], "neige": [0.5, 114.85295], "fete1": [0.5, 40.1], "fete2": [0.5, 86.21354]};
-const MUSV = { calme: .42, piste1: .5, piste2: .42, piste3: .5, epreuve: .4, neige: .4, fete1: .62, fete2: .55 };
+const MUS = {"calme": [0.5, 44.80662], "epreuve": [0.5, 84.5], "epreuve2": [0.5, 60.5], "epreuve3": [0.5, 69.072], "piste1": [0.5, 56.58569], "piste2": [0.5, 107.16701], "piste3": [0.5, 156.0], "neige": [0.5, 114.85295], "fete1": [0.5, 40.1], "fete2": [0.5, 86.21354]};
+const MUSV = { calme: .42, piste1: .5, piste2: .42, piste3: .5, epreuve: .4, epreuve2: .46, epreuve3: .4, neige: .4, fete1: .62, fete2: .55 };
 const Music = {
   muted: (() => { try { return localStorage.getItem("buche3-mute") === "1"; } catch (e) { return false; } })(),
   buf: new Map(), cur: null, now: null, duck: 0, soft: 1, far: {},
@@ -5954,16 +5956,16 @@ const Mic = {
   close() { try { this.st && this.st.getTracks().forEach(t => t.stop()); } catch (e) {} this.st = this.an = null; }
 };
 const Tilt = {
-  on: false, g: [0, 0], base: null, h: null,
+  on: false, g: [0, 0], l: 0, base: null, h: null,
   async open() {
     try { if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function" && (await DeviceOrientationEvent.requestPermission()) !== "granted") return false; } catch (e) { return false; }
     if (!("DeviceOrientationEvent" in window)) return false;
     this.base = null;
-    if (!this.h) { this.h = e => { if (e.beta == null) return; if (!this.base) this.base = [e.gamma, e.beta];
-      const c = v => Math.max(-1, Math.min(1, v / 22)); this.g = [c(e.gamma - this.base[0]), c(e.beta - this.base[1])]; this.on = true; }; addEventListener("deviceorientation", this.h); }
+    if (!this.h) { this.h = e => { if (e.beta == null) return; const L = Math.asin(Math.max(-1, Math.min(1, Math.cos(e.beta * Math.PI / 180) * Math.sin(e.gamma * Math.PI / 180)))) * 180 / Math.PI; if (!this.base) this.base = [e.gamma, e.beta, L];
+      const c = v => Math.max(-1, Math.min(1, v / 22)); this.g = [c(e.gamma - this.base[0]), c(e.beta - this.base[1])]; this.l = c(L - this.base[2]); this.on = true; }; addEventListener("deviceorientation", this.h); }
     return true;
   },
-  close() { if (this.h) removeEventListener("deviceorientation", this.h); this.h = null; this.on = false; this.base = null; this.g = [0, 0]; }
+  close() { if (this.h) removeEventListener("deviceorientation", this.h); this.h = null; this.on = false; this.base = null; this.g = [0, 0]; this.l = 0; }
 };
 /* Où pointe le téléphone tenu devant soi (Loupe à 360°).
    yaw : 0 à 360°, augmente quand on tourne vers la droite. pitch : -35 à 35°, 0 = téléphone droit à hauteur des yeux. */
@@ -9211,12 +9213,11 @@ e2add("traineau", { title: "Le traîneau fou", need: 2, pitch: "Le pilote ne voi
   },
   tick(m, now) {
     const t = (now - m.start) / 1000; let ch = false;
-    m.obs.forEach((o, i) => { if (o.k === "oie" && !m.out[i] && t > o.t + .25) { m.out[i] = "hit"; m.hits++; m.last = { n: (m.last ? m.last.n : 0) + 1, k: "hit", o: "oie" }; ch = true; } });
     if (m.hits >= m.lives) return miniEnd(m.gifts >= m.goal); if (now >= m.end2) return miniEnd(m.gifts >= m.goal); return ch;
   },
   intent(m, from, k, d, now) {
     const o = m.obs[d.i | 0], t = (now - m.start) / 1000; if (!o || m.out[d.i] || Math.abs(t - o.t) > 6) return false; const L = kk => { m.last = { n: (m.last ? m.last.n : 0) + 1, k: kk, o: o.k, i: d.i, by: from, s: d.s || 0, at: now + 220 }; return true; };
-    if (k === "trhit" && o.k === "orage") { m.out[d.i] = "hit"; m.hits++; if (m.hits >= m.lives) return miniEnd(m.gifts >= m.goal); return L("hit"); }
+    if (k === "trhit" && (o.k === "orage" || o.k === "oie")) { m.out[d.i] = "hit"; m.hits++; if (m.hits >= m.lives) return miniEnd(m.gifts >= m.goal); return L("hit"); }
     if (k === "trshoo" && o.k === "oie") { m.out[d.i] = "shoo"; return L("shoo"); }
     if (k === "trgift" && o.k === "chem") { m.out[d.i] = d.ok ? "ok" : "raté"; if (d.ok) m.gifts++; return L(d.ok ? (m.gifts === m.goal ? "goal" : "gift") : "miss"); }
     return false;
@@ -9246,7 +9247,7 @@ e2add("traineau", { title: "Le traîneau fou", need: 2, pitch: "Le pilote ne voi
       { const lf = (sg + 1) * M.segMs / 1000 - t, e = b.querySelector("#trr"); if (sg < M.segs - 1 && lf < 3 && lf > 0 && !M.result) { const nr = trRole(M, LS.id, sg + 1); e.innerHTML = `Dans ${Math.ceil(lf)} s : ${TR_N[nr]}<small>${TR_V[nr]}</small>`; if (S.wn !== Math.ceil(lf)) { S.wn = Math.ceil(lf); play("tick", { vol: .5 }); } } if (R === "pilote" && !Tilt.on && t - sg * M.segMs / 1000 > 2 && S.nt !== sg) { S.nt = sg; b.querySelector("#trh").textContent = nb("Ton téléphone ne sent pas la pente : glisse le doigt à gauche et à droite !"); } }
       if (S.seg !== sg) { const was = S.seg; S.seg = sg; Tilt.base = null; S.light = .6; S.rl = .6; b.querySelector("#trr").textContent = TR_N[R]; b.querySelector("#trr").className = "tr-role r-" + R; b.querySelector("#trh").textContent = R === "vigie" && n === 2 ? "Guide le pilote, TOUCHE les oies, et lâche les cadeaux sur les cheminées !" : (R === "pilote" && n < 4 ? "Penche ton téléphone (ou glisse le doigt). Tu vois les nuages au dernier moment : écoute la vigie !" : TR_H[R]); b.querySelector("#trd").hidden = !(R === "livreur" || (R === "vigie" && n === 2)); if (was >= 0 && !M.result) { { const w = TR_W[((M.wx || [])[sg] || {}).k]; bigWord(TR_N[R] + " !", w ? `<b class="trw">${w[0]}</b> ${w[1]}` : ""); } play("open", { vol: .7 }); buzz([50, 50, 50]); } }
       if (M.result) return;
-      if (R === "pilote") { const g = S.dragx != null ? (S.dragx / W * 2 - 1) * 1.15 : Tilt.on ? Tilt.g[0] : S.kx || 0; S.tx = Math.max(-1, Math.min(1, g + trWind(M, sg, t))); if (now - S.sent > 150) { S.sent = now; live("trx", { x: +S.tx.toFixed(2) }); } M.obs.forEach((o, i) => { if (o.k === "orage" && !M.out[i] && !S.done[i] && t > o.t) { S.done[i] = 1; if (t < o.t + .5 && Math.abs(o.x - S.x) < .3) intent("trhit", { i }); } }); }
+      if (R === "pilote") { const g = S.dragx != null ? (S.dragx / W * 2 - 1) * 1.15 : Tilt.on ? Tilt.l : S.kx || 0; S.tx = Math.max(-1, Math.min(1, g + trWind(M, sg, t))); if (now - S.sent > 150) { S.sent = now; live("trx", { x: +S.tx.toFixed(2) }); } M.obs.forEach((o, i) => { if ((o.k === "orage" || o.k === "oie") && !M.out[i] && !S.done[i] && t > o.t) { S.done[i] = 1; if (t < o.t + .5 && Math.abs(o.x - S.x) < .3) intent("trhit", { i }); } }); }
       if (R === "lanterne") { S.light = Math.min(1, S.light + S.shake * .5) - dl * .16; S.light = Math.max(0, S.light); S.rl = S.light; if (now - S.sent > 280) { S.sent = now; live("trl", { v: +S.light.toFixed(2) }); } } S.shake = 0;
       const ox = S.x; S.x += (S.tx - S.x) * Math.min(1, dl * 7); S.vx += ((S.x - ox) / Math.max(dl, .001) - S.vx) * .15; const cvx = S.kick ? Math.sin(now / 22) * S.kick : 0; if (S.kick) S.kick = Math.max(0, S.kick - dl * 26);
       const bg = e2pic(ART2.bg.ciel); c.save(); c.translate(cvx, 0); if (bg.naturalWidth) { const k = Math.max(W * 1.2 / 640, H * 1.04 / 960); c.drawImage(bg, (W - 640 * k) / 2 - S.x * W * .09, (H - 960 * k) * .5 + Math.sin(now / 900) * 4, 640 * k, 960 * k); }
@@ -9460,12 +9461,12 @@ e2add("thermo", { title: "Le thermomètre à bêtises", need: 2, pitch: "Un exem
     if (m.result) return; const b = el.querySelector("#e2b"), S = this.S; if (!b || !S || !m.say) return; const me = m.say === LS.id, T = TH[m.card] || TH[0], q = x => b.querySelector(x);
     setHTML(el.querySelector("#e2score"), `<span>Manche ${m.rd + 1}/${m.rounds}</span><span><b>${m.pts}</b>/${m.need} pts</span>`); if (!S.dn && !(m.by === LS.id && m.ph === "dit" && Math.abs(S.v - m.v) < .02)) S.v = m.v;
     setHTML(q("#tha"), T[0]); setHTML(q("#thb"), T[1]);
-    if (S.phn !== m.phn) { S.phn = m.phn; S.lv = 0; const w = m.tg, z = q("#thz"), c = q("#thc"); z.innerHTML = [[.18, "#ffc633"], [.11, "#ff9f1c"], [.05, "#e0241b"]].map(([d, f]) => `<path d="${thArc(w - d, w + d, 138)}" fill="${f}" stroke="#0b1228" stroke-width="2"/>`).join("") + [[0, 4], [-.08, 3], [.08, 3], [-.145, 2], [.145, 2]].map(([d, n]) => { const v = w + d; if (v < .02 || v > .98) return ""; const [x, y] = thPol(v, 113); return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" transform="rotate(${((v - .5) * 180).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})" text-anchor="middle" dominant-baseline="central" fill="${n === 4 ? "#fff" : "#0b1228"}" font-size="${n === 4 ? 22 : 18}" font-family="var(--display)">${n}</text>`; }).join(""); const open = me || m.ph === "res"; c.style.transition = open && m.ph === "res" && !me ? "transform .7s cubic-bezier(.6,0,.2,1)" : "none"; c.style.transform = open ? "rotate(-180deg)" : "rotate(0)"; c.style.opacity = open && me ? 0 : 1;
+    if (S.phn !== m.phn) { S.phn = m.phn; S.lv = 0; const w = m.tg, z = q("#thz"), c = q("#thc"); z.innerHTML = [[.18, "#ffc633"], [.11, "#ff9f1c"], [.05, "#e0241b"]].map(([d, f]) => `<path d="${thArc(w - d, w + d, 138)}" fill="${f}" stroke="#0b1228" stroke-width="2"/>`).join("") + [[0, 4], [-.08, 3], [.08, 3], [-.145, 2], [.145, 2]].map(([d, n]) => { const v = w + d; if (v < .02 || v > .98) return ""; const [x, y] = thPol(v, 113); return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" transform="rotate(${((v - .5) * 180).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})" text-anchor="middle" dominant-baseline="central" fill="${n === 4 ? "#fff" : "#0b1228"}" font-size="${n === 4 ? 20 : 15}" font-family="var(--display)">+${n}</text>`; }).join(""); const open = me || m.ph === "res"; c.style.transition = open && m.ph === "res" && !me ? "transform .7s cubic-bezier(.6,0,.2,1)" : "none"; c.style.transform = open ? "rotate(-180deg)" : "rotate(0)"; c.style.opacity = open && me ? 0 : 1;
       if (m.ph === "res") { const P = m.got; play("roulement", { vol: .5 }); setTimeout(() => { if (!q("#thgr")) return; q("#thgr").innerHTML = grelot(P >= 3 ? "rage" : P ? "ruse" : "rire"); bigWord(!m.mvd && !FAST ? "PERSONNE N'A BOUGÉ !" : P === 4 ? "EN PLEIN DEDANS !" : P === 3 ? "TOUT PRÈS !" : P === 2 ? "PAS MAL !" : "À L'OUEST !", `+${P} point${P > 1 ? "s" : ""}`); play(P >= 3 ? "miniwin" : P ? "found" : "ko", { vol: .7 }); buzz(P ? [40, 40, 90] : 200); if (P >= 3) burst(q(".th-d")); }, 900); } else q("#thgr").innerHTML = ""; }
     setHTML(q("#tht"), m.ph === "res" ? "Verdict…" : me ? "Donne UN exemple" : `Écoute ${pname(m.say)}`);
     const vo = m.ids.filter(id => id !== m.say), mine = !!m.okd[LS.id], nok = vo.filter(id => m.okd[id]).length; q("#thf").hidden = me || m.ph === "res";
     if (S.was && !mine && m.ph === "dit" && m.by !== LS.id && S.wph === m.phn && !S.off) { toast(`${G.players[m.by] ? G.players[m.by].name : "Quelqu'un"} a bougé l'aiguille : revalide !`, "info"); buzz([60, 40, 60]); } S.was = mine; S.wph = m.phn; S.off = false;
-    setHTML(q("#thx"), m.ph === "res" ? "" : (m.thm != null ? `<span class="twist">${me ? "Ton exemple" : "Son exemple"} : ${TH_TW[m.thm]}</span>` : "") + (me ? `Vise la case 4 : dis une chose qui serait juste là. Un seul exemple !${m.mvd ? " <b>L'aiguille, c'est leur réponse.</b>" : ""}` : `Glissez l'aiguille là où ${pname(m.say)} imagine la réponse.`));
+    setHTML(q("#thx"), m.ph === "res" ? "" : (m.thm != null ? `<span class="twist">${me ? "Ton exemple" : "Son exemple"} : ${TH_TW[m.thm]}</span>` : "") + (me ? `<b>La case rouge est la cible.</b> Dis une chose qui serait juste là. Un seul exemple !<small class="th-leg">Les chiffres sont les points : +4 en plein dedans, +3 ou +2 juste à côté, rien plus loin.</small>${m.mvd ? " <b>L'aiguille, c'est leur réponse.</b>" : ""}` : `Glissez l'aiguille là où ${pname(m.say)} imagine la réponse.<small class="th-leg">Sa cible est cachée dessous. En plein dedans : 4 points. Juste à côté : 3 ou 2.</small>`));
     setHTML(q("#thk"), m.ph === "res" ? "" : `${me ? (m.chg || m.mvd ? "" : `<button class="btn ghost" data-new>Une autre carte (1 fois)</button>`) : `<button class="btn gold${mine ? " on" : ""}"${m.mvd || FAST ? "" : " disabled"}>${m.okAt ? "Verdict… (toucher pour annuler)" : mine ? "Validé (toucher pour annuler)" : m.mvd || FAST ? "On est d'accord" : "Bougez d'abord l'aiguille"}</button>`}${e2Qui(vo, id => m.okd[id], "cherche…", "d'accord")}`);
   },
   reveal: m => `<p>${m.pts} point${m.pts > 1 ? "s" : ""}, il en fallait ${m.need}.</p>${(m.hist || []).length ? `<ul class="mot-h">${m.hist.map(x => `<li class="${x.p ? "ok" : ""}"><i>+${x.p}</i><b>${TH[x.c][0]} / ${TH[x.c][1].toLowerCase()}</b><small>${pname(x.by)}</small></li>`).join("")}</ul>` : ""}`
@@ -10281,10 +10282,12 @@ function screenKey() {
   }
 }
 /* Un morceau par chapitre (l'ordre change d'une enquête à l'autre), un pour les épreuves, un pour la neige, la fête à la fin */
+/* Trois morceaux pour les épreuves, selon l'ambiance : à pas de loup, boîte à musique, ou le morceau qui court */
+const MINI_MUS = { neige: "neige", traineau: "neige", topie: "epreuve2", uv: "epreuve2", photos: "epreuve2", silence: "epreuve2", grenier: "epreuve2", portrait: "epreuve3", mot: "epreuve3", thermo: "epreuve3" };
 function musicFor() {
   if (!G || G.host !== LS.id) return null;
   if (G.phase === "roue") return "epreuve";
-  if (G.phase === "mini") return G.mini && (G.mini.kind === "neige" || G.mini.kind === "traineau") ? "neige" : "epreuve";
+  if (G.phase === "mini") return (G.mini && MINI_MUS[G.mini.kind]) || "epreuve";
   if (G.phase === "wallPlay") return G.wall && G.wall.kind === "intro" && hostNow() < G.wall.startAt + G.wall.dur * 230 ? "calme" : null;
   if (G.phase === "end") return "fete" + (1 + ((G.runs || 1) + 1) % 2);
   if (G.phase === "chapter" || G.phase === "win" || G.phase === "labo") return "piste" + (1 + (G.ch + (G.runs || 1) - 1) % 3);
