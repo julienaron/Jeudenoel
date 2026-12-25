@@ -10451,6 +10451,7 @@ function paradeOn(cv) {
 }
 function vHome(msg) {
   unmount(); mounted.key = "home"; G = null; scrollTo(0, 0); setTimeout(turnPage, 0);
+  Music.soft = .75; Music.set("calme");   /* la petite musique de l'accueil : elle part au premier toucher (le navigateur l'exige), et s'efface en entrant dans une salle si on ne mène pas le jeu */
   const cover = !homeOpened && !msg;
   $app.innerHTML = `<main class="wrap home">
     <div class="hero" style="background-image:url(${ART2.bg.ciel})"><h1><small>Les enquêtes du</small>Réveillon</h1><div class="h-cast" aria-hidden="true">${["patrick", "virginie", "topie", "elisabeth", "stephanie", "julien", "nickie", "celia"].map((id, i) => `<img src="${persoX(id, ["ok", "gene", "ok", "ok", "ok", "ok", "ok", "ok"][i])}" alt="" style="--i:${i}" data-i="${i}">`).join("")}</div></div>
