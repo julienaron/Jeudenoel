@@ -3202,6 +3202,13 @@ body:has(#brief) #mute{place-items:center!important}
  .bombcard .wires-m{max-height:18vh}.bombcard .bigbtn{width:66px;height:66px;font-size:.875rem}
 }
 .house-box:has(~.lboard .bref) .codehelp{display:none}.lobby .lboard:has(>.bref)>.cork-help{margin-bottom:6px}
+/* v74 : la caméra reste en vue pendant le réglage ; prénoms entiers dans la chaîne des boules de neige */
+.cam:has(~#zs1:not([hidden])){position:sticky;top:60px;z-index:12}
+.ngchain li{padding-inline:1px}.ngchain span{font-size:clamp(.6875rem,3.3vw,.8125rem);letter-spacing:-.02em}
+@media (max-height:700px){.ngstage{height:clamp(240px,calc(100vh - 386px),500px)}}
+#zcount{display:block}
+@media (max-height:700px){body[data-ep=neige] .ngstage{height:clamp(230px,calc(100vh - 358px),500px)!important}}
+@media (max-height:760px){#zs1:not([hidden]){display:flex;flex-direction:column}#zs1 .nmeter{order:5;margin-top:4px}#zs1>.help{order:6}}
 
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js" onload="window.__sbok=1" onerror="window.__sbko=1"></script>
@@ -6482,7 +6489,7 @@ function mountZoom(el, ch) {
     if (sig === logSig) return; logSig = sig;
     const done = ev.filter(e => k[camKey(e.id, e.ph)]);
     const inN = ev.filter(e => e.ph === "in"), inD = inN.filter(e => k[camKey(e.id, "in")]).length;
-    if (ch === 0) cnt.textContent = inD < inN.length ? `· entrées trouvées : ${inD} sur ${inN.length}` : "· toutes les entrées sont trouvées !"; else cnt.textContent = `· ${done.length} passage${done.length > 1 ? "s" : ""} noté${done.length > 1 ? "s" : ""}`; marksSig = "";
+    if (ch === 0) cnt.textContent = inD < inN.length ? `entrées trouvées : ${inD} sur ${inN.length}` : "toutes les entrées sont trouvées !"; else cnt.textContent = `${done.length} passage${done.length > 1 ? "s" : ""} noté${done.length > 1 ? "s" : ""}`; marksSig = "";
     log.innerHTML = done.length ? done.map(e => `<li><span class="tnum">${hm(Math.floor(e.m))}</span> ${nm(e.id)} ${e.ph === "in" ? "entre " + S.in : "sort " + S.from}.</li>`).join("")
       + (done.length === ev.length ? `<li class="done">Fin de l'enregistrement : personne d'autre n'est passé. ${listNames(scn().away)} n'apparaissent sur aucune image.</li>` : "")
       : `<li class="empty">Le journal est vide. Fige l'image quand quelqu'un passe, puis note-le.</li>`;
@@ -10749,6 +10756,8 @@ function vChapter() {
   /* L'outil du rôle est sorti de l'écran ? Un bouton y ramène d'un toucher */
   { const rp = $(".rolepanel"), o = $("#outil"); if (rp && o && window.IntersectionObserver) { const io = new IntersectionObserver(es => { o.hidden = es[es.length - 1].isIntersecting; }, { rootMargin: "-60px 0px -80px 0px" }); io.observe(rp); mounted.clean.push(() => io.disconnect()); } }
   if (activeRole) panelClean = MOUNT[activeRole]($("#rp"), G.ch);
+  /* La consigne de départ s'efface dès le premier geste sur l'outil */
+  { const rp = $("#rp"); if (rp) rp.addEventListener("pointerdown", e => { if (!e.target.closest("button,canvas,input,[role=slider],[role=button],[tabindex],.stmt,.cassette")) return; const L = LC(G.ch); L.deb = L.deb || {}; if (!L.deb[activeRole]) { L.deb[activeRole] = 1; saveLS(); updateDone(); } }, true); }
   animateTitle($(".mtitle"), sc.S.scene);
   if (G.ch === 0 && firstGz && !G.test && G.code !== "SOLO") deliverGazette(roles);
   if (firstGz && !G.test) readGazette(roles);
@@ -10899,7 +10908,7 @@ function updateChapter() {
 let doneSeen = null;
 function updateDone() {
   if (G.test) return; const ch = G.ch, now = {}; ROLE_IDS.forEach(r => { now[r] = roleDone(r, ch); });
-  { const nd = ROLE_IDS.filter(r => now[r]).length; const deb = !nd && !ROLE_IDS.some(r => factsOf(r, G.ch).length) && activeRole && !G.test; setHTML($("#vdone"), `<small>${deb ? START_TX[activeRole] : `Dossiers finis : ${nd}/4`}</small><span class="vd4">${ROLE_IDS.map(r => `<span class="${now[r] ? "ok" : ""}">${roleIco(r)}</span>`).join("")}</span>`); }
+  { const nd = ROLE_IDS.filter(r => now[r]).length; const deb = !nd && !ROLE_IDS.some(r => factsOf(r, G.ch).length) && activeRole && !(LC(G.ch).deb || {})[activeRole] && !G.test; setHTML($("#vdone"), `<small>${deb ? START_TX[activeRole] : `Dossiers finis : ${nd}/4`}</small><span class="vd4">${ROLE_IDS.map(r => `<span class="${now[r] ? "ok" : ""}">${roleIco(r)}</span>`).join("")}</span>`); }
   const key = G.gid + ":" + ch; if (doneSeen && doneSeen.key === key) ROLE_IDS.forEach(r => { if (now[r] && !doneSeen[r]) { const mine = myRoles().includes(r), own = phoneIds().find(p => rolesFor(p, ch).includes(r));
     if (mine) setTimeout(() => { if (sheet.open || G.brief || callOpen) return; const pan = $(".rolepanel"); if (!pan) return; const s = document.createElement("div"); s.className = "bigstampx"; s.setAttribute("aria-live", "polite"); s.innerHTML = `<b>Dossier bouclé !</b><small>${ROLES[r].short} : dis à voix haute ce que tu as trouvé</small>`; document.body.appendChild(s); play("tampon", { vol: .9 }); buzz([60, 40, 120]); setTimeout(() => s.classList.add("bye"), 2600); setTimeout(() => s.remove(), 3100); }, r === "zoom" || r === "pif" || r === "loupe" ? 3500 : 1400);
     else { bell(988, 0, .1); bell(1319, .14, .08); toast(`${ROLES[r].short} (${G.players[own] ? G.players[own].name : "?"}) a bouclé son dossier : demandez-lui ce qu'il y a dedans !`, "good"); } } });
