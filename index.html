@@ -3185,6 +3185,24 @@ body:has(#brief) #mute{place-items:center!important}
 #thz.in rect{animation:thzin .6s ease-out backwards}@keyframes thzin{from{opacity:0}}@media (prefers-reduced-motion:reduce){#thz.in rect{animation:none}}
 #tharr.late path{animation:thzin .4s .75s ease-out backwards}@media (prefers-reduced-motion:reduce){#tharr.late path{animation:none}}
 
+/* v73 : revue d'interface */
+.lobby .abref{display:flex;align-items:center;gap:12px;background:#fffdf6;color:#0b1228;border:4px solid #0b1228;border-radius:18px;box-shadow:0 5px 0 #0b1228;overflow:hidden;margin-bottom:8px}.lobby .abref img{width:72px;height:72px;object-fit:cover;border-right:4px solid #0b1228;flex:none}.lobby .abref p{margin:0;padding:6px 10px 6px 0;font-size:.875rem;font-weight:700;color:#5b4524;line-height:1.25}.lobby .abref b{display:block;font:400 1.25rem/1.1 var(--display);color:#c3241a}
+.netbar.doux{white-space:nowrap;top:auto;left:50%;right:auto;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);width:auto;max-width:88vw;padding:8px 16px;border-radius:99px;background:#0b1228;color:#fff;border:2px solid #ffc633;pointer-events:none}
+.lifelost{background:rgba(11,18,40,.985)}
+.th-leg{font-size:.875rem;opacity:1;color:#fff;text-shadow:0 1px 3px #0b1228,0 0 8px #0b1228}
+.sheet-foot.dif .ft{display:none}.sheet-foot.dif .split{line-height:1.25}
+.vdone small{line-height:1.15}
+@media (max-height:760px){
+ .chap .mtitle{font-size:1.375rem;line-height:1.1;margin:0}.wrap.chap{gap:9px;padding-top:8px}.chap .chq{padding:7px 12px;line-height:1.2}
+ .chap .rolepanel>.role-h{font-size:1.25rem;padding:4px 12px}.chap .rolepanel>.role-h .ri{width:38px;height:38px;border-radius:11px}
+ .chap #rp:has(>#lenter){display:flex;flex-direction:column}#rp>#lenter{order:-1}#rp:has(>#lenter)>.help:first-child{order:-2}
+ .sheet .opts.two{gap:7px}.sheet .opts.two .opt{min-height:46px;padding-block:4px}.sheet .sheet-foot{padding-top:6px;gap:5px}.sheet .sheet-foot .btn{min-height:48px;font-size:1.0625rem;padding-block:6px}
+ .poster-in.inline{padding:8px;gap:3px}.poster-in.inline .p-photo{max-width:36%}
+ [data-ep=portrait] .drawcard [data-p=send]{position:sticky;bottom:8px;z-index:4}
+ .bombcard .wires-m{max-height:18vh}.bombcard .bigbtn{width:66px;height:66px;font-size:.875rem}
+}
+.house-box:has(~.lboard .bref) .codehelp{display:none}.lobby .lboard:has(>.bref)>.cork-help{margin-bottom:6px}
+
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js" onload="window.__sbok=1" onerror="window.__sbko=1"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2226%22 cy=%2226%22 r=%2218%22 fill=%22%23ffc633%22 stroke=%22%230b1228%22 stroke-width=%226%22/%3E%3Cpath d=%22M39 39l17 17%22 stroke=%22%230b1228%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
@@ -10336,14 +10354,16 @@ function onG() {
   muteBtn(); updateDynamic(); updateHud(); handleFx(); checkCall(); checkSanta(); rondePlay();
 }
 /* Une part de bûche s'envole : le moment le plus grave de la partie mérite d'être vu */
+const ERR_GO = { loupe: "Retourner fouiller", oreille: "Réécouter les témoins", zoom: "Revoir la caméra", pif: "Retourner au polygraphe" };
 function lifeLost(msg) {
+  const goRole = G.phase === "chapter" && !G.mini && ERR_GO[activeRole] && $(".rolepanel");
   const left = Math.max(0, maxSlices(G) - G.errors), ov = document.createElement("div");
   ov.className = "lifelost"; ov.setAttribute("role", "alert");
   document.querySelectorAll(".ppop").forEach(x => x.remove()); grSay("faux"); ov.innerHTML = `<div class="ll-gr">${grelot("rire")}</div><div class="ll-in"><div class="ll-plate"><img class="ll-slice" src="${ITEMS.part}" alt=""><img src="${ITEMS.assiette}" alt=""></div>
-    <p class="ll-big">Une part de bûche en moins !</p><p class="ll-small">${left ? `Il en reste ${left}.` : "C'était la dernière…"}</p>${msg && left ? `<p class="ll-why">${esc(nb(msg))}</p><button class="btn gold">Compris</button>` : ""}</div>`;
+    <p class="ll-big">Une part de bûche en moins !</p><p class="ll-small">${left ? `Il en reste ${left}.` : "C'était la dernière…"}</p>${msg && left ? `<p class="ll-why">${esc(nb(msg))}</p><button class="btn gold">${goRole ? ERR_GO[activeRole] : "Compris"}</button>` : ""}</div>`;
   document.body.appendChild(ov); setTimeout(() => play("drop", { vol: .7, rate: .8 }), 350);
   const go = () => { ov.classList.add("out"); setTimeout(() => ov.remove(), 300); };
-  ov.addEventListener("click", go); setTimeout(go, msg && left ? 14000 : 2600);
+  ov.addEventListener("click", e => { go(); if (goRole && e.target.closest(".btn")) { sheet.open = false; renderSheet(); const rp = $(".rolepanel"); if (rp) rp.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" }); } }); setTimeout(go, msg && left ? 14000 : 2600);
 }
 function handleFx() {
   const f = G.fx; if (!f || f.n <= lastFx) return;
@@ -10414,11 +10434,12 @@ function updateHud() {
   const nbn = $("#net");
   if (nbn) {
     const stale = G && !IAM_HOST && Net.mode !== "solo" && Date.now() - lastStateAt > 15000;
+    const tarde = G && !IAM_HOST && !stale && !netDown && Net.mode !== "solo" && Date.now() - lastStateAt > 8500;   /* deux battements manqués : on prévient sans rien demander */
     /* Un téléphone s'est éteint en pleine épreuve : on le dit, et l'hôte peut passer */
     const lost = G && !stale && G.phase === "mini" && G.mini && G.mini.go && !G.mini.result ? phoneIds().filter(id => id !== G.host && G.players[id] && G.players[id].on === false) : [];
-    nbn.hidden = !(stale || (netDown && G) || lost.length);
+    nbn.classList.toggle("doux", !!tarde); nbn.hidden = !(stale || tarde || (netDown && G) || lost.length);
     const lostTx = lost.length ? `${lost.map(pname).join(" et ")} ne répond${lost.length > 1 ? "ent" : ""} plus. ` : "";
-    if (!(lost.length && nbn.querySelector("[data-sure]"))) setHTML(nbn, stale ? `${pname(G.host)} ne répond plus. <button data-a="takeover">Prendre le relais</button>` : lost.length ? lostTx + (IAM_HOST ? `Rallume son téléphone, ou <button data-a="skipmini">Passer l'épreuve</button>` : `Rallumez son téléphone, ou ${pname(G.host)} peut passer l'épreuve.`) : "Connexion perdue, on réessaie…");
+    if (!(lost.length && nbn.querySelector("[data-sure]"))) setHTML(nbn, stale ? `${pname(G.host)} ne répond plus. <button data-a="takeover">Prendre le relais</button>` : tarde ? `On attend ${pname(G.host)}…` : lost.length ? lostTx + (IAM_HOST ? `Rallume son téléphone, ou <button data-a="skipmini">Passer l'épreuve</button>` : `Rallumez son téléphone, ou ${pname(G.host)} peut passer l'épreuve.`) : "Connexion perdue, on réessaie…");
   }
   if (!G || !$("#hud")) return;
   const mx = maxSlices(G), left = mx - G.errors;
@@ -10519,7 +10540,7 @@ function vLobby() {
   $app.innerHTML = `<main class="wrap lobby">
     <div class="house-box"><div class="house" id="lhouse"></div>${solo ? `<div class="plaque"><b class="code small">Partie solo : tous les rôles</b></div>` : `<div class="plaque"><span class="kicker">Code de la salle</span><b class="code">${G.code}</b></div><small class="codehelp">Les autres tapent ce code sur leur téléphone.</small>`}<ul class="hplayers" id="lpl"></ul></div>
     <section class="lboard">
-      <div id="lsto"></div>
+      <div id="lsto"${G.host === LS.id || solo ? "" : ` class="bref"`}></div>
       <h2 class="h-cork">Qui es-tu ?</h2><p class="cork-help">Tout le monde est suspect, même les détectives. Tu pourras être interrogé pour de vrai !</p>
       <div class="wholist" id="lwho"></div>
 ${solo ? `<div id="lmine" hidden></div><div id="lro" hidden></div>` : `      <h2 class="h-cork">Ton rôle</h2><p class="cork-help">Touche le rôle que tu veux, ou glisse ta carte dessus. Il faut que les 4 soient pris. Ils tournent à chaque chapitre.</p>
@@ -10577,7 +10598,9 @@ function updateLobby() {
   }).join(""));
   /* L'affaire : l'hôte choisit parmi les dossiers en éventail, les autres voient le dossier choisi */
   const sp = STORIES[G.pick], hn = G.players[G.host] ? esc(G.players[G.host].name) : "L'hôte";
-  setHTML($("#lsto"), `<h2 class="h-cork">L'affaire</h2>
+  /* Les invités n'ont rien à choisir ici : l'affaire tient sur une ligne, leur personnage et leur rôle viennent tout de suite */
+  if ($("#lsto").classList.contains("bref") && !isHost) setHTML($("#lsto"), `<div class="abref"><img src="${sp ? ART.st[G.pick] : ART6.st.hasard}" alt=""><p>${hn} a choisi<b>${sp ? sp.title : "Une affaire au hasard"}</b></p></div>`);
+  else setHTML($("#lsto"), `<h2 class="h-cork">L'affaire</h2>
     <div class="chosen${sp ? "" : " rnd"}" id="lchosen">${sp ? `<img src="${ART.st[G.pick]}" alt="">` : `<img src="${ART6.st.hasard}" alt="">`}<div><small>${isHost ? "Dossier choisi" : `${hn} a choisi`}</small><b>${sp ? sp.title : "Au hasard"}</b><p>${sp ? sp.pitch : "Une des huit affaires, tirée au sort au lancement."}</p></div></div>
     ${isHost ? `<div class="fan" role="group" aria-label="Choisir l'affaire">${STORY_IDS.map((k, i) => `<button class="fcard${G.pick === k ? " on" : ""}" data-a="story" data-story="${k}" aria-pressed="${G.pick === k}" ><img src="${ART.st[k]}" alt=""><b>${STORIES[k].title}</b>${(G.solved || []).includes(k) ? `<i class="solved">Résolue</i>` : ""}</button>`).join("")}<button class="fcard rnd${G.pick === "hasard" ? " on" : ""}" data-a="story" data-story="hasard" aria-pressed="${G.pick === "hasard"}"><img src="${ART6.st.hasard}" alt=""><b>Au hasard</b></button></div><p class="cork-help">${(G.solved || []).length ? `<b>${G.solved.length} affaire${G.solved.length > 1 ? "s" : ""} sur ${STORY_IDS.length}</b> résolue${G.solved.length > 1 ? "s" : ""} ce soir. ` : ""}Le coupable change à chaque partie.</p>` : ""}`);
   if ($("#llv") && isHost) setHTML($("#llv"), `<p class="help">Actuellement : ${LEVELS[G.level].label}, épreuves ${G.minisOn !== false ? "oui" : "non"}.</p><h2 class="h-sec">Niveau</h2><div class="levels">${Object.entries(LEVELS).map(([k, l]) =>
@@ -10843,7 +10866,7 @@ function updateChapter() {
   setHTML($("#extras"), extrasHTML());
   /* Raccourcis vers ce qui est plus bas : l'outil du rôle reste en premier */
   const nk0 = ROLE_IDS.reduce((q, r) => q + factsOf(r, G.ch).length, 0) + G.ch;
-  setHTML($("#xchips"), `${$("#xinter") ? `<button data-a="jump" data-to="xinter" class="hot">Tu es interrogé${fe(me().who)} !</button>` : ""}${$("#xadn") ? `<button data-a="jump" data-to="xadn">Ton fichier ADN</button>` : ""}<span class="xrow"><button data-a="gz">Gazette</button><button data-a="jump" data-to="cork">Suspects</button><button data-a="jump" data-to="known">Ce qu'on sait <b class="xn2">${nk0}</b></button></span>`);
+  setHTML($("#xchips"), `${$("#xinter") ? `<button data-a="jump" data-to="xinter" class="hot">Tu es interrogé${fe(me().who)} !</button>` : ""}${$("#xadn") ? `<button data-a="jump" data-to="xadn">Ton fichier ADN</button>` : ""}<span class="xrow"><button data-a="gz">Gazette</button><button data-a="jump" data-to="cork">Suspects</button><button data-a="jump" data-to="known">Ce qu'on sait${nk0 ? ` <b class="xn2">${nk0}</b>` : ""}</button></span>`);
   { const le = LC(G.ch).lastErr, e = $("#lasterr"); if (e) { e.hidden = !le; setHTML(e, le ? `<b>La dernière fois :</b> ${esc(le)}` : ""); } }
   setHTML($("#helpc"), helpHTML());
   setHTML($("#gone"), goneIds().map(id => { const rs = rolesBase(id, G.ch).map(r => ROLES[r].short); return `<aside class="card gone"><p><b>${pname(id)}</b> n'est plus là. Qui reprend ${listFr(rs)} ?</p><button class="btn small gold" data-a="sub" data-id="${id}">Je m'en charge</button></aside>`; }).join(""));
@@ -10876,7 +10899,7 @@ function updateChapter() {
 let doneSeen = null;
 function updateDone() {
   if (G.test) return; const ch = G.ch, now = {}; ROLE_IDS.forEach(r => { now[r] = roleDone(r, ch); });
-  { const nd = ROLE_IDS.filter(r => now[r]).length; setHTML($("#vdone"), `<small>Dossiers finis : ${nd}/4</small><span class="vd4">${ROLE_IDS.map(r => `<span class="${now[r] ? "ok" : ""}">${roleIco(r)}</span>`).join("")}</span>`); }
+  { const nd = ROLE_IDS.filter(r => now[r]).length; const deb = !nd && !ROLE_IDS.some(r => factsOf(r, G.ch).length) && activeRole && !G.test; setHTML($("#vdone"), `<small>${deb ? START_TX[activeRole] : `Dossiers finis : ${nd}/4`}</small><span class="vd4">${ROLE_IDS.map(r => `<span class="${now[r] ? "ok" : ""}">${roleIco(r)}</span>`).join("")}</span>`); }
   const key = G.gid + ":" + ch; if (doneSeen && doneSeen.key === key) ROLE_IDS.forEach(r => { if (now[r] && !doneSeen[r]) { const mine = myRoles().includes(r), own = phoneIds().find(p => rolesFor(p, ch).includes(r));
     if (mine) setTimeout(() => { if (sheet.open || G.brief || callOpen) return; const pan = $(".rolepanel"); if (!pan) return; const s = document.createElement("div"); s.className = "bigstampx"; s.setAttribute("aria-live", "polite"); s.innerHTML = `<b>Dossier bouclé !</b><small>${ROLES[r].short} : dis à voix haute ce que tu as trouvé</small>`; document.body.appendChild(s); play("tampon", { vol: .9 }); buzz([60, 40, 120]); setTimeout(() => s.classList.add("bye"), 2600); setTimeout(() => s.remove(), 3100); }, r === "zoom" || r === "pif" || r === "loupe" ? 3500 : 1400);
     else { bell(988, 0, .1); bell(1319, .14, .08); toast(`${ROLES[r].short} (${G.players[own] ? G.players[own].name : "?"}) a bouclé son dossier : demandez-lui ce qu'il y a dedans !`, "good"); } } });
@@ -10916,6 +10939,7 @@ function updateLockShow() {
       if (ov.dataset.n !== String(n)) { ov.dataset.n = n; ov.querySelector("b").textContent = n; sfx([[90, .12], [70, .1]], "triangle"); play("tick", { vol: .6, rate: .7 }); buzz(35); ov.classList.remove("beat"); void ov.offsetWidth; ov.classList.add("beat"); } setTimeout(tick, 100); };
     ov.innerHTML = `<small>${voters().length > 1 ? "Tout le monde est d'accord" : "Réponse envoyée"}</small><span class="ls-p">${L.pick.map(id => `<img src="${pic(id)}" alt="${nm(id)}">`).join("")}</span><b></b><em>Toucher pour annuler</em>`; tick(); }
 }
+const START_TX = { loupe: "Commence par fouiller la pièce", oreille: "Commence par une cassette", zoom: "Commence par régler l'image", pif: "Commence par choisir une phrase" };
 function renderSheet() {
   const s = $("#sheet"); if (!s || !G || G.phase !== "chapter") return;
   if (!sheet.open) { s.hidden = true; return; }
@@ -10936,7 +10960,7 @@ function renderSheet() {
     <details class="recall" id="sknow"><summary>Ce qu'on sait (${nk + G.ch})</summary><div class="kn-box">${knownHTML(G.ch)}</div></details>
     <details class="recall"><summary>Rappel du journal</summary><p>${C.scene}</p></details>
     </div>
-    <div class="sheet-foot">${status}
+    <div class="sheet-foot${split ? " dif" : ""}">${status}
     ${vs.length > 1 ? `<ul class="votes line">${vs.map(id => { const v = G.votes[id]; return `<li class="${v ? "did" : ""}"><b>${pname(id)}</b>${v ? `<span class="vpick">${v.map(av).join("")}</span>` : `<span class="vwait">réfléchit…</span>`}</li>`; }).join("")}</ul>` : ""}
     ${lock ? `<button class="btn armed" data-a="unvote" aria-live="polite"><span class="armbar" style="animation-duration:${Math.max(.1, (lock.at - hostNow()) / 1000).toFixed(2)}s"></span><span class="armtx">${vs.length > 1 ? "Tout le monde est d'accord !" : "Réponse envoyée !"} Toucher pour annuler</span></button>`
       : same ? `<button class="btn ghost dark" data-a="unvote">Retirer mon vote</button>`
@@ -10944,6 +10968,9 @@ function renderSheet() {
     <p class="ft">${vs.length > 1 ? "La réponse part quand tout le monde vote pareil. " : ""}Une erreur coûte une part de bûche.</p></div>
   </div>`);
   if (keep) { const m2 = s.querySelector(".sheet-mid"); s.querySelectorAll("details").forEach((d, i) => { if (keep.o[i]) d.open = true; }); if (m2) m2.scrollTop = keep.t; const k2 = s.querySelector(".kn-box"); if (k2) k2.scrollTop = keep.k; }
+  /* Désaccord : le suspect dont on parle vient sous les yeux, une fois par désaccord */
+  const dk = agree.join(); if (dk && renderSheet.dk !== dk) { const m = s.querySelector(".sheet-mid"), D = [...s.querySelectorAll(".opt.debate")]; if (m && D.length) { const mr = m.getBoundingClientRect(), a = D[0].getBoundingClientRect(), z = D[D.length - 1].getBoundingClientRect(); if (z.bottom > mr.bottom - 8 || a.top < mr.top) m.scrollTop += Math.min(z.bottom - mr.bottom + 12, a.top - mr.top - 8); } }
+  renderSheet.dk = dk;
 }
 /* Ceux que les chapitres précédents ont innocentés à coup sûr */
 function clearedAt(ch) { const o = {}, sc = scn(); if (ch >= 1) ALL.forEach(id => { if (!sc.ch[0].answer.includes(id)) o[id] = 1; }); if (ch >= 2) ALL.forEach(id => { if (!sc.two.includes(id)) o[id] = 1; }); return o; }
