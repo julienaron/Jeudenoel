@@ -3210,6 +3210,38 @@ body:has(#brief) #mute{place-items:center!important}
 @media (max-height:700px){body[data-ep=neige] .ngstage{height:clamp(230px,calc(100vh - 358px),500px)!important}}
 @media (max-height:760px){#zs1:not([hidden]){display:flex;flex-direction:column}#zs1 .nmeter{order:5;margin-top:4px}#zs1>.help{order:6}}
 
+/* v75 : démos animées, gros boutons de fils, photos de près, connexion discrète */
+.netbar.doux{font-size:.8125rem;padding:4px 12px;opacity:.92;bottom:calc(78px + env(safe-area-inset-bottom))}
+.demo{background:linear-gradient(#2c5fb0,#1b3a7a);border:4px solid #0b1228;border-radius:18px;box-shadow:0 5px 0 #0b1228;padding:6px 8px 4px;cursor:pointer;color:#fff;min-height:252px;overflow:hidden}
+.demo svg{display:block;width:100%;height:auto;max-height:188px}.demo-c{margin:2px 4px 0!important;min-height:2.6em;display:grid;place-content:center;text-align:center;font-size:1.0625rem!important;line-height:1.28!important;font-weight:700;color:#fff;text-wrap:balance}.demo-c b{color:#ffd97a}.demo-c>*{display:inline}.demo-c{display:block}
+.demo-d{display:flex;align-items:center;justify-content:center;gap:10px}.demo-d button{width:48px;height:36px;border:0;background:none;color:#fff;font:400 1.75rem/1 var(--display)}.demo-d span{display:flex;gap:7px}.demo-d i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35)}.demo-d i.on{background:#ffc633}
+.demo g{transform-box:fill-box;transform-origin:50% 50%}
+.dpop{animation:dpop .4s var(--d,0s) cubic-bezier(.2,1.4,.4,1) backwards;transform-box:fill-box;transform-origin:50% 50%}@keyframes dpop{from{transform:scale(.3);opacity:0}}
+.dtap{animation:dtap 1.2s .3s ease-in-out infinite}@keyframes dtap{0%,60%,100%{transform:translate(8px,12px)}30%{transform:none}}
+.dtap1{animation:dtap1 1.1s var(--d,0s) ease-in-out both}@keyframes dtap1{0%,100%{transform:translate(8px,12px)}45%{transform:none}}
+.dpress{animation:dpress 1.2s .3s ease-in-out infinite}@keyframes dpress{0%,60%,100%{transform:none}32%{transform:scale(.88)}}
+.dvide{animation:dvide 2.8s linear forwards;transform-box:fill-box;transform-origin:0 50%}@keyframes dvide{to{transform:scaleX(0)}}
+.dgros{animation:dgros 1.6s ease-in-out infinite alternate}@keyframes dgros{from{transform:scale(.92)}to{transform:scale(1.14)}}
+.dsec{animation:dsec .5s var(--d,0s) ease-in-out infinite alternate}@keyframes dsec{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.dpench{animation:dpench 2.4s ease-in-out infinite}@keyframes dpench{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(20deg)}}.dgd{animation:dgd 2.4s ease-in-out infinite}@keyframes dgd{0%,100%{transform:translateX(-30px) rotate(-6deg)}50%{transform:translateX(30px) rotate(6deg)}}
+.dvient{animation:dvient 2.4s ease-in infinite}@keyframes dvient{from{transform:scale(.3)}to{transform:scale(1.15)}}.dgauche{animation:dgauche 1s .9s ease-in-out both}@keyframes dgauche{to{transform:translateX(-26px)}}
+.dfuit{animation:dfuit .8s var(--d) ease-in both}@keyframes dfuit{to{transform:translate(40px,-60px) rotate(40deg);opacity:0}}.dtombe{animation:dtombe 1s var(--d) ease-in both}@keyframes dtombe{90%{opacity:1}to{transform:translateY(72px) scale(.7);opacity:0}}
+.dvaD{animation:dvaD 1.5s .5s ease-in-out both}@keyframes dvaD{to{transform:translateX(168px)}}.dvaG{animation:dvaG 1.5s .5s ease-in-out both}@keyframes dvaG{to{transform:translateX(-168px)}}
+.dvaD2{animation:dvaD2 1.2s .6s ease-in-out both}@keyframes dvaD2{to{transform:translateX(96px)}}.dvaG2{animation:dvaG2 1.2s .6s ease-in-out both}@keyframes dvaG2{to{transform:translateX(-96px)}}
+.dmonte{animation:dmonte 1.1s .4s ease-in-out both}@keyframes dmonte{to{transform:translate(20px,-44px)}}.dsaut{animation:dsaut .55s var(--d,0s) ease-in-out infinite alternate}@keyframes dsaut{to{transform:translateY(-9px)}}
+.dcur{animation:dcur 1.6s .4s ease-in-out both}@keyframes dcur{to{transform:translateY(-35px)}}.dallume{animation:dallume .7s var(--d) ease-in-out backwards}@keyframes dallume{from{opacity:.25}40%{opacity:1;transform:scale(1.2)}}
+.dpas{animation:dpas 1.2s .3s steps(1) infinite}@keyframes dpas{40%{transform:translateX(26px)}}.dlong{animation:dlong 3s .2s linear both}@keyframes dlong{to{transform:translateX(186px)}}
+.dvise{animation:dvise 1.6s ease-in-out infinite alternate}@keyframes dvise{to{transform:translateY(8px)}}.dhaut{animation:dhaut 1.3s ease-in-out infinite}@keyframes dhaut{0%{transform:none}70%,100%{transform:translateY(-70px)}}
+.demo g.dtour{animation:dtour 2.6s linear infinite;transform-box:view-box;transform-origin:0 0}@keyframes dtour{to{transform:rotate(390deg)}}
+.dlance{animation:dlance 1.9s ease-in infinite}@keyframes dlance{0%{transform:none}55%{transform:translateY(26px)}85%,100%{transform:translateY(-120px)}}.dlance2{animation:dlance2 1.9s ease-in infinite}@keyframes dlance2{0%{transform:none}55%,100%{transform:translateY(26px)}}
+.dpasse{animation:dpasse 2.4s ease-out both}@keyframes dpasse{from{transform:translateX(-46px)}}.dfil{animation:dfil 2s .4s ease-in-out both}@keyframes dfil{0%,25%{transform:none}50%,100%{transform:translateY(48px)}}
+@media (prefers-reduced-motion:reduce){.demo *{animation:none!important}}
+#mgate .rolecard p{font-size:1rem}
+.fils{display:grid;gap:10px;margin-top:8px}.fils-l{display:flex;gap:7px}.filb{flex:1 1 0;min-width:0;min-height:64px;padding:5px 3px;display:grid;justify-items:center;align-content:center;gap:5px;background:#fffdf6;color:#0b1228;border:3px solid #0b1228;border-radius:14px;box-shadow:0 4px 0 #0b1228}.filb b{font:400 1.5rem/1 var(--display)}.filb i{width:80%;height:12px;border-radius:6px;background:var(--cc);border:2.5px solid #0b1228}.filb.on{background:#ffc633;transform:translateY(3px);box-shadow:0 1px 0 #0b1228}.filb:disabled{opacity:.35}
+.btn.coupe{background:#d42a20;color:#fff;min-height:56px;margin:0}.btn.coupe:disabled{background:#66728f;color:#fff;opacity:1;box-shadow:none}
+.zoomtools .tool{background:#ffc633!important;color:#0b1228!important;border-color:#0b1228!important;min-height:58px!important;font:400 1.0625rem/1.1 var(--display);white-space:normal!important;box-shadow:0 4px 0 #0b1228;flex:1 1 130px!important}.zoomtools .tool.sure{background:#1fa463!important;color:#fff!important;flex-basis:100%!important}
+.zdemo[hidden]{display:none}.zdemo{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}.zstep .zdemo .zs-h{white-space:normal!important}.zdemo .demo{min-height:0}
+
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js" onload="window.__sbok=1" onerror="window.__sbko=1"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2226%22 cy=%2226%22 r=%2218%22 fill=%22%23ffc633%22 stroke=%22%230b1228%22 stroke-width=%226%22/%3E%3Cpath d=%22M39 39l17 17%22 stroke=%22%230b1228%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
@@ -4538,16 +4570,16 @@ const Net = {
       try {
         Net.sb = Net.sb || window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey);
         const ch = Net.sb.channel("buche-" + code, { config: { broadcast: { self: false } } });
-        ch.on("broadcast", { event: "m" }, ({ payload }) => Net.onmsg && Net.onmsg(payload));
+        ch.on("broadcast", { event: "m" }, ({ payload }) => { if (Net.ch === ch && netDown) Net.onstatus && Net.onstatus("up"); Net.onmsg && Net.onmsg(payload); });   /* un message arrive : on est connecté, quoi qu'en dise la ligne */
         let done = false;
         const to = setTimeout(() => { if (!done) { done = true; reject(new Error("Connexion impossible. Vérifie le wifi, puis essaie encore.")); } }, 9000);
         ch.subscribe(s => {
           if (s === "SUBSCRIBED") {
-            if (!done) { done = true; clearTimeout(to); Net.ch = ch; Net.mode = "sb"; resolve("sb"); }
-            else if (Net.onstatus) Net.onstatus("up");
+            if (!done) { done = true; clearTimeout(to); Net.ch = ch; Net.mode = "sb"; if (Net.onstatus) Net.onstatus("up"); resolve("sb"); }
+            else if (Net.ch === ch && Net.onstatus) Net.onstatus("up");
           } else if (s === "CHANNEL_ERROR" || s === "TIMED_OUT" || s === "CLOSED") {
             if (!done) { done = true; clearTimeout(to); reject(new Error("Connexion impossible. Vérifie le wifi, puis essaie encore.")); }
-            else if (Net.onstatus) Net.onstatus("down");
+            else if (Net.ch === ch && Net.onstatus) Net.onstatus("down");   /* l'ancienne ligne qu'on vient de remplacer se ferme aussi : ce n'est pas une coupure */
           }
         });
       } catch (e) { reject(e); }
@@ -4562,7 +4594,7 @@ const Net = {
     } catch (e) {}
   },
   close() {
-    try { if (Net.ch && Net.sb) Net.sb.removeChannel(Net.ch); } catch (e) {}
+    const old = Net.ch; Net.ch = null; try { if (old && Net.sb) Net.sb.removeChannel(old); } catch (e) {}
     try { if (Net.bc) Net.bc.close(); } catch (e) {}
     Net.ch = null; Net.bc = null; Net.mode = "none";
   }
@@ -6434,10 +6466,11 @@ function mountZoom(el, ch) {
         <button class="playb" id="zplay" aria-label="Lecture"></button>
         <button class="stepb" data-step="1" aria-label="Image suivante"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       <div class="frise" id="zr"></div>
+      ${tools.length ? `<div id="zdemo" class="zdemo"><p class="zs-h"><i class="ic ic-note" hidden></i>Comment prendre une photo de près</p>${demoHTML("zoom")}</div>` : ""}
       <p class="zhint" id="zhint" aria-live="polite"></p>
       <div class="zpass" id="zpass" hidden><p class="zs-h"><b>3</b>Quelqu'un passe !</p>
+        <div class="zoomtools">${tools.map(k => `<button class="tool" data-tool="${k}">${MI.photo}<span>Photo : ${ZLAB[k].toLowerCase()}</span></button>`).join("")}${tools.length ? `<p class="help small" id="zbatt"></p>` : ""}</div>
         <button class="btn gold" id="znote"><i class="ic ic-note" aria-hidden="true"></i>Noter ce passage</button>
-        <div class="zoomtools">${tools.map(k => `<button class="tool" data-tool="${k}">${MI.photo}${ZLAB[k]}</button>`).join("")}${tools.length ? `<p class="help small" id="zbatt"></p>` : ""}</div>
         <button class="btn ghost" id="zenh"><i class="ic ic-contrast" aria-hidden="true"></i>Rendre l'image plus nette <b id="zenhn"></b></button>
         </div>
       <button class="mini" id="zretune">Image brouillée ? La régler à nouveau</button></div>
@@ -6527,7 +6560,7 @@ function mountZoom(el, ch) {
     if (zpass.hidden === onPass) zpass.hidden = !onPass;
     const kn = onPass && k0[passKey(t)], lab = kn ? "Déjà dans le journal" : blurry ? "Image trop brouillée : règle-la d'abord" : hot ? `La caméra chauffe… ${Math.ceil((hotUntil - ts) / 1000)}\u00a0s` : "Noter ce passage";
     nb2.disabled = blurry || hot || !!kn; if (nb2._l !== lab) { nb2._l = lab; nb2.innerHTML = `<i class="ic ic-note" aria-hidden="true"></i>${lab}`; }
-    const hint = hot && !pick && !playing ? `Deux erreurs : la caméra chauffe, encore ${Math.ceil((hotUntil - ts) / 1000)}\u00a0s. Regarde bien la coiffure et le ventre.` : onPass || pick ? "" : playing ? (ff ? "Couloir vide : la vidéo avance vite." : "Quelqu'un passe : mets en pause !") : t >= FOOTAGE_LEN ? "Fin de la vidéo. Fais glisser la barre pour revenir en arrière." : "Lance la vidéo. Quand quelqu'un passe, mets-la en pause.";
+    const hint = hot && !pick && !playing ? `Deux erreurs : la caméra chauffe, encore ${Math.ceil((hotUntil - ts) / 1000)}\u00a0s. Regarde bien la coiffure et le ventre.` : onPass || pick ? "" : playing ? (ff ? "Couloir vide : la vidéo avance vite." : "Quelqu'un passe : mets en pause !") : t >= FOOTAGE_LEN ? "Fin de la vidéo. Fais glisser la barre pour revenir en arrière." : `Lance la vidéo. Quand quelqu'un passe, mets-la en pause${tools.length ? " : les boutons « Photo » apparaissent juste ici" : ""}.`;
     if (zhint.textContent !== hint) { zhint.textContent = hint; zhint.hidden = !hint; }
     const qh = el.querySelector("#zqh"); if (qh) qh.textContent = q01 >= .6 ? "Image nette !" : "Glisse les deux curseurs : la netteté doit dépasser le trait.";
     drawLog();
@@ -6605,14 +6638,14 @@ function mountZoom(el, ch) {
   function drawBatt() {
     if (!batt) return; const left = Math.max(0, charges - (st.zoom.nshot || (st.zoom.shot ? 1 : 0)));
     batt.innerHTML = `<i class="ic ic-power" aria-hidden="true"></i>${charges > 1 ? (left ? `<b>Encore ${left} photo${left > 1 ? "s" : ""} de près</b> : décidez ensemble qui regarder, et où.` : "Tes photos de près sont prises pour ce chapitre.") : left ? `<b>Une seule photo de près</b> par chapitre, et elle montre les couleurs : décidez ensemble !` : "Ta photo de près est prise pour ce chapitre."}`;
-    el.querySelectorAll("[data-tool]").forEach(b => { b.hidden = !left; }); 
+    el.querySelectorAll("[data-tool]").forEach(b => { b.hidden = !left; }); const zd = el.querySelector("#zdemo"); if (zd) zd.hidden = !left; 
   }
   el.querySelectorAll("[data-tool]").forEach(b => b.addEventListener("click", () => {
     setPlay(false);
     if (charges - (st.zoom.nshot || (st.zoom.shot ? 1 : 0)) <= 0) return;
     if (!footageVisible(t).length) return;
     if (quality() < .6) { det.innerHTML = `<p class="oops">L'image est trop brouillée pour zoomer. Règle d'abord la vision de nuit.</p>`; play("error", { vol: .5 }); return; }
-    if (b.dataset.sure !== passKey(t)) { b.dataset.sure = passKey(t); const t0 = b.innerHTML; b.textContent = charges > 1 ? "Sûr ? Touche encore" : "Sûr ? C'est la seule !"; sfx(TICK); setTimeout(() => { if (b.isConnected) { b.dataset.sure = ""; b.innerHTML = t0; } }, 4000); return; }
+    if (b.dataset.sure !== passKey(t)) { b.dataset.sure = passKey(t); const t0 = b.innerHTML; b.innerHTML = `<span>Touche encore pour prendre la photo${charges > 1 ? "" : " (tu n'en as qu'une)"}</span>`; b.classList.add("sure"); sfx(TICK); setTimeout(() => { if (b.isConnected) { b.dataset.sure = ""; b.innerHTML = t0; b.classList.remove("sure"); } }, 5000); return; }
     play("select", { vol: .6 }); st.zoom.nshot = (st.zoom.nshot || (st.zoom.shot ? 1 : 0)) + 1; st.zoom.shot = { kind: b.dataset.tool, t }; saveLS(); footageVisible(t).forEach(v => intent("know", { k: `${ch}:zoom:${b.dataset.tool}:${v.id}:${v.ph}` })); showShot(st.zoom.shot); drawBatt(); requestAnimationFrame(() => det.scrollIntoView({ block: "center", behavior: calm() ? "auto" : "smooth" }));
   }));
   if (st.zoom.shot) showShot(st.zoom.shot);
@@ -7591,7 +7624,7 @@ function missionSheet() {
   const m = G.mini, U = MINI_UI[m.kind], B = U.brief ? U.brief(m) : null; if (!B) return;
   document.querySelectorAll(".msheet").forEach(x => x.remove());
   const o = document.createElement("div"); o.className = "gmenu msheet"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Ma mission");
-  o.innerHTML = `<div class="gm-in paper"><p class="gm-h">Ma mission</p>${m.go && !m.result && (m.end || m.end2 || m.phEnd || m.runAt) ? `<p class="ms-t">Le temps continue ! Besoin de souffler ? Mets en pause.</p>` : ""}<p class="qlabel">${B.ic}${B.t}</p><div class="mtext">${B.x.replace(/<br><button[\s\S]*?<\/button>/, "")}</div><p class="help dark">Rythme <b>${PACE_N[paceOf(m)].toLowerCase()}</b> : ${paceTx(m)}.</p><button class="btn gold">C'est clair !</button>${m.go && !m.result ? `<button class="mini dark" data-pz>Pause pour tout le monde</button>` : ""}${m.go && !m.result ? (IAM_HOST ? `${m.cp || m.kind === "portrait" ? "" : `<button class="mini dark" data-cp>Trop dur ? Coup de pouce (1 fois)</button>`}<button class="mini dark" data-a="skipmini">Passer cette épreuve</button>` : `<p class="help dark ms-b">Bloqué ? Demande à <b>${pname(G.host)}</b> de passer l'épreuve.</p>`) : ""}</div>`;
+  o.innerHTML = `<div class="gm-in paper"><p class="gm-h">Ma mission</p>${m.go && !m.result && (m.end || m.end2 || m.phEnd || m.runAt) ? `<p class="ms-t">Le temps continue ! Besoin de souffler ? Mets en pause.</p>` : ""}${demoHTML(m.kind)}<p class="qlabel">${B.ic}${B.t}</p><div class="mtext">${B.x.replace(/<br><button[\s\S]*?<\/button>/, "")}</div><p class="help dark">Rythme <b>${PACE_N[paceOf(m)].toLowerCase()}</b> : ${paceTx(m)}.</p><button class="btn gold">C'est clair !</button>${m.go && !m.result ? `<button class="mini dark" data-pz>Pause pour tout le monde</button>` : ""}${m.go && !m.result ? (IAM_HOST ? `${m.cp || m.kind === "portrait" ? "" : `<button class="mini dark" data-cp>Trop dur ? Coup de pouce (1 fois)</button>`}<button class="mini dark" data-a="skipmini">Passer cette épreuve</button>` : `<p class="help dark ms-b">Bloqué ? Demande à <b>${pname(G.host)}</b> de passer l'épreuve.</p>`) : ""}</div>`;
   const sh0 = m.showAt; o.addEventListener("click", e => { if (e.target.closest("[data-cp]")) { o.remove(); sfx(TICK); intent("minihelp"); return; } if (e.target.closest("[data-pz]")) { o.remove(); sfx(TICK); intent("minipause", { on: 1 }); return; } if (e.target === o || e.target.closest(".btn")) { o.remove(); if (m.kind === "simon" && G.mini && G.mini.state === "input" && G.mini.pos === 0 && G.mini.showAt === sh0 && hostNow() - sh0 < 60000 && o._show) intent("simonrep", { free: 1 }); } }); o._show = m.kind === "simon" && m.state === "show"; document.body.appendChild(o); miniClean.push(() => o.remove());
 }
 const PACE_TX = { portrait: ["photo 3 secondes, 9 détails", "photo 4 secondes, 6 détails", "photo 2 secondes, 9 détails"], simon: ["1 ou 2 boules chacun, suites de 3 à 6", "1 ou 2 boules chacun, suites de 2 à 5", "2 ou 3 boules chacun, suites de 4 à 7"], photos: ["perdu à la 3e erreur", "perdu à la 5e erreur, indice plus tôt", "perdu à la 2e erreur"], silence: ["25 secondes", "15 secondes", "40 secondes"], bombe: ["3 minutes", "4 minutes 30", "2 minutes, 2 erreurs au lieu de 3"], topie: ["2 minutes 30", "3 minutes 45, plan plus long", "1 minute 45, plan plus court"], uv: ["2 manches de 1 min 20, 2 piles", "2 manches de 2 minutes, 3 piles", "2 manches d'une minute, 1 seule pile"] };
@@ -7606,7 +7639,7 @@ function paceHTML(m) {
 /* Avant le départ : chacun lit son rôle, puis dit « prêt ». Le chrono ne part que quand tout le monde l'a dit. */
 function gateHTML(m) {
   const U = MINI_UI[m.kind], B = U.brief ? U.brief(m) : null, ids = phoneIds(), mine = !!m.ready[LS.id], left = ids.filter(id => !m.ready[id]);
-  return `${m.round > 1 ? `<p class="help center"><b>Manche ${m.round} sur ${m.rounds}</b></p>` : paceHTML(m)}${B ? `<section class="card rolecard"><p class="doc-h">Ordre de mission</p><p class="qlabel">${B.ic}${B.t}</p><p>${B.x}</p></section>` : ""}
+  return `${m.round > 1 ? `<p class="help center"><b>Manche ${m.round} sur ${m.rounds}</b></p>` : paceHTML(m)}${m.round > 1 ? "" : demoHTML(m.kind)}${B ? `<section class="card rolecard"><p class="qlabel">${B.ic}${B.t}</p><p>${B.x}</p></section>` : ""}
     <div class="gatebtns${!mine && B && B.alt ? " two" : ""}">${ids.length > 1 ? `<p class="rdy-n">${ids.length - left.length} prêt${ids.length - left.length > 1 ? "s" : ""} sur ${ids.length}</p><ul class="readylist rl2" style="--n:${ids.length}" aria-label="Qui est prêt">${ids.map(id => `<li class="${m.ready[id] ? "ok" : ""}"><span class="pf">${pface(id, m.ready[id] ? "rire" : "ok")}</span><b>${pname(id)}</b>${m.ready[id] ? `<i class="ic ic-check" role="img" aria-label="prêt"></i>` : ""}</li>`).join("")}</ul>` : ""}
     ${mine ? `<p class="help center rdy-w" aria-live="polite">On attend ${left.map(pname).join(", ")}…</p><button class="mini" data-g="unready">Attendez, je relis</button>` : `<button class="btn gold" data-g="ready">${B && B.go || "Je suis prêt !"}</button>${B && B.alt ? `<button class="btn alt" data-g="ready" data-prep="0">${B.alt}</button>` : ""}`}</div>
     ${IAM_HOST && mine && left.length ? `<button class="mini" data-g="force">Commencer sans attendre</button>` : ""}`;
@@ -8238,8 +8271,10 @@ function bombTop(m) {
 const giftSVG = m => `<img class="gift" src="${ART3.c[m.B.ribbon]}" alt="Le colis, ruban ${m.B.ribbon}">`;
 const SYM_FR = { "Ψ": "trident", "Ω": "fer à cheval", "¶": "P retourné", "Ж": "insecte à six pattes", "★": "étoile", "λ": "Y à l'envers", "♣": "trèfle", "§": "double S", "Ø": "O barré", "∞": "huit couché", "♪": "note de musique", "ß": "B allongé", "Ξ": "trois traits", "¿": "point d'interrogation à l'envers", "Ф": "rond barré debout", "Я": "R à l'envers", "©": "C dans un rond", "π": "petite table" };
 const wireWords = t => t.replace(/\b(rouge|vert|bleu|jaune|blanc)\b([.,]?)/g, (_, w, p) => `<span class="nw"><b class="wc" style="--cc:${WIRE_COLS.find(x => x.n === w).c}">${w}</b>${p}</span>`);
+/* Les fils en gros boutons : on touche le numéro, puis COUPER */
+const filsHTML = (m, L) => m.done.fils ? "" : `<div class="fils"><div class="fils-l" role="group" aria-label="Choisis le fil à couper">${m.B.wires.map((w, i) => `<button type="button" class="filb${L.arm === i ? " on" : ""}" data-fil="${i}" ${m.cut.includes(i) ? "disabled" : ""} aria-pressed="${L.arm === i}" aria-label="Fil ${i + 1}, ${w}"><b>${i + 1}</b><i style="--cc:${WIRE_COLS.find(x => x.n === w).c}"></i></button>`).join("")}</div><button type="button" class="btn coupe" data-coupe="1" ${L.arm == null ? "disabled" : ""}>${L.arm == null ? "Quel fil couper ?" : `COUPER le fil ${L.arm + 1}`}</button></div>`;
 MINI_UI.bombe = {
-  brief(m) { return LS.id === m.dem ? { ic: `<i class="ic ic-boom" aria-hidden="true"></i>`, t: "Tu es le démineur", x: `Toi seul vois le colis. Tu n'as pas le manuel : décris ce que tu vois, les autres te diront quoi faire. <span class="bstep"><i>!</i><span>Désamorce les fils, le bouton et les symboles. Un fil se coupe en deux gestes : le premier le choisit, le second le coupe. <b>${m.hard ? "2 minutes" : m.easy ? "4 minutes 30" : "3 minutes"}</b>, et à la ${m.hard ? "2e" : "3e"} erreur, ça explose.</span></span>` }
+  brief(m) { return LS.id === m.dem ? { ic: `<i class="ic ic-boom" aria-hidden="true"></i>`, t: "Tu es le démineur", x: `Toi seul vois le colis. Tu n'as pas le manuel : décris ce que tu vois, les autres te diront quoi faire. <span class="bstep"><i>!</i><span>Désamorce les fils, le bouton et les symboles. Pour un fil : touche son numéro, puis COUPER. <b>${m.hard ? "2 minutes" : m.easy ? "4 minutes 30" : "3 minutes"}</b>, et à la ${m.hard ? "2e" : "3e"} erreur, ça explose.</span></span>` }
     : { ic: `<i class="ic ic-book" aria-hidden="true"></i>`, t: "Tu as le manuel", x: `Il n'y a que <b>${pname(m.dem)}</b> qui voit le colis. Pose-lui des questions, lis ta page, et dis-lui quoi faire. Ne montre pas ton écran !<span class="bstep"><i>!</i><span>Tu as ${listFr((m.pages[LS.id] || []).map(p => `<b>${{ fils: "la page des fils", bouton: "la page du bouton", symboles: "la page des symboles" }[p]}</b>`))}. À la ${m.hard ? "2e" : "3e"} erreur, ça explose.</span></span>` }; },
   mount(el, m) {
     const L = LC("mini" + m.slot); L.taps = 0; L.col = null; L.sym = [];
@@ -8247,7 +8282,7 @@ MINI_UI.bombe = {
     /* Le démineur reçoit le colis en 3D quand le téléphone le permet : il le tourne au doigt pour décrire chaque face */
     const T3 = MINI_UI.bombe._3d = { ok: false, fr: null, dead: false, sent: "" };
     /* Un fil se coupe en deux gestes : le premier le désigne, le second le coupe (un simple défilement ne coûte rien) */
-    const tryCut = i => { if (L.arm !== i) { L.arm = i; clearTimeout(T3.armT); T3.armT = setTimeout(() => { L.arm = null; if (G.mini && !G.mini.result) MINI_UI.bombe.update(el, G.mini, null, true); }, 4000); MINI_UI.bombe.update(el, G.mini, null, true); toast(`Le fil n° ${i + 1}, c'est sûr ? Glisse encore dessus pour le couper, ou touche ailleurs pour annuler.`, "info"); buzz(15); return; } clearTimeout(T3.armT); L.arm = null; play("glitch", { vol: .8 }); buzz(25); intent("cut", { i }); };
+    const tryCut = i => { if (L.arm !== i) { L.arm = i; clearTimeout(T3.armT); T3.armT = setTimeout(() => { L.arm = null; if (G.mini && !G.mini.result) MINI_UI.bombe.update(el, G.mini, null, true); }, 8000); MINI_UI.bombe.update(el, G.mini, null, true); buzz(15); return; } clearTimeout(T3.armT); L.arm = null; play("glitch", { vol: .8 }); buzz(25); intent("cut", { i }); };
     const lastOk = (k, quoi) => { if (G.mini.strikes < G.mini.maxStrikes - 1 || L.sure === k) { L.sure = null; return true; } L.sure = k; setTimeout(() => { if (L.sure === k) L.sure = null; }, 4000); toast(`Dernière chance ! ${quoi}, c'est sûr ? Touche encore.`, "info"); buzz(15); return false; };
     const stateOf = M => ({ ribbon: RIBBONS.find(x => x.n === M.B.ribbon).c, wires: M.B.wires.map(w => WIRE_COLS.find(x => x.n === w).c), wire: M.B.wire, label: M.B.label, bcol: BTN_COLS[M.B.bcol], keys: M.B.keys,
       arm: L.arm == null ? -1 : L.arm, cut: M.cut, lit: M.done.symboles ? M.B.keys : M.B.order.slice(0, M.keyPos), done: M.done, taps: L.taps });
@@ -8269,7 +8304,8 @@ MINI_UI.bombe = {
     miniClean.push(() => { removeEventListener("message", onMsg); clearTimeout(T3.to); clearTimeout(T3.endT); clearTimeout(T3.armT); });
     /* Un fil ne se coupe pas d'un simple toucher : il faut glisser le doigt en travers */
     let sw = null;
-    el.addEventListener("pointerdown", e => { const w = e.target.closest(".wire:not(.cut)"), gr = e.target.closest(".grab") || (e.target.getBoundingClientRect && w && (() => { const r = w.getBoundingClientRect(), k = (e.clientX - r.left) / r.width; return k > .27 && k < .73; })()); if (!gr && L.arm != null) { L.arm = null; MINI_UI.bombe.update(el, G.mini, null, true); } sw = w && gr ? { i: +w.dataset.i, y: e.clientY, x: e.clientX } : null; });
+    el.addEventListener("click", e => { const f = e.target.closest("[data-fil]"), c = e.target.closest("[data-coupe]"); if (G.mini.result) return; if (c && L.arm != null) tryCut(L.arm); else if (f) { const i = +f.dataset.fil; if (L.arm === i) { clearTimeout(T3.armT); L.arm = null; MINI_UI.bombe.update(el, G.mini, null, true); } else tryCut(i); } });
+    el.addEventListener("pointerdown", e => { if (e.target.closest(".fils")) { sw = null; return; } const w = e.target.closest(".wire:not(.cut)"), gr = e.target.closest(".grab") || (e.target.getBoundingClientRect && w && (() => { const r = w.getBoundingClientRect(), k = (e.clientX - r.left) / r.width; return k > .27 && k < .73; })()); if (!gr && L.arm != null) { L.arm = null; MINI_UI.bombe.update(el, G.mini, null, true); } sw = w && gr ? { i: +w.dataset.i, y: e.clientY, x: e.clientX } : null; });
     /* Un geste lent, au milieu d'un fil, ne fait plus défiler la page */
     el.addEventListener("touchstart", e => { const w = e.target.closest && e.target.closest(".wire:not(.cut)"); if (!w) return; const r = w.getBoundingClientRect(), k = (e.touches[0].clientX - r.left) / r.width; if (k > .27 && k < .73) e.preventDefault(); }, { passive: false });
     el.addEventListener("pointermove", e => { if (!sw || G.mini.result) return; if (Math.abs(e.clientY - sw.y) > 16) { const i = sw.i; sw = null; tryCut(i); } });
@@ -8306,17 +8342,17 @@ MINI_UI.bombe = {
     if (me === m.dem && T3.ok) {
       const names = { fils: `Les ${m.B.wires.length} fils`, bouton: "Le bouton", symboles: "Les symboles" };
       h += `<ul class="modlist" aria-label="Les trois modules">${Object.keys(names).map(k => `<li class="${m.done[k] ? "ok" : ""}"><i class="led${m.done[k] ? " ok" : ""}" aria-hidden="true"></i>${names[k]}${m.done[k] ? " : désamorcé" : k === "fils" && L.arm != null ? ` : n° ${L.arm + 1}` : ""}${ask(k)}</li>`).join("")}</ul>
-        <p class="cuthint help">Tourne le colis avec ton doigt ou les flèches, et décris chaque face. Pour couper un fil, glisse le doigt en travers.</p>
+        <p class="cuthint help">Tourne le colis avec ton doigt ou les flèches, et décris chaque face.</p>${filsHTML(m, L)}
         ${m.done.bouton ? "" : `<div class="tapsrow"><p class="tapcount">Appuis : <b>${L.taps}</b></p><button class="btn small ghost" data-b="reset" ${L.taps ? "" : "disabled"}>Recommencer</button><button class="btn small gold" data-b="press" ${L.taps ? "" : "disabled"}>Valider</button></div>`}`;
     } else if (me === m.dem) {
       const B = m.B, led = k => `<i class="led${m.done[k] ? " ok" : ""}" aria-label="${m.done[k] ? "désamorcé" : "actif"}"></i>`;
       h += `<section class="card bombcard"><p class="doc-h">Colis suspect · scellé n° ${100 + (G.seed % 900)}</p>${giftSVG(m)}
-        <div class="module${m.done.fils ? " mdone" : ""}"><p class="mod-h">${led("fils")} Les ${B.wires.length} fils${m.done.fils ? " : désamorcés" : ""}${ask("fils")}</p>${m.done.fils || m.cut.length ? "" : `<p class="cuthint help dark">Pour couper un fil, glisse ton doigt en travers, au milieu du fil.</p>`}
+        <div class="module${m.done.fils ? " mdone" : ""}"><p class="mod-h">${led("fils")} Les ${B.wires.length} fils${m.done.fils ? " : désamorcés" : ""}${ask("fils")}</p>${m.done.fils || m.cut.length ? "" : `<p class="cuthint help dark">Touche le numéro du fil, puis COUPER.</p>`}
           <svg viewBox="0 0 100 ${B.wires.length * 14 + 4}" class="wires-m">${B.wires.map((w, i) => { const y = 9 + i * 14, c = WIRE_COLS.find(x => x.n === w).c, cut = m.cut.includes(i);
             const bad = cut && i !== B.wire;
             return `<g data-i="${i}" class="wire${L.arm === i ? " armed" : ""}${cut ? " cut" : ""}${bad ? " burnt" : ""}" role="button" ${cut ? "" : `tabindex="0"`} aria-label="Fil ${i + 1}, ${w}${cut ? (bad ? ", coupé : mauvais fil" : ", coupé : bon fil") : ""}"><rect x="0" y="${y - 7}" width="100" height="14" fill="transparent"/><rect class="grab" x="28" y="${y - 7}" width="44" height="14" rx="3" fill="rgba(255,255,255,.07)"/><circle cx="6" cy="${y}" r="4" fill="#dfe6f5" stroke="#0b1228"/><circle cx="94" cy="${y}" r="3.4" fill="#8a94a8" stroke="#0b1228"/>
             ${cut ? `<path d="M9 ${y} Q30 ${y - 4} 44 ${y + 3}" stroke="#0b1228" stroke-width="5" fill="none"/><path d="M9 ${y} Q30 ${y - 4} 44 ${y + 3}" stroke="${c}" stroke-width="3" fill="none"/><path d="M56 ${y - 3} Q72 ${y + 4} 91 ${y}" stroke="#0b1228" stroke-width="5" fill="none"/><path d="M56 ${y - 3} Q72 ${y + 4} 91 ${y}" stroke="${c}" stroke-width="3" fill="none"/>${bad ? `<circle cx="44" cy="${y + 3}" r="2.6" fill="#141414"/><circle cx="56" cy="${y - 3}" r="2.6" fill="#141414"/><path class="spark" d="M50 ${y - 6} l1.6 4 4 .6 -3 2.8 .8 4.2 -3.4 -2.2 -3.4 2.2 .8 -4.2 -3 -2.8 4 -.6Z" fill="#ffc633" stroke="#0b1228" stroke-width=".6"/>` : `<circle cx="50" cy="${y}" r="3" fill="#3ddc84" stroke="#0b1228" stroke-width=".8"/>`}`
-              : `<path d="M9 ${y} Q50 ${y + (i % 2 ? 5 : -5)} 91 ${y}" stroke="#0b1228" stroke-width="5" fill="none"/><path d="M9 ${y} Q50 ${y + (i % 2 ? 5 : -5)} 91 ${y}" stroke="${c}" stroke-width="3" fill="none"/>`}<text x="6" y="${y + 1.7}" text-anchor="middle" font-size="4.8" font-weight="900" fill="#0b1228">${i + 1}</text></g>`; }).join("")}</svg></div>
+              : `<path d="M9 ${y} Q50 ${y + (i % 2 ? 5 : -5)} 91 ${y}" stroke="#0b1228" stroke-width="5" fill="none"/><path d="M9 ${y} Q50 ${y + (i % 2 ? 5 : -5)} 91 ${y}" stroke="${c}" stroke-width="3" fill="none"/>`}<text x="6" y="${y + 1.7}" text-anchor="middle" font-size="4.8" font-weight="900" fill="#0b1228">${i + 1}</text></g>`; }).join("")}</svg>${filsHTML(m, L)}</div>
         <div class="module${m.done.bouton ? " mdone" : ""}"><p class="mod-h">${led("bouton")} Le bouton${m.done.bouton ? " : désamorcé" : ""}${ask("bouton")}</p>${m.done.bouton ? "" : `<div class="bigbtn-row"><button class="bigbtn" data-b="tap" style="--bc:${BTN_COLS[B.bcol]}">${B.label}</button><div class="stack"><p class="tapcount">Appuis : <b>${L.taps}</b></p><button class="mini dark" data-b="reset"${L.taps ? "" : ` style="visibility:hidden"`}>Recommencer</button><button class="btn small" data-b="press" ${L.taps ? "" : "disabled"}>${L.taps ? "Valider" : "Appuie d'abord"}</button></div></div>`}</div>
         <div class="module"><p class="mod-h">${led("symboles")} Les symboles${ask("symboles")}</p><div class="keys">${B.keys.map(s => { const lit = !m.done.symboles && B.order.indexOf(s) < m.keyPos || m.done.symboles;
           return `<button class="key${lit ? " lit" : ""}" data-b="key" data-s="${s}" aria-label="Symbole : ${SYM_FR[s] || s}" ${lit ? "disabled" : ""}>${s}<small>${SYM_FR[s] || ""}</small></button>`; }).join("")}</div></div></section>`;
@@ -9168,17 +9204,23 @@ e2add("machine", { title: "La machine à jouets", need: 2, pitch: "La machine de
   tick(m, now) {
     if (now < m.start) return false; let ch = false;
     if (m.ev) { const left = e2on().filter(id => !m.ev.done[id]); if (!left.length || now > m.ev.until) { if (left.length) { m.heat++; m.last = { n: (m.last ? m.last.n : 0) + 1, ok: false, ev: 1, left }; } else { m.ok += 2; m.last = { n: (m.last ? m.last.n : 0) + 1, ok: true, ev: 1 }; } m.ev = null; ch = true; /* Grelot en profite : chez chacun, deux dispositifs partent au stock, deux nouveaux arrivent, et tout change de place */ m.mix = (m.mix || 0) + 1; Object.keys(m.ctl).forEach(id => { const p = mshuf(Math.random, [0, 1, 2, 3]), L = p.slice(0, 2).map(i => m.ctl[id][i]); m.ctl[id] = L; L.push(macTire(m, [...L, ...p.slice(2).map(i => ({ t: "", n: "", h: 9 }))])); L.push(macTire(m, L)); m.ctl[id] = mshuf(Math.random, L); }); } }
-    if (!m.ev) e2on().forEach(id => { const o = m.ord[id]; if (o && now > o.until) { m.heat++; m.last = { n: (m.last ? m.last.n : 0) + 1, ok: false, for: id, name: o.name, by: o.to }; m.ord[id] = null; ch = true; } if (!m.ord[id]) { macOrder(m, id, now); ch = true; } });
+    if (!m.ev) e2on().forEach(id => { const o = m.ord[id]; if (o && now > o.until) { m.heat++; m.last = { n: (m.last ? m.last.n : 0) + 1, ok: false, for: id, name: o.name, by: o.to }; m.tard = [...(m.tard || []).filter(x => now - x.fin < 4000), { ...o, fin: now, id }]; m.ord[id] = null; ch = true; } if (!m.ord[id]) { macOrder(m, id, now); ch = true; } });
     if (m.heat >= macHeat(m)) return miniEnd(false); if (m.ok >= macGoal(m)) return miniEnd(true); return ch;
   },
   intent(m, from, k, d, now) {
     if (now < m.start) return false;
     if (k === "macev") { if (!m.ev || m.ev.done[from]) return false; m.ev.done[from] = 1; return true; }
-    if (k !== "mac" || m.ev) return false; const C = (m.ctl[from] || [])[d.i]; if (!C) return false;
+    if (k !== "mac" || m.ev) return false; const C = (m.ctl[from] || [])[d.i]; if (!C || (d.n && d.n !== C.n)) return false;   /* les boutons viennent de changer de place : on ignore */
+    const ck = from + d.i; m.fait = m.fait || {}; if (now - (m.fait[ck] || 0) < 1300) return false;   /* le même geste, répété juste après avoir réussi */
     const K = MACK[C.t], dv = d.v | 0; if (K.set) C.v = K.set(C, dv);
     const hit = Object.keys(m.ord).filter(id => { const o = m.ord[id]; return o && o.to === from && o.i === d.i && (!K.pick || o.v === (K.garde ? C.v : dv)); });
+    if (hit.length) m.fait[ck] = now;
     hit.forEach(id => { m.ok++; m.made = [...(m.made || []).filter(x => x !== m.ord[id].name), m.ord[id].name].slice(-3); m.last = { n: (m.last ? m.last.n : 0) + 1, ok: true, for: id, by: from }; m.ord[id] = null; });
-    if (!hit.length) m.no = { n: (m.no ? m.no.n : 0) + 1, id: from };
+    if (!hit.length) {
+      const bon = o => o.to === from && o.i === d.i && o.name === C.n && (!K.pick || o.v === (K.garde ? C.v : dv)), T = (m.tard || []).find(o => now - o.fin < 4000 && bon(o));
+      /* Crié à temps, exécuté juste après la fin : on l'accepte et on rend la chaleur */
+      if (T) { m.tard = m.tard.filter(o => o !== T); m.fait[ck] = now; m.ok++; m.heat = Math.max(0, m.heat - 1); m.last = { n: (m.last ? m.last.n : 0) + 1, ok: true, for: T.id, by: from, juste: 1 }; }
+      else { const O = Object.values(m.ord).find(o => o && o.to === from && o.i === d.i); m.no = { n: (m.no ? m.no.n : 0) + 1, id: from, q: O ? 1 : 0 }; } }
     if (m.ok >= macGoal(m)) return miniEnd(true);
     if (hit.length && Math.floor(m.ok / 7) > m.evn) { m.evn = Math.floor(m.ok / 7); const E = ["secoue", "doigt", "retourne", "tape"].filter(x => x !== m.ev0); m.ev0 = E[Math.floor(Math.random() * E.length)]; m.ev = { k: m.ev0, until: now + 9000, done: {}, n: m.evn }; Object.keys(m.ord).forEach(id => { m.ord[id] = null; }); }
     else hit.forEach(id => macOrder(m, id, now)); return true;
@@ -9188,10 +9230,10 @@ e2add("machine", { title: "La machine à jouets", need: 2, pitch: "La machine de
   mount(el, m) {
     const b = e2Stage(el, m, "machine", ART2.bg.machine), S = this.S = { ord: 0, last: m.last ? m.last.n : 0, no: m.no ? m.no.n : 0 };
     const grid = m => { b.querySelector(".mac-grid").innerHTML = (m.ctl[LS.id] || []).map((c, i) => `<div class="mac-c t-${c.t}" data-i="${i}" style="--h:${["#ff6a5c", "#ffc633", "#4ade8a", "#63b4ff", "#c98bff"][c.h]};--cap:var(--cap${c.h});--lev:var(--lev${c.h})"><b>${c.n}</b><div class="mac-k">${MACH[c.t](c)}</div></div>`).join("");
-      (m.ctl[LS.id] || []).forEach((c, i) => { const e = b.querySelector(`.mac-c[data-i="${i}"]`), w = MACW[c.t]; if (MACS[c.t]) MACS[c.t](e, c); if (w) w(e.querySelector(".mac-k").firstElementChild, v => { buzz([20, 30, 30]); intent("mac", { i, v }); }, tx => e2Pop(b, b.clientWidth / 2, 176, tx || MACK[c.t].tip, "bad doux")); }); };
+      (m.ctl[LS.id] || []).forEach((c, i) => { const e = b.querySelector(`.mac-c[data-i="${i}"]`), w = MACW[c.t]; if (MACS[c.t]) MACS[c.t](e, c); if (w) w(e.querySelector(".mac-k").firstElementChild, v => { buzz([20, 30, 30]); intent("mac", { i, v, n: c.n }); }, tx => e2Pop(b, b.clientWidth / 2, 176, tx || MACK[c.t].tip, "bad doux")); }); };
     const mv = b.closest(".e2").style; Object.keys(MACP).filter(k => typeof MACP[k] === "string").forEach(k => mv.setProperty("--m-" + k, `url(${MACP[k]})`)); MACP.bulb.forEach((u, i) => mv.setProperty("--bulb" + i, `url(${u})`)); MACP.cap.forEach((u, i) => { mv.setProperty("--cap" + i, `url(${u})`); mv.setProperty("--lev" + i, `url(${MACP.lev[i]})`); });
     b.innerHTML = `<div class="mac-print"><i class="mac-slot" aria-hidden="true"></i><div class="mac-ord" id="mord"></div></div><div class="mac-grid"></div><div class="mac-belt" id="mbelt" aria-hidden="true"><i></i></div><div class="mac-ev" id="mev" hidden></div>`;
-    b.addEventListener("pointerdown", e => { const k = e.target.closest("[data-v]"), c = e.target.closest(".mac-c"); if (!k || !c) return; const i = +c.dataset.i, t = G.mini.ctl[LS.id][i].t; k.classList.remove("hit"); void k.offsetWidth; k.classList.add("hit"); play(t === "lev" ? "toggle" : "select", { vol: .6, rate: .9 + i * .12 }); buzz(18); intent("mac", { i, v: +k.dataset.v }); });
+    b.addEventListener("pointerdown", e => { const k = e.target.closest("[data-v]"), c = e.target.closest(".mac-c"); if (!k || !c) return; const i = +c.dataset.i, t = G.mini.ctl[LS.id][i].t; k.classList.remove("hit"); void k.offsetWidth; k.classList.add("hit"); play(t === "lev" ? "toggle" : "select", { vol: .6, rate: .9 + i * .12 }); buzz(18); intent("mac", { i, v: +k.dataset.v, n: G.mini.ctl[LS.id][i].n }); });
     S.mix = m.mix || 0; grid(m); this.grid = grid;
     /* Les gestes de groupe */
     const evDone = () => { const M = G && G.mini; if (M && M.ev && !M.ev.done[LS.id] && !S.sent) { S.sent = true; play("found", { vol: .6 }); buzz(60); intent("macev", {}); } };
@@ -9210,7 +9252,7 @@ e2add("machine", { title: "La machine à jouets", need: 2, pitch: "La machine de
     (m.ctl[LS.id] || []).forEach((c, i) => { const e = b.querySelector(`.mac-c[data-i="${i}"]`); if (e && MACS[c.t]) MACS[c.t](e, c); });
     const ev = b.querySelector("#mev"); if (m.ev) { if (S.ev !== m.ev.n) { S.ev = m.ev.n; S.ord = 0; this.reset(); play("glitch", { vol: .5 }); buzz([80, 50, 80, 50, 80]); } const d = m.ev.done[LS.id], left = e2on().filter(id => !m.ev.done[id]); ev.hidden = false; setHTML(ev, `<span class="evt"><i></i></span>` + (d ? `<b>BIEN !</b><p>On attend ${left.map(pname).join(", ") || "…"}</p>` : `<b>${nb(MAC_EV[m.ev.k][0])}</b><div class="evp ev-${m.ev.k}"><i></i>${m.ev.k === "tape" ? `<b class="evn">15</b>` : ""}</div><p>${MAC_EV[m.ev.k][1]}</p>${m.ev.k !== "doigt" && m.ev.k !== "tape" ? `<small class="evh" hidden>Rien ne se passe ? Tapote l'écran, encore <u>${m.ev.k === "secoue" ? 8 : 3}</u> fois.</small>` : ""}`)); } else ev.hidden = true;
     if (m.last && m.last.n !== S.last) { S.last = m.last.n; const e = el.querySelector(".e2"); e.classList.remove("good", "shake"); void e.offsetWidth; if (m.last.ok) { macToy(b, m.ok); e.classList.add("good"); play("found", { vol: m.last.by === LS.id || m.last.for === LS.id ? .6 : .2 }); } else { e.classList.add("shake"); play("fuite", { vol: .6 }); buzz(160); if (m.last.ev && m.last.left) e2Pop(b, b.clientWidth / 2, b.clientHeight * .42, m.last.left.includes(LS.id) ? "Trop tard ! Il manquait toi." : `Trop tard ! Il manquait ${listFr(m.last.left.map(id => (G.players[id] || {}).name || "?"))}.`, "bad long"); if (m.last.name) { if (m.last.for === LS.id) e2Pop(b, b.clientWidth / 2, b.clientHeight * .42, `Oublié : ${m.last.name} !`, "bad long"); else if (m.last.by === LS.id) e2Pop(b, b.clientWidth / 2, b.clientHeight * .42, `Trop tard ! ${m.last.name}, c'était chez toi.`, "bad long"); } } }
-    if (m.no && m.no.n !== S.no) { S.no = m.no.n; if (m.no.id === LS.id) { e2Pop(b, b.clientWidth / 2, 176, "Personne ne l'a demandé", "bad doux"); play("tick", { vol: .5, rate: .5 }); } }
+    if (m.no && m.no.n !== S.no) { S.no = m.no.n; if (m.no.id === LS.id) { e2Pop(b, b.clientWidth / 2, 176, m.no.q ? "Bon bouton, mais pas ça : réécoute !" : "Rien à faire ici pour l'instant", "bad doux"); play("tick", { vol: .5, rate: .5 }); } }
   },
   reveal: m => `<p>${m.result === "win" ? `La machine repart : ${m.ok} ordre${m.ok > 1 ? "s" : ""} exécuté${m.ok > 1 ? "s" : ""} !` : `La chaudière a explosé après ${m.ok} ordre${m.ok > 1 ? "s" : ""} sur ${macGoal(m)}.`}</p>`
 }));
@@ -10278,6 +10320,112 @@ async function hdInline(xml) {
 async function hdPano(room) { try { if (location.protocol === "file:" || HDX.dead || !HD_LIST.x.includes(room)) return null; const r = await fetch(`hd/x-${room}.webp?v=${HD_LIST.v}`); return r.ok ? URL.createObjectURL(await r.blob()) : null; } catch (e) { return null; } }
 
 /* ============================================================
+   LES DÉMOS : chaque épreuve s'explique par une petite scène animée, avant de lire
+   Une démo = 3 ou 4 étapes { c: la phrase, s: le dessin }. Elle tourne en boucle ; toucher passe à l'étape suivante.
+   ============================================================ */
+const DM = (() => {
+  const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || "middle"}" font-size="${o.z || 13}" fill="${o.f || "#0b1228"}" font-family="var(--display)">${esc(s)}</text>`;
+  const G_ = (x, y, s, c = "", d = 0) => `<g transform="translate(${x} ${y})"><g class="${c}" style="--d:${d}s">${s}</g></g>`;
+  const im = (h, x, y, w, k = w, c = "", d = 0) => G_(x, y, `<image href="${h}" x="${-w / 2}" y="${-k / 2}" width="${w}" height="${k}"/>`, c, d);
+  const chien = (x, y, w, c, d) => G_(x, y, `<circle r="${w / 2 + 2.5}" fill="#0b1228"/><image href="${ART.p.topie}" x="${-w / 2}" y="${-w / 2}" width="${w}" height="${w}" clip-path="circle(${w / 2}px at ${w / 2}px ${w / 2}px)"/>`, c, d);
+  const semelle = `<g fill="#f4e9ff" transform="rotate(14)"><path d="M0-24C11-24 13-11 10-1C9 4-9 4-10-1C-13-11-11-24 0-24Z"/><rect x="-8" y="8" width="16" height="15" rx="7"/><g fill="#2a1458"><circle cx="-4" cy="-15" r="2.2"/><circle cx="4" cy="-15" r="2.2"/><circle cy="-8" r="2.2"/><circle cx="-4" cy="-2" r="2.2"/><circle cx="4" cy="-2" r="2.2"/><circle cy="15" r="2.6"/></g></g>`;
+  const it = (k, x, y, w, c, d) => im(ITEMS[k], x, y, w, w, c, d);
+  const fc = (id, x, y, w = 40, m = "ok", c = "", d = 0) => G_(x, y, `<circle r="${w / 2 + 2.5}" fill="#0b1228"/><circle r="${w / 2}" fill="#79c6cf"/><image href="${persoX(id, m)}" x="${-w / 2}" y="${-w / 2}" width="${w}" height="${w}" clip-path="circle(${w / 2}px at ${w / 2}px ${w / 2}px)"/>`, c, d);
+  /* un téléphone : 62 × 104, centré */
+  const ph = (x, y, inner = "", o = {}) => G_(x, y, `<rect x="-34" y="-55" width="68" height="110" rx="11" fill="#0b1228"/><rect x="-29" y="-48" width="58" height="96" rx="6" fill="${o.bg || "#fffdf6"}"/>${inner}`, o.c || "", o.d || 0);
+  const bub = (x, y, s, o = {}) => { const w = s.length * (o.z || 12) * .6 + 18, dx = o.q || 0; return G_(x, y, `<path d="M${dx - 6} 10L${dx + (o.l ? -12 : 12)} 23L${dx + 8} 10Z" fill="${o.bg || "#fff"}" stroke="#0b1228" stroke-width="2.5"/><rect x="${-w / 2}" y="-13" width="${w}" height="26" rx="13" fill="${o.bg || "#fff"}" stroke="#0b1228" stroke-width="2.5"/><rect x="${dx - 7}" y="6" width="14" height="5.500" fill="${o.bg || "#fff"}"/>${T(0, 4.5, s, { z: o.z || 12, f: o.f })}`, "dpop", o.d || .2); };
+  const hd = (x, y, c = "dtap", d = 0) => G_(x, y, `<path d="M-4 0V-17a5 5 0 0 1 10 0V-5l12 3q7 2 6 9l-2 11q-1 6-8 6H4q-5 0-8-4l-9-11q-3-4 0-6t6 0l3 3Z" transform="translate(-1 22)" fill="#ffd7b0" stroke="#0b1228" stroke-width="2.800" stroke-linejoin="round"/>`, c, d);
+  const btn = (x, y, w, h, s, bg, c = "", d = 0, z = 12) => G_(x, y, `<rect x="${-w / 2}" y="${-h / 2 + 3}" width="${w}" height="${h}" rx="8" fill="#0b1228"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="8" fill="${bg}" stroke="#0b1228" stroke-width="2.500"/>${T(0, 4.5, s, { z, f: /^#(d4|0f|1b|c3)/.test(bg) ? "#fff" : "#0b1228" })}`, c, d);
+  const ok = (x, y, c = "dpop", d = 1) => G_(x, y, `<circle r="13" fill="#1fa463" stroke="#0b1228" stroke-width="2.500"/><path d="M-6 0l4 5 8-9" fill="none" stroke="#fff" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/>`, c, d);
+  const no = (x, y, c = "dpop", d = 1) => G_(x, y, `<circle r="13" fill="#d42a20" stroke="#0b1228" stroke-width="2.500"/><path d="M-5-5L5 5M5-5L-5 5" stroke="#fff" stroke-width="3.600" stroke-linecap="round"/>`, c, d);
+  const fl = (x1, y1, x2, y2, c = "dpop", d = .5, k = "#ffc633") => { const a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1); return `<g transform="translate(${x1} ${y1}) rotate(${(a * 57.3).toFixed(1)})"><g class="${c}" style="--d:${d}s"><path d="M0-4H${L - 13}V-11L${L} 0L${L - 13} 11V4H0Z" fill="${k}" stroke="#0b1228" stroke-width="2.500" stroke-linejoin="round"/></g></g>`; };
+  const boule = (x, y, r, k, c = "", d = 0) => G_(x, y, `<circle r="${r}" fill="${k}" stroke="#0b1228" stroke-width="2.500"/><circle cx="${-r / 3}" cy="${-r / 3}" r="${r / 4}" fill="#fff" opacity=".7"/>`, c, d);
+  const barre = (cur, o = {}) => `<rect x="-9" y="-40" width="18" height="80" rx="9" fill="#7a5ccf" stroke="#0b1228" stroke-width="2.500"/>${o.z ? `<rect x="-9" y="${o.t - 17}" width="18" height="34" fill="#ffc633" class="dpop" style="--d:.5s"/><rect x="-9" y="${o.t - 10}" width="18" height="20" fill="#ff9f1c" class="dpop" style="--d:.5s"/><rect x="-9" y="${o.t - 4}" width="18" height="8" fill="#e0241b" class="dpop" style="--d:.5s"/>` : ""}${o.t != null ? `<path d="M-26 ${o.t - 3}h8v-5l9 8-9 8v-5h-8Z" fill="#ffc633" stroke="#0b1228" stroke-width="2"/>` : ""}${cur != null ? `<g class="${o.c || ""}"><rect x="-13" y="${cur - 3}" width="26" height="6" rx="3" fill="#fff" stroke="#0b1228" stroke-width="2"/></g>` : ""}`;
+  const fil = (y, k, n) => `<path d="M-20 ${y}q20 ${n % 2 ? 7 : -7} 44 0" fill="none" stroke="#0b1228" stroke-width="6.500"/><path d="M-20 ${y}q20 ${n % 2 ? 7 : -7} 44 0" fill="none" stroke="${k}" stroke-width="4"/>${T(-24, y + 4, n, { z: 11 })}`;
+  const croix = (x, y, w) => `<path class="dpop" style="--d:.9s;transform-origin:${x}px ${y}px" d="M${x - w} ${y}H${x + w}" stroke="#d42a20" stroke-width="4" stroke-linecap="round"/>`;
+  const nuit = "#10162e", C = "celia", P = "patrick", E = "elisabeth", J = "julien", S = "stephanie";
+  return {
+    machine: () => [
+      { c: "Un ordre s'affiche chez toi. <b>Crie-le !</b>", s: ph(70, 84, T(0, -26, "CRIE :", { z: 10, f: "#d42a20" }) + T(0, -8, "APPUIE", { z: 13 }) + T(0, 8, "Pouëtteur", { z: 11 })) + fc(E, 142, 98, 50, "rire") + bub(196, 40, "APPUIE POUËTTEUR !", { q: -30, l: 1 }) + fc(C, 272, 98, 44) },
+      { c: "Le bouton est <b>chez un autre</b> : c'est lui qui appuie.", s: fc(C, 74, 80, 56, "rire") + ph(168, 78, T(0, -24, "Pouëtteur", { z: 11 }) + boule(0, 6, 19, "#ff5a4e", "dpress")) + hd(170, 92, "dtap") + ok(248, 78) },
+      { c: "Trop lent ? <b>Ça chauffe.</b> Trop chaud, ça explose !", s: ph(90, 80, T(0, -18, "APPUIE", { z: 12 }) + `<rect x="-22" y="4" width="44" height="9" rx="4" fill="#d9dfec"/><rect class="dvide" x="-22" y="4" width="44" height="9" rx="4" fill="#d42a20"/>`) + G_(200, 80, IC3.flamme.replace("<svg", `<svg x="-32" y="-32" width="64" height="64"`), "dgros") },
+      { c: "Écran rouge : <b>tout le monde</b> fait le geste, ensemble.", s: [60, 160, 260].map((x, i) => ph(x, 80, T(0, -12, "TOUS :", { z: 13, f: "#fff" }) + T(0, 8, "SECOUEZ", { z: 11, f: "#fff" }), { bg: "#d42a20", c: "dsec", d: i * .08 })).join("") }],
+    traineau: () => [
+      { c: "<b>Le pilote</b> penche son téléphone pour diriger.", s: ph(84, 80, T(0, 4, "PILOTE", { z: 12, f: "#fff" }), { bg: "#1b3a7a", c: "dpench" }) + im(ART6.mi.traineau, 216, 80, 96, 96, "dgd") },
+      { c: "<b>La vigie</b> voit les dangers : elle crie où passer.", s: ph(66, 86, it("canard", 0, -8, 34, "dvient"), { bg: "#1b3a7a" }) + fc(C, 140, 100, 48, "peur") + bub(196, 42, "À GAUCHE !", { q: -24, l: 1 }) + im(ART6.mi.traineau, 262, 98, 66, 66, "dgauche") },
+      { c: "Elle peut aussi <b>toucher les oies</b> pour les chasser.", s: ph(160, 80, it("canard", 0, -6, 38, "dfuit", .9), { bg: "#1b3a7a" }) + hd(164, 92, "dtap1") },
+      { c: "<b>Le livreur</b> lâche le cadeau quand le bouton est <b>vert</b>.", s: ph(90, 80, btn(0, 14, 50, 30, "LÂCHE", "#4ade8a")) + hd(94, 100, "dtap") + it("cadeau", 226, 34, 34, "dtombe", .7) + `<path d="M204 150V104h44v46Z" fill="#a8483a" stroke="#0b1228" stroke-width="3"/><rect x="198" y="98" width="56" height="12" rx="3" fill="#fff" stroke="#0b1228" stroke-width="2.500"/>` }],
+    grenier: () => [
+      { c: "<b>Apprends par cœur</b> les objets de ton étagère.", s: ph(160, 80, it("nounours", -14, -22, 26) + it("chapeau", 14, -22, 26) + it("escargot", -14, 18, 26) + it("banane", 14, 18, 26), { bg: "#8a5a32" }) + fc(C, 84, 88, 48) },
+      { c: "Le noir ! Grelot <b>échange des objets</b> entre les téléphones.", s: ph(76, 80, it("nounours", 0, 0, 32, "dvaD"), { bg: nuit }) + ph(244, 80, it("canard", 0, 0, 32, "dvaG"), { bg: nuit }) + im(ART2.g.ruse, 160, 80, 56, 76) },
+      { c: "Un objet n'est pas à toi ? <b>Demande à qui il est.</b>", s: ph(76, 86, it("canard", 0, -4, 38), { bg: "#8a5a32" }) + bub(160, 40, "À qui le canard ?", { q: -36, l: 1 }) + fc(P, 262, 96, 48, "rire", "dpop", .9) },
+      { c: "<b>Glisse-le sur son visage.</b> C'est rangé !", s: ph(160, 80, fc(P, 14, -26, 24) + it("canard", -8, 20, 28, "dmonte"), { bg: "#8a5a32" }) + hd(156, 108, "dmonte") + ok(232, 80, "dpop", 1.6) }],
+    table: () => [
+      { c: "Tu es <b>seul à voir tes caprices</b>. Dis-les aux autres !", s: ph(74, 88, fc(E, 0, -20, 28) + T(0, 14, "Pas à côté", { z: 10 }) + T(0, 27, "de Nickie", { z: 10 })) + bub(206, 38, "Mima, loin de Nickie !", { q: -44, l: 1 }) + fc(C, 160, 104, 46, "rire") },
+      { c: "<b>Glisse</b> un convive sur un autre : ils échangent.", s: `<rect x="70" y="62" width="180" height="40" rx="20" fill="#d42a20" stroke="#0b1228" stroke-width="3"/>` + fc(E, 112, 82, 44, "peur", "dvaD2") + fc(J, 208, 82, 44, "ok", "dvaG2") + hd(114, 100, "dvaD2") },
+      { c: "Tout le monde <b>rit</b> en même temps ? Gagné !", s: `<rect x="40" y="62" width="240" height="40" rx="20" fill="#1fa463" stroke="#0b1228" stroke-width="3"/>` + [J, E, C, P].map((k, i) => fc(k, 76 + i * 56, 82, 42, "rire", "dsaut", i * .12)).join("") }],
+    mot: () => [
+      { c: "Tout le monde voit le mot, <b>sauf le devineur</b>.", s: ph(66, 80, T(0, 4, "SAPIN", { z: 15 })) + ph(142, 80, T(0, 4, "SAPIN", { z: 15 })) + fc(P, 222, 90, 48, "gene") + T(270, 80, "?", { z: 40, f: "#ffc633" }) },
+      { c: "Chacun écrit <b>un seul mot</b> pour l'aider, sans le dire.", s: ph(60, 80, T(0, 4, "forêt", { z: 13 }), { c: "dpop" }) + ph(160, 80, T(0, 4, "vert", { z: 13 }), { c: "dpop", d: .3 }) + ph(260, 80, T(0, 4, "vert", { z: 13 }), { c: "dpop", d: .6 }) },
+      { c: "Deux fois le même mot ? <b>Grelot les mange !</b>", s: ph(56, 80, T(0, 4, "forêt", { z: 13 })) + ph(150, 80, T(0, 4, "vert", { z: 13 }) + croix(0, 0, 22)) + ph(228, 80, T(0, 4, "vert", { z: 13 }) + croix(0, 0, 22)) + im(ART2.g.ruse, 290, 100, 44, 60, "dpop", .9) },
+      { c: "Le devineur lit ce qui reste et <b>donne sa réponse</b>.", s: ph(78, 80, T(0, 4, "forêt", { z: 13 })) + fc(P, 158, 98, 50, "rire") + bub(214, 40, "SAPIN !", { q: -20, l: 1, z: 14 }) + ok(276, 92, "dpop", 1.1) }],
+    thermo: () => [
+      { c: "Un joueur voit <b>la flèche</b> : c'est la cible.", s: ph(120, 80, T(0, -39, "PUE", { z: 9 }) + G_(4, 4, `<g transform="scale(.82)">${barre(null, { t: -16 })}</g>`) + T(0, 45, "SENT BON", { z: 8 })) + fc(E, 206, 88, 54) },
+      { c: "Il donne <b>un exemple</b> : il le dit, le mime ou le joue.", s: fc(E, 74, 92, 56, "rire") + bub(150, 38, "Une chaussette de foot !", { q: -56, l: 1, z: 11 }) + it("chaussette", 220, 98, 58, "dpop", .7) },
+      { c: "Les autres discutent et <b>déplacent le curseur</b>.", s: ph(150, 80, G_(0, 0, barre(22, { c: "dcur" }))) + hd(170, 96, "dcur") + fc(C, 60, 88, 44) + fc(J, 252, 88, 44) },
+      { c: "On découvre tout. <b>Plus c'est près, plus ça rapporte.</b>", s: ph(130, 80, G_(6, 0, barre(-13, { t: -16, z: 1 }))) + G_(222, 80, T(0, 6, "4 points", { z: 24, f: "#ffc633" }), "dpop", 1) }],
+    portrait: () => [
+      { c: "<b>Le témoin</b> voit la photo du complice, très vite.", s: ph(130, 80, `<image href="${persoX(J)}" x="-26" y="-32" width="52" height="52"/>`, { bg: "#79c6cf" }) + fc(E, 214, 88, 54, "peur") },
+      { c: "Il le décrit <b>en chuchotant</b> au dessinateur.", s: fc(E, 74, 98, 50) + bub(112, 40, "Une barbe…", { q: -22, l: 1 }) + ph(228, 84, `<circle cy="-8" r="19" fill="#f2c39b" stroke="#0b1228" stroke-width="2.500"/><path class="dpop" style="--d:.9s" d="M-15-2Q0 24 15-2Q0 7-15-2Z" fill="#4a3327" stroke="#0b1228" stroke-width="2"/><circle cx="-6" cy="-12" r="2.200"/><circle cx="6" cy="-12" r="2.200"/>`) + hd(236, 106, "dtap") },
+      { c: "<b>L'enquêteur</b> retrouve le complice grâce au dessin.", s: [E, P, J, S].map((k, i) => fc(k, 60 + i * 66, 74, 50, "ok", k === J ? "dgros" : "")).join("") + hd(196, 92, "dtap") }],
+    simon: () => [
+      { c: "Les boules s'allument, <b>d'un téléphone à l'autre</b>.", s: [["#ff5a4e", 0], ["#ffc633", .6], ["#4ade8a", 1.2]].map(([k, d], i) => ph(60 + i * 100, 80, boule(0, 0, 20, k, "dallume", d), { bg: nuit })).join("") },
+      { c: "<b>Refaites la suite</b> : touche ta boule quand c'est ton tour.", s: [["#ff5a4e", 0], ["#ffc633", .6], ["#4ade8a", 1.2]].map(([k, d], i) => ph(60 + i * 100, 80, boule(0, 0, 20, k, "dallume", d), { bg: nuit }) + hd(64 + i * 100, 96, "dtap1", d)).join("") },
+      { c: "Chaque suite est <b>plus longue</b>. Parlez-vous !", s: ["#ff5a4e", "#ffc633", "#4ade8a", "#ff5a4e", "#63b4ff"].map((k, i) => boule(48 + i * 56, 80, 20, k, "dpop", i * .25)).join("") }],
+    photos: () => [
+      { c: "Vous avez <b>presque</b> la même photo. La tienne est truquée.", s: ph(100, 80, `<image href="${persoX(P)}" x="-28" y="-30" width="56" height="56"/>`, { bg: "#79c6cf" }) + ph(220, 80, `<image href="${persoX(P)}" x="-28" y="-30" width="56" height="56"/>` + it("chapeau", 0, -32, 32, "dpop", .6), { bg: "#79c6cf" }) },
+      { c: "<b>Décrivez-la à voix haute.</b> Sans regarder chez l'autre !", s: fc(C, 60, 100, 48) + bub(106, 42, "Il a un chapeau !", { q: -26, l: 1 }) + fc(J, 262, 100, 48, "gene") + bub(236, 42, "Pas chez moi !", { q: 14, d: 1 }) },
+      { c: "Tu es <b>seul à voir ça</b> ? Touche-le !", s: ph(150, 80, `<image href="${persoX(P)}" x="-28" y="-30" width="56" height="56"/>` + it("chapeau", 0, -32, 32), { bg: "#79c6cf" }) + hd(154, 62, "dtap") + ok(228, 78) }],
+    silence: () => [
+      { c: "Un joueur <b>mime</b>, sans un bruit.", s: ph(70, 84, T(0, -6, "MIME :", { z: 10, f: "#d42a20" }) + T(0, 10, "un lutin", { z: 12 })) + fc(P, 172, 86, 64, "gene", "dsec") + it("nickie_dort", 262, 104, 74) },
+      { c: "Les autres <b>touchent la bonne réponse</b> sur leur écran.", s: fc(C, 70, 86, 50, "rire") + ph(180, 80, btn(0, -26, 50, 20, "une dinde", "#fffdf6", "", 0, 9) + btn(0, 2, 50, 20, "un lutin", "#4ade8a", "", 0, 9) + btn(0, 30, 50, 20, "un renne", "#fffdf6", "", 0, 9)) + hd(188, 92, "dtap") },
+      { c: "Un bruit, un rire ? <b>Nickie se réveille</b> : une chance en moins.", s: fc(J, 80, 92, 54, "rire", "dsaut") + bub(130, 34, "HA HA !", { q: -22, l: 1 }) + it("nickie_reveil", 236, 90, 96, "dpop", .8) }],
+    bombe: () => [
+      { c: "<b>Un seul voit le colis.</b> Les autres ont le manuel.", s: ph(78, 80, it("colis", 0, 0, 46), { bg: "#4a556e" }) + ph(174, 80, T(0, -20, "MANUEL", { z: 11, f: "#c3241a" }) + `<path d="M-20-6h40M-20 6h40M-20 18h28" stroke="#8a94a8" stroke-width="4" stroke-linecap="round"/>`) + ph(252, 80, T(0, -20, "MANUEL", { z: 11, f: "#c3241a" }) + `<path d="M-20-6h40M-20 6h40M-20 18h28" stroke="#8a94a8" stroke-width="4" stroke-linecap="round"/>`) },
+      { c: "Le démineur <b>décrit</b>. Les autres lisent et <b>répondent</b>.", s: fc(E, 60, 102, 48, "peur") + bub(104, 38, "3 fils, ruban rouge !", { q: -28, l: 1, z: 11 }) + fc(J, 266, 104, 48) + bub(238, 58, "Le n° 2 !", { q: 10, d: 1.1 }) },
+      { c: "Il touche le <b>numéro du fil</b>, puis <b>COUPER</b>.", s: ph(100, 80, fil(-26, "#ff5a4e", 1) + fil(0, "#63b4ff", 2) + fil(26, "#ffc633", 3)) + btn(206, 44, 88, 32, "Fil n° 2", "#fffdf6", "", 0, 15) + btn(206, 92, 88, 32, "COUPER", "#d42a20", "dpop", .9, 15) + hd(232, 52, "dfil") }],
+    topie: () => [
+      { c: "Un joueur a <b>le plan</b> : il crie les directions.", s: ph(72, 84, it("os", -12, -24, 20) + it("niche", 14, 24, 26) + it("chat", 12, -8, 20), { bg: "#8fcf74" }) + fc(C, 150, 98, 48, "rire") + bub(208, 42, "À DROITE !", { q: -26, l: 1 }) },
+      { c: "Les autres ont <b>les flèches</b>. Un appui, un pas.", s: ph(80, 80, fl(-20, 4, 20, 4, "dpress", 0)) + hd(86, 96, "dtap") + chien(214, 80, 56, "dpas") },
+      { c: "D'abord <b>l'os</b>, ensuite <b>la niche</b>.", s: it("os", 150, 84, 42) + it("niche", 262, 78, 72) + chien(54, 84, 46, "dlong") },
+      { c: "Évitez <b>les chats et la boue</b> : retour au départ !", s: it("chat", 96, 80, 70) + it("boue", 224, 84, 74) + no(96, 122, "dpop", .5) + no(224, 122, "dpop", .8) }],
+    uv: () => [
+      { c: "Les téléphones se posent <b>à plat</b> : ils font le sol.", s: [["#ff3b30"], ["#ffd60a"], ["#30d158"]].map(([k], i) => ph(66 + i * 94, 80, `<circle r="13" fill="${k}" class="dpop" style="--d:${i * .3}s"/>`, { bg: "#05060f" })).join("") },
+      { c: "Un joueur <b>vise une tache</b> avec sa caméra.", s: ph(70, 88, `<circle r="13" fill="#ffd60a"/>`, { bg: "#05060f" }) + `<path d="M196 58L84 78V98Z" fill="#a06bff" opacity=".45" class="dgros1"/>` + ph(222, 60, G_(0, 0, semelle, "dpop", .9), { bg: "#2a1458", c: "dvise" }) },
+      { c: "Il <b>décrit la trace</b>. Chacun a un indice sur la bonne.", s: fc(P, 60, 104, 48) + bub(118, 40, "Des semelles à pois !", { q: -40, l: 1, z: 11 }) + fc(E, 262, 104, 48, "rire") + bub(244, 56, "C'est elle !", { q: 8, d: 1.1 }) }],
+    neige: () => [
+      { c: "<b>Creuse</b> : le doigt sur le rond jaune, vers le HAUT.", s: `<path d="M40 150Q160 70 280 150Z" fill="#fff" stroke="#0b1228" stroke-width="3"/><ellipse cx="160" cy="114" rx="34" ry="12" fill="none" stroke="#ffc633" stroke-width="5" stroke-dasharray="9 6"/>` + hd(162, 116, "dhaut") },
+      { c: "<b>Roule</b> : tourne le doigt en rond, lâche dans le VERT.", s: `<circle cx="160" cy="80" r="46" fill="none" stroke="#2f4a80" stroke-width="12"/><path d="M160 34A46 46 0 0 1 200 57" fill="none" stroke="#4ade8a" stroke-width="12"/>` + boule(160, 80, 22, "#fff") + G_(160, 80, `<g transform="translate(0 -46)">${hd(0, 0, "")}</g>`, "dtour") },
+      { c: "<b>Guette</b> : toi seul vois les lutins. Crie leur numéro !", s: ph(76, 84, `<rect x="-22" y="-34" width="44" height="60" rx="4" fill="#ffd97a" stroke="#0b1228" stroke-width="2.500"/><image href="${elfURL("lutin")}" x="-20" y="-24" width="40" height="48"/>` + T(0, 42, "4", { z: 14, f: "#fff" }), { bg: "#1b2a52" }) + fc(C, 156, 98, 48, "rire") + bub(204, 40, "FENÊTRE 4 !", { q: -24, l: 1 }) },
+      { c: "<b>Tire</b> : l'élastique vers le BAS, vise, lâche !", s: `<path d="M130 120V58M190 120V58" stroke="#8a4a2a" stroke-width="10" stroke-linecap="round"/><path d="M130 60Q160 78 190 60" fill="none" stroke="#d42a20" stroke-width="5"/>` + boule(160, 66, 14, "#fff", "dlance") + hd(162, 72, "dlance2") }],
+    zoom: () => [
+      { c: "1. Quelqu'un passe ? <b>Mets en pause.</b>", s: `<rect x="40" y="18" width="150" height="104" rx="10" fill="#17352d" stroke="#0b1228" stroke-width="4"/>` + G_(114, 76, `<circle cy="-22" r="13" fill="#050a0c"/><path d="M-17 40V8q0-17 17-17t17 17V40Z" fill="#050a0c"/>`, "dpasse") + btn(248, 72, 56, 46, "II", "#ffc633", "dpress", 0, 20) + hd(254, 86, "dtap") },
+      { c: "2. Touche un bouton <b>« Photo »</b> : choisis quoi regarder.", s: `<rect x="40" y="18" width="110" height="104" rx="10" fill="#17352d" stroke="#0b1228" stroke-width="4"/><circle cx="95" cy="52" r="13" fill="#050a0c"/><path d="M78 118V82q0-17 17-17t17 17V118Z" fill="#050a0c"/>` + btn(230, 52, 110, 34, "Photo : les pieds", "#ffc633", "", 0, 11) + btn(230, 100, 110, 34, "Photo : le pull", "#ffc633", "", 0, 11) + hd(252, 64, "dtap") },
+      { c: "3. Touche <b>encore une fois</b> : la photo est prise, en couleurs !", s: G_(150, 72, `<rect x="-52" y="-54" width="104" height="116" rx="4" fill="#fffdf6" stroke="#0b1228" stroke-width="3"/><rect x="-43" y="-45" width="86" height="76" fill="#7fd0ee"/><g transform="translate(0 6)"><path d="M-30 12q0-20 12-20l4 8q12 2 12 12Z" fill="#d42a20" stroke="#0b1228" stroke-width="2.500"/><path d="M6 12q0-20 12-20l4 8q12 2 12 12Z" fill="#d42a20" stroke="#0b1228" stroke-width="2.500"/></g>${T(0, 50, "Les pieds", { z: 12 })}`, "dpop", .2) + ok(236, 72, "dpop", .9) }]
+  };
+})();
+const DEMO_MS = 3600;
+function demoHTML(k) { if (!DM[k]) return ""; return `<div class="demo" data-demo="${k}" role="group" aria-label="Comment on joue, en images"></div>`; }
+/* Une seule horloge pour toutes les démos à l'écran ; l'étape est retenue quand la page se redessine */
+const demoAt = {};
+function demoPaint(e, i) {
+  const k = e.dataset.demo, L = e._L || (e._L = DM[k]()), n = L.length; i = ((i % n) + n) % n; e._i = i; demoAt[k] = i;
+  e.innerHTML = `<svg viewBox="0 0 320 152" aria-hidden="true">${L[i].s}</svg><p class="demo-c">${nb(L[i].c)}</p><div class="demo-d"><button type="button" data-dm="-1" aria-label="Étape précédente">‹</button><span>${L.map((_, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</span><button type="button" data-dm="1" aria-label="Étape suivante">›</button></div>`; e._t = Date.now();
+}
+setInterval(() => { if (document.hidden) return; document.querySelectorAll(".demo").forEach(e => { if (e._t == null) demoPaint(e, demoAt[e.dataset.demo] || 0); else if (!e._stop && Date.now() - e._t > DEMO_MS + (e._i === e._L.length - 1 ? 700 : 0)) demoPaint(e, e._i + 1); }); }, 200);
+document.addEventListener("click", e => { const d = e.target.closest && e.target.closest(".demo"); if (!d || d._t == null) return; const b = e.target.closest("[data-dm]"); demoPaint(d, d._i + (b ? +b.dataset.dm : 1)); d._t = Date.now() + 2500; });
+
+/* ============================================================
    ÉCRANS
    ============================================================ */
 const $app = document.getElementById("app");
@@ -10444,9 +10592,9 @@ function updateHud() {
     const tarde = G && !IAM_HOST && !stale && !netDown && Net.mode !== "solo" && Date.now() - lastStateAt > 8500;   /* deux battements manqués : on prévient sans rien demander */
     /* Un téléphone s'est éteint en pleine épreuve : on le dit, et l'hôte peut passer */
     const lost = G && !stale && G.phase === "mini" && G.mini && G.mini.go && !G.mini.result ? phoneIds().filter(id => id !== G.host && G.players[id] && G.players[id].on === false) : [];
-    nbn.classList.toggle("doux", !!tarde); nbn.hidden = !(stale || tarde || (netDown && G) || lost.length);
+    nbn.classList.toggle("doux", !!tarde || (!stale && !lost.length)); nbn.hidden = !(stale || tarde || (netDown && G && Date.now() - netDownAt > 4000) || lost.length);
     const lostTx = lost.length ? `${lost.map(pname).join(" et ")} ne répond${lost.length > 1 ? "ent" : ""} plus. ` : "";
-    if (!(lost.length && nbn.querySelector("[data-sure]"))) setHTML(nbn, stale ? `${pname(G.host)} ne répond plus. <button data-a="takeover">Prendre le relais</button>` : tarde ? `On attend ${pname(G.host)}…` : lost.length ? lostTx + (IAM_HOST ? `Rallume son téléphone, ou <button data-a="skipmini">Passer l'épreuve</button>` : `Rallumez son téléphone, ou ${pname(G.host)} peut passer l'épreuve.`) : "Connexion perdue, on réessaie…");
+    if (!(lost.length && nbn.querySelector("[data-sure]"))) setHTML(nbn, stale ? `${pname(G.host)} ne répond plus. <button data-a="takeover">Prendre le relais</button>` : tarde ? `On attend ${pname(G.host)}…` : lost.length ? lostTx + (IAM_HOST ? `Rallume son téléphone, ou <button data-a="skipmini">Passer l'épreuve</button>` : `Rallumez son téléphone, ou ${pname(G.host)} peut passer l'épreuve.`) : "Connexion…");
   }
   if (!G || !$("#hud")) return;
   const mx = maxSlices(G), left = mx - G.errors;
@@ -11373,7 +11521,8 @@ addEventListener("popstate", () => {
   if (sheet.open) { sheet.open = false; return renderSheet(); }
   if ($("#hud")) gameMenu(true); else if (G.phase !== "wallPlay") gameMenu(true);
 });
-Net.onstatus = s => { netDown = s === "down"; updateHud(); };
+let netDownAt = 0;
+Net.onstatus = s => { const d = s === "down"; if (d && !netDown) netDownAt = Date.now(); netDown = d; updateHud(); };
 
 /* ============================================================
    DÉMARRAGE
