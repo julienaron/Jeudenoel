@@ -3241,6 +3241,25 @@ body:has(#brief) #mute{place-items:center!important}
 .btn.coupe{background:#d42a20;color:#fff;min-height:56px;margin:0}.btn.coupe:disabled{background:#66728f;color:#fff;opacity:1;box-shadow:none}
 .zoomtools .tool{background:#ffc633!important;color:#0b1228!important;border-color:#0b1228!important;min-height:58px!important;font:400 1.0625rem/1.1 var(--display);white-space:normal!important;box-shadow:0 4px 0 #0b1228;flex:1 1 130px!important}.zoomtools .tool.sure{background:#1fa463!important;color:#fff!important;flex-basis:100%!important}
 .zdemo[hidden]{display:none}.zdemo{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}.zstep .zdemo .zs-h{white-space:normal!important}.zdemo .demo{min-height:0}
+/* v76 : cadrage des photos (l'aperçu montre exactement ce qui sera gardé) */
+.fp-view.sq video{position:absolute;inset:0;object-position:50% 35%}
+.fp-view.fam video{width:auto;max-width:100%;max-height:max(180px,calc(100dvh - 300px));margin:auto}
+.fp-view.fam svg{width:min(100%,calc(max(180px,100dvh - 340px)*var(--ar,1)));margin:auto}
+/* v76 : lampe UV en trois temps (viser, capturer, discuter) */
+.uvcross{width:44%!important;--p:0;border-color:rgba(233,251,255,.75)!important}
+.uvcross::after{content:"";position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(#4ade8a calc(var(--p)*360deg),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 8px),#000 calc(100% - 7px));mask:radial-gradient(closest-side,transparent calc(100% - 8px),#000 calc(100% - 7px))}
+#uvst{position:absolute;left:6px;right:6px;bottom:6px;margin:0;z-index:3;min-height:40px;display:grid;place-content:center;text-align:center;padding:4px 8px;border-radius:10px;background:rgba(7,6,15,.82);font-weight:800;line-height:1.15;color:#fff!important}
+#uvgel{position:absolute;inset:0;z-index:4;background:#1c0b3d;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;padding:8px}#uvgel[hidden]{display:none}
+#uvgel .stain{height:100%;width:auto;aspect-ratio:1;min-height:0}#uvgel p{margin:0;font:400 1.125rem/1.2 var(--display);color:#fff!important;display:flex;gap:8px;align-items:center}
+#uvact{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#uvact.off{visibility:hidden}#uvact p{grid-column:1/-1;margin:0;text-align:center;font-weight:700;line-height:1.2}
+#uvact .btn{min-height:56px;padding:6px 8px;font-size:1rem;line-height:1.1;width:100%;margin:0;position:static}[data-ep=uv] .uvlamp #uvact .ghost{background:#fffdf6}
+.uvsays{min-height:30px;margin:8px 0 0!important;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.uvsays span{background:#2a1a52;border-radius:99px;padding:4px 10px;font-weight:800;font-size:.875rem;color:#efe9ff}.uvsays .oui{background:#18804a;color:#fff}.uvsays .non{background:#b3271e;color:#fff}
+.uvfl{position:relative}.uvind{position:absolute;inset:0;background:#160c2c;border:3px solid #5b45a0;border-radius:12px;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:14px;text-align:center;color:#efe9ff}
+.uvind.neuf{animation:uvind .5s .7s both}@keyframes uvind{from{opacity:0}to{opacity:1}}
+.uvind p{margin:0;font-weight:700;line-height:1.3}.uvind b{font:400 1.75rem/1.12 var(--display);color:var(--gold)}
+.uvsay{display:grid;grid-template-columns:1fr 1fr;gap:8px}.uvsay .btn{min-height:60px;margin:0;padding:6px;font-size:1.0625rem;line-height:1.1;background:#fffdf6;color:#0b1228;border:4px solid #0b1228}.uvsay .btn.on{background:#ffc633;outline:3px solid #fff}
+[data-ep=uv] .uvlamp{margin-top:10px}
+[data-ep=uv] .uvhelp b{font-weight:800;color:#fff}.uvlamp #uvshow{margin-top:0}
 
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js" onload="window.__sbok=1" onerror="window.__sbko=1"></script>
@@ -4405,7 +4424,7 @@ MINI_INFO.uv = { title: "La lampe UV", need: 2, pitch: "Dans le noir, vos télé
 MINI_IDS.push("uv");
 /* Deux manches dès deux téléphones : la lampe change de mains. Une seule en accéléré ou en essai automatique (?nowarm=1). */
 const UV_R = n => (FAST || n < 2 || /[?&]nowarm=1/.test(location.search) ? 1 : Math.min(4, n));   /* autant de manches que de téléphones */
-const UV_S = () => (FAST ? 25 : [120, 120, 80, 60, 50][UV_R(phoneIds().length)]);
+const UV_S = () => (FAST ? 25 : [120, 120, 100, 90, 80][UV_R(phoneIds().length)]);
 const UV_COLS = [{ n: "rouge", c: "#ff2a2a" }, { n: "jaune", c: "#ffe600" }, { n: "verte", c: "#00e65c" }, { n: "bleue", c: "#2a6bff" }];
 const STAINS = {
   chien:    { f: ["quatre doigts ronds", "des griffes pointues devant", "un coussinet tout simple, en ovale"], n: "une empreinte de la patte de Nickie", d: "4 doigts ronds avec de petites griffes pointues devant", pair: "chat" },
@@ -5014,7 +5033,7 @@ function takeSelfie(who) {
     const v = ov.querySelector("video"); if (!v || !v.videoWidth) return; const cd = ov.querySelector(".fp-cd"); if (!cd.hidden) return; cd.hidden = false; let k = 3;
     const t = () => { if (k > 0) { cd.textContent = k; cd.classList.remove("pop"); void cd.offsetWidth; cd.classList.add("pop"); sfx(TICK); k--; setTimeout(t, 700); return; }
       const S = Math.min(v.videoWidth, v.videoHeight), c = document.createElement("canvas"); c.width = c.height = 540; const x = c.getContext("2d");
-      x.translate(540, 0); x.scale(-1, 1); x.drawImage(v, (v.videoWidth - S) / 2, (v.videoHeight - S) / 2, S, S, 0, 0, 540, 540);
+      x.translate(540, 0); x.scale(-1, 1); x.drawImage(v, (v.videoWidth - S) / 2, (v.videoHeight - S) * .35, S, S, 0, 0, 540, 540);   /* même cadrage que l'aperçu (object-position 50% 35%) */
       shot = c.toDataURL("image/jpeg", .8); hitSnd("click"); buzz(40); stop(); dress(); };
     t();
   }
@@ -5101,7 +5120,7 @@ function takeFamilyPhoto() {
   const close = () => { stop(); ov.remove(); };
   async function cam() {
     stop(); ov.innerHTML = `<div class="fp-in"><p class="fp-h">Photo de famille</p><p class="fp-x">Tout le monde dans le cadre ! Elle reste sur vos téléphones et sert à l'épreuve des photos truquées.</p>
-      <div class="fp-view"><video playsinline muted autoplay class="${facing === "user" ? "mir" : ""}"></video><p class="fp-cd" hidden></p></div>
+      <div class="fp-view fam"><video playsinline muted autoplay class="${facing === "user" ? "mir" : ""}"></video><p class="fp-cd" hidden></p></div>
       <div class="fp-btns"><button class="btn ghost" data-f="flip">Changer de caméra</button><button class="btn gold" data-f="snap">Prendre la photo</button></div><button class="mini" data-f="close">Annuler</button></div>`;
     try { st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1280 } }, audio: false }); const v = ov.querySelector("video"); v.srcObject = st; await v.play().catch(() => {}); }
     catch (e) { ov.querySelector(".fp-view").innerHTML = `<p class="fp-x">La caméra n'est pas autorisée sur ce téléphone. Essayez sur un autre, ou jouez avec les scènes dessinées.</p>`; }
@@ -5117,7 +5136,7 @@ function takeFamilyPhoto() {
   function tag() {
     const VH = +(100 / ar).toFixed(2);
     ov.innerHTML = `<div class="fp-in"><p class="fp-h">Touchez le nez de chacun</p><p class="fp-x">Un toucher par personne (6 au maximum). Touchez un rond pour l'enlever. Réglez la taille des têtes avec le curseur.</p>
-      <div class="fp-view"><svg viewBox="0 0 100 ${VH}" id="fptag"><defs>${stkDefs()}</defs><image href="${shot}" width="100" height="${VH}"/><g id="fpf"></g></svg></div>
+      <div class="fp-view fam"><svg viewBox="0 0 100 ${VH}" id="fptag" style="--ar:${ar.toFixed(3)}"><defs>${stkDefs()}</defs><image href="${shot}" width="100" height="${VH}"/><g id="fpf"></g></svg></div>
       <label class="fp-sz">Taille des têtes <input type="range" id="fpsz" min="8" max="40" value="${size}"></label>
       <div class="fp-btns"><button class="btn ghost" data-f="again">Reprendre</button><button class="btn gold" data-f="ok" disabled>C'est bon !</button></div><button class="mini" data-f="close">Annuler</button></div>`;
     const svg = ov.querySelector("#fptag"), draw = () => {
@@ -5481,8 +5500,10 @@ function miniIntent(from, k, d) {
   }
   if (m.kind === "uv" && k === "uvlit") {
     if (from !== m.lamp || !(d.c >= -1 && d.c < 4) || m.lit === d.c) return false;
-    m.lit = d.c | 0; return true;
+    m.lit = d.c | 0; m.say = {}; m.litAt = now; return true;
   }
+  /* Chaque téléphone posé dit si la trace colle avec son indice */
+  if (m.kind === "uv" && k === "uvsay") { if (from === m.lamp || !(m.lit >= 0) || !(m.spots || {})[from]) return false; m.say = m.say || {}; m.say[from] = d.v ? 1 : 0; return true; }
   if (m.kind === "uv" && k === "uvpick") {
     if (!(d.c >= 0 && d.c < 4)) return false;
     /* La lampe accuse, ou le téléphone dont la tache est éclairée */
@@ -8599,8 +8620,8 @@ MINI_UI.uv = {
     const naps = uvNaps(m), k = naps.indexOf(LS.id);
     const man = m.go && MINI_UI.uv._L && !MINI_UI.uv._L.cam && MINI_UI.uv._L.manual, two = m.rounds > 1 && m.round < m.rounds, bs = (n, x) => `<span class="bstep"><i>${n}</i><span>${x}</span></span>`;
     const lf = (m.easy ? 3 : m.hard ? 1 : 2) - m.strikes, pil = lf < 2 ? "Pas droit à l'erreur !" : `${lf > 2 ? "Trois" : "Deux"} erreurs et la lampe s'éteint.`;
-    return LS.id === m.lamp ? { ic: MI.lamp, t: "Tu tiens la lampe UV", x: bs(1, man ? "Touche une couleur : une trace s'allume." : `${m.go ? "" : "Autorise la caméra. "}Vise une tache sur un téléphone posé, à 10 ou 20 cm : une trace s'allume.`) + bs(2, "<b>Décris-la à voix haute.</b> Les autres ont chacun un indice sur celle du coupable.") + bs(3, `Tout colle ? Touche le bouton doré. ${pil}`), go: "Avec la caméra", alt: "Sans caméra" }
-      : { ic: MI.phone, t: `Tu es le morceau de sol n° ${k + 1}`, x: bs(1, `Pose ton téléphone à plat, dans l'ordre 1, 2${naps.length > 2 ? ", 3" : ""}.`) + bs(2, "Relève-le pour lire <b>ton indice</b> : personne d'autre n'a le même. Puis repose-le.") + bs(3, `Écoute ${pname(m.lamp)} décrire les traces : dis si ça colle ! Tous d'accord ? Touche le bouton doré. ${pil}${two ? " Ensuite, la lampe change de mains." : ""}`) };
+    return LS.id === m.lamp ? { ic: MI.lamp, t: "Tu tiens la lampe UV", x: bs(1, man ? "Touche une couleur : une trace s'allume." : `${m.go ? "" : "Autorise la caméra. "}Vise <b>une seule tache</b>, de près. Ne bouge plus : la trace est capturée.`) + bs(2, "<b>Décris-la à voix haute.</b> Les autres disent si elle colle avec leur indice.") + bs(3, `Ça colle pour tous ? Accuse-la ! Sinon, scanne une autre tache. ${pil}`), go: "Avec la caméra", alt: "Sans caméra" }
+      : { ic: MI.phone, t: `Tu es le morceau de sol n° ${k + 1}`, x: bs(1, `Pose ton téléphone à plat, dans l'ordre 1, 2${naps.length > 2 ? ", 3" : ""}.`) + bs(2, `Attends que ${pname(m.lamp)} capture une trace : <b>ton indice</b> s'affiche tout seul.`) + bs(3, `Écoute la description. Elle va avec ton indice ? Touche « Ça colle » ou « Ça ne colle pas ». ${pil}${two ? " Ensuite, la lampe change de mains." : ""}`) };
   },
   /* La caméra se demande au moment du « prêt », pour que le chrono ne tourne pas pendant la question */
   async prep() {
@@ -8610,12 +8631,14 @@ MINI_UI.uv = {
   mount(el, m) {
     el.innerHTML = `<div id="uvz"></div>`;
     const S = LC("mini" + m.slot); if (S.uid !== m.uid) { S.uid = m.uid; S.seen = {}; S.manual = !!MINI_UI.uv._manual; } S.seen = S.seen || {}; saveLS();
-    const L = { det: -1, hold: 0, cam: false, manual: !!S.manual, stream: null, seen: S.seen, hist: [[], [], [], []], streak: [0, 0, 0, 0], k: 0, lifted: false, held: false };
+    const L = { det: -1, hold: 0, cam: false, manual: !!S.manual, stream: null, seen: S.seen, hist: [[], [], [], []], streak: [0, 0, 0, 0], run: [0, 0, 0, 0], skip: null };
     MINI_UI.uv._L = L;
     let iv = 0, raf = 0, geT = 0;
     const stop = () => { clearInterval(iv); cancelAnimationFrame(raf); UVHum.off(); try { L.stream && L.stream.getTracks().forEach(t => t.stop()); } catch (e) {} L.stream = null; };
     miniClean.push(stop);
-    const ivT = setInterval(() => { const t = el.querySelector(".btimer"); if (t && G.mini && !G.mini.result) { const left = +t.dataset.end - hostNow(); t.textContent = mmss(Math.min(left, G.mini.end - G.mini.at - 3400)); t.classList.toggle("urgent", left < 30000); if (left < 30000 && left > 0 && Math.floor(left / 1000) !== t._s) { t._s = Math.floor(left / 1000); sfx([[1200, .03]]); } } }, 250);
+    const ivT = setInterval(() => { const t = el.querySelector(".btimer"); if (t && G.mini && !G.mini.result) { const left = +t.dataset.end - hostNow(); t.textContent = mmss(Math.min(left, G.mini.end - G.mini.at - 3400)); t.classList.toggle("urgent", left < 30000); if (left < 30000 && left > 0 && Math.floor(left / 1000) !== t._s) { t._s = Math.floor(left / 1000); sfx([[1200, .03]]); } }
+      /* Un message perdu ne doit pas laisser les autres téléphones en arrière */
+      const q = G.mini; if (q && q.kind === "uv" && !q.result && q.go && LS.id === q.lamp && (q.lit == null ? -1 : q.lit) !== L.det && Date.now() - L.hold > 1500) { L.hold = Date.now(); intent("uvlit", { c: L.det }); } }, 250);
     miniClean.push(() => clearInterval(ivT));
     /* Le rituel : « Éteignez la lumière ! », sur tous les téléphones en même temps */
     if (m.ritual && hostNow() < m.ritual + 3400) {
@@ -8624,21 +8647,11 @@ MINI_UI.uv = {
         const n = Math.min(3, Math.ceil(left / 1100)), e = ov.querySelector("#uvcd"); if (e && e.textContent !== String(n)) { e.textContent = n; e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop"); sfx(TICK); } setTimeout(tick, 120); };
       tick(); miniClean.push(() => ov.remove());
     }
-    /* Le secret ne se lit qu'en relevant son téléphone (ou en gardant le doigt sur le bouton) */
-    if (LS.id !== m.lamp) {
-      const h = e => { if (e.beta == null) return; const up = Math.abs(e.beta) > 38; if (up !== L.lifted) { L.lifted = up; MINI_UI.uv.secret(el); } };
-      addEventListener("deviceorientation", h); miniClean.push(() => removeEventListener("deviceorientation", h));
-      const hold = on => e => { if (!e.target.closest("[data-u=peek]")) return; if (on) e.preventDefault(); L.held = on; MINI_UI.uv.secret(el); };
-      el.addEventListener("pointerdown", hold(true));
-      /* Le doigt levé n'importe où referme le secret, même si le bouton a été redessiné entre-temps */
-      const rel = () => { if (L.held) { L.held = false; MINI_UI.uv.secret(el); } }; ["pointerup", "pointercancel"].forEach(t => { addEventListener(t, rel); miniClean.push(() => removeEventListener(t, rel)); });
-    }
     const startCam = st => {
       L.stream = st; L.cam = true; L.manual = false; L.since = Date.now(); MINI_UI.uv.update(el, G.mini, null, true);
       const v = el.querySelector("#uvv"); v.srcObject = st; v.play().catch(() => {});
       const AW = 48, AH = 36, cv = document.createElement("canvas"); cv.width = AW; cv.height = AH; const cx = cv.getContext("2d", { willReadFrequently: true });
-      const imgs = G.mini.stains.map(k => { const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(stainSVG(k).replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" `)); return im; });
-      const P = { x: .5, y: .5, r: .2, a: 0 }, R2 = (AW * .34) ** 2;
+      const R2 = (AW * .22) ** 2;   /* le cercle analysé est exactement le viseur dessiné */
       iv = setInterval(() => {
         if (!v.videoWidth || !G.mini || G.mini.result) return;
         const vw = v.videoWidth, vh = v.videoHeight, sw = Math.min(vw, vh * 4 / 3), sh = sw * 3 / 4;
@@ -8646,19 +8659,9 @@ MINI_UI.uv = {
         const d = cx.getImageData(0, 0, AW, AH).data, n = [0, 0, 0, 0], sx = [0, 0, 0, 0], sy = [0, 0, 0, 0];
         /* Seul le centre de l'image compte : c'est ce qui est sous le viseur */
         for (let y = 0, i = 0; y < AH; y++) for (let x = 0; x < AW; x++, i += 4) { if ((x - AW / 2) ** 2 + (y - AH / 2) ** 2 > R2) continue; const c = uvClassify(d[i], d[i + 1], d[i + 2]); if (c >= 0) { n[c]++; sx[c] += x; sy[c] += y; } }
-        if (window.__uvSim != null) { const c = window.__uvSim; n.fill(0); if (c >= 0) { n[c] = Math.round(55 + 45 * Math.sin(Date.now() / 1000 * 2 * Math.PI * .7)); sx[c] = n[c] * 24; sy[c] = n[c] * 18; } }   /* essais automatiques */
+        if (window.__uvSim != null) { const q = [].concat(window.__uvSim); n.fill(0); q.forEach((c, i) => { if (c >= 0) n[c] = Math.round(55 + 45 * Math.sin((Date.now() / 1000 * .7 + i / q.length) * 6.283)); }); }   /* essais automatiques */
         MINI_UI.uv.feed(el, n, sx, sy);
       }, 130);
-      const draw = () => {
-        const ov = el.querySelector("#uvov"); if (!ov || !L.stream) return; raf = requestAnimationFrame(draw);
-        const g = ov.getContext("2d"), W = ov.width, H = ov.height, on = L.det >= 0 && L.live;
-        P.a += ((on ? 1 : L.det >= 0 ? .35 : 0) - P.a) * .15; if (on) { P.x += (L.tx - P.x) * .3; P.y += (L.ty - P.y) * .3; P.r += (L.tr - P.r) * .3; }
-        g.clearRect(0, 0, W, H); ov.parentNode.classList.toggle("lock", on);
-        if (P.a > .02 && L.det >= 0 && imgs[L.det].complete) { const s = P.r * W * 2, t = performance.now() / 1000;
-          g.save(); g.globalAlpha = P.a * (calm() ? 1 : .86 + .14 * Math.sin(t * 5)); g.shadowColor = "#9af3ff"; g.shadowBlur = 18; g.drawImage(imgs[L.det], P.x * W - s / 2, P.y * H - s / 2, s, s); g.restore();
-          g.strokeStyle = `rgba(233,251,255,${.8 * P.a})`; g.lineWidth = 3; g.setLineDash([10, 8]); g.lineDashOffset = calm() ? 0 : -t * 30; g.beginPath(); g.arc(P.x * W, P.y * H, s * .62, 0, 6.283); g.stroke(); }
-      };
-      raf = requestAnimationFrame(draw);
     };
     MINI_UI.uv._start = startCam;
     if (LS.id === m.lamp) { const deny = MINI_UI.uv._deny; MINI_UI.uv._deny = false; if (MINI_UI.uv._pre) { const st = MINI_UI.uv._pre; MINI_UI.uv._pre = null; setTimeout(() => startCam(st), 0); } else if (deny) { L.manual = true; L.denied = true; } }
@@ -8668,48 +8671,57 @@ MINI_UI.uv = {
       if (a === "on") { S.manual = false; saveLS(); try { startCam(await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 640 } }, audio: false })); } catch (err) { L.manual = true; L.denied = true; MINI_UI.uv.update(el, G.mini, null, true); } }
       if (a === "manual") { stop(); L.cam = false; L.manual = true; S.manual = true; saveLS(); MINI_UI.uv.lock(el, -1); MINI_UI.uv.update(el, G.mini, null, true); }
       if (a === "spot") MINI_UI.uv.lock(el, +b.dataset.c);
+      if (a === "again") { L.skip = { c: L.det, t: Date.now() + 3000 }; L.run = [0, 0, 0, 0]; L.hist = [[], [], [], []]; sfx(TICK); MINI_UI.uv.lock(el, -1); }
+      if (a === "say") { sfx(TICK); buzz(15); intent("uvsay", { v: +b.dataset.v }); }
       if (a === "pick") { const c = LS.id === G.mini.lamp ? L.det : +b.dataset.c; if (c >= 0) { const sure = L.sure && L.sure.c === c && Date.now() - L.sure.t < 5000;
         if (!sure) { L.sure = { c, t: Date.now() }; const tx0 = b.textContent; b.textContent = G.mini.maxStrikes - G.mini.strikes <= 1 ? "Dernière pile : sûr ?" : "Sûr ? Touche encore"; sfx(TICK); setTimeout(() => { if (b.isConnected && !(L.sure && Date.now() - L.sure.t < 5000)) b.textContent = tx0; }, 5100); return; } L.sure = null; play("select", { vol: .6 }); intent("uvpick", { c }); } }
     });
   },
-  /* Ce que voit la caméra, 7 fois par seconde. Une couleur ne compte que si elle « respire » : elle doit pâlir et se rallumer. */
-  feed(el, n, sx, sy) {
-    const L = MINI_UI.uv._L, now = Date.now(), THR = 22; let best = -1, bs = 0;
-    for (let c = 0; c < 4; c++) { const h = L.hist[c]; h.push(n[c]); if (h.length > 12) h.shift();
-      const mx = Math.max(...h), mn = Math.min(...h), avg = h.reduce((a, b) => a + b, 0) / h.length, ok = h.length >= 6 && avg > THR * .7 && mx > THR && (mx - mn) > mx * .28;
-      L.streak[c] = ok ? L.streak[c] + 1 : 0; if (ok && n[c] > bs) { bs = n[c]; best = c; } }
-    /* Compteur Geiger : la lampe vibre et bourdonne plus fort en approchant d'une tache */
-    const heat = Math.min(1, Math.max(...n) / (THR * 2.2)); L.heat = heat;
-    if (!calm()) UVHum.set(L.det >= 0 && L.live ? 0 : heat * .9);
+  /* Ce que voit la caméra, 7 fois par seconde. Une couleur ne compte que si elle « respire ».
+     Les taches ne respirent pas ensemble : on compare leurs moyennes, jamais leur éclat du moment, sinon le scan saute de l'une à l'autre.
+     Dès qu'une trace est capturée, plus rien ne bouge jusqu'à « Scanner une autre tache ». */
+  feed(el, n) {
+    const L = MINI_UI.uv._L, now = Date.now(), THR = 14, out = G.mini.out || {}; if (L.det >= 0) { UVHum.off(); return; }
+    const av = n.map((v, c) => { const h = L.hist[c]; h.push(v); if (h.length > 12) h.shift(); return h.reduce((a, b) => a + b, 0) / h.length; });
+    const ord = [0, 1, 2, 3].sort((a, b) => av[b] - av[a]), c = ord[0], h = L.hist[c], mx = Math.max(...h), mn = Math.min(...h);
+    const seen = h.length >= 6 && av[c] > THR * .7 && mx > THR && mx - mn > mx * .28, two = seen && av[ord[1]] > av[c] * .5, skip = L.skip && L.skip.c === c && now < L.skip.t;
+    const good = seen && !two && !skip && !out[c];
+    for (let i = 0; i < 4; i++) L.run[i] = good && i === c ? L.run[i] + 1 : 0;
+    const heat = Math.min(1, Math.max(...n) / (THR * 2.2)); if (!calm()) UVHum.set(heat * .9);
     if (heat > .15 && now - (L.geiger || 0) > 900 - 760 * heat) { L.geiger = now; buzz(12); }
-    if (best >= 0) { L.tx = sx[best] / Math.max(1, n[best]) / 48; L.ty = sy[best] / Math.max(1, n[best]) / 36; L.tr = Math.min(.42, Math.max(.14, Math.sqrt(n[best] / (48 * 36)) * .7)); }
-    /* La trace reste affichée 3 secondes quand on bouge ; une autre couleur doit tenir une seconde pour la remplacer */
-    if (best >= 0 && best === L.det) { L.hold = now; L.live = true; }
-    else if (best >= 0 && (L.det < 0 || L.streak[best] >= 8)) { MINI_UI.uv.lock(el, best); L.live = true; }
-    else { L.live = false; if (L.det >= 0 && now - L.hold > 6000) MINI_UI.uv.lock(el, -1); }
+    const x = el.querySelector(".uvcross"); if (x) x.style.setProperty("--p", Math.min(1, L.run[c] / 7));
+    if (L.run[c] >= 7) return this.lock(el, c);
+    this.say(el, good ? "Ne bouge plus…" : two ? "Deux taches à la fois : approche-toi d'une seule." : seen && out[c] ? `Tache ${UV_COLS[c].n} : déjà éliminée. Vise une autre.` : seen && skip ? "Celle-là, tu viens de la voir. Vise une autre." : now - (L.since || now) > 10000 && !Object.keys(L.seen).length ? "Rien ? Approche-toi, et baisse la lumière." : "Mets une seule tache dans le rond.");
   },
+  /* La consigne sous le viseur : elle ne change pas plus d'une fois par seconde */
+  say(el, t) { const L = MINI_UI.uv._L, e = el.querySelector("#uvst"); if (!e || e.textContent === t || (Date.now() - (L.sayT || 0) < 1000 && t !== "Ne bouge plus…")) return; L.sayT = Date.now(); e.textContent = t; },
   lock(el, c) {
     const L = MINI_UI.uv._L; if (c === L.det) { L.hold = Date.now(); return; }
     L.det = c; L.hold = Date.now();
+    if (c < 0) { L.run = [0, 0, 0, 0]; L.hist = [[], [], [], []]; L.sayT = 0; }
     if (c >= 0) { play("open", { vol: .5 }); buzz([20, 30, 40]);
       if (!L.seen[c]) { L.seen[c] = true; saveLS(); hitSnd("click"); const f = el.querySelector(".uvcam,.uvbtns"); if (f) { f.classList.remove("shot"); void f.offsetWidth; f.classList.add("shot"); } } }
     intent("uvlit", { c });
     MINI_UI.uv.show(el);
   },
-  secret(el) { const L = MINI_UI.uv._L, s = el.querySelector(".uvsecret"); if (s) s.classList.toggle("open", L.lifted || L.held); },
   show(el) {
     const m = G.mini, L = MINI_UI.uv._L, box = el.querySelector("#uvshow"); if (!box || !m) return;
-    const cp = el.querySelector("#uvcp"); if (cp) { cp.hidden = L.det < 0 || !!(m.out || {})[L.det]; if (cp._c !== L.det) { cp._c = L.det; cp.textContent = "C'est la trace du coupable !"; } }
-    const strip = `<div class="uvstrip" aria-label="Traces déjà photographiées">${m.stains.map((k, c) => `<figure class="${L.seen[c] ? "seen" : ""}${(m.out || {})[c] ? " out" : ""}${L.det === c ? " cur" : ""}" style="--uc:${UV_COLS[c].c}">${L.seen[c] ? stainSVG(k) : `<span>?</span>`}<figcaption>${UV_COLS[c].n}<small>${(m.out || {})[c] ? "éliminée" : L.seen[c] ? "vue" : "pas vue"}</small></figcaption></figure>`).join("")}</div>`;
-    if (L.det < 0) { const n = Object.keys(L.seen).length; box.innerHTML = `<p class="uvwait">${L.cam ? (Date.now() - (L.since || 0) > 10000 && !n ? "Rien ? Recule un peu, et baisse la lumière de la pièce." : "Vise une tache sur un téléphone posé, à 10 ou 20 cm…") : L.manual ? "Choisis une couleur ci-dessus : la trace s'allume." : "Allume la lampe pour commencer."}</p>${strip}`; if (L.cam && !n && !L.tipT) L.tipT = setTimeout(() => { if (G.mini && !G.mini.result && L.det < 0) MINI_UI.uv.show(el); }, 10500); return; }
+    const gel = el.querySelector("#uvgel"), act = el.querySelector("#uvact"), on = L.det >= 0;
+    if (gel) { gel.hidden = !on; if (on && gel._c !== L.det) { gel._c = L.det; gel.innerHTML = stainSVG(m.stains[L.det]) + `<p><span class="uvdot" style="--uc:${UV_COLS[L.det].c}"></span>Tache ${UV_COLS[L.det].n}</p>`; } if (!on) gel._c = null; }
+    if (act) { act.classList.toggle("off", !on); const p = act.querySelector("[data-u=pick]"); if (p._c !== L.det) { p._c = L.det; p.textContent = "C'est elle !"; } }
+    const naps = uvNaps(m), sv = m.say || {}, votes = `<p class="uvsays" role="status">${on ? naps.map(id => `<span class="${sv[id] == null ? "" : sv[id] ? "oui" : "non"}">${pname(id)} ${sv[id] == null ? "réfléchit…" : sv[id] ? "✓ ça colle" : "✕ ça ne colle pas"}</span>`).join("") : ""}</p>`;
+    const strip = `<div class="uvstrip" aria-label="Traces déjà photographiées">${m.stains.map((k, c) => `<figure ${L.seen[c] && !(m.out || {})[c] ? `data-u="spot" data-c="${c}" role="button" tabindex="0" ` : ""}class="${L.seen[c] ? "seen" : ""}${(m.out || {})[c] ? " out" : ""}${L.det === c ? " cur" : ""}" style="--uc:${UV_COLS[c].c}">${L.seen[c] ? stainSVG(k) : `<span>?</span>`}<figcaption>${UV_COLS[c].n}<small>${(m.out || {})[c] ? "éliminée" : L.seen[c] ? "vue" : "pas vue"}</small></figcaption></figure>`).join("")}</div>`;
+    if (L.cam) { setHTML(box, votes + strip); return; }
+    if (L.det < 0) { box.innerHTML = `<p class="uvwait">${L.manual ? "Choisis une couleur ci-dessus : la trace s'allume." : "Allume la lampe pour commencer."}</p>${strip}`; return; }
     const col = UV_COLS[L.det], out = (m.out || {})[L.det];
-    box.innerHTML = `<div class="uvfound"><p><span class="uvdot" style="--uc:${col.c}"></span><b>Tache ${col.n}</b></p>${L.cam ? "" : stainSVG(m.stains[L.det])}<p class="uvq">Quelle forme ? Des doigts, des points, des traits ?</p>
-      ${L.cam && !out ? "" : out ? `<p class="uvout">Déjà essayée : ce n'est pas celle-là.</p>` : `<button class="btn gold" data-u="pick">${L.sure && L.sure.c === L.det && Date.now() - L.sure.t < 5000 ? (m.maxStrikes - m.strikes <= 1 ? "Dernière pile : sûr ?" : "Sûr ? Touche encore") : "C'est la trace du coupable !"}</button>`}</div>${strip}`;
+    box.innerHTML = `<div class="uvfound"><p><span class="uvdot" style="--uc:${col.c}"></span><b>Tache ${col.n}</b></p>${stainSVG(m.stains[L.det])}<p class="uvq">Quelle forme ? Des doigts, des points, des traits ?</p>${votes}
+      ${out ? `<p class="uvout">Déjà essayée : ce n'est pas celle-là.</p>` : `<button class="btn gold" data-u="pick">${L.sure && L.sure.c === L.det && Date.now() - L.sure.t < 5000 ? (m.maxStrikes - m.strikes <= 1 ? "Dernière pile : sûr ?" : "Sûr ? Touche encore") : "C'est la trace du coupable !"}</button>`}</div>${strip}`;
   },
   update(el, m, prev, local) {
     const me = LS.id, box = el.querySelector("#uvz"), L = MINI_UI.uv._L;
     if (m.last && prev && (!prev.last || prev.last.n !== m.last.n) && !local && !m.last.ok) {
       play("error"); buzz([200, 80, 200]); toast(`La tache ${UV_COLS[m.last.c].n} n'était pas la bonne ! Relisez vos indices. Piles : ${m.maxStrikes - m.strikes} sur ${m.maxStrikes}`, "bad");
+      if (me === m.lamp) MINI_UI.uv.lock(el, -1);
       const cam = box.querySelector(".uvcam,.uvbtns"); if (cam) { cam.classList.remove("flicker"); void cam.offsetWidth; cam.classList.add("flicker"); }
     }
     if (m.result) { setHTML(box, ""); UVHum.off(); const t = $("#toast"); if (t) t.className = "toast"; return; }
@@ -8719,22 +8731,20 @@ MINI_UI.uv = {
       const sig = `${L.cam}|${L.manual}|${m.strikes}`;
       if (local || box._sig !== sig) {
         box._sig = sig;
-        box.innerHTML = top + `<section class="card uvlamp"><p class="qlabel">Éclaire le sol, décris les traces</p>
-          ${L.cam ? `<div class="uvcam"><video id="uvv" playsinline muted autoplay></video><canvas id="uvov" width="360" height="270" aria-hidden="true"></canvas><i class="uvcross" aria-hidden="true"></i><i class="uvflash" aria-hidden="true"></i></div><button class="btn gold" data-u="pick" id="uvcp" hidden>C'est la trace du coupable !</button>
-            <button class="mini dark" data-u="manual">La lampe se trompe ? Passer aux boutons</button>`
+        box.innerHTML = top + `<section class="card uvlamp"><p class="qlabel">Trouve la trace du coupable</p>
+          ${L.cam ? `<div class="uvcam"><video id="uvv" playsinline muted autoplay></video><i class="uvcross" aria-hidden="true"></i><p id="uvst" role="status">Mets une seule tache dans le rond.</p><div id="uvgel" hidden></div><i class="uvflash" aria-hidden="true"></i></div>
+            <div id="uvact" class="off"><p>Décris-la aux autres : des doigts, des points, des traits ?</p><button class="btn ghost" data-u="again">Scanner une autre</button><button class="btn gold" data-u="pick" id="uvcp">C'est elle !</button></div>
+`
             : L.manual ? `<p class="help">${L.denied ? "La caméra n'est pas autorisée : on joue avec les boutons. " : ""}Touche une couleur pour éclairer sa tache.</p><div class="uvbtns">${UV_COLS.map((c, i) => `<button class="uvbtn${L.det === i ? " on" : ""}" data-u="spot" data-c="${i}" style="--uc:${c.c}" aria-pressed="${L.det === i}">${cap1(c.n)}</button>`).join("")}</div><button class="mini dark" data-u="on">Allumer la caméra</button>`
             : `<button class="btn" data-u="on">Allumer la lampe (caméra)</button><button class="mini dark" data-u="manual">Jouer sans caméra</button>`}
-          <div id="uvshow"></div></section>`;
+          <div id="uvshow"></div>${L.cam ? `<button class="mini dark" data-u="manual">La lampe se trompe ? Passer aux boutons</button>` : ""}</section>`;
         const v = box.querySelector("#uvv"); if (v && L.stream) { v.srcObject = L.stream; v.play().catch(() => {}); }
       } else { const t = box.querySelector(".uvbat"); if (t) t.outerHTML = bat; box.querySelectorAll(".uvbtn").forEach(b => { const on = +b.dataset.c === L.det; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); }
       MINI_UI.uv.show(el);
     } else {
-      const naps = uvNaps(m), k = naps.indexOf(me), sp = m.spots[me] || [], litHere = sp.includes(m.lit) && !(m.out || {})[m.lit];
-      const html = top + `<section class="uvnap"><p class="uvhelp"><b>Ton téléphone est le sol n° ${k + 1}.</b> Pose-le à plat, relève-le pour lire ton indice.</p>${naps.length > 1 ? `<p class="uvord" aria-label="Ordre des téléphones sur la table">${naps.map((id, i) => `<span class="${id === me ? "on" : ""}">${i + 1}</span>`).join("")}<small>${pname(m.lamp)} ${m.lit >= 0 && !(m.out || {})[m.lit] ? "éclaire une tache !" : "cherche avec la lampe…"}</small></p>` : ""}
-        <div class="uvfl">${uvFloorSVG(m, me)}</div>
-        ${litHere ? `<button class="btn gold uvacc" data-u="pick" data-c="${m.lit}">On est d'accord : c'est elle !</button>` : ""}
-        <div class="uvsecret${L.lifted || L.held ? " open" : ""}"><button class="mini dark" data-u="peek">Garde le doigt ici pour lire ton indice</button>
-          <p class="uvtarget"><span>La trace du coupable a…</span>${STAINS[m.target].f.filter((_, i) => i % naps.length === k).map(t => `<b>${t}</b>`).join("")}<small>${naps.length > 1 ? "Toi seul as cet indice. Dis-le quand la lampe décrit une trace !" : "Compare avec ce que la lampe décrit."}</small></p></div></section>`;
+      const naps = uvNaps(m), k = naps.indexOf(me), on = m.lit >= 0 && !(m.out || {})[m.lit], my = (m.say || {})[me], hints = STAINS[m.target].f.filter((_, i) => i % naps.length === k);
+      const html = top + `<section class="uvnap"><p class="uvhelp">${on ? `<b>${pname(m.lamp)} a capturé la tache ${UV_COLS[m.lit].n}.</b> Écoute sa description.` : `<b>Ton téléphone est le sol n° ${k + 1}.</b> Laisse-le à plat, ${pname(m.lamp)} cherche.`}</p>
+        <div class="uvfl">${uvFloorSVG(m, me)}${on ? `<div class="uvind${hostNow() - (m.litAt || 0) < 1500 ? " neuf" : ""}"><p>La trace du coupable a…</p>${hints.map(t => `<b>${t}</b>`).join("")}<p>Est-ce que ça va avec ce que ${pname(m.lamp)} décrit ?</p><div class="uvsay"><button class="btn${my === 1 ? " on" : ""}" data-u="say" data-v="1" aria-pressed="${my === 1}">Ça colle</button><button class="btn${my === 0 ? " on" : ""}" data-u="say" data-v="0" aria-pressed="${my === 0}">Ça ne colle pas</button></div></div>` : ""}</div></section>`;
       setHTML(box, html);
     }
   },
@@ -10401,8 +10411,9 @@ const DM = (() => {
       { c: "Évitez <b>les chats et la boue</b> : retour au départ !", s: it("chat", 96, 80, 70) + it("boue", 224, 84, 74) + no(96, 122, "dpop", .5) + no(224, 122, "dpop", .8) }],
     uv: () => [
       { c: "Les téléphones se posent <b>à plat</b> : ils font le sol.", s: [["#ff3b30"], ["#ffd60a"], ["#30d158"]].map(([k], i) => ph(66 + i * 94, 80, `<circle r="13" fill="${k}" class="dpop" style="--d:${i * .3}s"/>`, { bg: "#05060f" })).join("") },
-      { c: "Un joueur <b>vise une tache</b> avec sa caméra.", s: ph(70, 88, `<circle r="13" fill="#ffd60a"/>`, { bg: "#05060f" }) + `<path d="M196 58L84 78V98Z" fill="#a06bff" opacity=".45" class="dgros1"/>` + ph(222, 60, G_(0, 0, semelle, "dpop", .9), { bg: "#2a1458", c: "dvise" }) },
-      { c: "Il <b>décrit la trace</b>. Chacun a un indice sur la bonne.", s: fc(P, 60, 104, 48) + bub(118, 40, "Des semelles à pois !", { q: -40, l: 1, z: 11 }) + fc(E, 262, 104, 48, "rire") + bub(244, 56, "C'est elle !", { q: 8, d: 1.1 }) }],
+      { c: "Un joueur <b>vise une seule tache</b> : la trace est capturée.", s: ph(70, 88, `<circle r="13" fill="#ffd60a"/>`, { bg: "#05060f" }) + `<path d="M196 58L84 78V98Z" fill="#a06bff" opacity=".45" class="dgros1"/>` + ph(222, 60, G_(0, 0, semelle, "dpop", .9), { bg: "#2a1458", c: "dvise" }) },
+      { c: "Il <b>décrit la trace</b>. Les autres lisent leur indice.", s: fc(P, 60, 104, 48) + bub(118, 40, "Des semelles à pois !", { q: -40, l: 1, z: 11 }) + fc(E, 262, 104, 48, "rire") + bub(244, 56, "Ça colle !", { q: 8, d: 1.1 }) },
+      { c: "Ça colle pour tous ? <b>C'est elle !</b> Sinon, scannez une autre tache.", s: ph(80, 80, G_(0, 0, semelle, ""), { bg: "#2a1458" }) + btn(214, 48, 116, 32, "Scanner une autre", "#fffdf6", "", 0, 11) + btn(214, 94, 116, 34, "C'est elle !", "#ffc633", "dpop", .9, 14) + hd(240, 106, "dtap") }],
     neige: () => [
       { c: "<b>Creuse</b> : le doigt sur le rond jaune, vers le HAUT.", s: `<path d="M40 150Q160 70 280 150Z" fill="#fff" stroke="#0b1228" stroke-width="3"/><ellipse cx="160" cy="114" rx="34" ry="12" fill="none" stroke="#ffc633" stroke-width="5" stroke-dasharray="9 6"/>` + hd(162, 116, "dhaut") },
       { c: "<b>Roule</b> : tourne le doigt en rond, lâche dans le VERT.", s: `<circle cx="160" cy="80" r="46" fill="none" stroke="#2f4a80" stroke-width="12"/><path d="M160 34A46 46 0 0 1 200 57" fill="none" stroke="#4ade8a" stroke-width="12"/>` + boule(160, 80, 22, "#fff") + G_(160, 80, `<g transform="translate(0 -46)">${hd(0, 0, "")}</g>`, "dtour") },
