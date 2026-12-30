@@ -3716,7 +3716,7 @@ function mkRng(seed) {
    qu'une seule personne colle à tout :
    1. trois suspects entrent pendant le créneau (caméra + heures) ;
    2. l'empreinte de pas élimine un des trois ;
-   3. le fil de pull, l'ADN et le mensonge désignent le coupable.
+   3. le fil de pull et le mensonge désignent le coupable.
    ============================================================ */
 function genScenario(storyId, seed) {
   const r = mkRng(seed), pick = a => a[Math.floor(r() * a.length)];
@@ -3797,7 +3797,7 @@ function buildScenario(storyId, seed, deep) {
       wrongMap: { [X]: `${nm(X)} porte des ${fwX.n}, exactement comme l'empreinte. ${nm(X)} reste suspect${fe(X)} !`, [Sf]: `${nm(Sf)} a menti sur ses chaussures ! En vrai, ${nm(Sf)} porte des ${fwX.n}, exactement comme l'empreinte. ${nm(Sf)} reste suspect${fe(Sf)} !` },
       wrongDefault: "Pas encore ! Cherchez qui n'a PAS pu laisser l'empreinte.",
       hints: ["Loupe, décris la semelle de l'empreinte à voix haute. Oreille, redis qui prétend porter quoi. Un des trois ment sur ses chaussures : Pif ou Zoom peuvent le coincer !", `La semelle montre ${fwX.print}. ${nm(Sf)} a menti et porte les mêmes chaussures que ${nm(X)}. Qui reste ?`],
-      win: `Bien vu ! L'empreinte vient de ${fwX.n}. ${nm(E)} porte des ${FW[fw[E]].n} : hors de cause ! Mais ${listNames(two)} portent les mêmes… Direction le labo, pour l'ADN !`,
+      win: `Bien vu ! L'empreinte vient de ${fwX.n}. ${nm(E)} porte des ${FW[fw[E]].n} : hors de cause ! Mais ${listNames(two)} portent les mêmes… Direction le labo !`,
       zoomTools: ["feet"], zoomCharges: 1,
       loupe: [
         { id: "floor", ...at("floor"), r: 11, k: "👣", t: "L'empreinte", f: `Empreinte de pas : sur la semelle, ${fwX.print}`, tx: `${S.printWhere}, une empreinte de pas toute nette. Analyse de la semelle : on y voit ${fwX.print}.` },
@@ -3813,21 +3813,20 @@ function buildScenario(storyId, seed, deep) {
     },
     {
       title: "La dernière preuve",
-      scene: `Plus que deux suspects : ${listNames(two)}. Le labo a parlé : comparez l'ADN, trouvez d'où vient le fil de laine, et interrogez les suspects au polygraphe.`,
+      scene: `Plus que deux suspects : ${listNames(two)}. Le labo a parlé : le coupable a laissé un fil de laine sur la scène. Trouvez-le, cherchez à qui est ce pull, et interrogez les suspects au polygraphe.`,
       question: `Qui a ${S.pp} ?`,
       mode: "single", options: ALL, answer: [X],
       wrongMap: Object.fromEntries(ALL.filter(i => i !== X).map(i => [i,
-        i === Sf ? `${nm(Sf)} porte un ${plS.n} : ce n'est pas le bon fil, et son ADN ne colle pas. Cherchez encore !`
+        i === Sf ? `${nm(Sf)} porte un ${plS.n} : ce n'est pas la couleur du fil. Cherchez encore !`
         : i === E ? `${nm(E)} ne porte pas les bonnes chaussures : déjà innocenté${fe(E)} !`
         : `${nm(i)} n'est même pas entré${fe(i)} ${S.in} entre ${h0} et ${h1} !`])),
       wrongDefault: "Pas encore ! Cherchez encore.",
       hints: ["Loupe, de quelle couleur est le fil de laine ? Oreille, qui porte un pull de cette couleur ? Répondez à voix haute !", `Un des deux suspects jure n'être jamais entré ${S.in}. La caméra dit le contraire, et Pif peut le prouver.`],
       win: "Vos preuves concordent ! Le verdict part sous enveloppe scellée. On l'ouvrira tous ensemble, au grand final.",
-      proof: `Le fil ${plX.fil} vient du pull ${/^[AEIOUYÉ]/.test(nm(X)) ? "d'" : "de "}${nm(X)}, son ADN correspond à l'échantillon, et ${nm(X)} a menti en jurant n'être jamais entré${fe(X)} ${S.in}.`,
+      proof: `Le fil ${plX.fil} vient du pull ${/^[AEIOUYÉ]/.test(nm(X)) ? "d'" : "de "}${nm(X)} et ${nm(X)} a menti en jurant n'être jamais entré${fe(X)} ${S.in}.`,
       zoomTools: ["feet", "torso"], zoomCharges: 1,
       loupe: [
         { id: "fiber", ...at("fiber"), r: 11, k: "🧵", t: "Le fil de laine", f: `Fil de laine ${plX.fil}`, tx: `${S.fiberWhere}, un fil de laine ${plX.fil} est resté accroché.` },
-        { id: "sample", ...at("sample"), r: 11, k: S.sampleK, t: S.sampleT, f: `${S.sampleT} : de l'ADN à comparer avec vos fichiers`, draw: 1, tx: `${S.sampleWhat}. Le séquenceur n'a pu lire que 3 marqueurs sur 5 :`, dna: g.sample },
         { id: "f4", ...at("f4"), r: 11, draw: 1, ...S.flav3 },
         decoy(6), decoy(7), decoy(8)
       ],
@@ -4065,7 +4064,7 @@ function grands(sc, seed, H) {
     tx: duo ? `La clé tourne ! Dans le tiroir n° ${kb} : DEUX paires de gants, cachées là en vitesse. Sur la première, un fil de laine ${plX.fil}. Sur la seconde, un fil de laine ${plS.fil}.`
       : `La clé tourne ! Dans le tiroir n° ${kb} : une paire de gants, cachée là en vitesse. Une seule. Dessus, un fil de laine ${plX.fil}.` };
   c2.loupe = [
-    c2.loupe.find(z => z.id === "fiber"), c2.loupe.find(z => z.id === "sample"),
+    c2.loupe.find(z => z.id === "fiber"),
     { id: "cle", cx: f4.cx, cy: f4.cy, r: 11, draw: 1, k: "🔑", t: `La petite clé n° ${ka}`, f: `Une petite clé qui porte le n° ${ka}`, tx: `Une petite clé dorée, tombée sous un meuble. Sur son étiquette : n° ${ka}. Elle n'ouvre rien dans cette pièce.` },
     ...dec2
   ];
@@ -4082,14 +4081,14 @@ function grands(sc, seed, H) {
   ].sort((a, b) => (a.who === Dv) - (b.who === Dv) || a.who.localeCompare(b.who)) };
   c2.mode = "multi"; c2.answer = duo ? [X, Sf] : [X];
   c2.question = `Qui a ${S.pp} ? Cochez le ou les coupables.`; c2.multiTx = "Un ou plusieurs coupables."; c2.pickLabel = "Coche le ou les coupables";
-  c2.scene = `Plus que deux suspects : ${listNames(two)}. Le labo a parlé : un fil de laine, de l'ADN… Mais attention : rien ne dit qu'il n'y a qu'un seul coupable.`;
+  c2.scene = `Plus que deux suspects : ${listNames(two)}. Le labo a parlé : le coupable a laissé un fil de laine sur la scène. Mais attention : rien ne dit qu'il n'y a qu'un seul coupable.`;
   c2.wrongBase = "Pas encore !";
   c2.hints = [
     "Le fil de laine vient d'un pull. Mais chacun dit-il la vérité sur le sien ? Pif n'a qu'un test, Zoom n'a qu'une photo.",
     "Une clé et un tiroir portent chacun un numéro. Additionnez-les, puis tapez le total dans « Combiner deux preuves », dans l'onglet Suspects."
   ];
-  sc.proof = duo ? `Le fil ${plX.fil} vient du pull ${de(X)}, qui a menti sur son pull, et son ADN correspond à l'échantillon. Dans le tiroir, le deuxième fil vient du pull ${de(Sf)} : ${nm(Sf)} était complice !`
-    : `Le fil ${plX.fil} vient du pull ${de(X)}, qui a menti sur son pull, et son ADN correspond à l'échantillon. Dans le tiroir, une seule paire de gants : ${nm(X)} a agi seul${fe(X)}.`;
+  sc.proof = duo ? `Le fil ${plX.fil} vient du pull ${de(X)}, qui a menti sur son pull. Dans le tiroir, le deuxième fil vient du pull ${de(Sf)} : ${nm(Sf)} était complice !`
+    : `Le fil ${plX.fil} vient du pull ${de(X)}, qui a menti sur son pull. Dans le tiroir, une seule paire de gants : ${nm(X)} a agi seul${fe(X)}.`;
   c2.proof = sc.proof;
   if (duo) sc.confession += ` Et ${nm(Sf)} baisse la tête : c'est bien ${nm(Sf)} qui faisait le guet dans le couloir.`;
   return sc;
@@ -4901,13 +4900,13 @@ function onIntent(from, k, d) {
       else { startWall("finale"); if (phoneIds().length < 2) launchWall(); }
       G.board = { ...clearedAt(G.ch === 1 && G.phase === "labo" ? 2 : G.ch), ...G.board };
       return;
-    case "labskip": if (from !== G.host || G.phase !== "labo") return; G.ch = 2; G.phase = "chapter"; G.lab = null; clearVotes(); fxSend("right", "L'ADN est prêt ! Le labo envoie ses résultats."); break;
+    case "labskip": if (from !== G.host || G.phase !== "labo") return; G.ch = 2; G.phase = "chapter"; G.lab = null; clearVotes(); fxSend("right", "Le labo a trouvé : cherchez un fil de laine !"); break;
     case "shake": {
       if (G.phase !== "labo" || !G.lab) return;
       const now = Date.now(), ph = voters(); G.lab.last[from] = now;
       const act = ph.filter(id => now - (G.lab.last[id] || 0) < 1200).length;
       G.lab.act = act; G.lab.p = Math.min(100, G.lab.p + (5 / ph.length) * (act / ph.length)); G.lab.t0 = G.lab.t0 || now;
-      if (G.lab.p >= 100) { G.ch = 2; G.phase = "chapter"; G.lab = null; clearVotes(); fxSend("right", "L'ADN est prêt ! Le labo envoie ses résultats."); break; }
+      if (G.lab.p >= 100) { G.ch = 2; G.phase = "chapter"; G.lab = null; clearVotes(); fxSend("right", "Le labo a trouvé : cherchez un fil de laine !"); break; }
       labDirty = true; return;
     }
     case "who":
@@ -6169,12 +6168,11 @@ function mountPuzzle(box, src, onDone) {
   render();
 }
 const GESTURE = { obj: "blow", f1: "tilt", door: "dust", photo: "puzzle", floor: "dust", f2: "tilt", f3: "blow", fiber: "tilt", sample: "dust", f4: "blow" };
-/* Ce qu'on dit d'une trouvaille avant de la nettoyer : c'est quoi, et ce qu'on pourra y lire. Le détail clé (heure, semelle, couleur, ADN) reste à découvrir. */
+/* Ce qu'on dit d'une trouvaille avant de la nettoyer : c'est quoi, et ce qu'on pourra y lire. Le détail clé (heure, semelle, couleur) reste à découvrir. */
 const clueBrief = z => z.decoy ? z.tx
   : z.id === "photo" ? (scn().deep ? "Une photo instantanée, tombée par terre et déchirée. Recolle-la pour voir ce qu'elle montre." : "Une photo instantanée, tombée par terre et déchirée. L'appareil a imprimé l'heure dans le coin : recolle-la pour la lire.")
   : z.id === "floor" ? z.tx.split(". ")[0] + ". Nettoie-la pour voir la semelle : elle trahit les chaussures de quelqu'un."
   : z.id === "fiber" ? z.tx.replace(" " + z.f.replace("Fil de laine ", ""), "") + " Nettoie-le pour voir sa couleur : il vient d'un pull."
-  : z.id === "sample" ? z.tx.replace(/ Le séquenceur.*$/, "") + " Nettoie pour lire l'ADN."
   : z.tx;
 const GHELP = {
   dust: "Il y a une trace ! Frotte l'image avec ton doigt pour la relever à la poudre.",
@@ -6491,6 +6489,9 @@ function mountZoom(el, ch) {
   const st = LC(ch); st.zoom = st.zoom || { t: 0 };
   const r = mkRng((G.seed || 1) * 3 + ch * 101 + 17), T = { l: 15 + r() * 70, c: 15 + r() * 70 };
   st.zoom.l = st.zoom.l ?? (T.l > 50 ? 6 : 94); st.zoom.c = st.zoom.c ?? (T.c > 50 ? 8 : 92);
+  /* Réglée une fois dans la partie, la caméra le reste : le réglage se cale pile et plus rien ne peut le défaire */
+  const calee = () => { st.zoom.tuned = true; st.zoom.l = T.l; st.zoom.c = T.c; };
+  if (Object.values(LS.ch).some(c => c && c.zoom && c.zoom.tuned) || (G.know || {})[ch + ":zoom:ok"]) calee();
   const tools = scn().ch[ch].zoomTools, S = scn().S, gdTag = scn().deep && ch === 1 && scn().ch[1].lock ? scn().ch[1].lock.digits.etoile : 0;
   el.innerHTML = `<p class="help">${ch ? `<b>${roleJob("zoom", ch)}</b> ${ch === 1 ? "Quelqu'un a empilé les cadeaux devant la caméra : mets en pause quand un bout dépasse." : "Des ombres, et encore des cadeaux devant la caméra !"}` : "On ne voit que des ombres : regarde la coiffure, le ventre, la taille. <b>Note chaque passage</b>."}</p>
     <div class="cam" id="zcam"><canvas id="zc" aria-label="Vidéo de nuit de la caméra du couloir"></canvas><span class="camalert" id="zalert" hidden>Mouvement</span><span class="camff" id="zff" hidden>Avance rapide</span>
@@ -6513,7 +6514,7 @@ function mountZoom(el, ch) {
         <button class="btn gold" id="znote"><i class="ic ic-note" aria-hidden="true"></i>Noter ce passage</button>
         <button class="btn ghost" id="zenh"><i class="ic ic-contrast" aria-hidden="true"></i>Rendre l'image plus nette <b id="zenhn"></b></button>
         </div>
-      <button class="mini" id="zretune">Image brouillée ? La régler à nouveau</button></div>
+      </div>
     <div id="zform"></div>
     <div id="zdet" class="zdet"></div>
     <h3 class="h-sec">Journal de la caméra <small id="zcount"></small></h3><ol class="camlog" id="zlog"></ol>`;
@@ -6536,7 +6537,7 @@ function mountZoom(el, ch) {
     ctx.imageSmoothingEnabled = false; ctx.drawImage(small, 0, 0, w, h, 0, 0, 360, 220); ctx.imageSmoothingEnabled = true;
   }
   const rng = hslider(el.querySelector("#zr"), { min: 0, max: FOOTAGE_LEN, step: .05, value: +st.zoom.t || 0, label: "Heure de la vidéo", marks: true, text: x => `20 h ${pad2(Math.round(x))}`, onInput: x => { t = x; setPlay(false); } }), tt = el.querySelector("#zt"), pb = el.querySelector("#zplay"), log = el.querySelector("#zlog"), det = el.querySelector("#zdet");
-  const zl = hslider(el.querySelector("#zl"), { min: 0, max: 100, step: 2, value: st.zoom.l, label: "Lumière", onInput: x => { st.zoom.l = x; }, onChange: saveLS }), zk = hslider(el.querySelector("#zk"), { min: 0, max: 100, step: 2, value: st.zoom.c, label: "Contraste", onInput: x => { st.zoom.c = x; }, onChange: saveLS }), zq = el.querySelector("#zq"), nb2 = el.querySelector("#znote"), form = el.querySelector("#zform"), cnt = el.querySelector("#zcount");
+  const zl = hslider(el.querySelector("#zl"), { min: 0, max: 100, step: 2, value: st.zoom.l, label: "Lumière", onInput: x => { if (!st.zoom.tuned) st.zoom.l = x; }, onChange: saveLS }), zk = hslider(el.querySelector("#zk"), { min: 0, max: 100, step: 2, value: st.zoom.c, label: "Contraste", onInput: x => { if (!st.zoom.tuned) st.zoom.c = x; }, onChange: saveLS }), zq = el.querySelector("#zq"), nb2 = el.querySelector("#znote"), form = el.querySelector("#zform"), cnt = el.querySelector("#zcount");
   const zenh = el.querySelector("#zenh"), zenhn = el.querySelector("#zenhn");
   let sharpT = 0, t = +st.zoom.t || 0, playing = false, last = 0, raf = 0, logSig = null, pick = null, wasVis = false, alertT = 0, hotUntil = 0, miss = {}, marksSig = "";
   st.zoom.seen = st.zoom.seen || [];
@@ -6591,7 +6592,7 @@ function mountZoom(el, ch) {
     zenhn.textContent = left > 0 ? `(encore ${left})` : "(c'est fini)";
     const q01 = quality(), pl = Math.max(0, 1 - Math.abs(dl) * 100 / 80), pc = Math.max(0, 1 - Math.abs(dc) * 100 / 80); zq.style.width = Math.round((q01 >= .6 ? q01 : Math.min(.57, (pl + pc) / 2 * .6)) * 100) + "%"; el.querySelector("#zlk").textContent = Math.abs(dl) * 100 < 9 ? "bien !" : ""; el.querySelector("#zck").textContent = Math.abs(dc) * 100 < 10 ? "bien !" : "";
     /* Étape 1 : tant que l'image n'a jamais été nette, on ne montre que les deux réglages. Dès qu'elle l'est, ils se rangent et le lecteur apparaît. */
-    if (!st.zoom.tuned) { if (q01 >= .6) { if (!sharpT) sharpT = ts; if (ts - sharpT > 700) { st.zoom.tuned = true; saveLS(); toCam(); play("ok", { vol: .5 }); buzz([20, 30, 20]); } } else sharpT = 0; }
+    if (!st.zoom.tuned) { if (q01 >= .6) { if (!sharpT) sharpT = ts; if (ts - sharpT > 700) { calee(); saveLS(); intent("know", { k: ch + ":zoom:ok" }); toCam(); play("ok", { vol: .5 }); buzz([20, 30, 20]); } } else sharpT = 0; }
     { const h0 = el.querySelector(":scope>.help"); if (h0) h0.hidden = !st.zoom.tuned; } if (zs1.hidden !== !!st.zoom.tuned) { zs1.hidden = !!st.zoom.tuned; zs2.hidden = !st.zoom.tuned; }
     const mm = Math.floor(t), ss = Math.floor((t - mm) * 60);
     tt.textContent = `20 h ${pad2(Math.round(t))}`;
@@ -6608,7 +6609,6 @@ function mountZoom(el, ch) {
     raf = requestAnimationFrame(frame);
   }
   pb.addEventListener("click", () => { if (t >= FOOTAGE_LEN) t = 0; setPlay(!playing); sfx(TICK); });
-  el.querySelector("#zretune").addEventListener("click", () => { setPlay(false); st.zoom.tuned = false; sharpT = 0; saveLS(); sfx(TICK); });
   el.querySelectorAll(".stepb").forEach(b => b.addEventListener("click", () => { setPlay(false); t = Math.max(0, Math.min(FOOTAGE_LEN, t + +b.dataset.step * .06)); rng.value = t; sfx(TICK); }));
   zenh.addEventListener("click", () => {
     const k = passKey(t); if (!k || st.zoom.used >= ENH) return;
@@ -6692,7 +6692,7 @@ function mountZoom(el, ch) {
   drawBatt();
   raf = requestAnimationFrame(frame);
   setPlay(false);
-  window.__zoom = { tune() { st.zoom.l = T.l; st.zoom.c = T.c; zl.value = T.l; zk.value = T.c; st.zoom.tuned = true; }, seek(x) { t = x; rng.value = x; }, play: setPlay, first() { const e = camEvents()[0]; return e.ph === "in" ? e.m - WALK / 2 : e.m + WALK / 2; }, who() { return footageVisible(t).map(v => [v.id, v.ph]); }, state: () => ({ t, playing, view, seen: st.zoom.seen }) };
+  window.__zoom = { T, tune() { calee(); zl.value = T.l; zk.value = T.c; st.zoom.tuned = true; }, seek(x) { t = x; rng.value = x; }, play: setPlay, first() { const e = camEvents()[0]; return e.ph === "in" ? e.m - WALK / 2 : e.m + WALK / 2; }, who() { return footageVisible(t).map(v => [v.id, v.ph]); }, state: () => ({ t, playing, view, seen: st.zoom.seen }) };
   return () => { cancelAnimationFrame(raf); clearInterval(reShot); el.classList.remove("zpicking"); saveLS(); };
 }
 
@@ -7211,9 +7211,6 @@ function mountPif(el, ch) {
     if (arr.length) { const jx = shake ? (Math.random() - .5) * 5 : 0; ctx.fillStyle = "#d42a20"; ctx.beginPath(); ctx.arc(cx(arr.length - 1), cy(arr[arr.length - 1]) + jx, 5, 0, 7); ctx.fill(); }
     if (test && vbuf.some(v => v > .02)) { ctx.strokeStyle = "rgba(47,111,224,.75)"; ctx.lineWidth = 1.5; ctx.beginPath(); vbuf.forEach((v, j) => { const y = 128 - v * 22; j ? ctx.lineTo(cx(j), y) : ctx.moveTo(cx(j), y); }); ctx.stroke(); ctx.fillStyle = "#2f6fe0"; ctx.font = "800 11px system-ui,sans-serif"; ctx.fillText("VOIX", 5, 104); }
   }
-  /* Toute la table suit la mesure : le tracé part vers les autres téléphones, quelques points à la fois */
-  function share(end) { if (!test && !end) return; const now = performance.now(); if (!end && now - sentAt < 240) return; sentAt = now;
-    if (test) { const it = P.items[test.i]; live("poly", { who: it.who, i: test.i, from: sentN, pts: test.rec.slice(sentN).map(v => Math.round(v * 100) / 100), ph: test.el >= PT1 ? 2 : 1, band: pband(it.who), by: LS.id }); sentN = test.rec.length; } }
   function frame(ts) {
     if (test) {
       const it = P.items[test.i], seed = (G.seed || 1) + ch * 17 + test.i;
@@ -7243,14 +7240,14 @@ function mountPif(el, ch) {
       else if (ph === 1) { msg.innerHTML = CHARS[it.who].dog ? `<b>Question de contrôle.</b> Pif demande : « ${nameOf(it.who)}, tu es bien ${CHARS[it.who].f ? "une gentille chienne" : "un gentil chien"} ? »` : `<b>Question de contrôle.</b> Pif demande : « Tu t'appelles bien ${nameOf(it.who)} ? » Réponds « Oui ».`; stat.textContent = "Réglage…"; }
       else { msg.innerHTML = `<b>Maintenant, la phrase !</b> ${nameOf(it.who)} la répète à voix haute en regardant Pif dans les yeux.`; stat.textContent = "Mesure…"; }
       if (test.holding) stat.textContent += ` · ${shown} battements par minute`;
-      drawTrace(it.who, test.rec, test.el >= PT1); share();
+      drawTrace(it.who, test.rec, test.el >= PT1);
       if (test.rec.length >= PN) finish();
     } else if (sel != null && st.pif.tr[sel]) { drawTrace(P.items[sel].who, st.pif.tr[sel], true, suspense > 0); stat.textContent = suspense > 0 ? "Verdict…" : st.pif.guess[sel] ? pifWord(P.items[sel]).replace(" !", "").toUpperCase() : "À toi de juger"; }
     else if (!ov.hidden) { paper(); ctx.strokeStyle = "#0b1228"; ctx.lineWidth = 2; ctx.beginPath(); for (let x = 0; x <= 340; x += 4) { const y = 75 + (calm() ? 0 : Math.sin(ts / 260 + x / 30) * 3); x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); stat.textContent = "En attente"; }
     raf = requestAnimationFrame(frame);
   }
   function finish() {
-    const i = test.i; share(true); st.pif.res[i] = true; st.pif.tr[i] = test.rec.map(v => Math.round(v * 1000) / 1000); test = null; saveLS(); scratchOff();
+    const i = test.i; st.pif.res[i] = true; st.pif.tr[i] = test.rec.map(v => Math.round(v * 1000) / 1000); test = null; saveLS(); scratchOff();
     sens.classList.remove("holding"); play("drop", { vol: .6 }); buzz([40, 40, 40]);
     drawList(); drawMeter(); { const q = msg.innerHTML; judge.hidden = true; msg.innerHTML = `<b>Mesure terminée !</b> Rends le téléphone à Pif.<button class="btn gold" id="pmrend">Je suis Pif</button>`; const go = () => { if (!msg.isConnected || !msg.querySelector("#pmrend")) return; msg.innerHTML = q; judge._t = FAST ? 0 : performance.now(); drawMeter(); }; msg.querySelector("#pmrend").addEventListener("click", go); if (FAST) go(); }
   }
@@ -7279,7 +7276,7 @@ function mountPif(el, ch) {
     if (performance.now() - (judge._t || -999) < 600) return;   /* le doigt qui vient de toucher « Je suis Pif » ne juge pas */
     const b = e.target.closest("[data-g]"); if (!b || sel == null || st.pif.guess[sel] || suspense) return;
     const i = sel, it = P.items[i]; st.pif.guess[i] = b.dataset.g; saveLS(); setTimeout(() => intent("know", { k: `${ch}:pif:${i}` }), 1300); const good = (b.dataset.g === "v") === it.ok;
-    suspense = 1; judge.hidden = true; msg.innerHTML = "<b>Le polygraphe réfléchit…</b>"; play("tick", { vol: .4 }); live("polyend", { who: it.who, i, ok: it.ok, fib: !!it.fib, good, by: LS.id });
+    suspense = 1; judge.hidden = true; msg.innerHTML = "<b>Le polygraphe réfléchit…</b>"; play("tick", { vol: .4 });
     setTimeout(() => { suspense = 0; if (sel !== i) { drawList(); return; } stamp.hidden = false; stamp.textContent = pifWord(it); stamp.className = "pstamp slam " + pifCls(it);
       play("tampon", { vol: .9 }); setTimeout(() => play(good ? "ok" : "ko", { vol: .5 }), 450); buzz(it.ok ? [60, 40, 30] : [120, 50, 120, 50, 160]); drawList(); drawMeter(); }, calm() ? 200 : 1100);
   });
@@ -7296,37 +7293,12 @@ function mountPif(el, ch) {
   window.__pif = { open: openMeter, skip() { if (begin()) { test.skip = true; test.el = PT1 + PT2 + .01; test.holding = false; } }, state: () => ({ sel, test: !!test, cam, suspense }) };
   return () => { clearInterval(lockT); cancelAnimationFrame(raf); scratchOff(); Pulse.close(); Mic.close(); ov.remove(); document.body.classList.remove("pm-open"); };
 }
-/* Sur les autres téléphones : une petite fenêtre montre le polygraphe en direct, puis le tampon du verdict */
-const PolyLive = { el: null, pts: [], who: null, t: 0 };
 function onLive(m) {
   if (m.k === "giant") { if (G && G.phase === "end") giantDiploma(); return; }
   if (m.from === LS.id || !G || !G.players[m.from]) return;
   if (m.k === "trx" || m.k === "trl" || m.k === "thn") return e2Live(m);
   if (m.k === "snow") { blizzard((m.d && m.d.by) || G.players[m.from].name); return; }
   if (m.k === "cheer") { if (G.phase === "mini" && G.mini && G.mini.kind === "neige" && MINI_UI.neige.cheer) MINI_UI.neige.cheer(G.players[m.from].name); return; }
-  if (m.k !== "poly" && m.k !== "polyend") return;
-  const d = m.d || {}, L = PolyLive; if (!CHARS[d.who]) return;
-  if (!L.el || !L.el.isConnected) { L.el = document.createElement("aside"); L.el.className = "polylive"; L.el.innerHTML = `<p class="pl-h"></p><div class="pl-paper"><canvas width="900" height="420" aria-hidden="true"></canvas><span class="pstamp" hidden></span></div><button class="pl-x" aria-label="Fermer">Fermer</button>`; document.body.appendChild(L.el); L.el.querySelector(".pl-x").addEventListener("click", () => { L.el.remove(); L.el = null; }); L.pts = []; L.who = null; }
-  clearTimeout(L.t); const st = L.el.querySelector(".pstamp"), h = L.el.querySelector(".pl-h"), by = esc(G.players[m.from].name || "Pif");
-  if (m.k === "poly") {
-    if (L.who !== d.who + ":" + d.i || d.from === 0) { L.pts = []; L.who = d.who + ":" + d.i; st.hidden = true; }
-    if (Array.isArray(d.pts) && d.from === L.pts.length) d.pts.slice(0, 200).forEach(v => L.pts.push(Math.max(-1, Math.min(1, +v || 0))));
-    h.innerHTML = `${av(d.who)}<span><b>${by}</b> passe <b>${esc(CHARS[d.who].name)}</b> au polygraphe…</span>`;
-    const c = L.el.querySelector("canvas"), g = c.getContext("2d"), W = 300, H = 140, b = Math.min(.9, +d.band || .3), y = v => H / 2 - v * 60, x = j => j / PN * W, xs = W * PT1 / (PT1 + PT2);
-    g.setTransform(3, 0, 0, 3, 0, 0);
-    /* Le cœur du suspect s'entend sur tous les téléphones, plus vite pendant la phrase */
-    { const now = performance.now(); if (now - (L.hb || 0) > (d.ph === 2 ? 620 : 880)) { L.hb = now; sfx([[68, .09], [52, .12]], "sine"); buzz(8); L.el.classList.remove("beat"); void L.el.offsetWidth; L.el.classList.add("beat"); } }
-    g.fillStyle = "#f6f1e3"; g.fillRect(0, 0, W, H); if (d.ph === 2) { g.fillStyle = "rgba(15,122,77,.18)"; g.fillRect(0, y(b), W, y(-b) - y(b)); }
-    g.strokeStyle = "rgba(11,18,40,.4)"; g.lineWidth = 1; g.beginPath(); g.moveTo(xs, 0); g.lineTo(xs, H); g.stroke();
-    g.strokeStyle = "#0b1228"; g.lineWidth = 2; g.beginPath(); L.pts.forEach((v, j) => { j ? g.lineTo(x(j), y(v)) : g.moveTo(x(j), y(v)); }); g.stroke();
-    if (L.pts.length) { g.fillStyle = "#d42a20"; g.beginPath(); g.arc(x(L.pts.length - 1), y(L.pts[L.pts.length - 1]), 4, 0, 7); g.fill(); }
-    L.t = setTimeout(() => { if (L.el) { L.el.remove(); L.el = null; } }, 30000);
-  } else {
-    st.hidden = false; st.textContent = pifWord(d); st.className = "pstamp " + pifCls(d);
-    h.innerHTML = `${av(d.who)}<span><b>${esc(CHARS[d.who].name)}</b> : ${by} a ${d.good ? "bien lu le graphique" : "mal lu le graphique"}.${d.fib ? " Rien à voir avec l'enquête !" : ""}</span>`;
-    setTimeout(() => { const R = PIF_OUT[pifCls(d)]; if (R) persoPop(d.who, R[0], R[1][(d.i | 0) % 3]); if (!L.el) return; st.classList.add("slam"); play("tampon", { vol: .7 }); buzz(d.ok ? 40 : [80, 40, 80]); }, calm() ? 0 : 1100);
-    L.t = setTimeout(() => { if (L.el) { L.el.remove(); L.el = null; } }, 8000);
-  }
 }
 
 const MOUNT = { loupe: mountLoupe, zoom: mountZoom, oreille: mountOreille, pif: mountPif };
@@ -7547,10 +7519,10 @@ function animateTitle(h, scene) {
 /* Les preuves envoient des impulsions vers les suspects : les innocentés s'éteignent. */
 function wireData(ch) {
   const sc = scn();
-  if (sc.deep) return ch === 0 ? { ev: ["Caméra", sc.clock.kind === "bougie" ? "Bougie" : "Playlist"], sus: ALL, keep: sc.ch[0].answer } : ch === 1 ? { ev: [sc.hand ? "Écriture" : "Traces", "Coffret"], sus: sc.three, keep: sc.two } : { ev: ["Fil de laine", "ADN", "Tiroir"], sus: sc.two, keep: sc.ch[2].answer };
+  if (sc.deep) return ch === 0 ? { ev: ["Caméra", sc.clock.kind === "bougie" ? "Bougie" : "Playlist"], sus: ALL, keep: sc.ch[0].answer } : ch === 1 ? { ev: [sc.hand ? "Écriture" : "Traces", "Coffret"], sus: sc.three, keep: sc.two } : { ev: ["Fil de laine", "Pull", "Tiroir"], sus: sc.two, keep: sc.ch[2].answer };
   if (ch === 0) return { ev: ["Caméra", "Heures"], sus: ALL, keep: sc.ch[0].answer };
   if (ch === 1) return { ev: ["Empreinte"], sus: sc.three, keep: sc.two };
-  return { ev: ["Fil de laine", "ADN", "Polygraphe"], sus: sc.two, keep: [sc.X] };
+  return { ev: ["Fil de laine", "Pull", "Polygraphe"], sus: sc.two, keep: [sc.X] };
 }
 function mountWires(svg, cap, ch) {
   const D = wireData(ch), W = 340, n = D.sus.length, E = D.ev.length, step = W / n;
@@ -10966,7 +10938,7 @@ function readGazette(roles) {
 }
 /* La mission de chaque rôle dans chaque chapitre, en une phrase */
 const ROLE_JOB = {
-  loupe: ["Fouille la pièce : une preuve donne l'heure où tout allait encore bien.", "Trouve l'empreinte de pas et décris sa semelle.", "Trouve le fil de laine et l'échantillon d'ADN."],
+  loupe: ["Fouille la pièce : une preuve donne l'heure où tout allait encore bien.", "Trouve l'empreinte de pas et décris sa semelle.", "Trouve le fil de laine et retiens sa couleur."],
   oreille: ["Écoute les témoins : l'un d'eux donne l'heure exacte de la découverte.", "Écoute les trois suspects parler de leurs chaussures.", "Écoute qui porte quel pull ce soir."],
   zoom: ["Regarde la caméra : qui entre, qui sort, et à quelle heure ?", "Choisis bien ton unique photo : elle montre les vraies chaussures.", "Choisis bien ton unique photo : elle montre le pull, et comment chacun ressort."],
   pif: ["Passe les phrases au polygraphe : quelqu'un cache qu'il est entré.", "Un des trois ment sur ses chaussures. Tu peux tester une phrase dès que l'Oreille l'a écoutée.", "Un des deux suspects ment. Lequel ?"]
@@ -11047,14 +11019,10 @@ function extrasHTML() {
   const sc = scn(); let h = "";
   if (G.ch === 1 && LC(1).call) h += `<aside class="card hint"><p class="qlabel dark"><i class="ic ic-phone" aria-hidden="true"></i>Message de ${esc(sc.caller.name)}</p><p>${esc(sc.call)}</p></aside>`;
   if (G.ch === 2) {
-    const who = me() && me().who, ph = phoneIds(), i = ph.indexOf(LS.id);
+    const who = me() && me().who;
     if (who && sc.interro[who]) h += `<aside class="card interro" id="xinter"><p class="qlabel"><i class="ic ic-warn" aria-hidden="true"></i>Tu es interrogé${fe(who)} !</p><p>Les détectives vont te demander ton alibi. Lève-toi, main sur le cœur, et dis cette phrase à voix haute, mot pour mot :</p><p class="quote big">${esc(nb("« " + sc.interro[who] + " »"))}</p><p class="help dark">Tu ne sais pas si c'est vrai ou faux. Le polygraphe de Pif, lui, le saura.</p></aside>`;
     const live = sc.two.filter(id => G.order.some(p => G.players[p] && G.players[p].who === id));
     if (!(who && sc.interro[who])) h += `<aside class="card"><p class="qlabel"><i class="ic ic-warn" aria-hidden="true"></i>Interrogatoire</p><p>Suspects : <b>${listNames(sc.two)}</b>. ${live.length ? `${listNames(live)} ${live.length > 1 ? "sont" : "est"} à table : demandez-${live.length > 1 ? "leur leur" : "lui son"} alibi en vrai !` : `${sc.two.every(x => CHARS[x].f) ? "Elles" : "Ils"} ne sont pas à table : l'Oreille a leurs cassettes.`} Ensuite, Pif passe leurs phrases au polygraphe.</p></aside>`;
-    if (i >= 0) {
-      const mine = ALL.filter((_, k) => k % ph.length === i);
-      h += `<aside class="card" id="xadn"><p class="qlabel"><i class="ic ic-flask" aria-hidden="true"></i>Fichier ADN${ph.length > 1 ? " (ta partie)" : ""}</p><p class="help dark">${ph.length > 1 ? "Chaque détective a une partie du fichier. Lisez les profils à voix haute pour les comparer avec l'échantillon de Loupe." : "Compare chaque profil avec l'échantillon de la Loupe."}</p><ul class="dnalist">${mine.map(id => `<li>${av(id)}<b>${nm(id)}</b>${dnaHTML(DNA[id])}</li>`).join("")}</ul></aside>`;
-    }
   }
   return h;
 }
@@ -11224,8 +11192,8 @@ function updateReady() {
 function vLabo() {
   $app.innerHTML = `${hudHTML()}<main class="wrap">
     <h1 class="h-ch">Le labo de la police scientifique</h1>
-    <section class="card labc"><p>${G.code === "SOLO" ? "<b>Secoue ton téléphone</b> comme une maraca" : "<b>Secouez TOUS vos téléphones en même temps</b>"} pour faire tourner la centrifugeuse à ADN. ${G.code === "SOLO" ? "Tiens-le bien !" : "Tenez-les bien !"}</p></section>
-    <div class="centri"><img class="tube" id="ltube" src="${ITEMS.centrifugeuse}" alt="La centrifugeuse à ADN"><div class="gauge" role="img" aria-label="Avancement de l'analyse"><i id="lgf"></i><b id="lgn">ADN : 0 %</b></div><div id="lqui"></div><p class="count center" id="lga"></p></div>
+    <section class="card labc"><p>${G.code === "SOLO" ? "<b>Secoue ton téléphone</b> comme une maraca" : "<b>Secouez TOUS vos téléphones en même temps</b>"} pour faire tourner la centrifugeuse : elle cherche une trace du coupable. ${G.code === "SOLO" ? "Tiens-le bien !" : "Tenez-les bien !"}</p></section>
+    <div class="centri"><img class="tube" id="ltube" src="${ITEMS.centrifugeuse}" alt="La centrifugeuse du labo"><div class="gauge" role="img" aria-label="Avancement de l'analyse"><i id="lgf"></i><b id="lgn">Analyse : 0 %</b></div><div id="lqui"></div><p class="count center" id="lga"></p></div>
     ${typeof DeviceMotionEvent !== "undefined" && DeviceMotionEvent.requestPermission ? `<button class="shakehero" data-a="motion"><span class="sh-ph" aria-hidden="true">${MI.phone}</span><b>Activer le capteur</b><small>Touche ici une fois, puis secoue</small></button>` : `<p class="shakehero fixe"><span class="sh-ph" aria-hidden="true">${MI.phone}</span><b>${G.code === "SOLO" ? "Secoue !" : "Secouez !"}</b></p>`}
     <button class="btn ghost tapb" data-a="tapshake">Rien ne bouge ? Tape ici très vite</button>
     ${G.host === LS.id ? `<button class="mini" id="labsk" data-a="labskip" hidden>Passer le labo</button>` : ""}
@@ -11242,7 +11210,7 @@ function labCap(ko) { const b = document.querySelector(".shakehero[data-a=motion
 function updateLabo() {
   const f = $("#lgf"); if (!f || !G.lab) return;
   f.style.width = G.lab.p.toFixed(0) + "%";
-  $("#lgn").textContent = `ADN : ${G.lab.p.toFixed(0)} %`;
+  $("#lgn").textContent = `Analyse : ${G.lab.p.toFixed(0)} %`;
   const vs = voters(), n = vs.length, now = hostNow(), t = $("#ltube"); if (n > 1) setHTML($("#lqui"), quiPret(vs, id => now - ((G.lab.last || {})[id] || 0) < 1200));
   t.style.animationDuration = G.lab.act ? (1.2 - .9 * G.lab.p / 100).toFixed(2) + "s" : "0s";
   $("#lga").textContent = G.lab.act >= n ? (n < 2 ? "Ça tourne ! Continue !" : "Tous ensemble : ça tourne !") : n < 2 ? "Secoue ton téléphone !" : `${G.lab.act} sur ${n} ${G.lab.act > 1 ? "secouent" : "secoue"}. Tous ensemble !`;
