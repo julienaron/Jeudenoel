@@ -6013,7 +6013,7 @@ const ET_ETAPES = [
   ["Règle l'aiguille", "Monte ou descends le bouton rouge pour garder l'aiguille dans le vert."]
 ];
 /* L'établi n'a de sens que si Pif attend quelqu'un d'autre */
-const ETABLI_ON = /[?&]etabli=1/.test(location.search);   /* en attente du feu vert */
+const ETABLI_ON = true;
 const etabliUtile = (ch, st) => ETABLI_ON && ch === 1 && !FAST && !/[?&]nofab=1/.test(location.search) && !G.test && voters().length > 1 && !st.pif.pret && !Object.keys(st.pif.res).length && rolesFor(LS.id, ch).length === 1;
 
 function mountEtabli(host, st, fini) {
