@@ -3294,6 +3294,20 @@ body:has(#brief) #mute{place-items:center!important}
 /* v79 : l'histoire à finir, au thermomètre */
 .th-sit{margin:0;padding:8px 14px;max-width:100%;border:3px solid #0b1228;border-radius:14px;background:#ffc633;color:#0b1228;font-weight:800;font-size:1.0625rem;line-height:1.25;text-align:center;text-wrap:balance}.th-sit[hidden]{display:none}
 .e2-thermo:has(.th-sit:not([hidden])) #ths{height:clamp(180px,31vh,310px)}
+/* v81 : l'établi de Pif */
+.monte>:not(.etabli){display:none!important}
+.etabli{display:grid;gap:8px;justify-items:center}.etabli[hidden]{display:none}
+.et-h{display:grid;gap:4px;justify-items:center;width:100%;text-align:center}
+.et-pas{display:flex;gap:8px;list-style:none;margin:0 0 4px;padding:0}.et-pas li{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:400 1rem/1 var(--display);background:#1b1440;color:#cfc4f2}.et-pas .ici{background:#ffc633;color:#0b1228}.et-pas .fait{background:#18804a;color:#fff}
+.et-t{margin:0;font:400 1.375rem/1.1 var(--display);color:var(--gold)}.et-x{margin:0;min-height:2.6em;font-weight:700;line-height:1.3;text-wrap:balance}
+.et-s{display:block;width:100%;max-width:360px;aspect-ratio:1;border:4px solid #0b1228;border-radius:18px;touch-action:none;user-select:none;-webkit-user-select:none}
+.et-p{cursor:grab}.et-tx{font-family:var(--display);fill:#0b1228}
+.essaib{width:100%;margin:0 0 12px}
+.et-s{max-width:min(360px,max(250px,calc(100dvh - 452px)))}
+.monte .et-pas{margin:0}.monte .et-pas li{width:26px;height:26px}
+.et-ombre{opacity:.42}
+.carolb{display:grid;gap:8px;justify-items:center;width:100%}.carolb .btn{width:100%}.carolb .help{margin:0}
+.carolb .mini{color:#1d4f8a}.carolb .mot-w li{background:#1b2a52!important;color:#fff!important}.carolb .mot-w li>span{color:#fff}.carolb .mini{font-weight:800}
 
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js" onload="window.__sbok=1" onerror="window.__sbko=1"></script>
@@ -4703,6 +4717,7 @@ function rolesFor(id, ch) {
 const goneIds = () => (!G || G.phase !== "chapter" ? [] : phoneIds().filter(id => id !== G.host && G.players[id].on === false && (G.ts || 0) - G.players[id].seen > 20000 && !(G.subs || {})[id] && rolesBase(id, G.ch).length));
 /* Le vote : la réponse ne part que si tous les téléphones connectés ont voté la même chose. */
 const LOCK_MS = () => (FAST ? 600 : 3000);
+const carolPrets = () => ({ ...(G.carolr && G.carolr.g === G.gid ? G.carolr.r : {}) });
 const voters = () => phoneIds().filter(id => G.players[id].on !== false || id === G.host);
 function recount() {
   const vs = voters(), picks = vs.map(id => G.votes[id]);
@@ -4958,7 +4973,9 @@ function onIntent(from, k, d) {
       break;
     }
     case "aveux": if (G.phase !== "end") return; G.aveux = 1; break;
-    case "carillon": if (G.phase !== "end" || (G.carol && Date.now() - G.carol.at < CARIL_MS() + 1500)) return; G.carol = { at: Date.now() + 3600, by: from }; break;
+    /* Le carillon attend que chaque téléphone se dise prêt ; seul le maître du jeu peut partir sans un absent */
+    case "carillon": { if (G.phase !== "end" || (G.carol && Date.now() - G.carol.at < CARIL_MS() + 1500)) return; const R = carolPrets(); if (d.non) delete R[from]; else if (!d.voir && !d.go) R[from] = 1; G.carolr = { g: G.gid, r: R };
+      if ((d.go && from === G.host) || voters().every(id => R[id])) { G.carol = { at: Date.now() + 3600, by: from }; G.carolr = null; } else if (d.voir) return; break; }
     case "replay":
       if (from !== G.host) return;
       startHostLoops(); /* arrête les minuteries de la partie, garde les boucles de l'hôte */
@@ -5961,6 +5978,147 @@ function drawFinale(ctx, t, W, H, g) {
     }
     if (g) wallText(ctx, g, ["AFFAIRE RÉSOLUE !"], H * .9, 0, Math.min(H * .12, W * .1), clamp01((t - 10.2) / .4 + .1), "#fff", "#0f7a4d"); else bigText(ctx, "AFFAIRE RÉSOLUE !", W / 2, H * .9, Math.min(H * .12, W * .1) * clamp01((t - 10.2) / .4 + .1), "#fff", "#0f7a4d", 0, W * .92);
   }
+}
+
+/* ============================================================
+   L'ÉTABLI DE PIF (chapitre 2)
+   Pendant que l'Oreille écoute ses cassettes, Pif monte son détecteur : assembler, brancher, remonter, régler.
+   Rien ne clignote ; la fenêtre garde la même taille d'un geste à l'autre.
+   ============================================================ */
+const ET = (() => {
+  const K = "#0b1228", S = `stroke="${K}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
+  const P = {
+    rouleau: `<rect x="-42" y="-17" width="84" height="34" rx="8" fill="#fffdf6" ${S}/><ellipse cx="42" cy="0" rx="9" ry="17" fill="#e9dcc0" ${S}/><circle cx="42" r="3" fill="${K}"/><path d="M-30-5h46M-30 5h46" stroke="#c9b48c" stroke-width="3"/>`,
+    aiguille: `<path d="M-36 0h58" ${S} stroke-width="13"/><path d="M-36 0h58" stroke="#ffc633" stroke-width="6" stroke-linecap="round"/><circle cx="-36" r="10" fill="#ffc633" ${S}/><path d="M20-10 42 0 20 10Z" fill="#d42a20" ${S}/>`,
+    capteur: `<circle r="27" fill="#4ade8a" ${S}/><circle r="17" fill="#e8fff1" stroke="${K}" stroke-width="3"/><path d="M-7 9c-3-6-3-16 7-16s10 10 7 16M-2 9c-2-5-1-9 2-9s4 4 2 9" fill="none" stroke="#18804a" stroke-width="3" stroke-linecap="round"/>`,
+    manivelle: `<path d="M-14 0H10V-30" fill="none" ${S} stroke-width="15"/><path d="M-14 0H10V-30" fill="none" stroke="#aeb9d6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="-34" r="11" fill="#d42a20" ${S}/><circle cx="-14" r="8" fill="#aeb9d6" ${S}/>`
+  };
+  const NOM = { rouleau: "le rouleau de papier", aiguille: "l'aiguille", capteur: "le capteur", manivelle: "la manivelle", os: "un os" };
+  /* Chaque partie a sa machine : fenêtre et capteur changent de côté, la manivelle aussi, le rouleau se promène, la couleur varie */
+  const COUL = [["#8a45c9", "#5f2a94"], ["#2f7fd0", "#1d4f8a"], ["#d8574a", "#94302a"], ["#2a9d74", "#176048"]];
+  let avant = ""; const tirage = () => { for (;;) { const L = tire(), k = JSON.stringify(L.pos); if (k !== avant && L.c !== tirage.c) { avant = k; tirage.c = L.c; return L; } } };
+  const tire = () => { const r = n => Math.floor(Math.random() * n), g = r(2), m = r(2); return { g, m, c: r(COUL.length), pos: { rouleau: [[104, 50], [150, 50], [194, 50]][r(3)], aiguille: [g ? 178 : 122, 112], capteur: [g ? 86 : 214, 116], manivelle: [m ? 28 : 270, 122] } }; };
+  const fait = L => corps.replace("#8a45c9", COUL[L.c][0]).replace("#5f2a94", COUL[L.c][1]).replace('<rect x="62"', `<rect x="${L.g ? 122 : 62}"`).replace("M66 111", `M${L.g ? 126 : 66} 111`);
+  const corps = `<path d="M62 172v14M238 172v14" ${S} stroke-width="14"/><rect x="42" y="58" width="214" height="114" rx="20" fill="#8a45c9" ${S}/><path d="M52 150h194" stroke="#5f2a94" stroke-width="8" stroke-linecap="round"/><rect x="62" y="80" width="114" height="62" rx="8" fill="#f6f1e3" ${S}/><path d="M66 111h106" stroke="#d8caa6" stroke-width="3"/>`;
+  const bois = `<rect width="320" height="320" fill="#a5673a"/><path d="M0 62h320M0 128h320M0 194h320M0 260h320" stroke="#8a5129" stroke-width="4"/>`;
+  const mir = (L, k) => (k === "manivelle" && L.m ? "scale(-1 1)" : k === "aiguille" && L.g ? "scale(-1 1)" : "");
+  const g = (k, x, y, c = "", s = 1) => `<g class="${c}" data-p="${k}" transform="translate(${x} ${y})"><g${s !== 1 ? ` transform="scale(${s})"` : ""}>${k === "os" ? `<image href="${ITEMS.os}" x="-27" y="-27" width="54" height="54"/>` : P[k]}</g></g>`;
+  const machine = L => fait(L) + Object.keys(P).map(k => `<g transform="translate(${L.pos[k]}) ${mir(L, k)}">${P[k]}</g>`).join("");
+  return { K, S, P, NOM, COUL, fait, tirage, mir, bois, g, machine };
+})();
+const ET_ETAPES = [
+  ["Assemble la machine", "Glisse chaque pièce sur l'ombre qui lui ressemble."],
+  ["Branche les fils", "Regarde le plan, puis tire chaque fil jusqu'à sa prise."],
+  ["Remonte le papier", "Fais tourner la manivelle avec ton doigt."],
+  ["Règle l'aiguille", "Monte ou descends le bouton rouge pour garder l'aiguille dans le vert."]
+];
+/* L'établi n'a de sens que si Pif attend quelqu'un d'autre */
+const ETABLI_ON = /[?&]etabli=1/.test(location.search);   /* en attente du feu vert */
+const etabliUtile = (ch, st) => ETABLI_ON && ch === 1 && !FAST && !/[?&]nofab=1/.test(location.search) && !G.test && voters().length > 1 && !st.pif.pret && !Object.keys(st.pif.res).length && rolesFor(LS.id, ch).length === 1;
+
+function mountEtabli(host, st, fini) {
+  const L0 = st.pif.mach = st.pif.mach && st.pif.mach.pos ? st.pif.mach : ET.tirage(), VI = ET.COUL[L0.c]; let raf = 0, dead = false, etape = Math.min(3, st.pif.et || 0), move = null, up = null;
+  host.innerHTML = `<div class="et-h"><ol class="et-pas" aria-hidden="true">${ET_ETAPES.map((_, i) => `<li>${i + 1}</li>`).join("")}</ol><p class="et-t" id="ett"></p><p class="et-x" id="etx" role="status"></p></div><svg class="et-s" id="ets" viewBox="0 0 320 320" role="img" aria-label="L'établi de Pif"></svg><button class="mini" type="button" id="etauto">Trop long ? Monter tout seul</button>`;
+  const sv = host.querySelector("#ets"), tx = host.querySelector("#etx");
+  const pt = e => { const m = sv.getScreenCTM(); return m ? [(e.clientX - m.e) / m.a, (e.clientY - m.f) / m.d] : [0, 0]; };
+  const dire = t => { tx.textContent = t; };
+  sv.addEventListener("pointerdown", e => { e.preventDefault(); try { sv.setPointerCapture(e.pointerId); } catch (x) {} down(pt(e), e); });
+  sv.addEventListener("pointermove", e => { if (move) move(pt(e)); });
+  ["pointerup", "pointercancel"].forEach(n => sv.addEventListener(n, e => { const u = up; move = up = null; if (u) u(pt(e)); }));
+  let down = () => {};
+  const suite = () => { cancelAnimationFrame(raf); move = up = null; down = () => {}; st.pif.et = etape + 1; saveLS(); play("found", { vol: .6 }); buzz([30, 40, 60]); setTimeout(() => { if (dead) return; etape++; etape > 3 ? bout() : montre(); }, 900); };
+  const bout = () => { if (dead) return; dead = true; cancelAnimationFrame(raf); st.pif.pret = 1; saveLS(); fini(); };
+  host.querySelector("#etauto").addEventListener("click", () => { play("select", { vol: .5 }); bout(); });
+  function montre() {
+    host.querySelectorAll(".et-pas li").forEach((l, i) => { l.className = i < etape ? "fait" : i === etape ? "ici" : ""; if (i === etape) l.setAttribute("aria-current", "step"); else l.removeAttribute("aria-current"); });
+    host.querySelector("#ett").textContent = ET_ETAPES[etape][0]; dire(ET_ETAPES[etape][1]); sv.dataset.e = etape; [assemble, branche, remonte, regle][etape]();
+  }
+  /* 1. Assembler : quatre pièces, et un os qui traîne */
+  function assemble() {
+    const ks = mshuf(Math.random, [...Object.keys(L0.pos), "os"]), pose = {}, home = {}; ks.forEach((k, i) => { home[k] = [i < 3 ? 60 + i * 100 : 110 + (i - 3) * 100, (i < 3 ? 238 : 287) + (k === "manivelle" ? 9 : 0)]; });
+    const trou = k => `<g class="et-trou" data-t="${k}" transform="translate(${L0.pos[k]}) ${ET.mir(L0, k)}"><rect x="${{ rouleau: -48, aiguille: -50, capteur: -31, manivelle: -26 }[k]}" y="${{ rouleau: -21, aiguille: -17, capteur: -31, manivelle: -50 }[k]}" width="${{ rouleau: 100, aiguille: 98, capteur: 62, manivelle: 50 }[k]}" height="${{ rouleau: 42, aiguille: 34, capteur: 62, manivelle: 64 }[k]}" rx="12" fill="rgba(255,253,246,.34)" stroke="#fffdf6" stroke-width="4" stroke-dasharray="8 7"/><g class="et-ombre">${ET.P[k]}</g></g>`;
+    sv.innerHTML = ET.bois + `<rect x="8" y="212" width="304" height="100" rx="18" fill="#6f3f1c" stroke="${ET.K}" stroke-width="5"/>` + ET.fait(L0) + Object.keys(L0.pos).map(trou).join("") + ks.map(k => ET.g(k, ...home[k], "et-p", k === "os" ? .95 : .74)).join("");
+    ks.forEach(k => tourne(k, k === "os" ? .95 : .74));
+    function tourne(k, s) { sv.querySelector(`.et-p[data-p="${k}"]`).firstElementChild.setAttribute("transform", `scale(${s}) ${ET.mir(L0, k)}`); }
+    const N = k => sv.querySelector(`.et-p[data-p="${k}"]`), at = (k, x, y, s) => { const n = N(k); n.setAttribute("transform", `translate(${x} ${y})`); tourne(k, s); };
+    down = p => {
+      const k = ks.filter(k => !pose[k]).map(k => [k, Math.hypot(home[k][0] - p[0], home[k][1] - p[1])]).sort((a, b) => a[1] - b[1])[0]; if (!k || k[1] > 46) return; const q = k[0]; let c = p;
+      sv.appendChild(N(q)); at(q, p[0], p[1] - 18, 1); play("tick", { vol: .4 }); buzz(10);
+      move = p => { c = p; at(q, p[0], p[1] - 18, 1); };
+      up = () => {
+        const y = c[1] - 18, t = L0.pos[q], près = t && Math.hypot(t[0] - c[0], t[1] - y) < 46;
+        if (près) { pose[q] = 1; at(q, ...t, 1); sv.querySelector(`[data-t="${q}"]`).remove(); play("drop", { vol: .7 }); buzz(30); const n = Object.keys(pose).length; dire(n > 3 ? "Toutes les pièces sont en place !" : `Clac ! Encore ${4 - n} pièce${n < 3 ? "s" : ""}.`); if (n > 3) suite(); }
+        else { at(q, ...home[q], q === "os" ? .95 : .74); if (y < 195) { play("ko", { vol: .35 }); dire(q === "os" ? "Un os ? Ça, c'est à Topie !" : `Ce n'est pas la place : cherche l'ombre qui lui ressemble.`); } }
+      };
+    };
+  }
+  /* 2. Brancher : le plan dit quelle couleur va dans quelle lettre */
+  function branche() {
+    const C = [["rouge", "#e0241b"], ["jaune", "#ffc633"], ["bleu", "#2f8fe0"]], L = ["A", "B", "C"], ord = mshuf(Math.random, [0, 1, 2]), Y = i => 138 + i * 66, ok = {};
+    if (ord.every((v, i) => v === i)) ord.push(ord.shift());
+    const fil = (i, x, y) => `M58 ${Y(i)}C${58 + (x - 58) * .5} ${Y(i) + 26} ${x - (x - 58) * .4} ${y + 26} ${x} ${y}`;
+    sv.innerHTML = ET.bois + `<g transform="rotate(-1.5 160 46)"><rect x="24" y="10" width="272" height="72" rx="8" fill="#fffdf6" stroke="${ET.K}" stroke-width="5"/><text x="42" y="54" class="et-tx" font-size="19">Le plan</text>${C.map((c, i) => `<g transform="translate(${136 + i * 56} 46)"><circle r="12" fill="${c[1]}" stroke="${ET.K}" stroke-width="4"/><text x="17" y="8" class="et-tx" font-size="23">${L[ord[i]]}</text></g>`).join("")}</g>`
+      + `<rect x="14" y="100" width="66" height="210" rx="16" fill="${VI[0]}" ${ET.S}/><rect x="226" y="100" width="82" height="210" rx="16" fill="#2a4a86" ${ET.S}/>`
+      + L.map((l, i) => `<g transform="translate(252 ${Y(i)})"><circle r="17" fill="#0b1228" stroke="#aeb9d6" stroke-width="5"/><text x="26" y="8" class="et-tx" font-size="23" fill="#fff" style="fill:#fff">${l}</text></g>`).join("")
+      + C.map((c, i) => `<path class="et-f0" id="ef0${i}" d="${fil(i, 96, Y(i))}" fill="none" stroke="${ET.K}" stroke-width="15" stroke-linecap="round"/><path id="ef${i}" d="${fil(i, 96, Y(i))}" fill="none" stroke="${c[1]}" stroke-width="8" stroke-linecap="round"/><g id="ep${i}" transform="translate(96 ${Y(i)})"><rect x="-12" y="-13" width="26" height="26" rx="7" fill="${c[1]}" stroke="${ET.K}" stroke-width="5"/><path d="M15-5h9M15 5h9" stroke="${ET.K}" stroke-width="4" stroke-linecap="round"/></g>`).join("");
+    const va = (i, x, y) => { sv.querySelector("#ef0" + i).setAttribute("d", fil(i, x, y)); sv.querySelector("#ef" + i).setAttribute("d", fil(i, x, y)); sv.querySelector("#ep" + i).setAttribute("transform", `translate(${x} ${y})`); };
+    down = p => {
+      const i = [0, 1, 2].filter(i => !ok[i]).sort((a, b) => Math.abs(Y(a) - p[1]) - Math.abs(Y(b) - p[1]))[0]; if (i == null || p[0] > 150 || Math.abs(Y(i) - p[1]) > 34) return; let c = p; play("tick", { vol: .4 }); buzz(10);
+      move = p => { c = p; va(i, Math.max(60, Math.min(300, p[0])), Math.max(100, Math.min(312, p[1]))); };
+      up = () => {
+        const j = [0, 1, 2].find(j => Math.hypot(252 - c[0], Y(j) - c[1]) < 38), bon = j === ord[i];
+        if (bon) { ok[i] = 1; va(i, 240, Y(j)); play("drop", { vol: .7 }); buzz(30); const n = Object.keys(ok).length; dire(n > 2 ? "Le courant passe !" : `Branché ! Encore ${3 - n} fil${n < 2 ? "s" : ""}.`); if (n > 2) suite(); }
+        else { va(i, 96, Y(i)); if (j != null) { play("ko", { vol: .35 }); dire(`Le fil ${C[i][0]} ne va pas là. Regarde le plan.`); } }
+      };
+    };
+  }
+  /* 3. Remonter : quatre tours de manivelle, dans le sens qu'on veut */
+  function remonte() {
+    const G0 = L0.m, O = [G0 ? 124 : 196, 170], R = 82, X = G0 ? 204 : 0; let a = -1.2, tot = 0, cran = 0; const zig = Array.from({ length: 40 }, (_, i) => `${i ? "L" : "M"}${58 + Math.sin(i * 1.7) * 8 + Math.sin(i * .6) * 9} ${60 + i * 6}`).join("");
+    sv.innerHTML = ET.bois + `<rect x="${G0 ? 16 : 98}" y="54" width="206" height="232" rx="26" fill="${VI[0]}" ${ET.S}/><g transform="translate(${X} 0)"><clipPath id="etcl"><rect id="etcr" x="20" y="54" width="76" height="0"/></clipPath><g clip-path="url(#etcl)"><rect x="24" y="40" width="68" height="262" fill="#f6f1e3" stroke="${ET.K}" stroke-width="5"/><path d="${zig}" fill="none" stroke="${ET.K}" stroke-width="3"/></g></g><g transform="translate(${58 + X} 42)">${ET.P.rouleau}</g><circle cx="${O[0]}" cy="${O[1]}" r="${R + 14}" fill="${VI[1]}" stroke="${ET.K}" stroke-width="5"/><g id="etm"><path d="M0 0H${R - 8}" ${ET.S} stroke-width="26"/><path d="M0 0H${R - 8}" stroke="#aeb9d6" stroke-width="16" stroke-linecap="round"/><circle r="19" fill="#aeb9d6" ${ET.S}/><circle cx="${R - 8}" r="24" fill="#d42a20" ${ET.S}/><circle cx="${R - 15}" cy="-7" r="5" fill="#fff" opacity=".6"/></g>`;
+    const m = sv.querySelector("#etm"), r = sv.querySelector("#etcr"), pose = () => { m.setAttribute("transform", `translate(${O}) rotate(${(a * 57.2958).toFixed(1)})`); r.setAttribute("height", (Math.min(1, tot / 25) * 256).toFixed(0)); }; pose();
+    down = p => { let q = Math.atan2(p[1] - O[1], p[0] - O[0]); a = q; pose();
+      move = p => { if (Math.hypot(p[0] - O[0], p[1] - O[1]) < 14) return; const n = Math.atan2(p[1] - O[1], p[0] - O[0]); let d = n - q; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; q = a = n; tot += Math.abs(d); pose();
+        if (tot - cran > .5) { cran = tot; play("tick", { vol: .35, rate: 1 + tot / 40 }); buzz(6); dire(tot < 9 ? "Ça tourne ! Continue…" : tot < 18 ? "Le papier sort !" : "Encore un petit tour !"); }
+        if (tot >= 25) { move = null; dire("Le papier est prêt !"); suite(); } }; };
+  }
+  /* 4. Régler : le bouton rouge pousse l'aiguille, qui flotte un peu */
+  function regle() {
+    let s = 0, y0 = 170, bon = 0, last = 0, t = 0, gagne = false; const d0 = Math.random() < .5 ? .62 : -.62, tr = [], H = v => 160 - v * 96;
+    sv.innerHTML = ET.bois + `<rect x="12" y="34" width="230" height="252" rx="18" fill="${VI[0]}" ${ET.S}/><rect x="26" y="50" width="202" height="220" rx="8" fill="#f6f1e3" ${ET.S}/><rect x="29" y="${H(.26)}" width="196" height="${H(-.26) - H(.26)}" fill="#bfe8cb"/><path d="M29 ${H(.26)}h196M29 ${H(-.26)}h196" stroke="#18804a" stroke-width="3" stroke-dasharray="7 6"/><path id="ett0" fill="none" stroke="${ET.K}" stroke-width="3.5" stroke-linejoin="round"/><circle id="etb" r="8" fill="#d42a20" stroke="${ET.K}" stroke-width="3"/>`
+      + `<rect x="272" y="50" width="22" height="220" rx="11" fill="#0b1228"/><g id="etk"><circle r="24" fill="#d42a20" ${ET.S}/><path d="M-8-5 0-13 8-5M-8 5 0 13 8 5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="26" y="292" width="202" height="16" rx="8" fill="#0b1228"/><rect id="etj" x="29" y="295" width="0" height="10" rx="5" fill="#4ade8a"/>`;
+    const k = sv.querySelector("#etk"), l = sv.querySelector("#ett0"), b = sv.querySelector("#etb"), j = sv.querySelector("#etj"), pk = () => k.setAttribute("transform", `translate(283 ${160 - s * 88})`); pk();
+    down = p => { if (p[0] < 232) return; const o = s, y = p[1]; y0 = y; move = p => { s = Math.max(-1, Math.min(1, o + (y - p[1]) / 88)); pk(); }; };
+    let dit = "";
+    const f = ts => { if (dead) return; raf = requestAnimationFrame(f); const dt = Math.min(.05, (ts - (last || ts)) / 1000); last = ts; if (gagne) return; t += dt; const n = Math.max(-1.05, Math.min(1.05, d0 + Math.sin(t * 1.1) * .13 + Math.sin(t * 7) * .035 + s)); tr.push(n); if (tr.length > 96) tr.shift();
+      l.setAttribute("d", tr.map((v, i) => `${i ? "L" : "M"}${(214 - (tr.length - 1 - i) * 1.92).toFixed(1)} ${H(v).toFixed(1)}`).join("")); b.setAttribute("cx", 214); b.setAttribute("cy", H(n).toFixed(1));
+      const dedans = Math.abs(n) < .26; if (dedans) bon += dt; j.setAttribute("width", (Math.min(1, bon / 3) * 196).toFixed(1)); const w = dedans ? "Parfait, ne bouge plus…" : bon ? "Ramène l'aiguille dans le vert." : ET_ETAPES[3][1]; if (w !== dit) { dit = w; dire(w); if (dedans) play("tick", { vol: .4 }); }
+      if (bon >= 3) { gagne = true; cancelAnimationFrame(raf); dire("DING ! Ta machine est prête."); play("miniwin", { vol: .7 }); suite(); } };
+    raf = requestAnimationFrame(f);
+  }
+  montre();
+  return () => { dead = true; cancelAnimationFrame(raf); };
+}
+
+/* L'essai sur un voisin : pour rire, et pour apprendre à lire la courbe. Il ne coûte aucun test. */
+const ESSAIS = ["As-tu déjà mangé un chocolat en cachette ?", "As-tu déjà fait semblant de dormir ?", "Est-ce que tu chantes sous la douche ?", "As-tu déjà accusé un chien à ta place ?", "Aimes-tu vraiment tous tes cadeaux de Noël ?", "As-tu déjà regardé la fin d'un livre avant le début ?", "Est-ce que tu triches un peu aux jeux de société ?", "As-tu déjà dit « j'arrive » sans bouger ?", "Est-ce que tu te brosses toujours les dents le soir ?", "As-tu déjà caché un légume sous ta serviette ?", "Est-ce que tu as peur du noir, juste un petit peu ?", "As-tu déjà ri au mauvais moment ?"];
+function essaiVoisin() {
+  const o = document.createElement("div"); o.className = "pifmeter essai"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Essayer la machine sur un voisin");
+  o.innerHTML = `<div class="pm-top"><button class="btn small ghost" type="button" data-x>Retour</button><span class="pm-who">Essai pour rire</span></div><p class="pm-quote" id="esq"></p><div class="poly big"><canvas id="esc" aria-label="La courbe de l'essai"></canvas></div><p class="pm-msg" id="esm" aria-live="polite"></p><button class="sensor" type="button" id="ess"><span class="fp" aria-hidden="true"><i class="ic ic-hand"></i></span><b>Pouce ici</b><small>Le pouce de ton voisin, sans le lever</small></button><div class="pjudge" id="esj" hidden><button class="btn okb" type="button" data-g="v">C'est vrai !</button><button class="btn kob" type="button" data-g="m">Mensonge !</button></div><button class="btn gold" type="button" id="esn" hidden>Une autre question</button>`;
+  document.body.appendChild(o); document.body.classList.add("pm-open");
+  const q = s => o.querySelector(s), c = setupCanvas(q("#esc"), 340, 150), N = 150, T = 5.2, ordre = mshuf(Math.random, ESSAIS.map((_, i) => i)); let n = 0, raf = 0, el = 0, last = 0, tient = false, rec = [], ment = false, etat = "attend", pics = [];
+  const y = v => 75 - v * 62;
+  const neuf = () => { rec = []; el = 0; etat = "attend"; tient = false; ment = Math.random() < .5; pics = ment ? [.5, .68, .86].map(p => [p + (Math.random() - .5) * .08, (.62 + Math.random() * .3) * (Math.random() < .5 ? 1 : -1)]) : []; q("#esq").innerHTML = `<span class="quote">« ${ESSAIS[ordre[n % ordre.length]]} »</span>`; q("#esm").innerHTML = "<b>Tends le téléphone à ton voisin.</b> Il pose son pouce et répond à voix haute."; q("#ess").hidden = false; q("#esj").hidden = q("#esn").hidden = true; n++; };
+  const f = ts => { raf = requestAnimationFrame(f); const dt = Math.min(.1, (ts - (last || ts)) / 1000); last = ts;
+    if (etat === "mesure" && tient) { el += dt; const w = Math.min(N, Math.floor(el / T * N)); while (rec.length < w) { const u = rec.length / N; let v = Math.sin(rec.length * .55) * .1 + Math.sin(rec.length * .21) * .09 + (Math.random() - .5) * .05; pics.forEach(([p, h]) => { v += h * Math.exp(-(((u - p) / .018) ** 2)); }); rec.push(Math.max(-.97, Math.min(.97, v))); }
+      if (rec.length >= N) { etat = "juge"; q("#ess").classList.remove("holding"); q("#ess").hidden = true; q("#esj").hidden = false; q("#esm").innerHTML = "<b>À toi, Pif !</b> La courbe sort-elle de la zone verte ? Oui : mensonge. Non : vérité."; play("drop", { vol: .6 }); buzz(40); } }
+    c.fillStyle = "#f6f1e3"; c.fillRect(0, 0, 340, 150); c.fillStyle = "rgba(15,122,77,.18)"; c.fillRect(0, y(.36), 340, y(-.36) - y(.36)); c.strokeStyle = "rgba(15,122,77,.7)"; c.lineWidth = 1.5; c.setLineDash([5, 4]); c.beginPath(); c.moveTo(0, y(.36)); c.lineTo(340, y(.36)); c.moveTo(0, y(-.36)); c.lineTo(340, y(-.36)); c.stroke(); c.setLineDash([]);
+    c.strokeStyle = "#0b1228"; c.lineWidth = 2.2; c.beginPath(); rec.forEach((v, i) => c[i ? "lineTo" : "moveTo"](i / N * 340, y(v))); c.stroke(); if (rec.length) { c.fillStyle = "#d42a20"; c.beginPath(); c.arc((rec.length - 1) / N * 340, y(rec[rec.length - 1]), 5, 0, 7); c.fill(); } };
+  const s = q("#ess"); s.addEventListener("pointerdown", e => { e.preventDefault(); if (etat === "juge") return; etat = "mesure"; tient = true; s.classList.add("holding"); q("#esm").innerHTML = "<b>Réponds oui ou non !</b> Et regarde Pif dans les yeux."; buzz(20); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(k => s.addEventListener(k, () => { if (etat === "mesure" && tient) { tient = false; s.classList.remove("holding"); q("#esm").innerHTML = "<b>Garde le pouce posé !</b> Remets-le pour continuer."; } })); s.addEventListener("contextmenu", e => e.preventDefault());
+  q("#esj").addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (!b) return; const bien = (b.dataset.g === "m") === ment; etat = "fini"; q("#esj").hidden = true; q("#esn").hidden = false; q("#esm").innerHTML = `<b>${bien ? "Bien lu !" : "Raté !"}</b> ${ment ? "Les pics sortent de la zone verte : pour la machine, c'est un gros mensonge !" : "La courbe reste dans la zone verte : pour la machine, c'est la vérité."}`; play(bien ? "ok" : "ko", { vol: .5 }); buzz(30); });
+  q("#esn").addEventListener("click", () => { play("select", { vol: .5 }); neuf(); });
+  const ferme = () => { cancelAnimationFrame(raf); o.remove(); document.body.classList.remove("pm-open"); }; q("[data-x]").addEventListener("click", ferme); neuf(); raf = requestAnimationFrame(f); return ferme;
 }
 
 /* ============================================================
@@ -7149,9 +7307,9 @@ function mountPif(el, ch) {
   const C = scn().ch[ch], P = C.pif, st = LC(ch); st.pif = st.pif || { res: {} };
   st.pif.tr = st.pif.tr || {}; st.pif.guess = st.pif.guess || {};
   Object.keys(st.pif.res).forEach(i => { if (!Array.isArray(st.pif.tr[i]) || st.pif.tr[i].length < 20) { delete st.pif.res[i]; delete st.pif.tr[i]; delete st.pif.guess[i]; } });
-  el.innerHTML = `<ol class="pifsteps" id="pfst"><li><i class="ic ic-note" aria-hidden="true"></i>Choisis une phrase</li><li><i class="ic ic-hand" aria-hidden="true"></i>Tends le téléphone au suspect</li><li><i class="ic ic-zoom" aria-hidden="true"></i>Lis le graphique</li></ol>
+  el.innerHTML = `<div class="etabli" id="etab" hidden></div><ol class="pifsteps" id="pfst"><li><i class="ic ic-note" aria-hidden="true"></i>Choisis une phrase</li><li><i class="ic ic-hand" aria-hidden="true"></i>Tends le téléphone au suspect</li><li><i class="ic ic-zoom" aria-hidden="true"></i>Lis le graphique</li></ol>
     <p class="help" id="pask"><b>Quelle phrase tester ?</b> Demande au groupe\u00a0: ${scn().deep ? "ce que les autres ont trouvé, et qui pourrait bien mentir." : ["qui Zoom a vu passer, et qui dit n'être jamais venu.", "à quoi ressemble l'empreinte de la Loupe, et qui dit porter autre chose.", "ce que la caméra a montré, et qui jure le contraire."][ch]}</p><div class="tokens" id="ptok"></div><p class="flairline" id="pflair" hidden></p>
-    <p class="pifidle" id="pidle" hidden></p><div class="stmts" id="pst"></div>`;
+    <p class="pifidle" id="pidle" hidden></p>${ETABLI_ON && ch === 1 && voters().length > 1 ? `<button class="btn ghost essaib" type="button" id="pess">Essayer ma machine sur un voisin</button>` : ""}<div class="stmts" id="pst"></div>`;
   /* Le mode mesure : la phrase, le papier en pleine largeur, le capteur. Il prend tout l'écran, parce que c'est le téléphone qu'on tend. */
   const ov = document.createElement("div"); ov.className = "pifmeter"; ov.hidden = true; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Le polygraphe");
   ov.innerHTML = `<div class="pm-top"><button class="btn small ghost" id="pmback">Retour</button><span class="pm-who" id="pmwho"></span></div>
@@ -7303,10 +7461,14 @@ function mountPif(el, ch) {
     openMeter(+b.dataset.i); });
   /* Une cassette vient d'être écoutée : sa phrase s'ouvre toute seule */
   const lockSig = () => P.items.map(it => (pifWait(ch, it.who) ? 1 : 0)).join(""); let ls0 = lockSig();
-  const lockT = setInterval(() => { if (!G || G.phase !== "chapter" || G.ch !== ch) return; const s = lockSig(); if (s === ls0) return; const opened = P.items.find((it, i) => ls0[i] === "1" && s[i] === "0" && C.oreille.some(o => o.who === it.who)); ls0 = s; drawList(); if (opened) { toast(`Phrase ${/^[AEIOUYÉÈH]/i.test(nameOf(opened.who)) ? "d'" : "de "}${nameOf(opened.who)} : tu peux la tester !`, "good"); buzz(30); } }, 500);
+  const lockT = setInterval(() => { if (!G || G.phase !== "chapter" || G.ch !== ch) return; const s = lockSig(); if (s === ls0) return; const opened = P.items.find((it, i) => ls0[i] === "1" && s[i] === "0" && C.oreille.some(o => o.who === it.who)); ls0 = s; drawList(); if (opened && !el.classList.contains("monte")) { toast(`Phrase ${/^[AEIOUYÉÈH]/i.test(nameOf(opened.who)) ? "d'" : "de "}${nameOf(opened.who)} : tu peux la tester !`, "good"); buzz(30); } }, 500);
   drawList(); raf = requestAnimationFrame(frame);
+  /* Au chapitre 2, Pif attend les cassettes : il monte d'abord sa machine */
+  let offEt = null, offEs = null;
+  if (etabliUtile(ch, st)) { const h = el.querySelector("#etab"); el.classList.add("monte"); h.hidden = false; offEt = mountEtabli(h, st, () => { h.hidden = true; h.innerHTML = ""; el.classList.remove("monte"); drawList(); play("open", { vol: .6 }); toast("Ta machine est prête !", "good"); el.closest(".rolepanel") && scrollTo(0, 0); }); }
+  { const b = el.querySelector("#pess"); if (b) b.addEventListener("click", () => { play("select", { vol: .5 }); offEs = essaiVoisin(); }); }
   window.__pif = { open: openMeter, skip() { if (begin()) { test.skip = true; test.el = PT1 + PT2 + .01; test.holding = false; } }, state: () => ({ sel, test: !!test, cam, suspense }) };
-  return () => { clearInterval(lockT); cancelAnimationFrame(raf); scratchOff(); Pulse.close(); Mic.close(); ov.remove(); document.body.classList.remove("pm-open"); };
+  return () => { if (offEt) offEt(); if (offEs) offEs(); clearInterval(lockT); cancelAnimationFrame(raf); scratchOff(); Pulse.close(); Mic.close(); ov.remove(); document.body.classList.remove("pm-open"); };
 }
 function onLive(m) {
   if (m.k === "giant") { if (G && G.phase === "end") giantDiploma(); return; }
@@ -10986,7 +11148,7 @@ const ROLE_JOB = {
   loupe: ["Fouille la pièce : une preuve donne l'heure où tout allait encore bien.", "Trouve l'empreinte de pas et décris sa semelle.", "Trouve le fil de laine et retiens sa couleur."],
   oreille: ["Écoute les témoins : l'un d'eux donne l'heure exacte de la découverte.", "Écoute les trois suspects parler de leurs chaussures.", "Écoute qui porte quel pull ce soir."],
   zoom: ["Regarde la caméra : qui entre, qui sort, et à quelle heure ?", "Choisis bien ton unique photo : elle montre les vraies chaussures.", "Choisis bien ton unique photo : elle montre le pull, et comment chacun ressort."],
-  pif: ["Passe les phrases au polygraphe : quelqu'un cache qu'il est entré.", "Un des trois ment sur ses chaussures. Tu peux tester une phrase dès que l'Oreille l'a écoutée.", "Un des deux suspects ment. Lequel ?"]
+  pif: ["Passe les phrases au polygraphe : quelqu'un cache qu'il est entré.", (ETABLI_ON ? "Monte ta machine, puis trouve qui ment sur ses chaussures. Une phrase se teste dès que l'Oreille l'a écoutée." : "Un des trois ment sur ses chaussures. Tu peux tester une phrase dès que l'Oreille l'a écoutée."), "Un des deux suspects ment. Lequel ?"]
 };
 /* Dossier bouclé avant les autres : qui aider, et quelle question lui poser */
 const ROLE_ASK = {
@@ -11109,7 +11271,7 @@ function updateChapter() {
 let doneSeen = null;
 function updateDone() {
   if (G.test) return; const ch = G.ch, now = {}; ROLE_IDS.forEach(r => { now[r] = roleDone(r, ch); });
-  { const nd = ROLE_IDS.filter(r => now[r]).length; const deb = !nd && !ROLE_IDS.some(r => factsOf(r, G.ch).length) && activeRole && !(LC(G.ch).deb || {})[activeRole] && !G.test; setHTML($("#vdone"), `<small>${deb ? START_TX[activeRole] : `Dossiers finis : ${nd}/4`}</small><span class="vd4">${ROLE_IDS.map(r => `<span class="${now[r] ? "ok" : ""}">${roleIco(r)}</span>`).join("")}</span>`); }
+  { const nd = ROLE_IDS.filter(r => now[r]).length; const deb = !nd && !ROLE_IDS.some(r => factsOf(r, G.ch).length) && activeRole && !(LC(G.ch).deb || {})[activeRole] && !G.test; setHTML($("#vdone"), `<small>${deb ? (document.querySelector(".monte") ? "Monte d'abord ta machine" : START_TX[activeRole]) : `Dossiers finis : ${nd}/4`}</small><span class="vd4">${ROLE_IDS.map(r => `<span class="${now[r] ? "ok" : ""}">${roleIco(r)}</span>`).join("")}</span>`); }
   const key = G.gid + ":" + ch; if (doneSeen && doneSeen.key === key) ROLE_IDS.forEach(r => { if (now[r] && !doneSeen[r]) { const mine = myRoles().includes(r), own = phoneIds().find(p => rolesFor(p, ch).includes(r));
     if (mine) setTimeout(() => { if (sheet.open || G.brief || callOpen) return; const pan = $(".rolepanel"); if (!pan) return; const s = document.createElement("div"); s.className = "bigstampx"; s.setAttribute("aria-live", "polite"); s.innerHTML = `<b>Dossier bouclé !</b><small>${ROLES[r].short} : dis à voix haute ce que tu as trouvé</small>`; document.body.appendChild(s); play("tampon", { vol: .9 }); buzz([60, 40, 120]); setTimeout(() => s.classList.add("bye"), 2600); setTimeout(() => s.remove(), 3100); }, r === "zoom" || r === "pif" || r === "loupe" ? 3500 : 1400);
     else { bell(988, 0, .1); bell(1319, .14, .08); toast(`${ROLES[r].short} (${G.players[own] ? G.players[own].name : "?"}) a bouclé son dossier : demandez-lui ce qu'il y a dedans !`, "good"); } } });
@@ -11335,7 +11497,7 @@ function vEnd() {
     <p class="help center" ${G.code === "SOLO" ? "hidden" : ""}>Le diplôme géant : posez les téléphones comme au grand final, chacun en montre un morceau. Une photo, et c'est un souvenir !</p>
     </div>
     <div class="endp" data-p="3" hidden>
-    <section class="card carolc"><p class="qlabel">Pour finir en beauté</p><p>${phoneIds().length > 1 ? "Posez les téléphones au milieu de la table : chacun joue une note de « Vive le vent »." : "Ton téléphone joue « Vive le vent »."}</p><p class="carb" aria-hidden="true">${["boule_rouge", "boule_or", "boule_verte", "boule_bleue"].map((k, i) => `<img src="${ITEMS[k]}" alt="" style="--i:${i}">`).join("")}</p><button class="btn gold" data-a="carillon">Lancer le carillon</button></section>
+    <section class="card carolc"><p class="qlabel">Pour finir en beauté</p><p>${phoneIds().length > 1 ? "Posez les téléphones au milieu de la table : chacun joue une note de « Vive le vent »." : "Ton téléphone joue « Vive le vent »."}</p><p class="carb" aria-hidden="true">${["boule_rouge", "boule_or", "boule_verte", "boule_bleue"].map((k, i) => `<img src="${ITEMS[k]}" alt="" style="--i:${i}">`).join("")}</p><div id="carolb" class="carolb"></div></section>
     ${replayBtn()}
     <button class="mini" data-a="leave">Quitter la salle</button>
     <details class="credits-d"><summary>Crédits</summary><p class="credits">Musiques, bruitages et icônes libres (domaine public / CC0) : Kenney.nl et, sur OpenGameArt, Emma_MA, 3xBlast, Umplix, Aureolus_Omicron, northivanastan, MintoDog, ChristmasSongs, qubodup, artisticdude, Cough-E.</p>
@@ -11343,7 +11505,16 @@ function vEnd() {
     <p class="credits">Voix de synthèse Piper : siwis (CC BY 4.0), UPMC (CC BY-SA 4.0), tom et tjiho (AGPL v3), miro (CC BY-NC-SA 4.0, usage non commercial).</p></details>
     </div>
     <div class="endbar" id="endbar"></div>
-  </main>`; endPage(LC(2).endp || 0);
+  </main>`; endPage(LC(2).endp || 0); majCarol();
+}
+/* Qui est prêt pour le carillon : la musique ne part que quand tout le monde l'a dit */
+function majCarol() {
+  const e = $("#carolb"); if (!e || G.phase !== "end") return; const V = voters(), R = carolPrets(), moi = !!R[LS.id], n = V.filter(id => R[id]).length, joue = G.carol && hostNow() - G.carol.at < CARIL_MS() + 1500;
+  if (V.length < 2) { setHTML(e, `<button class="btn gold" data-a="carillon">Lancer le carillon</button>`); return; }
+  setHTML(e, `<button class="btn ${moi ? "" : "gold"}" data-a="carillon"${moi ? ' data-non="1"' : ""} ${joue ? "disabled" : ""}>${joue ? "C'est parti !" : moi ? "Prêt ! (toucher pour annuler)" : "Je suis prêt"}</button><p class="help center" role="status">${n ? `${n} prêt${n > 1 ? "s" : ""} sur ${V.length}. ` : ""}La musique part quand tout le monde est prêt.</p>${e2Qui(V, id => R[id], "pas encore", "prêt")}${LS.id === G.host && moi && !joue ? `<button class="mini" data-a="carolgo">Quelqu'un est parti ? Lancer sans l'attendre</button>` : ""}`);
+  /* Ceux qui lisent encore une autre page sont prévenus une fois */
+  if (n && !moi && !joue && endPage.i !== 3 && majCarol.dit !== G.gid) { majCarol.dit = G.gid; toast(`${pname(V.find(id => R[id]))} t'attend pour le carillon : va à la dernière page.`, "info"); }
+  if (LS.id === G.host && n && n === V.length && !joue) intent("carillon", { voir: 1 });
 }
 /* La fin se lit en quatre temps : les aveux, les preuves, le diplôme, le carillon */
 const END_T = ["Les preuves et le cadeau", "Votre diplôme", "Finir en beauté"];
@@ -11431,7 +11602,7 @@ function updateDynamic() {
   if (G.phase === "labo") updateLabo();
   if (G.phase === "mini") updateMini();
   trapUpdate();
-  if (G.phase === "end") { playCarillon(); if (G.aveux) { const o = document.querySelector(".itsme:not(.me)"); if (o) { o.classList.add("bye"); setTimeout(() => o.remove(), 500); } } }
+  if (G.phase === "end") { playCarillon(); majCarol(); if (G.aveux) { const o = document.querySelector(".itsme:not(.me)"); if (o) { o.classList.add("bye"); setTimeout(() => o.remove(), 500); } } }
 }
 
 /* ============================================================
@@ -11472,7 +11643,8 @@ document.addEventListener("click", e => {
     case "level": sfx(TICK); intent("level", { level: b.dataset.level }); break;
     case "start": intent("start"); break;
     case "wallgo": { if (Date.now() - wallT < 900) break; const ok = (G.wall || {}).ok || {}, no = Object.keys((G.wall || {}).pos || {}).filter(id => G.players[id] && G.players[id].on !== false && !ok[id]); if (!FAST && no.length && Object.keys(G.wall.pos).length > 1 && !b.dataset.sure) { b.dataset.sure = 1; const t0 = b.textContent; sfx(TICK); b.textContent = `Il manque ${listFr(no.map(id => G.players[id].name))}. Toucher encore`; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = t0; } }, 4000); break; } intent("wallgo"); break; }
-    case "carillon": sfx(TICK); intent("carillon"); break;
+    case "carillon": sfx(TICK); buzz(20); audio(); intent("carillon", b.dataset.non ? { non: 1 } : {}); break;
+    case "carolgo": if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Sûr ? Touche encore pour lancer"; } else intent("carillon", { go: 1 }); break;
     case "tab":
       if (panelClean) { try { panelClean(); } catch (x) {} panelClean = null; }
       activeRole = b.dataset.role; LC(G.ch).role = activeRole; saveLS(); sfx(TICK);
