@@ -3310,6 +3310,11 @@ body:has(#brief) #mute{place-items:center!important}
 .carolb .mini{color:#1d4f8a}.carolb .mot-w li{background:#1b2a52!important;color:#fff!important}.carolb .mot-w li>span{color:#fff}.carolb .mini{font-weight:800}
 
 .ro-fait{opacity:.32;filter:grayscale(1)}
+/* v84 : passer un jeu */
+#passv{position:fixed;left:10px;right:10px;top:calc(62px + env(safe-area-inset-top));z-index:125;max-width:420px;margin:0 auto;padding:12px;border:4px solid #0b1228;border-radius:18px;background:#fffdf6;color:#0b1228;box-shadow:0 6px 0 #0b1228;text-align:center}
+#passv p{margin:0 0 10px;font-size:1.125rem;line-height:1.25;color:#0b1228}#passv div{display:grid;grid-template-columns:1fr 1fr;gap:8px}#passv .btn{margin:0;width:100%;min-height:52px;padding:6px;font-size:1.0625rem;line-height:1.1}
+.ro-pass{position:absolute;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:3;max-width:46%}.roue:has(.ro-card:not([hidden])) .ro-pass{visibility:hidden}
+.gpass{grid-column:1/-1;width:100%;text-align:center}.gpass .mini{min-height:40px}.gpass .help{margin:0}#passv .btn.ghost{background:#fff!important;color:#0b1228!important;border:4px solid #0b1228!important}
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js" onload="window.__sbok=1" onerror="window.__sbko=1"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2226%22 cy=%2226%22 r=%2218%22 fill=%22%23ffc633%22 stroke=%22%230b1228%22 stroke-width=%226%22/%3E%3Cpath d=%22M39 39l17 17%22 stroke=%22%230b1228%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
@@ -4719,6 +4724,8 @@ const goneIds = () => (!G || G.phase !== "chapter" ? [] : phoneIds().filter(id =
 /* Le vote : la réponse ne part que si tous les téléphones connectés ont voté la même chose. */
 const LOCK_MS = () => (FAST ? 600 : 3000);
 const carolPrets = () => ({ ...(G.carolr && G.carolr.g === G.gid ? G.carolr.r : {}) });
+const passKey = () => (G.phase === "mini" && G.mini && !G.mini.result ? `${G.gid}m${G.mini.slot}${G.mini.kind}` : G.phase === "roue" && G.roue ? `${G.gid}r${G.roue.at}` : "");
+const passVu = () => { const P = G.pass; return P && P.k === passKey() && hostNow() - P.at < 30000 ? P : null; }, passNeed = () => Math.max(1, Math.ceil(voters().length / 2));
 const voters = () => phoneIds().filter(id => G.players[id].on !== false || id === G.host);
 function recount() {
   const vs = voters(), picks = vs.map(id => G.votes[id]);
@@ -4919,6 +4926,10 @@ function onIntent(from, k, d) {
       if (G.minis && G.minis[G.ch]) { if (ROUE_ON) roueStart(G.ch); else miniStart(G.ch); } else advanceAfterWin();
       break;
     case "roue": if (G.phase !== "roue" || !G.roue || (from !== G.roue.by && from !== G.host) || !roueSpin(+(d && d.v) || 2)) return; break;
+    /* Passer un jeu (ou la roue) : le téléphone qui mène décide seul, sinon il faut la moitié des joueurs */
+    case "passer": { const k = passKey(); if (!k) return; const P = passVu(), v = { ...(P ? P.v : {}), [from]: 1 };
+      if (!(from === G.host && d.go) && voters().filter(id => v[id]).length < passNeed()) { G.pass = { k, v, by: P ? P.by : from, at: Date.now() }; break; }
+      G.pass = null; if (G.phase === "roue") { G.roue = null; G.rdy = {}; advanceAfterWin(); } else miniIntent(G.host, "miniskip", {}); break; }
     case "trap": if (G.phase !== "chapter" || !trapIntent(from, d)) return; break;
     case "__advance__":
       if (!advancing) return;
@@ -7802,11 +7813,18 @@ function vMini() {
     if (b.dataset.g === "force") intent("miniready", { force: true });
   });
 }
+/* « On en a marre » : le bouton est le même partout (mission, pause, avant le départ, roue, menu) */
+const passBtn = cls => IAM_HOST ? `<button class="${cls}" data-a="skipmini"><span>${G.phase === "roue" ? "Pas de jeu cette fois" : "Passer ce jeu"}</span></button>` : passVu() && passVu().v[LS.id] ? `<p class="help center">Tu veux passer. On attend les autres.</p>` : `<button class="${cls}" data-a="passer"><span>${G.phase === "roue" ? "Pas de jeu cette fois" : "Passer ce jeu"}</span></button>`;
+/* Quelqu'un veut passer : les autres disent oui ou non */
+function passVue() {
+  const P = passVu(); let o = document.getElementById("passv"); if (!P || P.v[LS.id] || passVue.non === P.k + P.by) { if (o) o.remove(); return; } if (o) return;
+  o = document.createElement("div"); o.id = "passv"; o.setAttribute("role", "alertdialog"); o.setAttribute("aria-label", "Passer ce jeu ?"); o.innerHTML = `<p><b>${pname(P.by)}</b> veut passer ${G.phase === "roue" ? "le jeu" : "ce jeu"}. Et toi ?</p><div><button class="btn gold" data-a="passer"><span>Moi aussi</span></button><button class="btn ghost" data-a="passnon"><span>Non, on joue</span></button></div>`; document.body.appendChild(o); buzz(30);
+}
 /* La pause : le même écran partout, n'importe qui peut reprendre */
 function pauseVue(m) {
   const on = !!(m && m.pz && !m.result && G.phase === "mini"); let o = document.getElementById("pzv"); if (!on) { if (o) { o.remove(); play("open", { vol: .6 }); buzz([40, 40, 90]); } return; } if (o) return;
   { const f = document.querySelector(".flash.cd,.flash.shot"); if (f && m.kind === "portrait") { f.remove(); const L = LC("mini" + m.slot); L.peek = Math.max(0, (L.peek || 1) - 1); saveLS(); } }
-  o = document.createElement("div"); o.id = "pzv"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Pause"); o.innerHTML = `<img src="${ART4.f.dodo}" alt=""><b>PAUSE</b><p>${m.pzBy === LS.id ? "Tu as arrêté le temps." : `${pname(m.pzBy)} a arrêté le temps.`} Le chrono attend.</p><button class="btn gold">On reprend !</button>`;
+  o = document.createElement("div"); o.id = "pzv"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Pause"); o.innerHTML = `<img src="${ART4.f.dodo}" alt=""><b>PAUSE</b><p>${m.pzBy === LS.id ? "Tu as arrêté le temps." : `${pname(m.pzBy)} a arrêté le temps.`} Le chrono attend.</p><button class="btn gold">On reprend !</button>${passBtn("mini")}`;
   o.querySelector("button").addEventListener("click", () => { sfx(TICK); intent("minipause", { on: 0 }); }); document.body.appendChild(o); miniClean.push(() => o.remove()); play("tick", { vol: .5 });
 }
 /* « Revoir ma mission » : la consigne reste à portée pendant toute l'épreuve */
@@ -7814,7 +7832,7 @@ function missionSheet() {
   const m = G.mini, U = MINI_UI[m.kind], B = U.brief ? U.brief(m) : null; if (!B) return;
   document.querySelectorAll(".msheet").forEach(x => x.remove());
   const o = document.createElement("div"); o.className = "gmenu msheet"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Ma mission");
-  o.innerHTML = `<div class="gm-in paper"><p class="gm-h">Ma mission</p>${m.go && !m.result && (m.end || m.end2 || m.phEnd || m.runAt) ? `<p class="ms-t">Le temps continue ! Besoin de souffler ? Mets en pause.</p>` : ""}${demoHTML(m.kind)}<p class="qlabel">${B.ic}${B.t}</p><div class="mtext">${B.x.replace(/<br><button[\s\S]*?<\/button>/, "")}</div><p class="help dark">Rythme <b>${PACE_N[paceOf(m)].toLowerCase()}</b> : ${paceTx(m)}.</p><button class="btn gold">C'est clair !</button>${m.go && !m.result ? `<button class="mini dark" data-pz>Pause pour tout le monde</button>` : ""}${m.go && !m.result ? (IAM_HOST ? `${m.cp || m.kind === "portrait" ? "" : `<button class="mini dark" data-cp>Trop dur ? Coup de pouce (1 fois)</button>`}<button class="mini dark" data-a="skipmini">Passer cette épreuve</button>` : `<p class="help dark ms-b">Bloqué ? Demande à <b>${pname(G.host)}</b> de passer l'épreuve.</p>`) : ""}</div>`;
+  o.innerHTML = `<div class="gm-in paper"><p class="gm-h">Ma mission</p>${m.go && !m.result && (m.end || m.end2 || m.phEnd || m.runAt) ? `<p class="ms-t">Le temps continue ! Besoin de souffler ? Mets en pause.</p>` : ""}${demoHTML(m.kind)}<p class="qlabel">${B.ic}${B.t}</p><div class="mtext">${B.x.replace(/<br><button[\s\S]*?<\/button>/, "")}</div><p class="help dark">Rythme <b>${PACE_N[paceOf(m)].toLowerCase()}</b> : ${paceTx(m)}.</p><button class="btn gold">C'est clair !</button>${m.go && !m.result ? `<button class="mini dark" data-pz>Pause pour tout le monde</button>` : ""}${m.go && !m.result ? (IAM_HOST ? `${m.cp || m.kind === "portrait" ? "" : `<button class="mini dark" data-cp>Trop dur ? Coup de pouce (1 fois)</button>`}` : "") : ""}${m.result ? "" : passBtn("mini dark")}</div>`;
   const sh0 = m.showAt; o.addEventListener("click", e => { if (e.target.closest("[data-cp]")) { o.remove(); sfx(TICK); intent("minihelp"); return; } if (e.target.closest("[data-pz]")) { o.remove(); sfx(TICK); intent("minipause", { on: 1 }); return; } if (e.target === o || e.target.closest(".btn")) { o.remove(); if (m.kind === "simon" && G.mini && G.mini.state === "input" && G.mini.pos === 0 && G.mini.showAt === sh0 && hostNow() - sh0 < 60000 && o._show) intent("simonrep", { free: 1 }); } }); o._show = m.kind === "simon" && m.state === "show"; document.body.appendChild(o); miniClean.push(() => o.remove());
 }
 const PACE_TX = { portrait: ["photo 3 secondes, 9 détails", "photo 4 secondes, 6 détails", "photo 2 secondes, 9 détails"], simon: ["1 ou 2 boules chacun, suites de 3 à 6", "1 ou 2 boules chacun, suites de 2 à 5", "2 ou 3 boules chacun, suites de 4 à 7"], photos: ["perdu à la 3e erreur", "perdu à la 5e erreur, indice plus tôt", "perdu à la 2e erreur"], silence: ["25 secondes", "15 secondes", "40 secondes"], bombe: ["3 minutes", "4 minutes 30", "2 minutes, 2 erreurs au lieu de 3"], topie: ["2 minutes 30", "3 minutes 45, plan plus long", "1 minute 45, plan plus court"], uv: ["2 manches de 1 min 20, 2 piles", "2 manches de 2 minutes, 3 piles", "2 manches d'une minute, 1 seule pile"] };
@@ -7831,7 +7849,7 @@ function gateHTML(m) {
   const U = MINI_UI[m.kind], B = U.brief ? U.brief(m) : null, ids = phoneIds(), mine = !!m.ready[LS.id], left = ids.filter(id => !m.ready[id]);
   return `${m.round > 1 ? `<p class="help center"><b>Manche ${m.round} sur ${m.rounds}</b></p>` : paceHTML(m)}${m.round > 1 ? "" : demoHTML(m.kind)}${B ? `<section class="card rolecard"><p class="qlabel">${B.ic}${B.t}</p><p>${B.x}</p></section>` : ""}
     <div class="gatebtns${!mine && B && B.alt ? " two" : ""}">${ids.length > 1 ? `<p class="rdy-n">${ids.length - left.length} prêt${ids.length - left.length > 1 ? "s" : ""} sur ${ids.length}</p><ul class="readylist rl2" style="--n:${ids.length}" aria-label="Qui est prêt">${ids.map(id => `<li class="${m.ready[id] ? "ok" : ""}"><span class="pf">${pface(id, m.ready[id] ? "rire" : "ok")}</span><b>${pname(id)}</b>${m.ready[id] ? `<i class="ic ic-check" role="img" aria-label="prêt"></i>` : ""}</li>`).join("")}</ul>` : ""}
-    ${mine ? `<p class="help center rdy-w" aria-live="polite">On attend ${left.map(pname).join(", ")}…</p><button class="mini" data-g="unready">Attendez, je relis</button>` : `<button class="btn gold" data-g="ready">${B && B.go || "Je suis prêt !"}</button>${B && B.alt ? `<button class="btn alt" data-g="ready" data-prep="0">${B.alt}</button>` : ""}`}</div>
+    ${mine ? `<p class="help center rdy-w" aria-live="polite">On attend ${left.map(pname).join(", ")}…</p><button class="mini" data-g="unready">Attendez, je relis</button>` : `<button class="btn gold" data-g="ready">${B && B.go || "Je suis prêt !"}</button>${B && B.alt ? `<button class="btn alt" data-g="ready" data-prep="0">${B.alt}</button>` : ""}`}<div class="gpass">${passBtn("mini")}</div></div>
     ${IAM_HOST && mine && left.length ? `<button class="mini" data-g="force">Commencer sans attendre</button>` : ""}`;
 }
 function updateMini() {
@@ -9806,7 +9824,7 @@ function vRoue() {
   const ico = i => `<g transform="rotate(${(i + .5) * A} 200 200)"><image class="${(R.fait || []).includes(R.opts[i]) ? "ro-fait" : ""}" href="${RO_ICO[R.opts[i]] ? RO_ICO[R.opts[i]]() : ART2.g.show}" x="${200 - T / 2}" y="${n > 9 ? 24 : 30}" width="${T}" height="${T}"/></g>`;
   $app.innerHTML = `<main class="roue"><h1>${me ? "À TOI DE LANCER !" : `${pname(R.by)} lance la roue`}</h1><p class="ro-s" id="ros">${me ? "Fais-la tourner avec ton doigt." : "Grelot a préparé ses épreuves…"}</p>
     <div class="ro-w" id="row"><div class="ro-lights">${Array.from({ length: 16 }, (_, i) => `<i style="--a:${i * 22.5}deg;--i:${i % 2}"></i>`).join("")}</div><svg viewBox="0 0 400 400" id="rosv" aria-label="La roue des épreuves"><circle cx="200" cy="200" r="194" fill="#0b1228"/>${R.opts.map((_, i) => wedge(i)).join("")}${R.opts.map((_, i) => ico(i)).join("")}<circle cx="200" cy="200" r="40" fill="#ffc633" stroke="#0b1228" stroke-width="7"/></svg><b class="ro-hub">?</b><span class="ro-p" id="rop"></span></div>
-    <div class="ro-g">${grelot("show")}</div>${me ? `<button class="btn gold" id="rob">Lancer la roue</button>` : ""}<div class="ro-card" id="roc" hidden></div></main>`;
+    <div class="ro-g">${grelot("show")}</div>${me ? `<button class="btn gold" id="rob">Lancer la roue</button>` : ""}<div class="ro-pass">${passBtn("mini")}</div><div class="ro-card" id="roc" hidden></div></main>`;
   const sv = $("#rosv"), w = $("#row"), pt = $("#rop"); let raf = 0, rot = 0, lastT = 0, drag = null, vel = 0, shown = false, stop = false; const id0 = R.at;
   const go = v => { if (!me || !G.roue || G.roue.spin) return; audio(); play("open", { vol: .7 }); buzz(60); intent("roue", { v }); const b = $("#rob"); if (b) b.hidden = true; };
   const ang = e => { const r = w.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
@@ -10766,7 +10784,7 @@ function gameMenu(open) {
     <div class="gm-2"><button class="btn ghost" data-a="howto"><img class="bi" src="${ART6.bt.regles}" alt=""><span>Comment jouer</span></button>
     <button class="btn ghost" data-a="mute"><img class="bi" src="${Music.muted ? ART6.bt.son : ART6.bt.muet}" alt=""><span>${Music.muted ? "Remettre le son" : "Couper le son"}</span></button>
     ${chap ? `<button class="btn ghost" data-a="gz"><img class="bi" src="${ART6.bt.lance}" alt=""><span>Relire la Gazette</span></button><button class="btn ghost" data-a="hint" ${ind > 0 ? "" : "disabled"}><img class="bi" src="${ART6.st.hasard}" alt=""><span>${ind > 0 ? "Demander un indice" : "Plus d'indice"}</span></button>` : ""}</div>
-    <div class="gm-out">${host && G.phase === "mini" && G.mini && !G.mini.result ? `<button class="btn ghost" data-a="skipmini"><img class="bi" src="${ART6.bt.passer}" alt=""><span>Passer cette épreuve</span></button>` : ""}
+    <div class="gm-out">${G && passKey() ? passBtn("btn ghost") : ""}
     ${host && G.phase !== "lobby" ? `<button class="btn ghost" data-a="stopgame"><img class="bi" src="${ART6.bt.stop}" alt=""><span>${solo ? "Arrêter et revenir à la salle" : "Arrêter pour tout le monde"}</span></button>` : ""}
     <button class="btn ghost danger" data-a="leave"><img class="bi" src="${ART6.bt.sortie}" alt=""><span>${G && G.phase === "lobby" ? "Quitter la salle" : "Quitter la partie"}</span></button>
     <p class="help center">${host && !solo ? "Si tu quittes, les autres verront un bouton « Prendre le relais »." : "Quitter te ramène à l'accueil."}</p></div></div>`;
@@ -10805,7 +10823,7 @@ function updateHud() {
     const lost = G && !stale && G.phase === "mini" && G.mini && G.mini.go && !G.mini.result ? phoneIds().filter(id => id !== G.host && G.players[id] && G.players[id].on === false) : [];
     nbn.classList.toggle("doux", !!tarde || (!stale && !lost.length)); nbn.hidden = !(stale || tarde || (netDown && G && Date.now() - netDownAt > 4000) || lost.length);
     const lostTx = lost.length ? `${lost.map(pname).join(" et ")} ne répond${lost.length > 1 ? "ent" : ""} plus. ` : "";
-    if (!(lost.length && nbn.querySelector("[data-sure]"))) setHTML(nbn, stale ? `${pname(G.host)} ne répond plus. <button data-a="takeover">Prendre le relais</button>` : tarde ? `On attend ${pname(G.host)}…` : lost.length ? lostTx + (IAM_HOST ? `Rallume son téléphone, ou <button data-a="skipmini">Passer l'épreuve</button>` : `Rallumez son téléphone, ou ${pname(G.host)} peut passer l'épreuve.`) : "Connexion…");
+    if (!(lost.length && nbn.querySelector("[data-sure]"))) setHTML(nbn, stale ? `${pname(G.host)} ne répond plus. <button data-a="takeover">Prendre le relais</button>` : tarde ? `On attend ${pname(G.host)}…` : lost.length ? lostTx + (IAM_HOST ? `Rallume son téléphone, ou <button data-a="skipmini">Passer l'épreuve</button>` : `Rallumez son téléphone, ou <button data-a="passer">Passer l'épreuve</button>`) : "Connexion…");
   }
   if (!G || !$("#hud")) return;
   const mx = maxSlices(G), left = mx - G.errors;
@@ -11603,7 +11621,7 @@ function updateDynamic() {
   if (G.phase === "win") updateReady();
   if (G.phase === "labo") updateLabo();
   if (G.phase === "mini") updateMini();
-  trapUpdate();
+  trapUpdate(); passVue();
   if (G.phase === "end") { playCarillon(); majCarol(); if (G.aveux) { const o = document.querySelector(".itsme:not(.me)"); if (o) { o.classList.add("bye"); setTimeout(() => o.remove(), 500); } } }
 }
 
@@ -11725,7 +11743,9 @@ document.addEventListener("click", e => {
     case "mute": audio(); Music.unlock(); Music.toggle(); muteBtn(); if (document.getElementById("gmenu")) gameMenu(true); break;
     case "menu": sfx(TICK); gameMenu(true); break;
     case "menuclose": gameMenu(false); break;
-    case "skipmini": if (!b.dataset.sure) { b.dataset.sure = "1"; const t0 = armTx(b, "Toucher encore : on passe"); setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; armTx(b, t0); } }, 3500); sfx(TICK); break; } gameMenu(false); intent("miniskip"); break;
+    case "skipmini": if (!b.dataset.sure) { b.dataset.sure = "1"; const t0 = armTx(b, "Toucher encore : on passe"); setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; armTx(b, t0); } }, 3500); sfx(TICK); break; } gameMenu(false); document.querySelectorAll(".msheet").forEach(x => x.remove()); intent("passer", { go: 1 }); break;
+    case "passer": sfx(TICK); gameMenu(false); document.querySelectorAll(".msheet,#passv").forEach(x => x.remove()); if (voters().filter(id => id === LS.id || (passVu() && passVu().v[id])).length < passNeed()) toast("C'est demandé ! Il faut qu'un autre joueur dise oui.", "info"); intent("passer"); break;
+    case "passnon": sfx(TICK); if (G.pass) passVue.non = G.pass.k + G.pass.by; passVue(); break;
     case "stopgame":
       if (b.dataset.armed !== "1") { b.dataset.armed = "1"; const t0 = armTx(b, "Toucher encore : l'enquête sera perdue"); setTimeout(() => { if (b.isConnected) { b.dataset.armed = ""; armTx(b, t0); } }, 5000); break; }
       gameMenu(false); intent("replay"); break;
