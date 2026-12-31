@@ -3,6 +3,18 @@
 <head><script>window.VISITE=1</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Tous les téléphones montrent la même page, à la même échelle : 390 points de large, quelle que soit la taille d'écran ou le zoom réglé sur l'appareil. Tablettes, ordinateurs et téléphones couchés gardent leur largeur. */
+(function () {
+  var m = document.querySelector("meta[name=viewport]"), was = "";
+  function fit() {
+    var a = screen.width, b = screen.height, debout = screen.orientation && screen.orientation.type ? /portrait/.test(screen.orientation.type) : window.matchMedia("(orientation: portrait)").matches, tactile = navigator.maxTouchPoints > 0;
+    var c = tactile && debout && Math.min(a, b) < 560 ? "width=390" : "width=device-width, initial-scale=1";
+    if (c !== was) { was = c; m.setAttribute("content", c); }
+  }
+  fit(); var o = window.matchMedia("(orientation: portrait)"); if (o.addEventListener) o.addEventListener("change", fit); addEventListener("resize", fit); addEventListener("orientationchange", function () { setTimeout(fit, 250); });
+})();
+</script>
 <meta name="theme-color" content="#0f1a35">
 <title>Les enquêtes du réveillon</title>
 <meta name="claude:search" content="Un jeu d'enquête de Noël à jouer en famille, chacun sur son téléphone. Huit affaires au choix, huit mini-jeux à faire ensemble, et le coupable change à chaque partie.">
